@@ -105,22 +105,23 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: "/favicon.ico",
+        sizes: "48x48",
+        type: "image/x-icon",
+      },
+      {
         url: "/favicon.svg",
         type: "image/svg+xml",
       },
       {
-        url: "/KiloUi-logo-darkmode.svg",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/KiloUi-logo-lightmode.svg",
-        type: "image/svg+xml",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/favicon.ico",
+        url: "/favicon-48x48.png",
         sizes: "48x48",
+        type: "image/png",
+      },
+      {
+        url: "/favicon-96x96.png",
+        sizes: "96x96",
+        type: "image/png",
       },
       {
         url: "/favicon-32x32.png",
@@ -167,37 +168,11 @@ export default function RootLayout({
       className={`${googleSans.variable} ${googleSansCode.variable} min-h-full antialiased`}
     >
       <head>
-        {/* Favicon & Web Manifest explicitly linked for search crawlers & browsers */}
-        <link rel="icon" id="kilo-favicon-svg" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/KiloUi-logo-darkmode.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
-        <link rel="icon" href="/KiloUi-logo-lightmode.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
-        <link rel="icon" href="/favicon.ico" sizes="48x48" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
-        <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  function syncFavicon() {
-                    try {
-                      var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                      var fav = document.getElementById('kilo-favicon-svg');
-                      if (fav) {
-                        fav.href = isDark ? '/KiloUi-logo-darkmode.svg' : '/KiloUi-logo-lightmode.svg';
-                      }
-                    } catch(e) {}
-                  }
-                  syncFavicon();
-                  if (window.matchMedia) {
-                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncFavicon);
-                  }
-
                   var saved = localStorage.getItem('kilo-theme');
                   var isLight = false;
                   if (saved === 'light') {

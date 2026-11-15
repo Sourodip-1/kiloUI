@@ -5,8 +5,12 @@ Disallow: /api/
 
 # Explicitly ensure all favicon and brand assets are accessible
 Allow: /favicon.ico
+Allow: /favicon.svg
+Allow: /favicon.png
 Allow: /favicon-16x16.png
 Allow: /favicon-32x32.png
+Allow: /favicon-48x48.png
+Allow: /favicon-96x96.png
 Allow: /apple-touch-icon.png
 Allow: /android-chrome-192x192.png
 Allow: /android-chrome-512x512.png

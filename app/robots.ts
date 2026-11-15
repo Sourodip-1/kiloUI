@@ -8,8 +8,12 @@ export default function robots(): MetadataRoute.Robots {
         allow: [
           "/",
           "/favicon.ico",
+          "/favicon.svg",
+          "/favicon.png",
           "/favicon-16x16.png",
           "/favicon-32x32.png",
+          "/favicon-48x48.png",
+          "/favicon-96x96.png",
           "/apple-touch-icon.png",
           "/android-chrome-192x192.png",
           "/android-chrome-512x512.png",
@@ -22,4 +26,3 @@ export default function robots(): MetadataRoute.Robots {
     host: "https://www.kiloui.dev",
   };
 }
-
