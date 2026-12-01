@@ -124,6 +124,23 @@ const COMPONENT_ALIASES = {
   "rating-sheet": "mobile-rating-sheet",
   "app-rating": "mobile-rating-sheet",
   "review-sheet": "mobile-rating-sheet",
+  "lotus-button": "craft-buttons",
+  "zari-button": "craft-buttons",
+  "kolam-button": "craft-buttons",
+  "kolam-cli-button": "craft-buttons",
+  "chakra-button": "craft-buttons",
+  "mandala-button": "craft-buttons",
+  "zari-pill": "zari-silk-pill",
+  "splice-loader": "jali-loader",
+  "dev-font-switcher": "font-preset-switcher",
+  "bento-grid": "dynamic-bento-grid",
+  "env-guide": "animated-env-guide",
+  "onboarding-modal": "wizard-onboarding-modal",
+  "mcp-picker": "searchable-picker-modal",
+  "mcp-detail-drawer": "inspector-detail-drawer",
+  "jali-divider": "architectural-dividers",
+  "kolam-divider": "architectural-dividers",
+  "jharokha-divider": "architectural-dividers",
 };
 
 // Associated companion files (e.g. CSS files)
@@ -131,6 +148,7 @@ const COMPANION_FILES = {
   "target-cursor": ["target-cursor.css"],
   "magnetic-cursor": ["target-cursor.css", "magnetic-cursor.css"],
   "option-wheel": ["option-wheel.css"],
+  "craft-buttons": ["craft-buttons.css"],
 };
 
 // Peer dependencies by component keywords or names
@@ -146,7 +164,11 @@ const COMPONENT_DEPS = {
     "mobile-bottom-sheet", "thumb-segment-controller", "m3-top-app-bar", "m3-navigation-bar",
     "mobile-action-sheet", "mobile-numeric-keypad", "shaped-image-card", "3d-depth-carousel",
     "specs-grid-card", "host-trust-card", "booking-action-bar", "curated-filter-bar",
-    "phone-mockup", "mobile-rating-sheet"
+    "phone-mockup", "mobile-rating-sheet", "craft-buttons", "theme-toggle", "themed-select",
+    "font-preset-switcher", "region-language-switcher", "floating-navbar", "dashboard-shell",
+    "marketplace-tabs", "jali-splash-screen", "cookie-consent", "animated-env-guide",
+    "wizard-onboarding-modal", "searchable-picker-modal", "inspector-detail-drawer",
+    "mandapa-plinth-card", "item-reviews-section"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",
@@ -155,7 +177,10 @@ const COMPONENT_DEPS = {
     "motion-engine", "drawer-dialog", "popover-dialog", "toast-stack",
     "mobile-action-sheet", "mobile-numeric-keypad", "shaped-image-card", "3d-depth-carousel",
     "specs-grid-card", "host-trust-card", "booking-action-bar", "curated-filter-bar",
-    "phone-mockup", "mobile-rating-sheet"
+    "phone-mockup", "mobile-rating-sheet", "craft-buttons", "floating-navbar",
+    "marketplace-tabs", "searchable-picker-modal", "inspector-detail-drawer",
+    "orchid-dusk-arch-card", "protocol-runtime-cards", "token-comparison-card",
+    "dynamic-bento-grid", "smooth-scroll-provider"
   ]
 };
 

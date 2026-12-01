@@ -1,0 +1,371 @@
+/* Craft Button System: Lotus Bloom, Zari Silk Sheen, Kolam Corner Draw, Chakra Weave & Mandala Node */
+
+/* 1. Lotus Bloom Fill Button */
+.btn-lotus {
+  --craft-accent: #D9531E;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 9px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--craft-accent);
+  background: #FAF9F6;
+  color: var(--craft-accent);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.18s ease,
+              border-color 0.3s ease,
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+  user-select: none;
+}
+.dark .btn-lotus {
+  background: #0E0C0A;
+  color: #E85D2A;
+  border-color: #E85D2A;
+}
+.btn-lotus.btn-lotus-compact {
+  padding: 6.5px 16px;
+  font-size: 12px;
+  gap: 7px;
+}
+.btn-lotus .lotus-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 50% 118%);
+  transition: clip-path 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-lotus .grain-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.btn-lotus:hover .lotus-fill {
+  clip-path: circle(135% at 50% 100%);
+}
+.btn-lotus:hover {
+  color: #FFFFFF !important;
+}
+.btn-lotus:active {
+  transform: scale(0.96);
+}
+.btn-lotus .lotus-svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.btn-lotus .label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn-lotus .lotus-svg path {
+  transform-origin: 12px 18px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-lotus:hover .p-l {
+  transform: rotate(-20deg);
+}
+.btn-lotus:hover .p-r {
+  transform: rotate(20deg);
+}
+.btn-lotus:hover .p-m {
+  transform: translateY(-1.5px) scale(1.08);
+}
+
+/* 2. Zari Silk Sheen Button */
+.btn-zari {
+  --craft-accent: #D9531E;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 6px;
+  border: 1.5px solid var(--craft-accent);
+  background: #D9531E;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  user-select: none;
+  transition: transform 0.18s ease;
+}
+.btn-zari .grain-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.btn-zari .zari-frame {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 2;
+}
+.btn-zari .zari-sheen {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -65%;
+  width: 48%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-18deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+.btn-zari:hover .zari-sheen {
+  transform: skewX(-18deg) translateX(460%);
+}
+.btn-zari .spark,
+.btn-zari .label {
+  position: relative;
+  z-index: 2;
+}
+.btn-zari .spark {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-zari:hover .spark {
+  transform: rotate(90deg) scale(1.22);
+}
+.btn-zari:active {
+  transform: scale(0.97);
+}
+
+/* 3. Chakra Weave Button */
+.btn-chakra {
+  --craft-accent: #D9531E;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--craft-accent);
+  background: #FAF9F6;
+  color: var(--craft-accent);
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  user-select: none;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.18s ease,
+              border-color 0.3s ease;
+}
+.dark .btn-chakra {
+  background: #0E0C0A;
+  color: #E85D2A;
+  border-color: #E85D2A;
+}
+.btn-chakra .chakra-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 50% round 9999px);
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-chakra:hover .chakra-fill {
+  clip-path: inset(0 0% 0 0% round 9999px);
+}
+.btn-chakra:hover {
+  color: #FFFFFF !important;
+}
+.btn-chakra:active {
+  transform: scale(0.96);
+}
+.btn-chakra .grain-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.btn-chakra .chakra-svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-chakra:hover .chakra-svg {
+  transform: rotate(90deg) scale(1.06);
+}
+.btn-chakra .label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* 4. Mandala Node Button */
+.btn-mandala {
+  --craft-accent: #D9531E;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--craft-accent);
+  background: #FAF9F6;
+  color: var(--craft-accent);
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  user-select: none;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.18s ease,
+              border-color 0.3s ease;
+}
+.dark .btn-mandala {
+  background: #0E0C0A;
+  color: #E85D2A;
+  border-color: #E85D2A;
+}
+.btn-mandala .mandala-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 0% 100%);
+  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-mandala:hover .mandala-fill {
+  clip-path: circle(150% at 0% 100%);
+}
+.btn-mandala:hover {
+  color: #FFFFFF !important;
+}
+.btn-mandala:active {
+  transform: scale(0.96);
+}
+.btn-mandala .grain-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.btn-mandala .mandala-svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.btn-mandala .mandala-frame {
+  transform-origin: 12px 12px;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-mandala:hover .mandala-frame {
+  transform: rotate(45deg);
+}
+.btn-mandala .mandala-cross {
+  transform-origin: 12px 12px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-mandala:hover .mandala-cross {
+  transform: scale(1.1);
+}
+.btn-mandala .label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* 5. Kolam Corner Draw Button */
+.btn-kolam {
+  --craft-accent: #D9531E;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 4px;
+  border: 1px solid #E5DFD5;
+  background: #FAF9F6;
+  color: #1A1816;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .btn-kolam {
+  background: #0E0C0A;
+  border-color: #2D2824;
+  color: #EDEDED;
+}
+.btn-kolam:hover {
+  border-color: rgba(217, 83, 30, 0.35);
+  color: var(--craft-accent);
+  background: rgba(217, 83, 30, 0.08);
+}
+.dark .btn-kolam:hover {
+  border-color: rgba(232, 93, 42, 0.45);
+  color: #E85D2A;
+  background: rgba(232, 93, 42, 0.12);
+}
+.btn-kolam .kc {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  color: var(--craft-accent);
+  pointer-events: none;
+}
+.dark .btn-kolam .kc {
+  color: #E85D2A;
+}
+.btn-kolam .tl { top: -4px; left: -4px; }
+.btn-kolam .tr { top: -4px; right: -4px; }
+.btn-kolam .bl { bottom: -4px; left: -4px; }
+.btn-kolam .br { bottom: -4px; right: -4px; }
+.btn-kolam .kc path {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-kolam .kc circle {
+  opacity: 0;
+  transform-origin: center;
+  transform: scale(0.2);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s;
+}
+.btn-kolam:hover .kc path {
+  stroke-dashoffset: 0;
+}
+.btn-kolam:hover .kc circle {
+  opacity: 1;
+  transform: scale(1);
+}
+.btn-kolam:active {
+  transform: scale(0.97);
+}
+

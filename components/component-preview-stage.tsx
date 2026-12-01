@@ -120,6 +120,45 @@ import { BookingActionBar } from "@/registry/ui/booking-action-bar";
 import { CuratedFilterBar } from "@/registry/ui/curated-filter-bar";
 import { PhoneMockup, DeviceModel, DeviceFinish, DynamicIslandState } from "@/registry/ui/phone-mockup";
 import { MobileRatingSheet } from "@/registry/ui/mobile-rating-sheet";
+import { Grainient, GrainientPreset } from "@/registry/ui/grainient";
+import { GradientASCII } from "@/registry/ui/gradient-ascii";
+import { NoisyDuoToneBg, DuoToneVariant } from "@/registry/ui/noisy-duotone-bg";
+import {
+  LotusButton,
+  ZariButton,
+  KolamButton,
+  KolamCliButton,
+  BinduMorphButton,
+  ChakraWeaveButton,
+  MandalaPlusButton,
+} from "@/registry/ui/craft-buttons";
+import { ZariGrainySilkPill } from "@/registry/ui/zari-silk-pill";
+import { ThemeToggle } from "@/registry/ui/theme-toggle";
+import { ThemedSelect } from "@/registry/ui/themed-select";
+import { FontPresetSwitcher, FontPresetId } from "@/registry/ui/font-preset-switcher";
+import { RegionLanguageSwitcher } from "@/registry/ui/region-language-switcher";
+import { FloatingNavbar } from "@/registry/ui/floating-navbar";
+import { DashboardShell } from "@/registry/ui/dashboard-shell";
+import { MarketplaceTabs, MarketplaceCategoryFilter } from "@/registry/ui/marketplace-tabs";
+import { JaliSplashScreen } from "@/registry/ui/jali-splash-screen";
+import { CookieConsent } from "@/registry/ui/cookie-consent";
+import { AnimatedEnvGuide } from "@/registry/ui/animated-env-guide";
+import { WizardOnboardingModal } from "@/registry/ui/wizard-onboarding-modal";
+import { SearchablePickerModal } from "@/registry/ui/searchable-picker-modal";
+import { InspectorDetailDrawer } from "@/registry/ui/inspector-detail-drawer";
+import { JaliLoader } from "@/registry/ui/jali-loader";
+import { MandapaPlinthCard, MandapaPlinthVariant } from "@/registry/ui/mandapa-plinth-card";
+import { OrchidDuskArchCard } from "@/registry/ui/orchid-dusk-arch-card";
+import { ToranPavilionCard } from "@/registry/ui/toran-pavilion-card";
+import { ProtocolRuntimeCards } from "@/registry/ui/protocol-runtime-cards";
+import { TokenComparisonCard } from "@/registry/ui/token-comparison-card";
+import { ArtisanalEmblemsShowcase } from "@/registry/ui/artisanal-emblems";
+import { ArchitectureDiagram, ArchitectureDiagramVariant } from "@/registry/ui/architecture-diagrams";
+import { ItemReviewsSection } from "@/registry/ui/item-reviews-section";
+import { DynamicBentoGrid } from "@/registry/ui/dynamic-bento-grid";
+import { ArchitecturalDivider, ArchitecturalDividerVariant } from "@/registry/ui/architectural-dividers";
+import { HeroLotusDome, HeroLotusStar } from "@/registry/ui/hero-lotus-dome";
+import { SmoothScrollProvider, PageTransition } from "@/registry/ui/smooth-scroll-provider";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -1724,6 +1763,35 @@ export function ComponentPreviewStage({
   const [tideClickRipples, setTideClickRipples] = React.useState<boolean>(true);
   const [tidePaused, setTidePaused] = React.useState<boolean>(false);
 
+  // 35. Splice & Artisanal UI Extension State
+  const [grainientPreset, setGrainientPreset] = React.useState<GrainientPreset>("sunset-ember");
+  const [grainientSpeed, setGrainientSpeed] = React.useState<number>(1.0);
+  const [grainientAmount, setGrainientAmount] = React.useState<number>(0.08);
+  const [asciiShape, setAsciiShape] = React.useState<"horizon" | "pinch" | "rise" | "eclipse">("horizon");
+  const [asciiCellSize, setAsciiCellSize] = React.useState<number>(18);
+  const [duotoneVariant, setDuotoneVariant] = React.useState<DuoToneVariant>("violet-cyan");
+  const [craftBtnVariant, setCraftBtnVariant] = React.useState<string>("all");
+  const [pillCompact, setPillCompact] = React.useState<boolean>(false);
+  const [themeToggleCompact, setThemeToggleCompact] = React.useState<boolean>(false);
+  const [themedSelectVal, setThemedSelectVal] = React.useState<string>("popular");
+  const [fontPresetVal, setFontPresetVal] = React.useState<FontPresetId>("sharp");
+  const [localeVal, setLocaleVal] = React.useState<string>("en");
+  const [navScrolled, setNavScrolled] = React.useState<boolean>(false);
+  const [shellVariant, setShellVariant] = React.useState<string>("expanded");
+  const [mktTab, setMktTab] = React.useState<string>("discover");
+  const [mktCategory, setMktCategory] = React.useState<string>("All");
+  const [mktMode, setMktMode] = React.useState<string>("tabs");
+  const [mandapaVariant, setMandapaVariant] = React.useState<MandapaPlinthVariant>("compact");
+  const [orchidShowMandala, setOrchidShowMandala] = React.useState<boolean>(true);
+  const [runtimeVariant, setRuntimeVariant] = React.useState<"all" | "indigo" | "marigold" | "saffron">("all");
+  const [tokenView, setTokenView] = React.useState<"bars" | "scaling">("bars");
+  const [emblemsVariant, setEmblemsVariant] = React.useState<"grid" | "lotus" | "globe" | "shield">("grid");
+  const [diagramVariant, setDiagramVariant] = React.useState<ArchitectureDiagramVariant>("cowork-loom");
+  const [bentoCount, setBentoCount] = React.useState<number>(6);
+  const [dividerVariant, setDividerVariant] = React.useState<ArchitecturalDividerVariant>("jali-lattice");
+  const [domeVariant, setDomeVariant] = React.useState<string>("combined");
+  const [jaliLoaderVariant, setJaliLoaderVariant] = React.useState<string>("with-label");
+
   // Available semantic variants for this component
   const variants = React.useMemo(() => {
     if (item.variants && item.variants.length > 0) return item.variants;
@@ -2196,6 +2264,25 @@ export function ComponentPreviewStage({
         else if (v === "aurora-metasphere") { setBlobColor("#06b6d4"); setBlobSecondary("#a855f7"); }
         else { setBlobColor("#e2e8f0"); setBlobSecondary("#94a3b8"); }
       }
+      else if (item.name === "grainient") setGrainientPreset(v as GrainientPreset);
+      else if (item.name === "gradient-ascii") setAsciiShape(v as any);
+      else if (item.name === "noisy-duotone-bg") setDuotoneVariant(v as DuoToneVariant);
+      else if (item.name === "craft-buttons") setCraftBtnVariant(v);
+      else if (item.name === "zari-silk-pill") setPillCompact(v === "compact");
+      else if (item.name === "theme-toggle") setThemeToggleCompact(v === "compact");
+      else if (item.name === "floating-navbar") setNavScrolled(v === "scrolled");
+      else if (item.name === "dashboard-shell") setShellVariant(v);
+      else if (item.name === "marketplace-tabs") setMktMode(v);
+      else if (item.name === "jali-loader") setJaliLoaderVariant(v);
+      else if (item.name === "mandapa-plinth-card") setMandapaVariant(v as MandapaPlinthVariant);
+      else if (item.name === "orchid-dusk-arch-card") setOrchidShowMandala(v !== "minimal");
+      else if (item.name === "protocol-runtime-cards") setRuntimeVariant(v as any);
+      else if (item.name === "token-comparison-card") setTokenView(v as any);
+      else if (item.name === "artisanal-emblems") setEmblemsVariant(v as any);
+      else if (item.name === "architecture-diagrams") setDiagramVariant(v as ArchitectureDiagramVariant);
+      else if (item.name === "dynamic-bento-grid") setBentoCount(v === "4-items" ? 4 : 6);
+      else if (item.name === "architectural-dividers") setDividerVariant(v as ArchitecturalDividerVariant);
+      else if (item.name === "hero-lotus-dome") setDomeVariant(v);
     },
     [
       item.name,
@@ -2357,6 +2444,40 @@ export function ComponentPreviewStage({
       ? stepperVariant
       : item.name === "dynamic-island-banner" || item.name === "dynamic-island"
       ? dynamicIslandVariant
+      : item.name === "grainient"
+      ? grainientPreset
+      : item.name === "gradient-ascii"
+      ? asciiShape
+      : item.name === "noisy-duotone-bg"
+      ? duotoneVariant
+      : item.name === "craft-buttons"
+      ? craftBtnVariant
+      : item.name === "floating-navbar"
+      ? (navScrolled ? "scrolled" : "default")
+      : item.name === "dashboard-shell"
+      ? shellVariant
+      : item.name === "marketplace-tabs"
+      ? mktMode
+      : item.name === "jali-loader"
+      ? jaliLoaderVariant
+      : item.name === "mandapa-plinth-card"
+      ? mandapaVariant
+      : item.name === "orchid-dusk-arch-card"
+      ? (orchidShowMandala ? "with-crest" : "minimal")
+      : item.name === "protocol-runtime-cards"
+      ? runtimeVariant
+      : item.name === "token-comparison-card"
+      ? tokenView
+      : item.name === "artisanal-emblems"
+      ? emblemsVariant
+      : item.name === "architecture-diagrams"
+      ? diagramVariant
+      : item.name === "dynamic-bento-grid"
+      ? (bentoCount === 4 ? "4-items" : "6-items")
+      : item.name === "architectural-dividers"
+      ? dividerVariant
+      : item.name === "hero-lotus-dome"
+      ? domeVariant
       : activeVariant || variants[0] || "default";
 
   const currentIndex = Math.max(0, variants.indexOf(currentVariant));
@@ -7578,6 +7699,286 @@ export function ComponentPreviewStage({
               </MobilePreviewChassis>
             </div>
           )}
+
+          {/* Grainient Shader */}
+          {item.name === "grainient" && (
+            <div className={cn("w-full rounded-xl overflow-hidden border border-[var(--border)]", showKnobs ? "h-[360px]" : "h-[210px]")}>
+              <Grainient preset={grainientPreset} speed={grainientSpeed} grainAmount={grainientAmount} interactive={interactive}>
+                <div className="flex h-full items-center justify-center p-6 pointer-events-none select-none">
+                  <span className="px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs font-mono text-white">
+                    Move &amp; click to swirl · {grainientPreset}
+                  </span>
+                </div>
+              </Grainient>
+            </div>
+          )}
+
+          {/* Gradient ASCII Shader */}
+          {item.name === "gradient-ascii" && (
+            <div className={cn("w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[#060812]", showKnobs ? "h-[360px]" : "h-[210px]")}>
+              <GradientASCII shape={asciiShape} cellSize={asciiCellSize} mouseInteraction={interactive} />
+            </div>
+          )}
+
+          {/* Noisy Duotone Bg */}
+          {item.name === "noisy-duotone-bg" && (
+            <div className={cn("w-full rounded-xl overflow-hidden border border-[var(--border)]", showKnobs ? "h-[320px]" : "h-[210px]")}>
+              <NoisyDuoToneBg variant={duotoneVariant} className="h-full w-full flex items-center justify-center">
+                <div className="flex h-full items-center justify-center p-6">
+                  <span className="px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/20 font-mono text-xs text-white">
+                    {duotoneVariant}
+                  </span>
+                </div>
+              </NoisyDuoToneBg>
+            </div>
+          )}
+
+          {/* Craft Buttons Suite */}
+          {item.name === "craft-buttons" && (
+            <div className="flex flex-wrap items-center justify-center gap-4 p-4">
+              {(craftBtnVariant === "all" || craftBtnVariant === "lotus") && <LotusButton>Lotus Bloom</LotusButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "zari") && <ZariButton>Zari Silk</ZariButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "kolam") && <KolamButton>Kolam Brackets</KolamButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "chakra") && <ChakraWeaveButton>Chakra Weave</ChakraWeaveButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "mandala") && <MandalaPlusButton>Mandala Node</MandalaPlusButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "bindu-morph") && <BinduMorphButton>Bindu Pill</BinduMorphButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "kolam-cli") && <KolamCliButton command="npx @kilo-ui/cli add craft-buttons" />}
+            </div>
+          )}
+
+          {/* Zari Silk Pill */}
+          {item.name === "zari-silk-pill" && (
+            <div className="flex items-center justify-center gap-4 py-4">
+              <ZariGrainySilkPill label={pillCompact ? "Studio" : "Workspace Dashboard"} />
+            </div>
+          )}
+
+          {/* Theme Toggle */}
+          {item.name === "theme-toggle" && (
+            <div className="flex items-center justify-center gap-4 py-4">
+              <ThemeToggle compact={themeToggleCompact} />
+            </div>
+          )}
+
+          {/* Themed Select */}
+          {item.name === "themed-select" && (
+            <div className="w-full max-w-xs py-2">
+              <ThemedSelect
+                value={themedSelectVal}
+                onChange={setThemedSelectVal}
+                options={[
+                  { value: "popular", label: "Most Popular" },
+                  { value: "rating", label: "Highest Rated" },
+                  { value: "newest", label: "Recently Added" },
+                  { value: "trending", label: "Trending Now" },
+                ]}
+              />
+            </div>
+          )}
+
+          {/* Font Preset Switcher */}
+          {item.name === "font-preset-switcher" && (
+            <div className="flex items-center justify-center py-4 min-h-[140px]">
+              <FontPresetSwitcher value={fontPresetVal} onChange={setFontPresetVal} compact={currentVariant === "compact"} />
+            </div>
+          )}
+
+          {/* Region Language Switcher */}
+          {item.name === "region-language-switcher" && (
+            <div className="flex items-center justify-center py-4 min-h-[140px]">
+              <RegionLanguageSwitcher
+                value={localeVal}
+                onChange={setLocaleVal}
+                placement={currentVariant === "top" ? "top" : "bottom"}
+              />
+            </div>
+          )}
+
+          {/* Floating Compact Navbar */}
+          {item.name === "floating-navbar" && (
+            <div className="w-full max-w-3xl rounded-xl border border-[var(--border)] overflow-hidden">
+              <FloatingNavbar contained scrolled={navScrolled} />
+            </div>
+          )}
+
+          {/* Workspace Dashboard Shell */}
+          {item.name === "dashboard-shell" && (
+            <div className="w-full max-w-3xl">
+              <DashboardShell className="min-h-[340px]" />
+            </div>
+          )}
+
+          {/* Marketplace Tabs & Filter */}
+          {item.name === "marketplace-tabs" && (
+            <div className="flex flex-col items-center gap-4 w-full max-w-xl">
+              {mktMode !== "category-pills" && <MarketplaceTabs activeTab={mktTab} onChange={setMktTab} />}
+              {mktMode === "category-pills" && (
+                <MarketplaceCategoryFilter selectedCategory={mktCategory} onSelect={setMktCategory} />
+              )}
+            </div>
+          )}
+
+          {/* Jali Splash Screen */}
+          {item.name === "jali-splash-screen" && (
+            <div className="w-full max-w-lg">
+              <JaliSplashScreen contained />
+            </div>
+          )}
+
+          {/* Cookie Consent */}
+          {item.name === "cookie-consent" && (
+            <div className="w-full flex justify-center py-2">
+              <CookieConsent contained />
+            </div>
+          )}
+
+          {/* Animated Env Guide */}
+          {item.name === "animated-env-guide" && (
+            <div className="w-full flex justify-center py-2">
+              <AnimatedEnvGuide contained />
+            </div>
+          )}
+
+          {/* Wizard Onboarding Modal */}
+          {item.name === "wizard-onboarding-modal" && (
+            <div className="w-full max-w-lg">
+              <WizardOnboardingModal contained />
+            </div>
+          )}
+
+          {/* Searchable Picker Modal */}
+          {item.name === "searchable-picker-modal" && (
+            <div className="w-full max-w-lg">
+              <SearchablePickerModal contained />
+            </div>
+          )}
+
+          {/* Inspector Detail Drawer */}
+          {item.name === "inspector-detail-drawer" && (
+            <div className="w-full max-w-xl">
+              <InspectorDetailDrawer contained />
+            </div>
+          )}
+
+          {/* Jali Loader */}
+          {item.name === "jali-loader" && (
+            <div className="flex items-center justify-center py-6">
+              <JaliLoader size={44} label={jaliLoaderVariant === "with-label" ? "Compiling Runtime..." : undefined} />
+            </div>
+          )}
+
+          {/* Mandapa Plinth Card */}
+          {item.name === "mandapa-plinth-card" && (
+            <div className={cn("w-full", mandapaVariant === "featured" || mandapaVariant === "wide" ? "max-w-2xl" : "max-w-sm")}>
+              <MandapaPlinthCard variant={mandapaVariant} />
+            </div>
+          )}
+
+          {/* Orchid Dusk Arch Card */}
+          {item.name === "orchid-dusk-arch-card" && (
+            <div className="w-full max-w-sm">
+              <OrchidDuskArchCard showMandala={orchidShowMandala} />
+            </div>
+          )}
+
+          {/* Toran Pavilion Card */}
+          {item.name === "toran-pavilion-card" && (
+            <div className="w-full max-w-sm">
+              <ToranPavilionCard />
+            </div>
+          )}
+
+          {/* Protocol Runtime Cards */}
+          {item.name === "protocol-runtime-cards" && (
+            <div className="w-full max-w-3xl">
+              <ProtocolRuntimeCards variant={runtimeVariant} />
+            </div>
+          )}
+
+          {/* Token Comparison Card */}
+          {item.name === "token-comparison-card" && (
+            <div className="w-full max-w-2xl">
+              <TokenComparisonCard defaultView={tokenView} />
+            </div>
+          )}
+
+          {/* Artisanal Emblems */}
+          {item.name === "artisanal-emblems" && (
+            <div className="w-full flex justify-center">
+              <ArtisanalEmblemsShowcase variant={emblemsVariant} />
+            </div>
+          )}
+
+          {/* Architecture Diagrams */}
+          {item.name === "architecture-diagrams" && (
+            <div className="w-full flex justify-center">
+              <ArchitectureDiagram variant={diagramVariant} />
+            </div>
+          )}
+
+          {/* Item Reviews Section */}
+          {item.name === "item-reviews-section" && (
+            <div className="w-full flex justify-center">
+              <ItemReviewsSection />
+            </div>
+          )}
+
+          {/* Dynamic Bento Grid */}
+          {item.name === "dynamic-bento-grid" && (
+            <div className="w-full max-w-3xl">
+              <DynamicBentoGrid
+                items={Array.from({ length: bentoCount }, (_, i) => ({
+                  id: `node-${i + 1}`,
+                  title: ["Gateway", "Tokenizer", "Isolate", "Registry", "Metrics", "Webhooks"][i] || `Node ${i + 1}`,
+                  desc: "Modular component node arranged via zero-repeat Bento heuristics.",
+                }))}
+                getSignal={(it, idx) => ({
+                  key: it.id,
+                  richness: idx === 0 ? 95 : 40 + idx * 10,
+                  textLength: idx === 0 ? 110 : 50,
+                })}
+                renderItem={(p) => (
+                  <div className="h-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 flex flex-col justify-between">
+                    <div>
+                      <span className="font-mono text-[10px] uppercase text-[#E85D2A]">{p.variant}</span>
+                      <h4 className="font-sans text-sm font-semibold mt-1">{p.item.title}</h4>
+                      <p className="text-xs text-[var(--text-muted)] mt-1">{p.item.desc}</p>
+                    </div>
+                  </div>
+                )}
+              />
+            </div>
+          )}
+
+          {/* Architectural Dividers */}
+          {item.name === "architectural-dividers" && (
+            <div className="w-full max-w-2xl py-4">
+              <ArchitecturalDivider variant={dividerVariant} />
+            </div>
+          )}
+
+          {/* Hero Lotus Dome */}
+          {item.name === "hero-lotus-dome" && (
+            <div className="w-full max-w-xl flex flex-col items-center gap-4">
+              {(domeVariant === "star" || domeVariant === "combined") && <HeroLotusStar className="w-12 h-12" />}
+              {(domeVariant === "dome" || domeVariant === "combined") && <HeroLotusDome />}
+            </div>
+          )}
+
+          {/* Smooth Scroll & Motion Provider */}
+          {item.name === "smooth-scroll-provider" && (
+            <SmoothScrollProvider>
+              <PageTransition routeKey="demo">
+                <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] max-w-md text-center space-y-2">
+                  <span className="font-mono text-xs text-[#E85D2A] uppercase">Reduced Motion Active</span>
+                  <h4 className="text-sm font-semibold">Smooth Scroll &amp; Page Transition Wrapper</h4>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Wraps root layouts with spring MotionConfig and smooth hash anchor navigation.
+                  </p>
+                </div>
+              </PageTransition>
+            </SmoothScrollProvider>
+          )}
         </ScaledThumbnailWrapper>
       </div>
 
@@ -10551,561 +10952,6 @@ export function ComponentPreviewStage({
                   />
                 </CustomizeTile>
 
-                {loginVariant === "rounded-corners" && (
-                  <CustomizeTile label={`Border Radius: ${loginRadius}px`}>
-                    <input
-                      type="range"
-                      min="4"
-                      max="36"
-                      step="2"
-                      value={loginRadius}
-                      onChange={(e) => setLoginRadius(Number(e.target.value))}
-                      className="w-28 sm:w-32 accent-[var(--accent-green)] cursor-pointer"
-                      title="Adjust border radius"
-                    />
-                  </CustomizeTile>
-                )}
-
-                <CustomizeTile label="Sphere Motion">
-                  <Switch
-                    checked={loginSphereMotion}
-                    onCheckedChange={setLoginSphereMotion}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Hover Dot Reaction">
-                  <Switch
-                    checked={loginInteractiveDots}
-                    onCheckedChange={setLoginInteractiveDots}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label={`Rotation Speed: ${loginRotationSpeed}x`}>
-                  <input
-                    type="range"
-                    min="0.5"
-                    max="2.5"
-                    step="0.5"
-                    value={loginRotationSpeed}
-                    onChange={(e) => setLoginRotationSpeed(Number(e.target.value))}
-                    className="w-28 sm:w-32 accent-[var(--accent-green)] cursor-pointer"
-                    title="Adjust rotation speed"
-                  />
-                </CustomizeTile>
-              </>
-            )}
-
-            {/* Horizon Login Controls */}
-            {item.name === "horizon-login" && (
-              <>
-                <CustomizeTile label="Default Tab">
-                  <CustomizeSelect
-                    value={horizonLoginDefaultTab}
-                    onChange={(val) => setHorizonLoginDefaultTab(val as "login" | "signup")}
-                    options={[
-                      { label: "Login", value: "login" },
-                      { label: "Sign Up", value: "signup" },
-                    ]}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label={`Speed: ${horizonLoginSpeed}x`}>
-                  <input
-                    type="range"
-                    min="0.5"
-                    max="2.5"
-                    step="0.1"
-                    value={horizonLoginSpeed}
-                    onChange={(e) => setHorizonLoginSpeed(Number(e.target.value))}
-                    className="w-28 sm:w-32 accent-[var(--accent-green)] cursor-pointer"
-                    title="Adjust horizon motion speed"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label={`Glow Intensity: ${horizonLoginGlowIntensity}x`}>
-                  <input
-                    type="range"
-                    min="0.5"
-                    max="1.8"
-                    step="0.1"
-                    value={horizonLoginGlowIntensity}
-                    onChange={(e) => setHorizonLoginGlowIntensity(Number(e.target.value))}
-                    className="w-28 sm:w-32 accent-[var(--accent-green)] cursor-pointer"
-                    title="Adjust luminous glow intensity"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Film Grain Texture">
-                  <Switch
-                    checked={horizonLoginGrain}
-                    onCheckedChange={setHorizonLoginGrain}
-                  />
-                </CustomizeTile>
-              </>
-            )}
-
-            {/* Blueprint Login Controls */}
-            {item.name === "blueprint-login" && (
-              <>
-                <CustomizeTile label="Default Tab">
-                  <CustomizeSelect
-                    value={bpLoginDefaultTab}
-                    onChange={(val) => setBpLoginDefaultTab(val as "login" | "signup")}
-                    options={[
-                      { label: "Login", value: "login" },
-                      { label: "Sign Up", value: "signup" },
-                    ]}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label={`Rotation Y: ${bpRotationY}°`}>
-                  <input
-                    type="range"
-                    min="-180"
-                    max="180"
-                    step="1"
-                    value={bpRotationY}
-                    onChange={(e) => setBpRotationY(Number(e.target.value))}
-                    className="w-28 sm:w-32 accent-[var(--accent-green)] cursor-pointer"
-                    title="Set Y-axis model rotation angle in degrees"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label={`Pitch X: ${bpRotationX}°`}>
-                  <input
-                    type="range"
-                    min="-30"
-                    max="30"
-                    step="1"
-                    value={bpRotationX}
-                    onChange={(e) => setBpRotationX(Number(e.target.value))}
-                    className="w-28 sm:w-32 accent-[var(--accent-green)] cursor-pointer"
-                    title="Set X-axis model pitch in degrees"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label={`Expand Scale: ${bpExpandRatio}x`}>
-                  <input
-                    type="range"
-                    min="1.15"
-                    max="1.75"
-                    step="0.05"
-                    value={bpExpandRatio}
-                    onChange={(e) => setBpExpandRatio(Number(e.target.value))}
-                    className="w-28 sm:w-32 accent-[var(--accent-green)] cursor-pointer"
-                    title="Adjust cylinder hover expansion scale"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Neighbor Wave">
-                  <Switch
-                    checked={bpNeighborWave}
-                    onCheckedChange={setBpNeighborWave}
-                  />
-                </CustomizeTile>
-              </>
-            )}
-
-            {/* Concave Carousel Controls matching Image 3 */}
-            {item.name === "concave-carousel" && (
-              <>
-                {/* Row 1 */}
-                <CustomizeTile label="Preset">
-                  <CustomizeSelect
-                    value={concavePreset}
-                    onChange={(val) => handleConcavePresetChange(val as any)}
-                    options={["Rotunda", "Tunnel", "Flat", "Panoramic", "Convex"]}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Autoplay">
-                  <CustomizeSelect
-                    value={concaveAutoplay}
-                    onChange={(val) => setConcaveAutoplay(val as any)}
-                    options={["Drift", "None", "Step"]}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Background">
-                  <CustomizeHexColorPicker
-                    value={concaveBg}
-                    onChange={setConcaveBg}
-                  />
-                </CustomizeTile>
-
-                {/* Row 2 */}
-                <CustomizeTile label="Aspect">
-                  <CustomizeSlider
-                    value={concaveAspect}
-                    onChange={setConcaveAspect}
-                    min={0.5}
-                    max={2.5}
-                    step={0.05}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Size">
-                  <CustomizeSlider
-                    value={concaveSize}
-                    onChange={setConcaveSize}
-                    min={0.2}
-                    max={1.0}
-                    step={0.02}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Curvature">
-                  <CustomizeSlider
-                    value={concaveCurvature}
-                    onChange={setConcaveCurvature}
-                    min={-2.0}
-                    max={2.0}
-                    step={0.02}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                {/* Row 3 */}
-                <CustomizeTile label="Distance">
-                  <CustomizeSlider
-                    value={concaveDistance}
-                    onChange={setConcaveDistance}
-                    min={1.0}
-                    max={10.0}
-                    step={0.2}
-                    formatValue={(v) => v.toFixed(1)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Tilt">
-                  <CustomizeSlider
-                    value={concaveTilt}
-                    onChange={setConcaveTilt}
-                    min={-30}
-                    max={30}
-                    step={1}
-                    unit="°"
-                    formatValue={(v) => `${v.toFixed(1)}°`}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Gap">
-                  <CustomizeSlider
-                    value={concaveGap}
-                    onChange={setConcaveGap}
-                    min={0}
-                    max={60}
-                    step={2}
-                    unit="px"
-                    formatValue={(v) => `${Math.round(v)}px`}
-                  />
-                </CustomizeTile>
-
-                {/* Row 4 */}
-                <CustomizeTile label="Radius">
-                  <CustomizeSlider
-                    value={concaveRadius}
-                    onChange={setConcaveRadius}
-                    min={0}
-                    max={40}
-                    step={2}
-                    unit="px"
-                    formatValue={(v) => `${Math.round(v)}px`}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Reflection">
-                  <CustomizeSlider
-                    value={concaveReflection}
-                    onChange={setConcaveReflection}
-                    min={0}
-                    max={0.5}
-                    step={0.01}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Dim">
-                  <CustomizeSlider
-                    value={concaveDim}
-                    onChange={setConcaveDim}
-                    min={0}
-                    max={1.0}
-                    step={0.05}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                {/* Row 5 */}
-                <CustomizeTile label="Speed">
-                  <CustomizeSlider
-                    value={concaveSpeed}
-                    onChange={setConcaveSpeed}
-                    min={0.01}
-                    max={1.0}
-                    step={0.01}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Interval">
-                  <CustomizeSlider
-                    value={concaveInterval}
-                    onChange={setConcaveInterval}
-                    min={1.0}
-                    max={10.0}
-                    step={0.5}
-                    unit="s"
-                    formatValue={(v) => `${v.toFixed(1)}s`}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Inertia">
-                  <CustomizeSlider
-                    value={concaveInertia}
-                    onChange={setConcaveInertia}
-                    min={0.1}
-                    max={0.95}
-                    step={0.05}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                {/* Row 6 */}
-                <CustomizeTile label="Snap">
-                  <CustomizeSwitch
-                    checked={concaveSnap}
-                    onChange={setConcaveSnap}
-                    label="Snap"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Pause On Hover">
-                  <CustomizeSwitch
-                    checked={concavePauseOnHover}
-                    onChange={setConcavePauseOnHover}
-                    label="Pause On Hover"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Draggable">
-                  <CustomizeSwitch
-                    checked={concaveDraggable}
-                    onChange={setConcaveDraggable}
-                    label="Draggable"
-                  />
-                </CustomizeTile>
-
-                {/* Row 7 */}
-                <CustomizeTile label="Wheel">
-                  <CustomizeSwitch
-                    checked={concaveWheel}
-                    onChange={setConcaveWheel}
-                    label="Wheel"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Captions">
-                  <CustomizeSwitch
-                    checked={concaveCaptions}
-                    onChange={setConcaveCaptions}
-                    label="Captions"
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Controls">
-                  <CustomizeSwitch
-                    checked={concaveControls}
-                    onChange={setConcaveControls}
-                    label="Controls"
-                  />
-                </CustomizeTile>
-
-                {/* Row 8 */}
-                <CustomizeTile label="Paused">
-                  <CustomizeSwitch
-                    checked={concavePaused}
-                    onChange={setConcavePaused}
-                    label="Paused"
-                  />
-                </CustomizeTile>
-              </>
-            )}
-
-            {/* Prismatic Slats Controls matching Image 5 */}
-            {item.name === "prismatic-slats-bg" && (
-              <>
-                {/* Row 1 */}
-                <CustomizeTile label="Preset">
-                  <CustomizeSelect
-                    value={slatPreset}
-                    onChange={(val) => handleSlatPresetChange(val as any)}
-                    options={["Violet", "Cyan", "Sunset", "Emerald"]}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Background">
-                  <CustomizeHexColorPicker
-                    value={slatBg}
-                    onChange={setSlatBg}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Primary">
-                  <CustomizeHexColorPicker
-                    value={slatPrimary}
-                    onChange={setSlatPrimary}
-                  />
-                </CustomizeTile>
-
-                {/* Row 2 */}
-                <CustomizeTile label="Secondary">
-                  <CustomizeHexColorPicker
-                    value={slatSecondary}
-                    onChange={setSlatSecondary}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Angle">
-                  <CustomizeSlider
-                    value={slatAngle}
-                    onChange={setSlatAngle}
-                    min={-90}
-                    max={90}
-                    step={1}
-                    unit="°"
-                    formatValue={(v) => `${Math.round(v)}°`}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Flutes">
-                  <CustomizeSlider
-                    value={slatFlutes}
-                    onChange={setSlatFlutes}
-                    min={2}
-                    max={30}
-                    step={1}
-                    formatValue={(v) => `${Math.round(v)}`}
-                  />
-                </CustomizeTile>
-
-                {/* Row 3 */}
-                <CustomizeTile label="Refraction">
-                  <CustomizeSlider
-                    value={slatRefraction}
-                    onChange={setSlatRefraction}
-                    min={0}
-                    max={10}
-                    step={0.1}
-                    formatValue={(v) => v.toFixed(1)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Aberration">
-                  <CustomizeSlider
-                    value={slatAberration}
-                    onChange={setSlatAberration}
-                    min={0}
-                    max={2}
-                    step={0.01}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Softness">
-                  <CustomizeSlider
-                    value={slatSoftness}
-                    onChange={setSlatSoftness}
-                    min={0}
-                    max={1}
-                    step={0.02}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                {/* Row 4 */}
-                <CustomizeTile label="Wave">
-                  <CustomizeSlider
-                    value={slatWave}
-                    onChange={setSlatWave}
-                    min={0}
-                    max={0.5}
-                    step={0.01}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Wave Frequency">
-                  <CustomizeSlider
-                    value={slatWaveFreq}
-                    onChange={setSlatWaveFreq}
-                    min={0.1}
-                    max={5}
-                    step={0.1}
-                    formatValue={(v) => v.toFixed(1)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Drift">
-                  <CustomizeSlider
-                    value={slatDrift}
-                    onChange={setSlatDrift}
-                    min={-1}
-                    max={1}
-                    step={0.05}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                {/* Row 5 */}
-                <CustomizeTile label="Highlight">
-                  <CustomizeSlider
-                    value={slatHighlight}
-                    onChange={setSlatHighlight}
-                    min={0}
-                    max={1}
-                    step={0.02}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Highlight Softness">
-                  <CustomizeSlider
-                    value={slatHighlightSoft}
-                    onChange={setSlatHighlightSoft}
-                    min={0}
-                    max={1}
-                    step={0.02}
-                    formatValue={(v) => v.toFixed(2)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Light Angle">
-                  <CustomizeSlider
-                    value={slatLightAngle}
-                    onChange={setSlatLightAngle}
-                    min={-180}
-                    max={180}
-                    step={5}
-                    unit="°"
-                    formatValue={(v) => `${Math.round(v)}°`}
-                  />
-                </CustomizeTile>
-
-                {/* Row 6 */}
-                <CustomizeTile label="Radius">
-                  <CustomizeSlider
-                    value={slatRadius}
-                    onChange={setSlatRadius}
-                    min={1}
-                    max={20}
-                    step={0.5}
-                    formatValue={(v) => v.toFixed(1)}
-                  />
-                </CustomizeTile>
-
                 <CustomizeTile label="Momentum">
                   <CustomizeSlider
                     value={slatMomentum}
@@ -13003,6 +12849,111 @@ export function ComponentPreviewStage({
                   />
                 </CustomizeTile>
               </>
+            )}
+
+            {/* 35. Splice & Artisanal UI Extension Controls */}
+            {item.name === "grainient" && (
+              <>
+                <CustomizeTile label="Color Preset">
+                  <CustomizeSelect
+                    value={grainientPreset}
+                    onChange={(val) => {
+                      setGrainientPreset(val as GrainientPreset);
+                      onVariantChange?.(val);
+                    }}
+                    options={["sunset-ember", "cobalt-mist", "emerald-jade", "violet-dusk"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Drift Speed">
+                  <CustomizeSlider value={grainientSpeed} onChange={setGrainientSpeed} min={0} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} />
+                </CustomizeTile>
+                <CustomizeTile label="Film Grain">
+                  <CustomizeSlider value={grainientAmount} onChange={setGrainientAmount} min={0} max={0.25} step={0.01} formatValue={(v) => v.toFixed(2)} />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "gradient-ascii" && (
+              <>
+                <CustomizeTile label="Silhouette Shape">
+                  <CustomizeSelect
+                    value={asciiShape}
+                    onChange={(val) => {
+                      setAsciiShape(val as any);
+                      onVariantChange?.(val);
+                    }}
+                    options={["horizon", "pinch", "rise", "eclipse"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Cell Size">
+                  <CustomizeSlider value={asciiCellSize} onChange={setAsciiCellSize} min={10} max={36} step={2} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "noisy-duotone-bg" && (
+              <CustomizeTile label="Duotone Palette">
+                <CustomizeSelect
+                  value={duotoneVariant}
+                  onChange={(val) => {
+                    setDuotoneVariant(val as DuoToneVariant);
+                    onVariantChange?.(val);
+                  }}
+                  options={["violet-cyan", "terracotta-amber", "emerald-teal", "indigo-sky"]}
+                />
+              </CustomizeTile>
+            )}
+
+            {item.name === "craft-buttons" && (
+              <CustomizeTile label="Button Showcase">
+                <CustomizeSelect
+                  value={craftBtnVariant}
+                  onChange={(val) => {
+                    setCraftBtnVariant(val);
+                    onVariantChange?.(val);
+                  }}
+                  options={["all", "lotus", "zari", "kolam", "kolam-cli", "chakra", "mandala", "bindu-morph"]}
+                />
+              </CustomizeTile>
+            )}
+
+            {item.name === "mandapa-plinth-card" && (
+              <CustomizeTile label="Bento Card Geometry">
+                <CustomizeSelect
+                  value={mandapaVariant}
+                  onChange={(val) => {
+                    setMandapaVariant(val as MandapaPlinthVariant);
+                    onVariantChange?.(val);
+                  }}
+                  options={["compact", "featured", "wide", "tall"]}
+                />
+              </CustomizeTile>
+            )}
+
+            {item.name === "architecture-diagrams" && (
+              <CustomizeTile label="Diagram Variant">
+                <CustomizeSelect
+                  value={diagramVariant}
+                  onChange={(val) => {
+                    setDiagramVariant(val as ArchitectureDiagramVariant);
+                    onVariantChange?.(val);
+                  }}
+                  options={["cowork-loom", "token-teardown", "protocol-mandala", "sandbox-fortress"]}
+                />
+              </CustomizeTile>
+            )}
+
+            {item.name === "architectural-dividers" && (
+              <CustomizeTile label="Divider Geometry">
+                <CustomizeSelect
+                  value={dividerVariant}
+                  onChange={(val) => {
+                    setDividerVariant(val as ArchitecturalDividerVariant);
+                    onVariantChange?.(val);
+                  }}
+                  options={["jali-lattice", "jharokha-meridian", "kolam-knot"]}
+                />
+              </CustomizeTile>
             )}
           </div>
         </div>

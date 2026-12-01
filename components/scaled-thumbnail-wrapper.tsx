@@ -106,6 +106,33 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 340;
       targetBaseHeight = 180;
       defaultInitialScale = 0.9;
+    } else if (
+      name === "dashboard-shell" ||
+      name === "dynamic-bento-grid" ||
+      name === "token-comparison-card" ||
+      name === "protocol-runtime-cards" ||
+      name === "inspector-detail-drawer" ||
+      name === "wizard-onboarding-modal" ||
+      name === "searchable-picker-modal" ||
+      name === "floating-navbar" ||
+      name === "craft-buttons" ||
+      name === "item-reviews-section"
+    ) {
+      targetBaseWidth = 680;
+      targetBaseHeight = 360;
+      defaultInitialScale = 0.42;
+    } else if (
+      name === "mandapa-plinth-card" ||
+      name === "orchid-dusk-arch-card" ||
+      name === "toran-pavilion-card" ||
+      name === "architecture-diagrams" ||
+      name === "artisanal-emblems" ||
+      name === "animated-env-guide" ||
+      name === "cookie-consent"
+    ) {
+      targetBaseWidth = 480;
+      targetBaseHeight = 280;
+      defaultInitialScale = 0.6;
     } else if (isLarge) {
       targetBaseWidth = 640;
       targetBaseHeight = 320;
