@@ -3,7 +3,13 @@
 import React, { useId } from "react";
 import { cn } from "../lib/utils";
 
-export function ToranPavilionCard({ className = "w-full h-auto max-w-md" }: { className?: string }) {
+export function ToranPavilionCard({
+  className = "w-full h-auto max-w-md",
+  cornerRadius = 20,
+}: {
+  className?: string;
+  cornerRadius?: number;
+}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const clipId = `clip-toran-${uid}`;
   const vigId = `vig-toran-${uid}`;
@@ -19,11 +25,12 @@ export function ToranPavilionCard({ className = "w-full h-auto max-w-md" }: { cl
       fill="none"
       role="img"
       aria-label="Toran Pavilion Card"
-      className={cn("rounded-2xl shadow-xl", className)}
+      className={cn("shadow-xl", className)}
+      style={{ borderRadius: cornerRadius }}
     >
       <defs>
         <clipPath id={clipId}>
-          <rect x="0" y="0" width="600" height="450" rx="20" ry="20" />
+          <rect x="0" y="0" width="600" height="450" rx={cornerRadius} ry={cornerRadius} />
         </clipPath>
         <radialGradient id={vigId} cx="50%" cy="40%" r="74%" fx="50%" fy="36%">
           <stop offset="0%" stopColor="#FDF4F6" />

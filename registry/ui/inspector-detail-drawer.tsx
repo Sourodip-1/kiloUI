@@ -16,6 +16,7 @@ export interface InspectorDetailDrawerProps {
   category?: string;
   description?: string;
   cliCommand?: string;
+  defaultTab?: "config" | "notes";
   className?: string;
 }
 
@@ -35,10 +36,11 @@ export function InspectorDetailDrawer({
   category = "Payments",
   description = "Compile Stripe OpenAPI specs into isolated Code Mode tools with zero schema bloat.",
   cliCommand = "npx @kilo-ui/cli add stripe-mcp",
+  defaultTab = "config",
   className,
 }: InspectorDetailDrawerProps) {
   const [activeIde, setActiveIde] = useState<TargetIdeKey>("cursor");
-  const [drawerTab, setDrawerTab] = useState<"config" | "notes">("config");
+  const [drawerTab, setDrawerTab] = useState<"config" | "notes">(defaultTab);
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
 

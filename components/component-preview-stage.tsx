@@ -144,7 +144,7 @@ import { JaliSplashScreen } from "@/registry/ui/jali-splash-screen";
 import { CookieConsent } from "@/registry/ui/cookie-consent";
 import { AnimatedEnvGuide } from "@/registry/ui/animated-env-guide";
 import { WizardOnboardingModal } from "@/registry/ui/wizard-onboarding-modal";
-import { SearchablePickerModal } from "@/registry/ui/searchable-picker-modal";
+import { SearchablePickerModal, DEFAULT_PICKER_ITEMS } from "@/registry/ui/searchable-picker-modal";
 import { InspectorDetailDrawer } from "@/registry/ui/inspector-detail-drawer";
 import { JaliLoader } from "@/registry/ui/jali-loader";
 import { MandapaPlinthCard, MandapaPlinthVariant } from "@/registry/ui/mandapa-plinth-card";
@@ -1765,32 +1765,75 @@ export function ComponentPreviewStage({
 
   // 35. Splice & Artisanal UI Extension State
   const [grainientPreset, setGrainientPreset] = React.useState<GrainientPreset>("sunset-ember");
+  const [grainientType, setGrainientType] = React.useState<"linear" | "radial">("linear");
   const [grainientSpeed, setGrainientSpeed] = React.useState<number>(1.0);
   const [grainientAmount, setGrainientAmount] = React.useState<number>(0.08);
   const [asciiShape, setAsciiShape] = React.useState<"horizon" | "pinch" | "rise" | "eclipse">("horizon");
   const [asciiCellSize, setAsciiCellSize] = React.useState<number>(18);
+  const [asciiSpeed, setAsciiSpeed] = React.useState<number>(1);
+  const [asciiClickEffect, setAsciiClickEffect] = React.useState<"wave" | "burst" | "none">("wave");
   const [duotoneVariant, setDuotoneVariant] = React.useState<DuoToneVariant>("violet-cyan");
+  const [duotoneBadge, setDuotoneBadge] = React.useState<boolean>(true);
   const [craftBtnVariant, setCraftBtnVariant] = React.useState<string>("all");
+  const [craftBtnLabel, setCraftBtnLabel] = React.useState<string>("Get Started");
+  const [craftBtnDisabled, setCraftBtnDisabled] = React.useState<boolean>(false);
   const [pillCompact, setPillCompact] = React.useState<boolean>(false);
+  const [pillLabel, setPillLabel] = React.useState<string>("Workspace Dashboard");
+  const [pillShowAvatar, setPillShowAvatar] = React.useState<boolean>(false);
   const [themeToggleCompact, setThemeToggleCompact] = React.useState<boolean>(false);
+  const [themeToggleMode, setThemeToggleMode] = React.useState<"dark" | "light">("dark");
   const [themedSelectVal, setThemedSelectVal] = React.useState<string>("popular");
+  const [themedSelectPlaceholder, setThemedSelectPlaceholder] = React.useState<string>("Sort components");
+  const [themedSelectDisabled, setThemedSelectDisabled] = React.useState<boolean>(false);
   const [fontPresetVal, setFontPresetVal] = React.useState<FontPresetId>("sharp");
   const [localeVal, setLocaleVal] = React.useState<string>("en");
   const [navScrolled, setNavScrolled] = React.useState<boolean>(false);
+  const [navLinkSet, setNavLinkSet] = React.useState<"full" | "minimal">("full");
   const [shellVariant, setShellVariant] = React.useState<string>("expanded");
+  const [shellBrand, setShellBrand] = React.useState<string>("Workspace");
   const [mktTab, setMktTab] = React.useState<string>("discover");
   const [mktCategory, setMktCategory] = React.useState<string>("All");
   const [mktMode, setMktMode] = React.useState<string>("tabs");
+  const [splashBrand, setSplashBrand] = React.useState<string>("kilo/ui");
+  const [splashSubLabel, setSplashSubLabel] = React.useState<string>("DESIGN SYSTEM");
+  const [cookieTitle, setCookieTitle] = React.useState<string>("Privacy & Cookie Preferences");
+  const [cookieWidth, setCookieWidth] = React.useState<"compact" | "default">("default");
+  const [envName, setEnvName] = React.useState<string>("GITHUB_TOKEN");
+  const [envPackageName, setEnvPackageName] = React.useState<string>("@kilo-ui/cli");
+  const [wizardStep, setWizardStep] = React.useState<1 | 2 | 3 | 4>(1);
+  const [pickerTitle, setPickerTitle] = React.useState<string>("Add Integration");
+  const [pickerPlaceholder, setPickerPlaceholder] = React.useState<string>("Search integrations...");
+  const [pickerCatalog, setPickerCatalog] = React.useState<"all" | "short">("all");
+  const [inspectorTitle, setInspectorTitle] = React.useState<string>("Stripe Payments Runtime");
+  const [inspectorTab, setInspectorTab] = React.useState<"config" | "notes">("config");
   const [mandapaVariant, setMandapaVariant] = React.useState<MandapaPlinthVariant>("compact");
+  const [mandapaTitle, setMandapaTitle] = React.useState<string>("Stripe Payments API");
+  const [mandapaEndpoints, setMandapaEndpoints] = React.useState<number>(486);
   const [orchidShowMandala, setOrchidShowMandala] = React.useState<boolean>(true);
+  const [orchidShowOverlay, setOrchidShowOverlay] = React.useState<boolean>(false);
+  const [toranSize, setToranSize] = React.useState<"small" | "default" | "large">("default");
+  const [toranRadius, setToranRadius] = React.useState<"none" | "default" | "large">("default");
   const [runtimeVariant, setRuntimeVariant] = React.useState<"all" | "indigo" | "marigold" | "saffron">("all");
   const [tokenView, setTokenView] = React.useState<"bars" | "scaling">("bars");
+  const [tokenTitle, setTokenTitle] = React.useState<string>("Raw JSON Schemas vs. Lean Code Mode");
   const [emblemsVariant, setEmblemsVariant] = React.useState<"grid" | "lotus" | "globe" | "shield">("grid");
   const [diagramVariant, setDiagramVariant] = React.useState<ArchitectureDiagramVariant>("cowork-loom");
+  const [diagramPadding, setDiagramPadding] = React.useState<"compact" | "default" | "spacious">("default");
+  const [reviewsInitial, setReviewsInitial] = React.useState<"default" | "empty">("default");
   const [bentoCount, setBentoCount] = React.useState<number>(6);
+  const [bentoGap, setBentoGap] = React.useState<"compact" | "comfortable" | "spacious">("comfortable");
+  const [bentoInset, setBentoInset] = React.useState<boolean>(true);
   const [dividerVariant, setDividerVariant] = React.useState<ArchitecturalDividerVariant>("jali-lattice");
+  const [dividerSpacing, setDividerSpacing] = React.useState<"compact" | "default" | "spacious">("default");
   const [domeVariant, setDomeVariant] = React.useState<string>("combined");
+  const [domeColor, setDomeColor] = React.useState<"foreground" | "saffron" | "violet">("foreground");
+  const [domeStarSize, setDomeStarSize] = React.useState<number>(48);
+  const [smoothMotion, setSmoothMotion] = React.useState<"user" | "always" | "never">("user");
+  const [smoothRouteKey, setSmoothRouteKey] = React.useState<string>("demo");
   const [jaliLoaderVariant, setJaliLoaderVariant] = React.useState<string>("with-label");
+  const [jaliLoaderSize, setJaliLoaderSize] = React.useState<number>(44);
+  const [jaliLoaderColor, setJaliLoaderColor] = React.useState<string>("#E85D2A");
+  const [jaliLoaderLabel, setJaliLoaderLabel] = React.useState<string>("Compiling Runtime...");
 
   // Available semantic variants for this component
   const variants = React.useMemo(() => {
@@ -2270,9 +2313,11 @@ export function ComponentPreviewStage({
       else if (item.name === "craft-buttons") setCraftBtnVariant(v);
       else if (item.name === "zari-silk-pill") setPillCompact(v === "compact");
       else if (item.name === "theme-toggle") setThemeToggleCompact(v === "compact");
+      else if (item.name === "themed-select") setThemedSelectDisabled(v === "disabled");
       else if (item.name === "floating-navbar") setNavScrolled(v === "scrolled");
       else if (item.name === "dashboard-shell") setShellVariant(v);
       else if (item.name === "marketplace-tabs") setMktMode(v);
+      else if (item.name === "inspector-detail-drawer") setInspectorTab(v as "config" | "notes");
       else if (item.name === "jali-loader") setJaliLoaderVariant(v);
       else if (item.name === "mandapa-plinth-card") setMandapaVariant(v as MandapaPlinthVariant);
       else if (item.name === "orchid-dusk-arch-card") setOrchidShowMandala(v !== "minimal");
@@ -2452,12 +2497,20 @@ export function ComponentPreviewStage({
       ? duotoneVariant
       : item.name === "craft-buttons"
       ? craftBtnVariant
+      : item.name === "zari-silk-pill"
+      ? (pillCompact ? "compact" : "default")
+      : item.name === "theme-toggle"
+      ? (themeToggleCompact ? "compact" : "default")
+      : item.name === "themed-select"
+      ? (themedSelectDisabled ? "disabled" : "default")
       : item.name === "floating-navbar"
       ? (navScrolled ? "scrolled" : "default")
       : item.name === "dashboard-shell"
       ? shellVariant
       : item.name === "marketplace-tabs"
       ? mktMode
+      : item.name === "inspector-detail-drawer"
+      ? inspectorTab
       : item.name === "jali-loader"
       ? jaliLoaderVariant
       : item.name === "mandapa-plinth-card"
@@ -3139,6 +3192,29 @@ export function ComponentPreviewStage({
     <p className="text-sm text-neutral-400 mt-1">SVG Gooey Filter with Viscous Surface Tension</p>
   </div>
 </ElasticBlobCursor>`;
+    } else if (item.name === "dynamic-bento-grid") {
+      code = `<DynamicBentoGrid
+  items={items.slice(0, ${bentoCount})}
+  getSignal={(item, index) => ({
+    key: item.id,
+    richness: index === 0 ? 95 : 40 + index * 10,
+    textLength: index === 0 ? 110 : 50,
+  })}
+  className="${bentoGap === "compact" ? "gap-2 sm:gap-2" : bentoGap === "spacious" ? "gap-6 sm:gap-6" : "gap-4 sm:gap-4"}"
+  renderItem={(placement, index) => (
+    <div className="h-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4">
+      <span className="font-mono text-[10px] uppercase text-[#E85D2A]">{placement.variant}</span>
+      <h4 className="mt-1 text-sm font-semibold">{placement.item.title}</h4>
+      <p className="mt-1 text-xs text-[var(--text-muted)]">{placement.item.desc}</p>${bentoInset ? `
+      {(placement.variant === "featured" || index === 0) && (
+        <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg-main)] p-3">
+          <span className="font-mono text-[10px] uppercase text-[#E85D2A]">Inset card</span>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">Nest focused details inside the primary bento cell.</p>
+        </div>
+      )}` : ""}
+    </div>
+  )}
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -3376,6 +3452,9 @@ export function ComponentPreviewStage({
     blobGooeyStrength,
     blobWobble,
     blobSpecular,
+    bentoCount,
+    bentoGap,
+    bentoInset,
     onConfiguredCodeChange,
   ]);
 
@@ -7703,7 +7782,7 @@ export function ComponentPreviewStage({
           {/* Grainient Shader */}
           {item.name === "grainient" && (
             <div className={cn("w-full rounded-xl overflow-hidden border border-[var(--border)]", showKnobs ? "h-[360px]" : "h-[210px]")}>
-              <Grainient preset={grainientPreset} speed={grainientSpeed} grainAmount={grainientAmount} interactive={interactive}>
+              <Grainient preset={grainientPreset} type={grainientType} speed={grainientSpeed} grainAmount={grainientAmount} interactive={interactive}>
                 <div className="flex h-full items-center justify-center p-6 pointer-events-none select-none">
                   <span className="px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs font-mono text-white">
                     Move &amp; click to swirl · {grainientPreset}
@@ -7716,7 +7795,7 @@ export function ComponentPreviewStage({
           {/* Gradient ASCII Shader */}
           {item.name === "gradient-ascii" && (
             <div className={cn("w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[#060812]", showKnobs ? "h-[360px]" : "h-[210px]")}>
-              <GradientASCII shape={asciiShape} cellSize={asciiCellSize} mouseInteraction={interactive} />
+              <GradientASCII shape={asciiShape} cellSize={asciiCellSize} speed={asciiSpeed} clickEffect={asciiClickEffect} mouseInteraction={interactive} />
             </div>
           )}
 
@@ -7724,11 +7803,13 @@ export function ComponentPreviewStage({
           {item.name === "noisy-duotone-bg" && (
             <div className={cn("w-full rounded-xl overflow-hidden border border-[var(--border)]", showKnobs ? "h-[320px]" : "h-[210px]")}>
               <NoisyDuoToneBg variant={duotoneVariant} className="h-full w-full flex items-center justify-center">
-                <div className="flex h-full items-center justify-center p-6">
-                  <span className="px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/20 font-mono text-xs text-white">
-                    {duotoneVariant}
-                  </span>
-                </div>
+                {duotoneBadge && (
+                  <div className="flex h-full items-center justify-center p-6">
+                    <span className="px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/20 font-mono text-xs text-white">
+                      {duotoneVariant}
+                    </span>
+                  </div>
+                )}
               </NoisyDuoToneBg>
             </div>
           )}
@@ -7736,12 +7817,12 @@ export function ComponentPreviewStage({
           {/* Craft Buttons Suite */}
           {item.name === "craft-buttons" && (
             <div className="flex flex-wrap items-center justify-center gap-4 p-4">
-              {(craftBtnVariant === "all" || craftBtnVariant === "lotus") && <LotusButton>Lotus Bloom</LotusButton>}
-              {(craftBtnVariant === "all" || craftBtnVariant === "zari") && <ZariButton>Zari Silk</ZariButton>}
-              {(craftBtnVariant === "all" || craftBtnVariant === "kolam") && <KolamButton>Kolam Brackets</KolamButton>}
-              {(craftBtnVariant === "all" || craftBtnVariant === "chakra") && <ChakraWeaveButton>Chakra Weave</ChakraWeaveButton>}
-              {(craftBtnVariant === "all" || craftBtnVariant === "mandala") && <MandalaPlusButton>Mandala Node</MandalaPlusButton>}
-              {(craftBtnVariant === "all" || craftBtnVariant === "bindu-morph") && <BinduMorphButton>Bindu Pill</BinduMorphButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "lotus") && <LotusButton disabled={craftBtnDisabled}>{craftBtnLabel}</LotusButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "zari") && <ZariButton disabled={craftBtnDisabled}>{craftBtnLabel}</ZariButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "kolam") && <KolamButton disabled={craftBtnDisabled}>{craftBtnLabel}</KolamButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "chakra") && <ChakraWeaveButton disabled={craftBtnDisabled}>{craftBtnLabel}</ChakraWeaveButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "mandala") && <MandalaPlusButton disabled={craftBtnDisabled}>{craftBtnLabel}</MandalaPlusButton>}
+              {(craftBtnVariant === "all" || craftBtnVariant === "bindu-morph") && <BinduMorphButton disabled={craftBtnDisabled}>{craftBtnLabel}</BinduMorphButton>}
               {(craftBtnVariant === "all" || craftBtnVariant === "kolam-cli") && <KolamCliButton command="npx @kilo-ui/cli add craft-buttons" />}
             </div>
           )}
@@ -7749,14 +7830,17 @@ export function ComponentPreviewStage({
           {/* Zari Silk Pill */}
           {item.name === "zari-silk-pill" && (
             <div className="flex items-center justify-center gap-4 py-4">
-              <ZariGrainySilkPill label={pillCompact ? "Studio" : "Workspace Dashboard"} />
+              <ZariGrainySilkPill
+                label={pillCompact ? "Studio" : pillLabel}
+                avatarUrl={pillShowAvatar ? "/images/sunflowers.jpg" : undefined}
+              />
             </div>
           )}
 
           {/* Theme Toggle */}
           {item.name === "theme-toggle" && (
             <div className="flex items-center justify-center gap-4 py-4">
-              <ThemeToggle compact={themeToggleCompact} />
+              <ThemeToggle compact={themeToggleCompact} theme={themeToggleMode} onThemeChange={setThemeToggleMode} />
             </div>
           )}
 
@@ -7766,6 +7850,8 @@ export function ComponentPreviewStage({
               <ThemedSelect
                 value={themedSelectVal}
                 onChange={setThemedSelectVal}
+                placeholder={themedSelectPlaceholder}
+                disabled={themedSelectDisabled}
                 options={[
                   { value: "popular", label: "Most Popular" },
                   { value: "rating", label: "Highest Rated" },
@@ -7797,14 +7883,26 @@ export function ComponentPreviewStage({
           {/* Floating Compact Navbar */}
           {item.name === "floating-navbar" && (
             <div className="w-full max-w-3xl rounded-xl border border-[var(--border)] overflow-hidden">
-              <FloatingNavbar contained scrolled={navScrolled} />
+              <FloatingNavbar
+                contained
+                scrolled={navScrolled}
+                links={navLinkSet === "minimal" ? [
+                  { label: "Components", href: "/components", active: true },
+                  { label: "Docs", href: "/overview" },
+                ] : undefined}
+              />
             </div>
           )}
 
           {/* Workspace Dashboard Shell */}
           {item.name === "dashboard-shell" && (
             <div className="w-full max-w-3xl">
-              <DashboardShell className="min-h-[340px]" />
+              <DashboardShell
+                key={shellVariant}
+                brandName={shellBrand}
+                defaultCollapsed={shellVariant === "collapsed"}
+                className="min-h-[340px]"
+              />
             </div>
           )}
 
@@ -7821,70 +7919,88 @@ export function ComponentPreviewStage({
           {/* Jali Splash Screen */}
           {item.name === "jali-splash-screen" && (
             <div className="w-full max-w-lg">
-              <JaliSplashScreen contained />
+              <JaliSplashScreen contained brandName={splashBrand} subLabel={splashSubLabel} />
             </div>
           )}
 
           {/* Cookie Consent */}
           {item.name === "cookie-consent" && (
             <div className="w-full flex justify-center py-2">
-              <CookieConsent contained />
+              <CookieConsent contained title={cookieTitle} className={cookieWidth === "compact" ? "max-w-sm" : "max-w-md"} />
             </div>
           )}
 
           {/* Animated Env Guide */}
           {item.name === "animated-env-guide" && (
             <div className="w-full flex justify-center py-2">
-              <AnimatedEnvGuide contained />
+              <AnimatedEnvGuide contained envName={envName} packageName={envPackageName} />
             </div>
           )}
 
           {/* Wizard Onboarding Modal */}
           {item.name === "wizard-onboarding-modal" && (
             <div className="w-full max-w-lg">
-              <WizardOnboardingModal contained />
+              <WizardOnboardingModal key={`wizard-step-${wizardStep}`} contained initialStep={wizardStep} />
             </div>
           )}
 
           {/* Searchable Picker Modal */}
           {item.name === "searchable-picker-modal" && (
             <div className="w-full max-w-lg">
-              <SearchablePickerModal contained />
+              <SearchablePickerModal
+                contained
+                title={pickerTitle}
+                placeholder={pickerPlaceholder}
+                items={pickerCatalog === "short" ? DEFAULT_PICKER_ITEMS.slice(0, 3) : DEFAULT_PICKER_ITEMS}
+              />
             </div>
           )}
 
           {/* Inspector Detail Drawer */}
           {item.name === "inspector-detail-drawer" && (
             <div className="w-full max-w-xl">
-              <InspectorDetailDrawer contained />
+              <InspectorDetailDrawer key={inspectorTab} contained title={inspectorTitle} defaultTab={inspectorTab} />
             </div>
           )}
 
           {/* Jali Loader */}
           {item.name === "jali-loader" && (
             <div className="flex items-center justify-center py-6">
-              <JaliLoader size={44} label={jaliLoaderVariant === "with-label" ? "Compiling Runtime..." : undefined} />
+              <JaliLoader
+                size={jaliLoaderSize}
+                accentColor={jaliLoaderColor}
+                label={jaliLoaderVariant === "with-label" ? jaliLoaderLabel : undefined}
+              />
             </div>
           )}
 
           {/* Mandapa Plinth Card */}
           {item.name === "mandapa-plinth-card" && (
             <div className={cn("w-full", mandapaVariant === "featured" || mandapaVariant === "wide" ? "max-w-2xl" : "max-w-sm")}>
-              <MandapaPlinthCard variant={mandapaVariant} />
+              <MandapaPlinthCard variant={mandapaVariant} title={mandapaTitle} endpointsCount={mandapaEndpoints} />
             </div>
           )}
 
           {/* Orchid Dusk Arch Card */}
           {item.name === "orchid-dusk-arch-card" && (
             <div className="w-full max-w-sm">
-              <OrchidDuskArchCard showMandala={orchidShowMandala} />
+              <OrchidDuskArchCard showMandala={orchidShowMandala}>
+                {orchidShowOverlay && (
+                  <span className="rounded-full border border-white/30 bg-white/15 px-3 py-1.5 font-mono text-xs text-white backdrop-blur-md">
+                    Orchid Dusk
+                  </span>
+                )}
+              </OrchidDuskArchCard>
             </div>
           )}
 
           {/* Toran Pavilion Card */}
           {item.name === "toran-pavilion-card" && (
-            <div className="w-full max-w-sm">
-              <ToranPavilionCard />
+            <div className="w-full max-w-2xl flex justify-center">
+              <ToranPavilionCard
+                className={cn("w-full h-auto", toranSize === "small" ? "max-w-xs" : toranSize === "large" ? "max-w-xl" : "max-w-md")}
+                cornerRadius={toranRadius === "none" ? 0 : toranRadius === "large" ? 36 : 20}
+              />
             </div>
           )}
 
@@ -7898,7 +8014,7 @@ export function ComponentPreviewStage({
           {/* Token Comparison Card */}
           {item.name === "token-comparison-card" && (
             <div className="w-full max-w-2xl">
-              <TokenComparisonCard defaultView={tokenView} />
+              <TokenComparisonCard key={tokenView} defaultView={tokenView} title={tokenTitle} />
             </div>
           )}
 
@@ -7912,14 +8028,17 @@ export function ComponentPreviewStage({
           {/* Architecture Diagrams */}
           {item.name === "architecture-diagrams" && (
             <div className="w-full flex justify-center">
-              <ArchitectureDiagram variant={diagramVariant} />
+              <ArchitectureDiagram
+                variant={diagramVariant}
+                className={diagramPadding === "compact" ? "p-3" : diagramPadding === "spacious" ? "p-8" : "p-5"}
+              />
             </div>
           )}
 
           {/* Item Reviews Section */}
           {item.name === "item-reviews-section" && (
             <div className="w-full flex justify-center">
-              <ItemReviewsSection />
+              <ItemReviewsSection key={reviewsInitial} initialReviews={reviewsInitial === "empty" ? [] : undefined} />
             </div>
           )}
 
@@ -7937,13 +8056,23 @@ export function ComponentPreviewStage({
                   richness: idx === 0 ? 95 : 40 + idx * 10,
                   textLength: idx === 0 ? 110 : 50,
                 })}
-                renderItem={(p) => (
+                className={bentoGap === "compact" ? "gap-2 sm:gap-2" : bentoGap === "spacious" ? "gap-6 sm:gap-6" : "gap-4 sm:gap-4"}
+                renderItem={(p, idx) => (
                   <div className="h-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 flex flex-col justify-between">
                     <div>
                       <span className="font-mono text-[10px] uppercase text-[#E85D2A]">{p.variant}</span>
                       <h4 className="font-sans text-sm font-semibold mt-1">{p.item.title}</h4>
                       <p className="text-xs text-[var(--text-muted)] mt-1">{p.item.desc}</p>
                     </div>
+                    {bentoInset && (p.variant === "featured" || idx === 0) && (
+                      <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg-main)] p-3 shadow-inner">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#E85D2A]">Inset card</span>
+                          <span className="rounded-full bg-[#E85D2A]/10 px-2 py-0.5 font-mono text-[9px] text-[#E85D2A]">Nested</span>
+                        </div>
+                        <p className="mt-1.5 text-xs text-[var(--text-muted)]">Focused runtime details live inside the primary bento cell.</p>
+                      </div>
+                    )}
                   </div>
                 )}
               />
@@ -7953,24 +8082,34 @@ export function ComponentPreviewStage({
           {/* Architectural Dividers */}
           {item.name === "architectural-dividers" && (
             <div className="w-full max-w-2xl py-4">
-              <ArchitecturalDivider variant={dividerVariant} />
+              <ArchitecturalDivider
+                variant={dividerVariant}
+                className={dividerSpacing === "compact" ? "my-2" : dividerSpacing === "spacious" ? "my-10" : "my-6"}
+              />
             </div>
           )}
 
           {/* Hero Lotus Dome */}
           {item.name === "hero-lotus-dome" && (
-            <div className="w-full max-w-xl flex flex-col items-center gap-4">
-              {(domeVariant === "star" || domeVariant === "combined") && <HeroLotusStar className="w-12 h-12" />}
+            <div className={cn(
+              "w-full max-w-xl flex flex-col items-center gap-4",
+              domeColor === "saffron" ? "text-[#E85D2A]" : domeColor === "violet" ? "text-[#9B62D4]" : "text-[var(--text-primary)]"
+            )}>
+              {(domeVariant === "star" || domeVariant === "combined") && (
+                <div style={{ width: domeStarSize, height: domeStarSize }}>
+                  <HeroLotusStar className="h-full w-full" />
+                </div>
+              )}
               {(domeVariant === "dome" || domeVariant === "combined") && <HeroLotusDome />}
             </div>
           )}
 
           {/* Smooth Scroll & Motion Provider */}
           {item.name === "smooth-scroll-provider" && (
-            <SmoothScrollProvider>
-              <PageTransition routeKey="demo">
+            <SmoothScrollProvider reducedMotion={smoothMotion}>
+              <PageTransition routeKey={smoothRouteKey}>
                 <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] max-w-md text-center space-y-2">
-                  <span className="font-mono text-xs text-[#E85D2A] uppercase">Reduced Motion Active</span>
+                  <span className="font-mono text-xs text-[#E85D2A] uppercase">Reduced Motion: {smoothMotion}</span>
                   <h4 className="text-sm font-semibold">Smooth Scroll &amp; Page Transition Wrapper</h4>
                   <p className="text-xs text-[var(--text-muted)]">
                     Wraps root layouts with spring MotionConfig and smooth hash anchor navigation.
@@ -12854,106 +12993,227 @@ export function ComponentPreviewStage({
             {/* 35. Splice & Artisanal UI Extension Controls */}
             {item.name === "grainient" && (
               <>
-                <CustomizeTile label="Color Preset">
-                  <CustomizeSelect
-                    value={grainientPreset}
-                    onChange={(val) => {
-                      setGrainientPreset(val as GrainientPreset);
-                      onVariantChange?.(val);
-                    }}
-                    options={["sunset-ember", "cobalt-mist", "emerald-jade", "violet-dusk"]}
-                  />
-                </CustomizeTile>
-                <CustomizeTile label="Drift Speed">
-                  <CustomizeSlider value={grainientSpeed} onChange={setGrainientSpeed} min={0} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} />
-                </CustomizeTile>
-                <CustomizeTile label="Film Grain">
-                  <CustomizeSlider value={grainientAmount} onChange={setGrainientAmount} min={0} max={0.25} step={0.01} formatValue={(v) => v.toFixed(2)} />
-                </CustomizeTile>
+                <CustomizeTile label="Color Preset"><CustomizeSelect value={grainientPreset} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["sunset-ember", "cobalt-mist", "emerald-jade", "violet-dusk"]} /></CustomizeTile>
+                <CustomizeTile label="Field Type"><CustomizeSelect value={grainientType} onChange={(val) => setGrainientType(val as "linear" | "radial")} options={["linear", "radial"]} /></CustomizeTile>
+                <CustomizeTile label="Drift Speed"><CustomizeSlider value={grainientSpeed} onChange={setGrainientSpeed} min={0} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Film Grain"><CustomizeSlider value={grainientAmount} onChange={setGrainientAmount} min={0} max={0.25} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
               </>
             )}
 
             {item.name === "gradient-ascii" && (
               <>
-                <CustomizeTile label="Silhouette Shape">
-                  <CustomizeSelect
-                    value={asciiShape}
-                    onChange={(val) => {
-                      setAsciiShape(val as any);
-                      onVariantChange?.(val);
-                    }}
-                    options={["horizon", "pinch", "rise", "eclipse"]}
-                  />
-                </CustomizeTile>
-                <CustomizeTile label="Cell Size">
-                  <CustomizeSlider value={asciiCellSize} onChange={setAsciiCellSize} min={10} max={36} step={2} formatValue={(v) => `${v}px`} />
-                </CustomizeTile>
+                <CustomizeTile label="Silhouette Shape"><CustomizeSelect value={asciiShape} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["horizon", "pinch", "rise", "eclipse"]} /></CustomizeTile>
+                <CustomizeTile label="Cell Size"><CustomizeSlider value={asciiCellSize} onChange={setAsciiCellSize} min={10} max={36} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Flow Speed"><CustomizeSlider value={asciiSpeed} onChange={setAsciiSpeed} min={0} max={3} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Click Effect"><CustomizeSelect value={asciiClickEffect} onChange={(val) => setAsciiClickEffect(val as "wave" | "burst" | "none")} options={["wave", "burst", "none"]} /></CustomizeTile>
               </>
             )}
 
             {item.name === "noisy-duotone-bg" && (
-              <CustomizeTile label="Duotone Palette">
-                <CustomizeSelect
-                  value={duotoneVariant}
-                  onChange={(val) => {
-                    setDuotoneVariant(val as DuoToneVariant);
-                    onVariantChange?.(val);
-                  }}
-                  options={["violet-cyan", "terracotta-amber", "emerald-teal", "indigo-sky"]}
-                />
-              </CustomizeTile>
+              <>
+                <CustomizeTile label="Duotone Palette"><CustomizeSelect value={duotoneVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["violet-cyan", "terracotta-amber", "emerald-teal", "indigo-sky"]} /></CustomizeTile>
+                <CustomizeTile label="Content Badge"><CustomizeSwitch checked={duotoneBadge} onChange={setDuotoneBadge} label="Show content badge" /></CustomizeTile>
+              </>
             )}
 
             {item.name === "craft-buttons" && (
-              <CustomizeTile label="Button Showcase">
-                <CustomizeSelect
-                  value={craftBtnVariant}
-                  onChange={(val) => {
-                    setCraftBtnVariant(val);
-                    onVariantChange?.(val);
-                  }}
-                  options={["all", "lotus", "zari", "kolam", "kolam-cli", "chakra", "mandala", "bindu-morph"]}
-                />
-              </CustomizeTile>
+              <>
+                <CustomizeTile label="Button Showcase"><CustomizeSelect value={craftBtnVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["all", "lotus", "zari", "kolam", "kolam-cli", "chakra", "mandala", "bindu-morph"]} /></CustomizeTile>
+                {craftBtnVariant !== "kolam-cli" && (
+                  <>
+                    <CustomizeTile label="Button Label"><CustomizeInput value={craftBtnLabel} onChange={setCraftBtnLabel} /></CustomizeTile>
+                    <CustomizeTile label="Disabled"><CustomizeSwitch checked={craftBtnDisabled} onChange={setCraftBtnDisabled} label="Disable buttons" /></CustomizeTile>
+                  </>
+                )}
+              </>
+            )}
+
+            {item.name === "zari-silk-pill" && (
+              <>
+                <CustomizeTile label="Compact Label"><CustomizeSwitch checked={pillCompact} onChange={(checked) => { const val = checked ? "compact" : "default"; applyVariant(val); onVariantChange?.(val); }} label="Use compact label" /></CustomizeTile>
+                {!pillCompact && <CustomizeTile label="Pill Label"><CustomizeInput value={pillLabel} onChange={setPillLabel} /></CustomizeTile>}
+                <CustomizeTile label="Avatar Image"><CustomizeSwitch checked={pillShowAvatar} onChange={setPillShowAvatar} label="Show avatar image" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "theme-toggle" && (
+              <>
+                <CustomizeTile label="Compact Size"><CustomizeSwitch checked={themeToggleCompact} onChange={(checked) => { const val = checked ? "compact" : "default"; applyVariant(val); onVariantChange?.(val); }} label="Use compact size" /></CustomizeTile>
+                <CustomizeTile label="Preview Theme"><CustomizeSelect value={themeToggleMode} onChange={(val) => setThemeToggleMode(val as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "themed-select" && (
+              <>
+                <CustomizeTile label="Placeholder"><CustomizeInput value={themedSelectPlaceholder} onChange={setThemedSelectPlaceholder} /></CustomizeTile>
+                <CustomizeTile label="Disabled"><CustomizeSwitch checked={themedSelectDisabled} onChange={(checked) => { const val = checked ? "disabled" : "default"; applyVariant(val); onVariantChange?.(val); }} label="Disable select" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "font-preset-switcher" && (
+              <>
+                <CustomizeTile label="Font Preset"><CustomizeSelect value={fontPresetVal} onChange={(val) => setFontPresetVal(val as FontPresetId)} options={["sharp", "technical", "utilitarian", "editorial", "swiss", "mono"]} /></CustomizeTile>
+                <CustomizeTile label="Compact Size"><CustomizeSwitch checked={currentVariant === "compact"} onChange={(checked) => { const val = checked ? "compact" : "default"; applyVariant(val); onVariantChange?.(val); }} label="Use compact size" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "region-language-switcher" && (
+              <>
+                <CustomizeTile label="Language"><CustomizeSelect value={localeVal} onChange={setLocaleVal} options={[{ label: "English", value: "en" }, { label: "Español", value: "es" }, { label: "日本語", value: "ja" }, { label: "Deutsch", value: "de" }, { label: "Français", value: "fr" }, { label: "हिन्दी", value: "hi" }]} /></CustomizeTile>
+                <CustomizeTile label="Menu Placement"><CustomizeSelect value={currentVariant === "top" ? "top" : "bottom"} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["bottom", "top"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "floating-navbar" && (
+              <>
+                <CustomizeTile label="Scrolled State"><CustomizeSwitch checked={navScrolled} onChange={(checked) => { const val = checked ? "scrolled" : "default"; applyVariant(val); onVariantChange?.(val); }} label="Show scrolled state" /></CustomizeTile>
+                <CustomizeTile label="Navigation Set"><CustomizeSelect value={navLinkSet} onChange={(val) => setNavLinkSet(val as "full" | "minimal")} options={["full", "minimal"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "dashboard-shell" && (
+              <>
+                <CustomizeTile label="Collapsed Sidebar"><CustomizeSwitch checked={shellVariant === "collapsed"} onChange={(checked) => { const val = checked ? "collapsed" : "expanded"; applyVariant(val); onVariantChange?.(val); }} label="Collapse sidebar" /></CustomizeTile>
+                <CustomizeTile label="Brand Name"><CustomizeInput value={shellBrand} onChange={setShellBrand} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "marketplace-tabs" && (
+              <>
+                <CustomizeTile label="Display Mode"><CustomizeSelect value={mktMode} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["tabs", "category-pills"]} /></CustomizeTile>
+                {mktMode === "tabs" ? (
+                  <CustomizeTile label="Active Tab"><CustomizeSelect value={mktTab} onChange={setMktTab} options={["discover", "trending", "recent", "categories"]} /></CustomizeTile>
+                ) : (
+                  <CustomizeTile label="Active Category"><CustomizeSelect value={mktCategory} onChange={setMktCategory} options={["All", "Developer Tools", "Payments", "Databases", "AI & ML", "Security", "Cloud & Infra", "Communication"]} /></CustomizeTile>
+                )}
+              </>
+            )}
+
+            {item.name === "jali-splash-screen" && (
+              <>
+                <CustomizeTile label="Brand Name"><CustomizeInput value={splashBrand} onChange={setSplashBrand} /></CustomizeTile>
+                <CustomizeTile label="Sub Label"><CustomizeInput value={splashSubLabel} onChange={setSplashSubLabel} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "cookie-consent" && (
+              <>
+                <CustomizeTile label="Banner Title"><CustomizeInput value={cookieTitle} onChange={setCookieTitle} /></CustomizeTile>
+                <CustomizeTile label="Banner Width"><CustomizeSelect value={cookieWidth} onChange={(val) => setCookieWidth(val as "compact" | "default")} options={["default", "compact"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "animated-env-guide" && (
+              <>
+                <CustomizeTile label="Environment Name"><CustomizeInput value={envName} onChange={setEnvName} /></CustomizeTile>
+                <CustomizeTile label="Package Name"><CustomizeInput value={envPackageName} onChange={setEnvPackageName} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "wizard-onboarding-modal" && (
+              <CustomizeTile label="Initial Step"><CustomizeSelect value={String(wizardStep)} onChange={(val) => setWizardStep(Number(val) as 1 | 2 | 3 | 4)} options={["1", "2", "3", "4"]} /></CustomizeTile>
+            )}
+
+            {item.name === "searchable-picker-modal" && (
+              <>
+                <CustomizeTile label="Modal Title"><CustomizeInput value={pickerTitle} onChange={setPickerTitle} /></CustomizeTile>
+                <CustomizeTile label="Search Placeholder"><CustomizeInput value={pickerPlaceholder} onChange={setPickerPlaceholder} /></CustomizeTile>
+                <CustomizeTile label="Catalog Size"><CustomizeSelect value={pickerCatalog} onChange={(val) => setPickerCatalog(val as "all" | "short")} options={[{ label: "All integrations", value: "all" }, { label: "Three integrations", value: "short" }]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "inspector-detail-drawer" && (
+              <>
+                <CustomizeTile label="Inspector Title"><CustomizeInput value={inspectorTitle} onChange={setInspectorTitle} /></CustomizeTile>
+                <CustomizeTile label="Initial Tab"><CustomizeSelect value={inspectorTab} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["config", "notes"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "jali-loader" && (
+              <>
+                <CustomizeTile label="Loader Size"><CustomizeSlider value={jaliLoaderSize} onChange={setJaliLoaderSize} min={24} max={88} step={4} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Accent Color"><CustomizeHexColorPicker value={jaliLoaderColor} onChange={setJaliLoaderColor} /></CustomizeTile>
+                <CustomizeTile label="Show Label"><CustomizeSwitch checked={jaliLoaderVariant === "with-label"} onChange={(checked) => { const val = checked ? "with-label" : "default"; applyVariant(val); onVariantChange?.(val); }} label="Show loader label" /></CustomizeTile>
+                {jaliLoaderVariant === "with-label" && <CustomizeTile label="Loader Label"><CustomizeInput value={jaliLoaderLabel} onChange={setJaliLoaderLabel} /></CustomizeTile>}
+              </>
             )}
 
             {item.name === "mandapa-plinth-card" && (
-              <CustomizeTile label="Bento Card Geometry">
-                <CustomizeSelect
-                  value={mandapaVariant}
-                  onChange={(val) => {
-                    setMandapaVariant(val as MandapaPlinthVariant);
-                    onVariantChange?.(val);
-                  }}
-                  options={["compact", "featured", "wide", "tall"]}
-                />
-              </CustomizeTile>
+              <>
+                <CustomizeTile label="Card Geometry"><CustomizeSelect value={mandapaVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["compact", "featured", "wide", "tall"]} /></CustomizeTile>
+                <CustomizeTile label="Card Title"><CustomizeInput value={mandapaTitle} onChange={setMandapaTitle} /></CustomizeTile>
+                <CustomizeTile label="Endpoint Count"><CustomizeSlider value={mandapaEndpoints} onChange={setMandapaEndpoints} min={0} max={1000} step={1} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "orchid-dusk-arch-card" && (
+              <>
+                <CustomizeTile label="Mandala Crest"><CustomizeSwitch checked={orchidShowMandala} onChange={(checked) => { const val = checked ? "with-crest" : "minimal"; applyVariant(val); onVariantChange?.(val); }} label="Show mandala crest" /></CustomizeTile>
+                <CustomizeTile label="Overlay Content"><CustomizeSwitch checked={orchidShowOverlay} onChange={setOrchidShowOverlay} label="Show overlay content" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "toran-pavilion-card" && (
+              <>
+                <CustomizeTile label="Card Size"><CustomizeSelect value={toranSize} onChange={(val) => setToranSize(val as "small" | "default" | "large")} options={["small", "default", "large"]} /></CustomizeTile>
+                <CustomizeTile label="Corner Radius"><CustomizeSelect value={toranRadius} onChange={(val) => setToranRadius(val as "none" | "default" | "large")} options={["none", "default", "large"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "protocol-runtime-cards" && (
+              <CustomizeTile label="Runtime Card"><CustomizeSelect value={runtimeVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["all", "indigo", "marigold", "saffron"]} /></CustomizeTile>
+            )}
+
+            {item.name === "token-comparison-card" && (
+              <>
+                <CustomizeTile label="Chart View"><CustomizeSelect value={tokenView} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["bars", "scaling"]} /></CustomizeTile>
+                <CustomizeTile label="Card Title"><CustomizeInput value={tokenTitle} onChange={setTokenTitle} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "artisanal-emblems" && (
+              <CustomizeTile label="Emblem Showcase"><CustomizeSelect value={emblemsVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["grid", "lotus", "globe", "shield"]} /></CustomizeTile>
             )}
 
             {item.name === "architecture-diagrams" && (
-              <CustomizeTile label="Diagram Variant">
-                <CustomizeSelect
-                  value={diagramVariant}
-                  onChange={(val) => {
-                    setDiagramVariant(val as ArchitectureDiagramVariant);
-                    onVariantChange?.(val);
-                  }}
-                  options={["cowork-loom", "token-teardown", "protocol-mandala", "sandbox-fortress"]}
-                />
-              </CustomizeTile>
+              <>
+                <CustomizeTile label="Diagram Variant"><CustomizeSelect value={diagramVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["cowork-loom", "token-teardown", "protocol-mandala", "sandbox-fortress"]} /></CustomizeTile>
+                <CustomizeTile label="Panel Padding"><CustomizeSelect value={diagramPadding} onChange={(val) => setDiagramPadding(val as "compact" | "default" | "spacious")} options={["compact", "default", "spacious"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "item-reviews-section" && (
+              <CustomizeTile label="Initial Reviews"><CustomizeSelect value={reviewsInitial} onChange={(val) => setReviewsInitial(val as "default" | "empty")} options={[{ label: "Two sample reviews", value: "default" }, { label: "Empty state", value: "empty" }]} /></CustomizeTile>
+            )}
+
+            {item.name === "dynamic-bento-grid" && (
+              <>
+                <CustomizeTile label="Item Count"><CustomizeSlider value={bentoCount} onChange={setBentoCount} min={3} max={8} step={1} /></CustomizeTile>
+                <CustomizeTile label="Grid Spacing"><CustomizeSelect value={bentoGap} onChange={(val) => setBentoGap(val as "compact" | "comfortable" | "spacious")} options={["compact", "comfortable", "spacious"]} /></CustomizeTile>
+                <CustomizeTile label="Inset Card"><CustomizeSwitch checked={bentoInset} onChange={setBentoInset} label="Show inset card in the primary bento cell" /></CustomizeTile>
+              </>
             )}
 
             {item.name === "architectural-dividers" && (
-              <CustomizeTile label="Divider Geometry">
-                <CustomizeSelect
-                  value={dividerVariant}
-                  onChange={(val) => {
-                    setDividerVariant(val as ArchitecturalDividerVariant);
-                    onVariantChange?.(val);
-                  }}
-                  options={["jali-lattice", "jharokha-meridian", "kolam-knot"]}
-                />
-              </CustomizeTile>
+              <>
+                <CustomizeTile label="Divider Geometry"><CustomizeSelect value={dividerVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["jali-lattice", "jharokha-meridian", "kolam-knot"]} /></CustomizeTile>
+                <CustomizeTile label="Vertical Spacing"><CustomizeSelect value={dividerSpacing} onChange={(val) => setDividerSpacing(val as "compact" | "default" | "spacious")} options={["compact", "default", "spacious"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "hero-lotus-dome" && (
+              <>
+                <CustomizeTile label="Artwork"><CustomizeSelect value={domeVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["dome", "star", "combined"]} /></CustomizeTile>
+                <CustomizeTile label="Ink Color"><CustomizeSelect value={domeColor} onChange={(val) => setDomeColor(val as "foreground" | "saffron" | "violet")} options={["foreground", "saffron", "violet"]} /></CustomizeTile>
+                <CustomizeTile label="Star Size"><CustomizeSlider value={domeStarSize} onChange={setDomeStarSize} min={24} max={96} step={4} formatValue={(v) => `${v}px`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "smooth-scroll-provider" && (
+              <>
+                <CustomizeTile label="Reduced Motion"><CustomizeSelect value={smoothMotion} onChange={(val) => setSmoothMotion(val as "user" | "always" | "never")} options={[{ label: "Use system", value: "user" }, { label: "Always reduce", value: "always" }, { label: "Never reduce", value: "never" }]} /></CustomizeTile>
+                <CustomizeTile label="Route Key"><CustomizeInput value={smoothRouteKey} onChange={setSmoothRouteKey} placeholder="Change to replay" /></CustomizeTile>
+              </>
             )}
           </div>
         </div>

@@ -63,6 +63,7 @@ export interface DashboardShellProps {
   onNavigate?: (href: string) => void;
   userName?: string;
   userRole?: string;
+  defaultCollapsed?: boolean;
   children?: React.ReactNode;
   className?: string;
 }
@@ -74,10 +75,11 @@ export function DashboardShell({
   onNavigate,
   userName = "Alex Rivera",
   userRole = "Pro Plan",
+  defaultCollapsed = false,
   children,
   className,
 }: DashboardShellProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [selectedHref, setSelectedHref] = useState(activeHref);
 

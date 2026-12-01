@@ -5,9 +5,15 @@ import { MotionConfig, motion } from "motion/react";
 
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export function MotionProvider({ children }: { children: React.ReactNode }) {
+export function MotionProvider({
+  children,
+  reducedMotion = "user",
+}: {
+  children: React.ReactNode;
+  reducedMotion?: "user" | "always" | "never";
+}) {
   return (
-    <MotionConfig reducedMotion="user" transition={{ duration: 0.32, ease: SMOOTH_EASE }}>
+    <MotionConfig reducedMotion={reducedMotion} transition={{ duration: 0.32, ease: SMOOTH_EASE }}>
       {children}
     </MotionConfig>
   );
@@ -58,11 +64,13 @@ export function SmoothAnchorHandler() {
 
 export function SmoothScrollProvider({
   children,
+  reducedMotion = "user",
 }: {
   children: React.ReactNode;
+  reducedMotion?: "user" | "always" | "never";
 }) {
   return (
-    <MotionProvider>
+    <MotionProvider reducedMotion={reducedMotion}>
       <SmoothAnchorHandler />
       {children}
     </MotionProvider>

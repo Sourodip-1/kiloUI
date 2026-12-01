@@ -13,6 +13,7 @@ export interface OnboardingResult {
 
 export interface WizardOnboardingModalProps {
   isOpen?: boolean;
+  initialStep?: 1 | 2 | 3 | 4;
   contained?: boolean;
   onComplete?: (result: OnboardingResult) => void;
   className?: string;
@@ -40,11 +41,12 @@ const CATEGORIES = ["Actions", "Navigation", "Overlays", "Shaders", "Data Displa
 
 export function WizardOnboardingModal({
   isOpen = true,
+  initialStep = 1,
   contained = false,
   onComplete,
   className,
 }: WizardOnboardingModalProps) {
-  const [step, setStep] = useState<number>(1);
+  const [step, setStep] = useState<number>(initialStep);
   const [selectedRole, setSelectedRole] = useState<string>(ROLES[0]);
   const [selectedEnvs, setSelectedEnvs] = useState<string[]>(["Cursor", "Antigravity"]);
   const [selectedGoals, setSelectedGoals] = useState<string[]>([GOALS[0], GOALS[1]]);
