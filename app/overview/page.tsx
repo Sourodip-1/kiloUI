@@ -27,17 +27,18 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel
   const latestComponents = [
+    REGISTRY_DATA["grainient"],
+    REGISTRY_DATA["craft-buttons"],
+    REGISTRY_DATA["gradient-ascii"],
+    REGISTRY_DATA["mandapa-plinth-card"],
+    REGISTRY_DATA["hero-lotus-dome"],
+    REGISTRY_DATA["floating-navbar"],
+    REGISTRY_DATA["architecture-diagrams"],
+    REGISTRY_DATA["dynamic-bento-grid"],
     REGISTRY_DATA["liquid-metal-background"],
     REGISTRY_DATA["sidebar"],
     REGISTRY_DATA["stat-card"],
     REGISTRY_DATA["dialog"],
-    REGISTRY_DATA["switch"],
-    REGISTRY_DATA["button"],
-    REGISTRY_DATA["input"],
-    REGISTRY_DATA["badge"],
-    REGISTRY_DATA["card"],
-    REGISTRY_DATA["tabs"],
-    REGISTRY_DATA["accordion"],
   ].filter(Boolean) as RegistryItem[];
 
   const handleCopyCli = async (cmd: string) => {
@@ -108,7 +109,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.38.9 • Component Library &amp; Interactive Playground
+                  v1.38.11 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>

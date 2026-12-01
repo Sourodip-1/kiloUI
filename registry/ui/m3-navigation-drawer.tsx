@@ -139,7 +139,7 @@ export function M3NavigationDrawer({
 
         {/* Footer info */}
         <div className="pt-4 border-t border-[var(--border)]/60 text-[10px] font-mono text-[var(--text-muted)]">
-          Material 3 Navigation • v0.3.0
+          Material 3 Navigation • v1.38.11
         </div>
       </div>
     </div>

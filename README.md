@@ -45,11 +45,12 @@ npx @kilo-ui/cli add motion-engine
 npx @kilo-ui/cli add button input dialog card
 ```
 
-### 3. List all components
-Explore the full registry directly from your terminal:
+### 3. List all components or connect MCP
+Explore the full registry directly from your terminal, or connect the Model Context Protocol (MCP) server to Antigravity, Cursor, or Claude:
 
 ```bash
 npx @kilo-ui/cli list
+npx @kilo-ui/cli mcp setup antigravity
 ```
 
 ---
@@ -117,16 +118,17 @@ import { ContainerTransform, SharedAxis, FadeThrough } from "@/components/ui/mot
 
 ---
 
-## 🛠 Available Primitives (44+)
+## 🛠 Available Primitives (129 across 9 categories)
 
-| Category | Primitives |
+| Category | Highlight Primitives |
 | :--- | :--- |
-| **Cursors** | `target-cursor`, `magnetic-cursor`, `firefly-cursor`, `spotlight-cursor`, `quantum-particles-cursor`, `neon-ribbon-cursor`, `elastic-blob-cursor` |
-| **Shaders & Backgrounds** | `contour-tide`, `liquid-metal-background`, `ethereal-smoke-shader`, `grainy-grid-shader`, `grainy-horizon-shader`, `morph-node-ring`, `prismatic-slats-bg`, `glass-reveal` |
-| **Navigation & Motion** | `option-wheel`, `motion-engine`, `notched-navbar`, `tabs`, `sidebar`, `blurred-carousel`, `concave-carousel`, `content-slider` |
-| **Media & Layout** | `kinetic-text`, `expanding-card`, `bento-cluster`, `scroll-marquee`, `directional-marquee`, `footer` |
-| **Actions & Inputs** | `button`, `input`, `switch`, `checkbox`, `search-bar`, `stat-card`, `card`, `dialog`, `badge`, `accordion` |
-| **Authentication Screens** | `blueprint-login`, `horizon-login`, `minimalist-login` |
+| **Cursors** | `target-cursor`, `firefly-cursor`, `spotlight-cursor`, `quantum-particles-cursor`, `neon-ribbon-cursor`, `elastic-blob-cursor` |
+| **Backgrounds & Shaders** | `contour-tide`, `liquid-metal-background`, `grainient`, `gradient-ascii`, `noisy-duotone-bg`, `ethereal-smoke-shader`, `grainy-grid-shader`, `grainy-horizon-shader`, `morph-node-ring`, `prismatic-slats-bg`, `glass-reveal` |
+| **Actions & Craft Buttons** | `button`, `craft-buttons`, `zari-silk-pill`, `theme-toggle`, `magnetic-button`, `border-beam-button`, `cyber-glitch-button`, `liquid-wave-button`, `particle-burst-button`, `elastic-slot-button`, `glass-prism-button` |
+| **Forms & Inputs** | `input`, `switch`, `checkbox`, `themed-select`, `font-preset-switcher`, `region-language-switcher`, `search-bar`, `blueprint-login`, `horizon-login`, `minimalist-login` |
+| **Navigation & Overlays** | `floating-navbar`, `dashboard-shell`, `marketplace-tabs`, `notched-navbar`, `sidebar`, `tabs`, `dialog`, `command-palette`, `drawer-dialog`, `spotlight-modal`, `jali-splash-screen`, `cookie-consent`, `wizard-onboarding-modal`, `searchable-picker-modal`, `inspector-detail-drawer` |
+| **Data Display & Layouts** | `dynamic-bento-grid`, `architectural-dividers`, `hero-lotus-dome`, `smooth-scroll-provider`, `mandapa-plinth-card`, `orchid-dusk-arch-card`, `toran-pavilion-card`, `protocol-runtime-cards`, `token-comparison-card`, `architecture-diagrams`, `artisanal-emblems`, `kinetic-text`, `expanding-card`, `blurred-carousel`, `concave-carousel`, `content-slider`, `footer` |
+| **Mobile App & M3** | `phone-mockup`, `mobile-rating-sheet`, `mobile-bottom-sheet`, `dynamic-island-banner`, `biometric-scanner`, `3d-depth-carousel`, `shaped-image-card`, `swipe-action-card`, `pull-to-refresh`, `floating-action-dock`, `m3-otp-input`, `m3-button`, `m3-card`, `m3-tabs`, `m3-slider` |
 
 ---
 

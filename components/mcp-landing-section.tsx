@@ -148,7 +148,7 @@ export function McpLandingSection() {
             Connect your AI agent to Kilo UI.
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
-            Expose 61 primitives, Material 3 design tokens, and AST validation directly to Claude, Devin, Antigravity, Cursor, and VS Code.
+            Expose 129 primitives, Material 3 design tokens, and AST validation directly to Claude, Devin, Antigravity, Cursor, and VS Code.
           </p>
         </div>
 

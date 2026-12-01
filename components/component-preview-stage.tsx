@@ -2823,7 +2823,7 @@ export function ComponentPreviewStage({
     } else if (item.name === "spotlight-modal") {
       code = `<SpotlightModal\n  variant="${spotlightModalVariant}"\n  open={${spotlightModalOpen}}\n  onOpenChange={setOpen}\n  title="Cluster Node Deployment"\n  subtitle="VERIFIED SECURE RUNTIME"${spotlightReticle ? "\n  showReticle" : ""}\n/>`;
     } else if (item.name === "announcement-bar") {
-      code = `<AnnouncementBar\n  variant="${announcementVariant}"\n  badge="v0.3.0 Released"\n  message="Explore 10 new overlay primitives, fluid dynamic island, and instant CLI tools."\n  actionLabel="Explore Docs"${announcementCountdown ? "\n  showCountdown" : ""}\n/>`;
+      code = `<AnnouncementBar\n  variant="${announcementVariant}"\n  badge="v1.38.11 Released"\n  message="Explore 31 new artisan components, WebGL shaders, and instant CLI tools."\n  actionLabel="Explore Docs"${announcementCountdown ? "\n  showCountdown" : ""}\n/>`;
     } else if (item.name === "toast-stack") {
       code = `<ToastStack\n  variant="${toastStackVariant}"\n  gap="${toastStackGap}"${toastStackExpand ? "\n  isExpanded={true}" : ""}\n  maxVisible={3}\n/>`;
     } else if (item.name === "ticker-notification") {

@@ -20,7 +20,7 @@ export interface TickerNotificationProps extends React.HTMLAttributes<HTMLDivEle
 }
 
 const DEFAULT_TICKER_ITEMS: TickerItem[] = [
-  { id: "1", tag: "RELEASE", text: "kilo/ui v0.3.0 deployed to npm registry", highlight: true },
+  { id: "1", tag: "RELEASE", text: "kilo/ui v1.38.11 deployed to npm registry", highlight: true },
   { id: "2", tag: "PIPELINE", text: "Contour Tide WebGL Gerstner wave shader rendering at 120 FPS" },
   { id: "3", tag: "SECURITY", text: "Zero third-party runtime dependencies across all button primitives" },
   { id: "4", tag: "MEMORY", text: "Hardware cursor spring damping running in container scope" },

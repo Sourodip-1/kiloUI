@@ -1356,7 +1356,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.38.9
+            v1.38.11
           </span>
         </a>
       </div>
