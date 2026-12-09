@@ -116,7 +116,8 @@ export function ScaledThumbnailWrapper({
       name === "searchable-picker-modal" ||
       name === "floating-navbar" ||
       name === "craft-buttons" ||
-      name === "item-reviews-section"
+      name === "item-reviews-section" ||
+      name === "collapsible-cards"
     ) {
       targetBaseWidth = 680;
       targetBaseHeight = 360;
@@ -128,7 +129,8 @@ export function ScaledThumbnailWrapper({
       name === "architecture-diagrams" ||
       name === "artisanal-emblems" ||
       name === "animated-env-guide" ||
-      name === "cookie-consent"
+      name === "cookie-consent" ||
+      name === "ghost-accordion"
     ) {
       targetBaseWidth = 480;
       targetBaseHeight = 280;

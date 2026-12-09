@@ -159,6 +159,8 @@ import { DynamicBentoGrid } from "@/registry/ui/dynamic-bento-grid";
 import { ArchitecturalDivider, ArchitecturalDividerVariant } from "@/registry/ui/architectural-dividers";
 import { HeroLotusDome, HeroLotusStar } from "@/registry/ui/hero-lotus-dome";
 import { SmoothScrollProvider, PageTransition } from "@/registry/ui/smooth-scroll-provider";
+import { GhostAccordion, GhostAccordionVariant } from "@/registry/ui/ghost-accordion";
+import { CollapsibleCards, CollapsibleCardsVariant } from "@/registry/ui/collapsible-cards";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -1194,15 +1196,15 @@ export function ComponentPreviewStage({
     item.name === "notched-navbar" && (activeVariant === "left" || activeVariant === "right")
       ? 260
       : item.name === "notched-navbar" && activeVariant === "compact"
-      ? 300
-      : 540
+        ? 300
+        : 540
   );
   const [notchedHeight, setNotchedHeight] = React.useState<number>(
     item.name === "notched-navbar" && (activeVariant === "left" || activeVariant === "right")
       ? 56
       : item.name === "notched-navbar" && activeVariant === "deep-notch"
-      ? 52
-      : 42
+        ? 52
+        : 42
   );
   const [notchedActiveTab, setNotchedActiveTab] = React.useState<string>("home");
   const [notchedFrameBg, setNotchedFrameBg] = React.useState<string>("#222326");
@@ -1614,9 +1616,9 @@ export function ComponentPreviewStage({
   // Liquid Metal Background State
   const initialMetalTone =
     activeVariant === "pure-silver" ||
-    activeVariant === "liquid-gold" ||
-    activeVariant === "titanium" ||
-    activeVariant === "cobalt-chrome"
+      activeVariant === "liquid-gold" ||
+      activeVariant === "titanium" ||
+      activeVariant === "cobalt-chrome"
       ? (activeVariant as "cobalt-chrome" | "pure-silver" | "liquid-gold" | "titanium")
       : "cobalt-chrome";
   const [metalTone, setMetalTone] = React.useState<"cobalt-chrome" | "pure-silver" | "liquid-gold" | "titanium">(initialMetalTone);
@@ -1834,6 +1836,12 @@ export function ComponentPreviewStage({
   const [jaliLoaderSize, setJaliLoaderSize] = React.useState<number>(44);
   const [jaliLoaderColor, setJaliLoaderColor] = React.useState<string>("#E85D2A");
   const [jaliLoaderLabel, setJaliLoaderLabel] = React.useState<string>("Compiling Runtime...");
+  const [ghostVariant, setGhostVariant] = React.useState<GhostAccordionVariant>("inline-editorial");
+  const [ghostTrigger, setGhostTrigger] = React.useState<"click" | "hover" | "auto">("click");
+  const [ghostMaskFade, setGhostMaskFade] = React.useState<boolean>(true);
+  const [collapsibleVariant, setCollapsibleVariant] = React.useState<CollapsibleCardsVariant>("monochrome");
+  const [collapsibleTrigger, setCollapsibleTrigger] = React.useState<"click" | "hover">("click");
+  const [collapsibleShowIndex, setCollapsibleShowIndex] = React.useState<boolean>(true);
 
   // Available semantic variants for this component
   const variants = React.useMemo(() => {
@@ -2102,7 +2110,7 @@ export function ComponentPreviewStage({
       else if (item.name === "ethereal-smoke-shader") {
         handleSmokePresetChange(v as any);
       }
-            else if (item.name === "contour-tide") {
+      else if (item.name === "contour-tide") {
         const pr = v as ContourTidePreset;
         setTidePreset(pr);
         const pal = CONTOUR_TIDE_PRESETS[pr];
@@ -2328,6 +2336,10 @@ export function ComponentPreviewStage({
       else if (item.name === "dynamic-bento-grid") setBentoCount(v === "4-items" ? 4 : 6);
       else if (item.name === "architectural-dividers") setDividerVariant(v as ArchitecturalDividerVariant);
       else if (item.name === "hero-lotus-dome") setDomeVariant(v);
+      else if (item.name === "ghost-accordion") {
+        setGhostVariant(v as GhostAccordionVariant);
+        if (v === "auto-cycle") setGhostTrigger("auto");
+      } else if (item.name === "collapsible-cards") setCollapsibleVariant(v as CollapsibleCardsVariant);
     },
     [
       item.name,
@@ -2350,188 +2362,192 @@ export function ComponentPreviewStage({
     item.name === "button"
       ? btnVariant
       : item.name === "magnetic-button"
-      ? magneticVariant
-      : item.name === "border-beam-button"
-      ? borderBeamVariant
-      : item.name === "cyber-glitch-button"
-      ? cyberGlitchVariant
-      : item.name === "liquid-wave-button"
-      ? liquidWaveVariant
-      : item.name === "particle-burst-button"
-      ? particleBurstVariant
-      : item.name === "elastic-slot-button"
-      ? elasticSlotVariant
-      : item.name === "glass-prism-button"
-      ? glassPrismVariant
-      : item.name === "checkbox"
-      ? checkboxVariant
-      : item.name === "notched-navbar"
-      ? notchedVariant
-      : (item.name === "search-bar" || item.name === "liquid-glass-search-bar")
-      ? searchBarVariant
-      : item.name === "badge"
-      ? badgeVariant
-      : item.name === "sidebar"
-      ? sidebarVariant
-      : item.name === "tabs"
-      ? tabVariant
-      : item.name === "scroll-marquee"
-      ? marqueeVariant
-      : item.name === "kinetic-text"
-      ? kineticVariant
-      : item.name === "minimalist-login"
-      ? loginVariant
-      : item.name === "concave-carousel"
-      ? concavePreset
-      : item.name === "prismatic-slats-bg"
-      ? slatPreset
-      : item.name === "grainy-grid-shader"
-      ? gridVariant
-      : item.name === "grainy-horizon-shader"
-      ? horizonVariant
-      : item.name === "firefly-cursor"
-      ? cursorPreset
-      : item.name === "expanding-card"
-      ? (expandingForced ? "expanded" : "default")
-      : item.name === "blurred-carousel"
-      ? (carouselAutoplay ? "autoplay" : "default")
-      : item.name === "morph-node-ring"
-      ? ringVariant
-      : item.name === "glass-reveal"
-      ? glassRevealVariant
-      : item.name === "magnetic-cursor"
-      ? magVariant
-      : item.name === "neon-ribbon-cursor"
-      ? ribbonVariant
-      : item.name === "quantum-particles-cursor"
-      ? quantumVariant
-      : item.name === "spotlight-cursor"
-      ? spotlightVariant
-      : item.name === "elastic-blob-cursor"
-      ? blobVariant
-      : item.name === "skeleton"
-      ? skeletonVariant
-      : item.name === "popover-dialog"
-      ? popoverVariant
-      : item.name === "command-palette"
-      ? commandVariant
-      : item.name === "drawer-dialog"
-      ? drawerVariant
-      : item.name === "spotlight-modal"
-      ? spotlightModalVariant
-      : item.name === "announcement-bar"
-      ? announcementVariant
-      : item.name === "toast-stack"
-      ? toastStackVariant
-      : item.name === "ticker-notification"
-      ? tickerVariant
-      : item.name === "dynamic-island-banner"
-      ? dynamicIslandVariant
-      : item.name === "stack-cards"
-      ? stackCardsVariant
-      : item.name === "mobile-bottom-sheet"
-      ? mobileBottomSheetVariant
-      : item.name === "swipe-action-card"
-      ? swipeActionCardVariant
-      : item.name === "thumb-segment-controller"
-      ? thumbSegmentVariant
-      : item.name === "pull-to-refresh"
-      ? pullToRefreshVariant
-      : item.name === "floating-action-dock"
-      ? floatingActionDockVariant
-      : item.name === "m3-button"
-      ? m3BtnVariant
-      : item.name === "m3-fab"
-      ? m3FabVariant
-      : item.name === "m3-segmented-button"
-      ? m3SegmentVariant
-      : item.name === "m3-icon-button"
-      ? m3IconBtnVariant
-      : item.name === "m3-switch"
-      ? m3SwitchVariant
-      : item.name === "m3-checkbox"
-      ? m3CheckboxVariant
-      : item.name === "m3-radio"
-      ? m3RadioVariant
-      : item.name === "m3-slider"
-      ? m3SliderVariant
-      : item.name === "m3-chip"
-      ? m3ChipVariant
-      : item.name === "m3-text-field"
-      ? m3TextVariant
-      : item.name === "m3-search-bar"
-      ? m3SearchVariant
-      : item.name === "m3-navigation-bar"
-      ? m3NavVariant
-      : item.name === "m3-top-app-bar"
-      ? m3AppBarVariant
-      : item.name === "m3-navigation-drawer"
-      ? m3DrawerVariant
-      : item.name === "m3-tabs"
-      ? m3TabsVariant
-      : item.name === "m3-card"
-      ? m3CardVariant
-      : item.name === "shaped-image-card"
-      ? shapedCardLayout
-      : item.name === "m3-dialog"
-      ? m3DialogVariant
-      : item.name === "m3-snackbar"
-      ? m3SnackbarVariant
-      : item.name === "m3-progress-indicator"
-      ? m3ProgressVariant
-      : item.name === "m3-badge"
-      ? m3BadgeVariant
-      : item.name === "m3-list"
-      ? m3ListVariant
-      : item.name === "biometric-scanner"
-      ? biometricVariant
-      : item.name === "mobile-haptic-stepper" || item.name === "haptic-stepper"
-      ? stepperVariant
-      : item.name === "dynamic-island-banner" || item.name === "dynamic-island"
-      ? dynamicIslandVariant
-      : item.name === "grainient"
-      ? grainientPreset
-      : item.name === "gradient-ascii"
-      ? asciiShape
-      : item.name === "noisy-duotone-bg"
-      ? duotoneVariant
-      : item.name === "craft-buttons"
-      ? craftBtnVariant
-      : item.name === "zari-silk-pill"
-      ? (pillCompact ? "compact" : "default")
-      : item.name === "theme-toggle"
-      ? (themeToggleCompact ? "compact" : "default")
-      : item.name === "themed-select"
-      ? (themedSelectDisabled ? "disabled" : "default")
-      : item.name === "floating-navbar"
-      ? (navScrolled ? "scrolled" : "default")
-      : item.name === "dashboard-shell"
-      ? shellVariant
-      : item.name === "marketplace-tabs"
-      ? mktMode
-      : item.name === "inspector-detail-drawer"
-      ? inspectorTab
-      : item.name === "jali-loader"
-      ? jaliLoaderVariant
-      : item.name === "mandapa-plinth-card"
-      ? mandapaVariant
-      : item.name === "orchid-dusk-arch-card"
-      ? (orchidShowMandala ? "with-crest" : "minimal")
-      : item.name === "protocol-runtime-cards"
-      ? runtimeVariant
-      : item.name === "token-comparison-card"
-      ? tokenView
-      : item.name === "artisanal-emblems"
-      ? emblemsVariant
-      : item.name === "architecture-diagrams"
-      ? diagramVariant
-      : item.name === "dynamic-bento-grid"
-      ? (bentoCount === 4 ? "4-items" : "6-items")
-      : item.name === "architectural-dividers"
-      ? dividerVariant
-      : item.name === "hero-lotus-dome"
-      ? domeVariant
-      : activeVariant || variants[0] || "default";
+        ? magneticVariant
+        : item.name === "border-beam-button"
+          ? borderBeamVariant
+          : item.name === "cyber-glitch-button"
+            ? cyberGlitchVariant
+            : item.name === "liquid-wave-button"
+              ? liquidWaveVariant
+              : item.name === "particle-burst-button"
+                ? particleBurstVariant
+                : item.name === "elastic-slot-button"
+                  ? elasticSlotVariant
+                  : item.name === "glass-prism-button"
+                    ? glassPrismVariant
+                    : item.name === "checkbox"
+                      ? checkboxVariant
+                      : item.name === "notched-navbar"
+                        ? notchedVariant
+                        : (item.name === "search-bar" || item.name === "liquid-glass-search-bar")
+                          ? searchBarVariant
+                          : item.name === "badge"
+                            ? badgeVariant
+                            : item.name === "sidebar"
+                              ? sidebarVariant
+                              : item.name === "tabs"
+                                ? tabVariant
+                                : item.name === "scroll-marquee"
+                                  ? marqueeVariant
+                                  : item.name === "kinetic-text"
+                                    ? kineticVariant
+                                    : item.name === "minimalist-login"
+                                      ? loginVariant
+                                      : item.name === "concave-carousel"
+                                        ? concavePreset
+                                        : item.name === "prismatic-slats-bg"
+                                          ? slatPreset
+                                          : item.name === "grainy-grid-shader"
+                                            ? gridVariant
+                                            : item.name === "grainy-horizon-shader"
+                                              ? horizonVariant
+                                              : item.name === "firefly-cursor"
+                                                ? cursorPreset
+                                                : item.name === "expanding-card"
+                                                  ? (expandingForced ? "expanded" : "default")
+                                                  : item.name === "blurred-carousel"
+                                                    ? (carouselAutoplay ? "autoplay" : "default")
+                                                    : item.name === "morph-node-ring"
+                                                      ? ringVariant
+                                                      : item.name === "glass-reveal"
+                                                        ? glassRevealVariant
+                                                        : item.name === "magnetic-cursor"
+                                                          ? magVariant
+                                                          : item.name === "neon-ribbon-cursor"
+                                                            ? ribbonVariant
+                                                            : item.name === "quantum-particles-cursor"
+                                                              ? quantumVariant
+                                                              : item.name === "spotlight-cursor"
+                                                                ? spotlightVariant
+                                                                : item.name === "elastic-blob-cursor"
+                                                                  ? blobVariant
+                                                                  : item.name === "skeleton"
+                                                                    ? skeletonVariant
+                                                                    : item.name === "popover-dialog"
+                                                                      ? popoverVariant
+                                                                      : item.name === "command-palette"
+                                                                        ? commandVariant
+                                                                        : item.name === "drawer-dialog"
+                                                                          ? drawerVariant
+                                                                          : item.name === "spotlight-modal"
+                                                                            ? spotlightModalVariant
+                                                                            : item.name === "announcement-bar"
+                                                                              ? announcementVariant
+                                                                              : item.name === "toast-stack"
+                                                                                ? toastStackVariant
+                                                                                : item.name === "ticker-notification"
+                                                                                  ? tickerVariant
+                                                                                  : item.name === "dynamic-island-banner"
+                                                                                    ? dynamicIslandVariant
+                                                                                    : item.name === "stack-cards"
+                                                                                      ? stackCardsVariant
+                                                                                      : item.name === "mobile-bottom-sheet"
+                                                                                        ? mobileBottomSheetVariant
+                                                                                        : item.name === "swipe-action-card"
+                                                                                          ? swipeActionCardVariant
+                                                                                          : item.name === "thumb-segment-controller"
+                                                                                            ? thumbSegmentVariant
+                                                                                            : item.name === "pull-to-refresh"
+                                                                                              ? pullToRefreshVariant
+                                                                                              : item.name === "floating-action-dock"
+                                                                                                ? floatingActionDockVariant
+                                                                                                : item.name === "m3-button"
+                                                                                                  ? m3BtnVariant
+                                                                                                  : item.name === "m3-fab"
+                                                                                                    ? m3FabVariant
+                                                                                                    : item.name === "m3-segmented-button"
+                                                                                                      ? m3SegmentVariant
+                                                                                                      : item.name === "m3-icon-button"
+                                                                                                        ? m3IconBtnVariant
+                                                                                                        : item.name === "m3-switch"
+                                                                                                          ? m3SwitchVariant
+                                                                                                          : item.name === "m3-checkbox"
+                                                                                                            ? m3CheckboxVariant
+                                                                                                            : item.name === "m3-radio"
+                                                                                                              ? m3RadioVariant
+                                                                                                              : item.name === "m3-slider"
+                                                                                                                ? m3SliderVariant
+                                                                                                                : item.name === "m3-chip"
+                                                                                                                  ? m3ChipVariant
+                                                                                                                  : item.name === "m3-text-field"
+                                                                                                                    ? m3TextVariant
+                                                                                                                    : item.name === "m3-search-bar"
+                                                                                                                      ? m3SearchVariant
+                                                                                                                      : item.name === "m3-navigation-bar"
+                                                                                                                        ? m3NavVariant
+                                                                                                                        : item.name === "m3-top-app-bar"
+                                                                                                                          ? m3AppBarVariant
+                                                                                                                          : item.name === "m3-navigation-drawer"
+                                                                                                                            ? m3DrawerVariant
+                                                                                                                            : item.name === "m3-tabs"
+                                                                                                                              ? m3TabsVariant
+                                                                                                                              : item.name === "m3-card"
+                                                                                                                                ? m3CardVariant
+                                                                                                                                : item.name === "shaped-image-card"
+                                                                                                                                  ? shapedCardLayout
+                                                                                                                                  : item.name === "m3-dialog"
+                                                                                                                                    ? m3DialogVariant
+                                                                                                                                    : item.name === "m3-snackbar"
+                                                                                                                                      ? m3SnackbarVariant
+                                                                                                                                      : item.name === "m3-progress-indicator"
+                                                                                                                                        ? m3ProgressVariant
+                                                                                                                                        : item.name === "m3-badge"
+                                                                                                                                          ? m3BadgeVariant
+                                                                                                                                          : item.name === "m3-list"
+                                                                                                                                            ? m3ListVariant
+                                                                                                                                            : item.name === "biometric-scanner"
+                                                                                                                                              ? biometricVariant
+                                                                                                                                              : item.name === "mobile-haptic-stepper" || item.name === "haptic-stepper"
+                                                                                                                                                ? stepperVariant
+                                                                                                                                                : item.name === "dynamic-island-banner" || item.name === "dynamic-island"
+                                                                                                                                                  ? dynamicIslandVariant
+                                                                                                                                                  : item.name === "grainient"
+                                                                                                                                                    ? grainientPreset
+                                                                                                                                                    : item.name === "gradient-ascii"
+                                                                                                                                                      ? asciiShape
+                                                                                                                                                      : item.name === "noisy-duotone-bg"
+                                                                                                                                                        ? duotoneVariant
+                                                                                                                                                        : item.name === "craft-buttons"
+                                                                                                                                                          ? craftBtnVariant
+                                                                                                                                                          : item.name === "zari-silk-pill"
+                                                                                                                                                            ? (pillCompact ? "compact" : "default")
+                                                                                                                                                            : item.name === "theme-toggle"
+                                                                                                                                                              ? (themeToggleCompact ? "compact" : "default")
+                                                                                                                                                              : item.name === "themed-select"
+                                                                                                                                                                ? (themedSelectDisabled ? "disabled" : "default")
+                                                                                                                                                                : item.name === "floating-navbar"
+                                                                                                                                                                  ? (navScrolled ? "scrolled" : "default")
+                                                                                                                                                                  : item.name === "dashboard-shell"
+                                                                                                                                                                    ? shellVariant
+                                                                                                                                                                    : item.name === "marketplace-tabs"
+                                                                                                                                                                      ? mktMode
+                                                                                                                                                                      : item.name === "inspector-detail-drawer"
+                                                                                                                                                                        ? inspectorTab
+                                                                                                                                                                        : item.name === "jali-loader"
+                                                                                                                                                                          ? jaliLoaderVariant
+                                                                                                                                                                          : item.name === "mandapa-plinth-card"
+                                                                                                                                                                            ? mandapaVariant
+                                                                                                                                                                            : item.name === "orchid-dusk-arch-card"
+                                                                                                                                                                              ? (orchidShowMandala ? "with-crest" : "minimal")
+                                                                                                                                                                              : item.name === "protocol-runtime-cards"
+                                                                                                                                                                                ? runtimeVariant
+                                                                                                                                                                                : item.name === "token-comparison-card"
+                                                                                                                                                                                  ? tokenView
+                                                                                                                                                                                  : item.name === "artisanal-emblems"
+                                                                                                                                                                                    ? emblemsVariant
+                                                                                                                                                                                    : item.name === "architecture-diagrams"
+                                                                                                                                                                                      ? diagramVariant
+                                                                                                                                                                                      : item.name === "dynamic-bento-grid"
+                                                                                                                                                                                        ? (bentoCount === 4 ? "4-items" : "6-items")
+                                                                                                                                                                                        : item.name === "architectural-dividers"
+                                                                                                                                                                                          ? dividerVariant
+                                                                                                                                                                                          : item.name === "hero-lotus-dome"
+                                                                                                                                                                                            ? domeVariant
+                                                                                                                                                                                            : item.name === "ghost-accordion"
+                                                                                                                                                                                              ? ghostVariant
+                                                                                                                                                                                              : item.name === "collapsible-cards"
+                                                                                                                                                                                                ? collapsibleVariant
+                                                                                                                                                                                                : activeVariant || variants[0] || "default";
 
   const currentIndex = Math.max(0, variants.indexOf(currentVariant));
 
@@ -3017,7 +3033,7 @@ export function ComponentPreviewStage({
   vignette={${smokeVignette}}
   interactive={${smokeInteractive}}
 />`;
-        } else if (item.name === "contour-tide") {
+    } else if (item.name === "contour-tide") {
       code = `<ContourTide
   preset="${tidePreset}"
   backgroundColor="${tideBg}"
@@ -3058,11 +3074,10 @@ export function ComponentPreviewStage({
   radius={${ringRadius}}
   loop={${ringLoop}}
   speed={${ringSpeed}}
-  design="${ringDesign}"${
-    ringEnableRotation
-      ? `\n  enableRotation={${ringEnableRotation}}\n  rotationSpeed={${ringRotationSpeed}}`
-      : ""
-  }${ringMode === "image" ? `\n  keepImagesUpright={${ringKeepUpright}}` : ""}
+  design="${ringDesign}"${ringEnableRotation
+          ? `\n  enableRotation={${ringEnableRotation}}\n  rotationSpeed={${ringRotationSpeed}}`
+          : ""
+        }${ringMode === "image" ? `\n  keepImagesUpright={${ringKeepUpright}}` : ""}
 />`;
     } else if (item.name === "glass-reveal") {
       code = `<GlassReveal
@@ -3215,10 +3230,28 @@ export function ComponentPreviewStage({
     </div>
   )}
 />`;
+    } else if (item.name === "ghost-accordion") {
+      code = `<GhostAccordion
+  variant="${ghostVariant}"
+  triggerMode="${ghostTrigger}"
+  maskFade={${ghostMaskFade}}
+/>`;
+    } else if (item.name === "collapsible-cards") {
+      code = `<CollapsibleCards
+  variant="${collapsibleVariant}"
+  triggerMode="${collapsibleTrigger}"
+  showIndex={${collapsibleShowIndex}}
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
     item,
+    ghostVariant,
+    ghostTrigger,
+    ghostMaskFade,
+    collapsibleVariant,
+    collapsibleTrigger,
+    collapsibleShowIndex,
     loginVariant,
     loginRadius,
     loginSphereMotion,
@@ -3462,8 +3495,8 @@ export function ComponentPreviewStage({
     viewport === "mobile"
       ? "max-w-[375px]"
       : viewport === "tablet"
-      ? "max-w-[768px]"
-      : "w-full max-w-full";
+        ? "max-w-[768px]"
+        : "w-full max-w-full";
 
   return (
     <div className={cn(showKnobs ? "space-y-4" : "h-full w-full flex items-center justify-center", className)}>
@@ -4980,7 +5013,7 @@ export function ComponentPreviewStage({
                     </div>
                   );
                 })()}
-          </div>
+              </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center p-4">
                 <div className="relative w-full max-w-[420px] flex items-center justify-center py-5 px-6 rounded-2xl border border-[var(--border)] bg-gradient-to-b from-[var(--surface-secondary)]/40 via-[var(--surface-elevated)]/30 to-[var(--surface-elevated)]/20 overflow-hidden shadow-xs">
@@ -5211,7 +5244,7 @@ export function ComponentPreviewStage({
             </div>
           )}
 
-                    {/* Contour Tide Live Interactive Preview */}
+          {/* Contour Tide Live Interactive Preview */}
           {item.name === "contour-tide" && (
             <div
               className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl relative" : "w-full h-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl relative"}
@@ -5711,16 +5744,16 @@ export function ComponentPreviewStage({
                     mobileBottomSheetVariant === "compact"
                       ? [0.32, 0.55]
                       : mobileBottomSheetVariant === "full-expand"
-                      ? [0.94]
-                      : [0.42, 0.88]
+                        ? [0.94]
+                        : [0.42, 0.88]
                   }
                   title={mobileBottomSheetTitle}
                   description={
                     mobileBottomSheetVariant === "compact"
                       ? "Quick express swipe sheet"
                       : mobileBottomSheetVariant === "full-expand"
-                      ? "Full-height expanded modal drawer"
-                      : "M3 multi-snap physics with velocity fling"
+                        ? "Full-height expanded modal drawer"
+                        : "M3 multi-snap physics with velocity fling"
                   }
                   showHandle={mobileBottomSheetHandle}
                   backdropBlur={mobileBottomSheetBlur}
@@ -5801,29 +5834,29 @@ export function ComponentPreviewStage({
                       swipeActionCardVariant === "destructive-right"
                         ? []
                         : [
-                            {
-                              id: "pin",
-                              label: "Pin",
-                              icon: <Pin className="h-4 w-4" />,
-                              onClick: () => {
-                                setSwipeActionCount((c) => c + 1);
-                                setSwipeLastAction("Pinned #01");
-                              },
+                          {
+                            id: "pin",
+                            label: "Pin",
+                            icon: <Pin className="h-4 w-4" />,
+                            onClick: () => {
+                              setSwipeActionCount((c) => c + 1);
+                              setSwipeLastAction("Pinned #01");
                             },
-                            ...(swipeActionCardVariant === "dual-drawer"
-                              ? [
-                                  {
-                                    id: "archive",
-                                    label: "Archive",
-                                    icon: <Archive className="h-4 w-4" />,
-                                    onClick: () => {
-                                      setSwipeActionCount((c) => c + 1);
-                                      setSwipeLastAction("Archived #01");
-                                    },
-                                  },
-                                ]
-                              : []),
-                          ]
+                          },
+                          ...(swipeActionCardVariant === "dual-drawer"
+                            ? [
+                              {
+                                id: "archive",
+                                label: "Archive",
+                                icon: <Archive className="h-4 w-4" />,
+                                onClick: () => {
+                                  setSwipeActionCount((c) => c + 1);
+                                  setSwipeLastAction("Archived #01");
+                                },
+                              },
+                            ]
+                            : []),
+                        ]
                     }
                     rightActions={[
                       {
@@ -5869,16 +5902,16 @@ export function ComponentPreviewStage({
                       swipeActionCardVariant === "destructive-right"
                         ? []
                         : [
-                            {
-                              id: "favorite",
-                              label: "Star",
-                              icon: <Heart className="h-4 w-4" />,
-                              onClick: () => {
-                                setSwipeActionCount((c) => c + 1);
-                                setSwipeLastAction("Starred #02");
-                              },
+                          {
+                            id: "favorite",
+                            label: "Star",
+                            icon: <Heart className="h-4 w-4" />,
+                            onClick: () => {
+                              setSwipeActionCount((c) => c + 1);
+                              setSwipeLastAction("Starred #02");
                             },
-                          ]
+                          },
+                        ]
                     }
                     rightActions={[
                       {
@@ -5924,16 +5957,16 @@ export function ComponentPreviewStage({
                       swipeActionCardVariant === "destructive-right"
                         ? []
                         : [
-                            {
-                              id: "pin",
-                              label: "Pin",
-                              icon: <Pin className="h-4 w-4" />,
-                              onClick: () => {
-                                setSwipeActionCount((c) => c + 1);
-                                setSwipeLastAction("Pinned #03");
-                              },
+                          {
+                            id: "pin",
+                            label: "Pin",
+                            icon: <Pin className="h-4 w-4" />,
+                            onClick: () => {
+                              setSwipeActionCount((c) => c + 1);
+                              setSwipeLastAction("Pinned #03");
                             },
-                          ]
+                          },
+                        ]
                     }
                     rightActions={[
                       {
@@ -6023,19 +6056,19 @@ export function ComponentPreviewStage({
                         {thumbSegmentValue === "day"
                           ? "$1,240.00"
                           : thumbSegmentValue === "week"
-                          ? "$8,940.50"
-                          : thumbSegmentValue === "month"
-                          ? "$34,200.00"
-                          : "$412,000.00"}
+                            ? "$8,940.50"
+                            : thumbSegmentValue === "month"
+                              ? "$34,200.00"
+                              : "$412,000.00"}
                       </div>
                       <p className="text-xs text-neutral-500">
                         {thumbSegmentValue === "day"
                           ? "24-hour telemetry revenue"
                           : thumbSegmentValue === "week"
-                          ? "7-day rolling transaction volume"
-                          : thumbSegmentValue === "month"
-                          ? "30-day active gross metrics"
-                          : "Annual trailing operational run-rate"}
+                            ? "7-day rolling transaction volume"
+                            : thumbSegmentValue === "month"
+                              ? "30-day active gross metrics"
+                              : "Annual trailing operational run-rate"}
                       </p>
                     </div>
 
@@ -6052,8 +6085,8 @@ export function ComponentPreviewStage({
                               i === 5
                                 ? "bg-[var(--accent-green)]"
                                 : isLightMode
-                                ? "bg-neutral-900"
-                                : "bg-neutral-600"
+                                  ? "bg-neutral-900"
+                                  : "bg-neutral-600"
                             )}
                             style={{ height: `${h}%` }}
                           />
@@ -6183,8 +6216,8 @@ export function ComponentPreviewStage({
                         {floatingDockActive === "home"
                           ? "Home Dashboard"
                           : floatingDockActive === "explore"
-                          ? "Explore Primitives"
-                          : "Notifications"}
+                            ? "Explore Primitives"
+                            : "Notifications"}
                       </h3>
                       <span className="text-[10px] font-mono text-neutral-500">Active Tab</span>
                     </div>
@@ -6227,12 +6260,12 @@ export function ComponentPreviewStage({
                     primaryAction={
                       floatingDockShowPrimary
                         ? {
-                            label: "Add",
-                            icon: <Plus className="h-4 w-4" />,
-                            onClick: () => {
-                              setFloatingDockBadge((b) => b + 1);
-                            },
-                          }
+                          label: "Add",
+                          icon: <Plus className="h-4 w-4" />,
+                          onClick: () => {
+                            setFloatingDockBadge((b) => b + 1);
+                          },
+                        }
                         : undefined
                     }
                     items={[
@@ -6935,7 +6968,7 @@ export function ComponentPreviewStage({
                       description={SHAPED_CARD_IMAGES[shapedCardImageIdx].desc}
                       primaryAction={{
                         label: "Explore Space",
-                        onClick: () => {},
+                        onClick: () => { },
                       }}
                     />
 
@@ -6983,11 +7016,11 @@ export function ComponentPreviewStage({
                       description={SHAPED_CARD_IMAGES[shapedCardImageIdx].desc}
                       primaryAction={{
                         label: "Explore Space",
-                        onClick: () => {},
+                        onClick: () => { },
                       }}
                       secondaryAction={{
                         label: "Bookmark",
-                        onClick: () => {},
+                        onClick: () => { },
                       }}
                     />
                   </div>
@@ -7177,12 +7210,12 @@ export function ComponentPreviewStage({
                     mockupIslandState === "idle"
                       ? "compact"
                       : mockupIslandState === "compact"
-                      ? "music"
-                      : mockupIslandState === "music"
-                      ? "call"
-                      : mockupIslandState === "call"
-                      ? "alert"
-                      : "idle";
+                        ? "music"
+                        : mockupIslandState === "music"
+                          ? "call"
+                          : mockupIslandState === "call"
+                            ? "alert"
+                            : "idle";
                   setMockupIslandState(next);
                   showCarouselToast(`Dynamic Island: ${next}`);
                 }}
@@ -8117,6 +8150,28 @@ export function ComponentPreviewStage({
                 </div>
               </PageTransition>
             </SmoothScrollProvider>
+          )}
+
+          {/* Ghost Accordion */}
+          {item.name === "ghost-accordion" && (
+            <div className="w-full max-w-md py-2">
+              <GhostAccordion
+                variant={ghostVariant}
+                triggerMode={ghostTrigger}
+                maskFade={ghostMaskFade}
+              />
+            </div>
+          )}
+
+          {/* Minimal Collapsible Cards */}
+          {item.name === "collapsible-cards" && (
+            <div className="w-full max-w-3xl">
+              <CollapsibleCards
+                variant={collapsibleVariant}
+                triggerMode={collapsibleTrigger}
+                showIndex={collapsibleShowIndex}
+              />
+            </div>
           )}
         </ScaledThumbnailWrapper>
       </div>
@@ -10090,10 +10145,10 @@ export function ComponentPreviewStage({
                       shapedCardBorder && shapedCardGlow
                         ? "stroke-glow"
                         : shapedCardBorder
-                        ? "stroke"
-                        : shapedCardGlow
-                        ? "glow"
-                        : "none"
+                          ? "stroke"
+                          : shapedCardGlow
+                            ? "glow"
+                            : "none"
                     }
                     onChange={(val) => {
                       setShapedCardBorder(val === "stroke" || val === "stroke-glow");
@@ -13213,6 +13268,22 @@ export function ComponentPreviewStage({
               <>
                 <CustomizeTile label="Reduced Motion"><CustomizeSelect value={smoothMotion} onChange={(val) => setSmoothMotion(val as "user" | "always" | "never")} options={[{ label: "Use system", value: "user" }, { label: "Always reduce", value: "always" }, { label: "Never reduce", value: "never" }]} /></CustomizeTile>
                 <CustomizeTile label="Route Key"><CustomizeInput value={smoothRouteKey} onChange={setSmoothRouteKey} placeholder="Change to replay" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "ghost-accordion" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={ghostVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["inline-editorial", "stacked-minimal", "auto-cycle", "left-rail"]} /></CustomizeTile>
+                <CustomizeTile label="Trigger Mode"><CustomizeSelect value={ghostTrigger} onChange={(val) => setGhostTrigger(val as "click" | "hover" | "auto")} options={["click", "hover", "auto"]} /></CustomizeTile>
+                <CustomizeTile label="Bottom Mask Fade"><CustomizeSwitch checked={ghostMaskFade} onChange={setGhostMaskFade} label="Soft vertical mask fade on active text" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "collapsible-cards" && (
+              <>
+                <CustomizeTile label="Surface Variant"><CustomizeSelect value={collapsibleVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["monochrome", "hairline", "tinted", "elevated"]} /></CustomizeTile>
+                <CustomizeTile label="Trigger Mode"><CustomizeSelect value={collapsibleTrigger} onChange={(val) => setCollapsibleTrigger(val as "click" | "hover")} options={["click", "hover"]} /></CustomizeTile>
+                <CustomizeTile label="Show Index"><CustomizeSwitch checked={collapsibleShowIndex} onChange={setCollapsibleShowIndex} label="Show 01/02 index labels" /></CustomizeTile>
               </>
             )}
           </div>

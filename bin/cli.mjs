@@ -141,6 +141,10 @@ const COMPONENT_ALIASES = {
   "jali-divider": "architectural-dividers",
   "kolam-divider": "architectural-dividers",
   "jharokha-divider": "architectural-dividers",
+  "ghost-accordion": "ghost-accordion",
+  "editorial-accordion": "ghost-accordion",
+  "collapsible-cards": "collapsible-cards",
+  "expandable-cards": "collapsible-cards",
 };
 
 // Associated companion files (e.g. CSS files)
@@ -155,10 +159,10 @@ const COMPANION_FILES = {
 const COMPONENT_DEPS = {
   three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg"],
   "lucide-react": [
-    "button", "search-bar", "liquid-glass-search-bar", "footer", "blueprint-login", 
-    "horizon-login", "minimalist-login", "dialog", "tabs", "sidebar", "notched-navbar", 
-    "elastic-slot-button", "popover-dialog", "command-palette", "drawer-dialog", 
-    "spotlight-modal", "announcement-bar", "toast-stack", "ticker-notification", 
+    "button", "search-bar", "liquid-glass-search-bar", "footer", "blueprint-login",
+    "horizon-login", "minimalist-login", "dialog", "tabs", "sidebar", "notched-navbar",
+    "elastic-slot-button", "popover-dialog", "command-palette", "drawer-dialog",
+    "spotlight-modal", "announcement-bar", "toast-stack", "ticker-notification",
     "dynamic-island-banner", "stack-cards", "biometric-scanner", "m3-otp-input",
     "mobile-haptic-stepper", "pull-to-refresh", "swipe-action-card", "floating-action-dock",
     "mobile-bottom-sheet", "thumb-segment-controller", "m3-top-app-bar", "m3-navigation-bar",
@@ -168,7 +172,7 @@ const COMPONENT_DEPS = {
     "font-preset-switcher", "region-language-switcher", "floating-navbar", "dashboard-shell",
     "marketplace-tabs", "jali-splash-screen", "cookie-consent", "animated-env-guide",
     "wizard-onboarding-modal", "searchable-picker-modal", "inspector-detail-drawer",
-    "mandapa-plinth-card", "item-reviews-section"
+    "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",
@@ -180,7 +184,7 @@ const COMPONENT_DEPS = {
     "phone-mockup", "mobile-rating-sheet", "craft-buttons", "floating-navbar",
     "marketplace-tabs", "searchable-picker-modal", "inspector-detail-drawer",
     "orchid-dusk-arch-card", "protocol-runtime-cards", "token-comparison-card",
-    "dynamic-bento-grid", "smooth-scroll-provider"
+    "dynamic-bento-grid", "smooth-scroll-provider", "ghost-accordion", "collapsible-cards"
   ]
 };
 
@@ -430,8 +434,8 @@ async function addComponent(componentName, options = {}) {
         info(`Missing peer dependencies: ${ANSI.bold}${missing.join(", ")}${ANSI.reset}`);
         const installCmd = pkgManager === "npm" ? `npm install ${missing.join(" ")}`
           : pkgManager === "pnpm" ? `pnpm add ${missing.join(" ")}`
-          : pkgManager === "bun" ? `bun add ${missing.join(" ")}`
-          : `yarn add ${missing.join(" ")}`;
+            : pkgManager === "bun" ? `bun add ${missing.join(" ")}`
+              : `yarn add ${missing.join(" ")}`;
         log(`Run: ${ANSI.cyan}${installCmd}${ANSI.reset}`);
       }
     } catch {
@@ -501,8 +505,8 @@ async function runInit(options = {}) {
         warn(`Required base dependencies missing: ${missing.join(", ")}`);
         const installCmd = pkgManager === "npm" ? `npm install ${missing.join(" ")}`
           : pkgManager === "pnpm" ? `pnpm add ${missing.join(" ")}`
-          : pkgManager === "bun" ? `bun add ${missing.join(" ")}`
-          : `yarn add ${missing.join(" ")}`;
+            : pkgManager === "bun" ? `bun add ${missing.join(" ")}`
+              : `yarn add ${missing.join(" ")}`;
         log(`Run: ${ANSI.cyan}${installCmd}${ANSI.reset}`);
       }
     } catch {
@@ -720,7 +724,7 @@ async function runMcpSetup(target = "antigravity", options = {}) {
         warn(`Existing mcp_config.json had syntax errors (${err.message}). Created backup at ${configFile}.bak`);
         try {
           fs.copyFileSync(configFile, `${configFile}.bak`);
-        } catch {}
+        } catch { }
         config = { mcpServers: {} };
       }
     }
@@ -764,7 +768,7 @@ async function runMcpSetup(target = "antigravity", options = {}) {
     if (fs.existsSync(configFile)) {
       try {
         config = JSON.parse(fs.readFileSync(configFile, "utf-8"));
-      } catch {}
+      } catch { }
     }
     config.mcpServers = config.mcpServers || {};
     config.mcpServers["kilo-ui"] = {
@@ -785,15 +789,15 @@ async function runMcpSetup(target = "antigravity", options = {}) {
     const claudeDir = isMac
       ? path.join(homeDir, "Library", "Application Support", "Claude")
       : isWin
-      ? path.join(process.env.APPDATA || homeDir, "Claude")
-      : path.join(homeDir, ".config", "Claude");
+        ? path.join(process.env.APPDATA || homeDir, "Claude")
+        : path.join(homeDir, ".config", "Claude");
     const configFile = path.join(claudeDir, "claude_desktop_config.json");
     fs.mkdirSync(claudeDir, { recursive: true });
     let config = { mcpServers: {} };
     if (fs.existsSync(configFile)) {
       try {
         config = JSON.parse(fs.readFileSync(configFile, "utf-8"));
-      } catch {}
+      } catch { }
     }
     config.mcpServers = config.mcpServers || {};
     config.mcpServers["kilo-ui"] = {
