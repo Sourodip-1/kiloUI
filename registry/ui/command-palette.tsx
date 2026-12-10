@@ -250,7 +250,7 @@ export function CommandPalette({
                 <span>↵ Execute</span>
                 <span>Esc Dismiss</span>
               </div>
-              <span className="text-[var(--accent-green)]">kilo/ui v1.38.11</span>
+              <span className="text-[var(--accent-green)]">kilo/ui v1.38.12</span>
             </div>
           </div>
         </div>,

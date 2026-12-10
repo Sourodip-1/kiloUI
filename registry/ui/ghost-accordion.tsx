@@ -172,9 +172,12 @@ export function GhostAccordion({
                 }}
                 className="group w-full text-left cursor-pointer focus:outline-none"
               >
-                <div
+                <motion.div
+                  initial={false}
+                  animate={{ height: isActive ? "auto" : 25 }}
+                  transition={{ duration: 0.44, ease: SMOOTH_EASE }}
                   className={cn(
-                    "text-[15px] sm:text-base leading-[1.55] tracking-[-0.01em] transition-colors duration-200",
+                    "overflow-hidden text-[15px] sm:text-base leading-[1.55] tracking-[-0.01em]",
                     isActive && maskFade && "relative"
                   )}
                   style={
@@ -190,7 +193,7 @@ export function GhostAccordion({
                 >
                   <span
                     className={cn(
-                      "font-medium transition-colors duration-200",
+                      "font-medium transition-colors duration-300",
                       isActive
                         ? "text-[var(--text-primary)]"
                         : "text-[var(--text-secondary)]/75 group-hover:text-[var(--text-primary)]"
@@ -199,22 +202,20 @@ export function GhostAccordion({
                     {item.title}
                   </span>
 
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.span
-                        key="inline-desc"
-                        initial={{ opacity: 0, filter: "blur(4px)" }}
-                        animate={{ opacity: 1, filter: "blur(0px)" }}
-                        exit={{ opacity: 0, filter: "blur(3px)" }}
-                        transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-                        className="text-[var(--text-muted)] font-normal"
-                      >
-                        {" "}
-                        {item.description}
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </div>
+                  <motion.span
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      filter: isActive ? "blur(0px)" : "blur(4px)",
+                    }}
+                    transition={{ duration: 0.36, ease: SMOOTH_EASE }}
+                    aria-hidden={!isActive}
+                    className="text-[var(--text-muted)] font-normal"
+                  >
+                    {" "}
+                    {item.description}
+                  </motion.span>
+                </motion.div>
               </button>
             ) : (
               <div>

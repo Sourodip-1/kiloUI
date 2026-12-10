@@ -367,6 +367,7 @@ function SidebarBase({
   }, [pathname, activeComponent]);
 
   const [expandedCategories, setExpandedCategories] = React.useState<Record<string, boolean>>({
+    Heroes: true,
     Actions: true,
     "Forms & Inputs": true,
     Overlays: true,
@@ -1356,7 +1357,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.38.11
+            v1.38.12
           </span>
         </a>
       </div>

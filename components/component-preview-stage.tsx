@@ -161,6 +161,12 @@ import { HeroLotusDome, HeroLotusStar } from "@/registry/ui/hero-lotus-dome";
 import { SmoothScrollProvider, PageTransition } from "@/registry/ui/smooth-scroll-provider";
 import { GhostAccordion, GhostAccordionVariant } from "@/registry/ui/ghost-accordion";
 import { CollapsibleCards, CollapsibleCardsVariant } from "@/registry/ui/collapsible-cards";
+import ReadingMorphCard from "@/registry/ui/reading-morph-card";
+import { NotchedCornerCard, NotchedCorner } from "@/registry/ui/notched-corner-card";
+import PendulumWipeHero, { PendulumWipePalette } from "@/registry/ui/pendulum-wipe-hero";
+import { GrowRevealHero, GrowPortalShape, GrowHeroPalette, GrowTriggerMode } from "@/registry/ui/grow-reveal-hero";
+import { CurtainSplitHero, CurtainHeroPalette } from "@/registry/ui/curtain-split-hero";
+import { SpotlightIrisHero, SpotlightHeroPalette, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -1842,6 +1848,52 @@ export function ComponentPreviewStage({
   const [collapsibleVariant, setCollapsibleVariant] = React.useState<CollapsibleCardsVariant>("monochrome");
   const [collapsibleTrigger, setCollapsibleTrigger] = React.useState<"click" | "hover">("click");
   const [collapsibleShowIndex, setCollapsibleShowIndex] = React.useState<boolean>(true);
+  const [rmcMode, setRmcMode] = React.useState<"interactive" | "light-open" | "dark-rest">("interactive");
+  const [rmcTitle, setRmcTitle] = React.useState<string>("Cinderwake");
+  const [rmcAuthor, setRmcAuthor] = React.useState<string>("by Tamsin Ardell");
+  const [rmcResumeLabel, setRmcResumeLabel] = React.useState<string>("Resume Reading");
+  const [nccCorner, setNccCorner] = React.useState<NotchedCorner>("top-right");
+  const [nccDistance, setNccDistance] = React.useState<number>(6);
+  const [nccSize, setNccSize] = React.useState<number>(40);
+  const [nccGap, setNccGap] = React.useState<number>(8);
+  const [nccRadius, setNccRadius] = React.useState<number>(22);
+  const [nccVariant, setNccVariant] = React.useState<"minimal" | "elevated" | "accent">("minimal");
+  // Pendulum Wipe Hero state
+  const [pwhPalette, setPwhPalette] = React.useState<PendulumWipePalette>("ink-bone");
+  const [pwhBrand, setPwhBrand] = React.useState<string>("Kedhareswer");
+  const [pwhTagline, setPwhTagline] = React.useState<string>("Tailored pieces, cut to last. Season 01 is in.");
+  const [pwhCta, setPwhCta] = React.useState<string>("Shop the edit");
+  const [pwhBag, setPwhBag] = React.useState<number>(2);
+  const [pwhAutoplay, setPwhAutoplay] = React.useState<boolean>(true);
+  const [pwhGravity, setPwhGravity] = React.useState<number>(4.6);
+  const [pwhDamping, setPwhDamping] = React.useState<number>(0.2);
+  const [pwhShowNav, setPwhShowNav] = React.useState<boolean>(true);
+  // Grow Reveal Hero state
+  const [grhShape, setGrhShape] = React.useState<GrowPortalShape>("rounded-card");
+  const [grhPalette, setGrhPalette] = React.useState<GrowHeroPalette>("obsidian-ivory");
+  const [grhTrigger, setGrhTrigger] = React.useState<GrowTriggerMode>("interactive");
+  const [grhInitialSize, setGrhInitialSize] = React.useState<number>(32);
+  const [grhSpring, setGrhSpring] = React.useState<number>(6.8);
+  const [grhShowNav, setGrhShowNav] = React.useState<boolean>(true);
+  const [grhBrand, setGrhBrand] = React.useState<string>("KILO / ATELIER");
+  const [grhCta, setGrhCta] = React.useState<string>("Enter Studio");
+  // Curtain Split Hero state
+  const [cshPalette, setCshPalette] = React.useState<CurtainHeroPalette>("carbon-bone");
+  const [cshAngle, setCshAngle] = React.useState<number>(11);
+  const [cshAutoplay, setCshAutoplay] = React.useState<boolean>(true);
+  const [cshSpring, setCshSpring] = React.useState<number>(7.5);
+  const [cshShowNav, setCshShowNav] = React.useState<boolean>(true);
+  const [cshBrand, setCshBrand] = React.useState<string>("MERIDIAN / 01");
+  const [cshCta, setCshCta] = React.useState<string>("Explore Primitives");
+  // Spotlight Iris Hero state
+  const [sihPalette, setSihPalette] = React.useState<SpotlightHeroPalette>("monochrome-xray");
+  const [sihShape, setSihShape] = React.useState<SpotlightLensShape>("circle");
+  const [sihRadius, setSihRadius] = React.useState<number>(145);
+  const [sihAutoplay, setSihAutoplay] = React.useState<boolean>(true);
+  const [sihHoldExpand, setSihHoldExpand] = React.useState<boolean>(true);
+  const [sihReticle, setSihReticle] = React.useState<boolean>(true);
+  const [sihShowNav, setSihShowNav] = React.useState<boolean>(true);
+  const [sihBrand, setSihBrand] = React.useState<string>("OPTIC // LABS");
 
   // Available semantic variants for this component
   const variants = React.useMemo(() => {
@@ -2340,6 +2392,12 @@ export function ComponentPreviewStage({
         setGhostVariant(v as GhostAccordionVariant);
         if (v === "auto-cycle") setGhostTrigger("auto");
       } else if (item.name === "collapsible-cards") setCollapsibleVariant(v as CollapsibleCardsVariant);
+      else if (item.name === "reading-morph-card") setRmcMode(v as "interactive" | "light-open" | "dark-rest");
+      else if (item.name === "notched-corner-card") setNccCorner(v as NotchedCorner);
+      else if (item.name === "pendulum-wipe-hero") setPwhPalette(v as PendulumWipePalette);
+      else if (item.name === "grow-reveal-hero") setGrhShape(v as GrowPortalShape);
+      else if (item.name === "curtain-split-hero") setCshPalette(v as CurtainHeroPalette);
+      else if (item.name === "spotlight-iris-hero") setSihPalette(v as SpotlightHeroPalette);
     },
     [
       item.name,
@@ -2547,6 +2605,18 @@ export function ComponentPreviewStage({
                                                                                                                                                                                               ? ghostVariant
                                                                                                                                                                                               : item.name === "collapsible-cards"
                                                                                                                                                                                                 ? collapsibleVariant
+                                                                                                                                                                                                : item.name === "reading-morph-card"
+                                                                                                                                                                                                ? rmcMode
+                                                                                                                                                                                                : item.name === "notched-corner-card"
+                                                                                                                                                                                                ? nccCorner
+                                                                                                                                                                                                : item.name === "pendulum-wipe-hero"
+                                                                                                                                                                                                ? pwhPalette
+                                                                                                                                                                                                : item.name === "grow-reveal-hero"
+                                                                                                                                                                                                ? grhShape
+                                                                                                                                                                                                : item.name === "curtain-split-hero"
+                                                                                                                                                                                                ? cshPalette
+                                                                                                                                                                                                : item.name === "spotlight-iris-hero"
+                                                                                                                                                                                                ? sihPalette
                                                                                                                                                                                                 : activeVariant || variants[0] || "default";
 
   const currentIndex = Math.max(0, variants.indexOf(currentVariant));
@@ -2839,7 +2909,7 @@ export function ComponentPreviewStage({
     } else if (item.name === "spotlight-modal") {
       code = `<SpotlightModal\n  variant="${spotlightModalVariant}"\n  open={${spotlightModalOpen}}\n  onOpenChange={setOpen}\n  title="Cluster Node Deployment"\n  subtitle="VERIFIED SECURE RUNTIME"${spotlightReticle ? "\n  showReticle" : ""}\n/>`;
     } else if (item.name === "announcement-bar") {
-      code = `<AnnouncementBar\n  variant="${announcementVariant}"\n  badge="v1.38.11 Released"\n  message="Explore 31 new artisan components, WebGL shaders, and instant CLI tools."\n  actionLabel="Explore Docs"${announcementCountdown ? "\n  showCountdown" : ""}\n/>`;
+      code = `<AnnouncementBar\n  variant="${announcementVariant}"\n  badge="v1.38.12 Released"\n  message="Explore 137+ interactive heroes, morph cards, WebGL shaders, and CLI tools."\n  actionLabel="Explore Docs"${announcementCountdown ? "\n  showCountdown" : ""}\n/>`;
     } else if (item.name === "toast-stack") {
       code = `<ToastStack\n  variant="${toastStackVariant}"\n  gap="${toastStackGap}"${toastStackExpand ? "\n  isExpanded={true}" : ""}\n  maxVisible={3}\n/>`;
     } else if (item.name === "ticker-notification") {
@@ -3241,6 +3311,69 @@ export function ComponentPreviewStage({
   variant="${collapsibleVariant}"
   triggerMode="${collapsibleTrigger}"
   showIndex={${collapsibleShowIndex}}
+/>`;
+    } else if (item.name === "reading-morph-card") {
+      code = `<ReadingMorphCard
+  title="${rmcTitle}"
+  author="${rmcAuthor}"
+  resumeLabel="${rmcResumeLabel}"${rmcMode !== "interactive" ? `\n  open={${rmcMode === "light-open"}}` : ""}
+/>`;
+    } else if (item.name === "notched-corner-card") {
+      code = `<NotchedCornerCard
+  corner="${nccCorner}"
+  circleDistance={${nccDistance}}
+  circleSize={${nccSize}}
+  notchGap={${nccGap}}
+  cornerRadius={${nccRadius}}
+  variant="${nccVariant}"
+/>`;
+    } else if (item.name === "pendulum-wipe-hero") {
+      code = `<PendulumWipeHero
+  height={620}
+  palette="${pwhPalette}"
+  brand="${pwhBrand}"
+  tagline="${pwhTagline}"
+  ctaLabel="${pwhCta}"
+  bagCount={${pwhBag}}
+  autoplay={${pwhAutoplay}}
+  gravity={${pwhGravity}}
+  damping={${pwhDamping}}
+  showNav={${pwhShowNav}}
+/>`;
+    } else if (item.name === "grow-reveal-hero") {
+      code = `<GrowRevealHero
+  height={620}
+  portalShape="${grhShape}"
+  palette="${grhPalette}"
+  triggerMode="${grhTrigger}"
+  initialSize={${grhInitialSize}}
+  springSpeed={${grhSpring}}
+  brand="${grhBrand}"
+  ctaLabel="${grhCta}"
+  showNav={${grhShowNav}}
+/>`;
+    } else if (item.name === "curtain-split-hero") {
+      code = `<CurtainSplitHero
+  height={620}
+  palette="${cshPalette}"
+  wipeAngle={${cshAngle}}
+  autoplay={${cshAutoplay}}
+  springSpeed={${cshSpring}}
+  brand="${cshBrand}"
+  ctaLabel="${cshCta}"
+  showNav={${cshShowNav}}
+/>`;
+    } else if (item.name === "spotlight-iris-hero") {
+      code = `<SpotlightIrisHero
+  height={620}
+  palette="${sihPalette}"
+  lensShape="${sihShape}"
+  lensRadius={${sihRadius}}
+  autoplay={${sihAutoplay}}
+  holdToExpand={${sihHoldExpand}}
+  showReticle={${sihReticle}}
+  brand="${sihBrand}"
+  showNav={${sihShowNav}}
 />`;
     }
     onConfiguredCodeChange(code);
@@ -8170,6 +8303,100 @@ export function ComponentPreviewStage({
                 variant={collapsibleVariant}
                 triggerMode={collapsibleTrigger}
                 showIndex={collapsibleShowIndex}
+              />
+            </div>
+          )}
+
+          {/* Reading Morph Card */}
+          {item.name === "reading-morph-card" && (
+            <div className="w-full flex items-center justify-center py-2">
+              <ReadingMorphCard
+                title={rmcTitle}
+                author={rmcAuthor}
+                resumeLabel={rmcResumeLabel}
+                open={rmcMode === "interactive" ? undefined : rmcMode === "light-open"}
+              />
+            </div>
+          )}
+
+          {/* Notched Corner Card */}
+          {item.name === "notched-corner-card" && (
+            <div className="w-full flex items-center justify-center py-4">
+              <NotchedCornerCard
+                corner={nccCorner}
+                circleDistance={nccDistance}
+                circleSize={nccSize}
+                notchGap={nccGap}
+                cornerRadius={nccRadius}
+                variant={nccVariant}
+              />
+            </div>
+          )}
+
+          {/* Pendulum Wipe Hero */}
+          {item.name === "pendulum-wipe-hero" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <PendulumWipeHero
+                height={520}
+                palette={pwhPalette}
+                brand={pwhBrand}
+                tagline={pwhTagline}
+                ctaLabel={pwhCta}
+                bagCount={pwhBag}
+                autoplay={pwhAutoplay}
+                gravity={pwhGravity}
+                damping={pwhDamping}
+                showNav={pwhShowNav}
+              />
+            </div>
+          )}
+
+          {/* Grow Reveal Hero */}
+          {item.name === "grow-reveal-hero" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <GrowRevealHero
+                height={520}
+                portalShape={grhShape}
+                palette={grhPalette}
+                triggerMode={grhTrigger}
+                initialSize={grhInitialSize}
+                springSpeed={grhSpring}
+                brand={grhBrand}
+                ctaLabel={grhCta}
+                showNav={grhShowNav}
+              />
+            </div>
+          )}
+
+          {/* Curtain Split Hero */}
+          {item.name === "curtain-split-hero" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <CurtainSplitHero
+                height={520}
+                palette={cshPalette}
+                wipeAngle={cshAngle}
+                autoplay={cshAutoplay}
+                springSpeed={cshSpring}
+                brand={cshBrand}
+                ctaLabel={cshCta}
+                showNav={cshShowNav}
+              />
+            </div>
+          )}
+
+          {/* Spotlight Iris Hero */}
+          {item.name === "spotlight-iris-hero" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <SpotlightIrisHero
+                height={520}
+                palette={sihPalette}
+                lensShape={sihShape}
+                lensRadius={sihRadius}
+                autoplay={sihAutoplay}
+                holdToExpand={sihHoldExpand}
+                showReticle={sihReticle}
+                brand={sihBrand}
+                showNav={sihShowNav}
               />
             </div>
           )}
@@ -13284,6 +13511,78 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Surface Variant"><CustomizeSelect value={collapsibleVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["monochrome", "hairline", "tinted", "elevated"]} /></CustomizeTile>
                 <CustomizeTile label="Trigger Mode"><CustomizeSelect value={collapsibleTrigger} onChange={(val) => setCollapsibleTrigger(val as "click" | "hover")} options={["click", "hover"]} /></CustomizeTile>
                 <CustomizeTile label="Show Index"><CustomizeSwitch checked={collapsibleShowIndex} onChange={setCollapsibleShowIndex} label="Show 01/02 index labels" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "reading-morph-card" && (
+              <>
+                <CustomizeTile label="Face Mode"><CustomizeSelect value={rmcMode} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["interactive", "light-open", "dark-rest"]} /></CustomizeTile>
+                <CustomizeTile label="Title"><CustomizeInput value={rmcTitle} onChange={setRmcTitle} placeholder="Cinderwake" /></CustomizeTile>
+                <CustomizeTile label="Author"><CustomizeInput value={rmcAuthor} onChange={setRmcAuthor} placeholder="by Tamsin Ardell" /></CustomizeTile>
+                <CustomizeTile label="Button Label"><CustomizeInput value={rmcResumeLabel} onChange={setRmcResumeLabel} placeholder="Resume Reading" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "notched-corner-card" && (
+              <>
+                <CustomizeTile label="Corner"><CustomizeSelect value={nccCorner} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["top-right", "top-left", "bottom-right", "bottom-left"]} /></CustomizeTile>
+                <CustomizeTile label="Surface"><CustomizeSelect value={nccVariant} onChange={(val) => setNccVariant(val as "minimal" | "elevated" | "accent")} options={["minimal", "elevated", "accent"]} /></CustomizeTile>
+                <CustomizeTile label="Circle Distance"><CustomizeSlider value={nccDistance} onChange={setNccDistance} min={0} max={24} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Circle Size"><CustomizeSlider value={nccSize} onChange={setNccSize} min={28} max={56} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Notch Gap"><CustomizeSlider value={nccGap} onChange={setNccGap} min={4} max={16} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Corner Radius"><CustomizeSlider value={nccRadius} onChange={setNccRadius} min={12} max={32} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "pendulum-wipe-hero" && (
+              <>
+                <CustomizeTile label="Palette"><CustomizeSelect value={pwhPalette} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["ink-bone", "obsidian-silver", "midnight-saffron", "forest-ivory"]} /></CustomizeTile>
+                <CustomizeTile label="Brand"><CustomizeInput value={pwhBrand} onChange={setPwhBrand} placeholder="Kedhareswer" /></CustomizeTile>
+                <CustomizeTile label="CTA Label"><CustomizeInput value={pwhCta} onChange={setPwhCta} placeholder="Shop the edit" /></CustomizeTile>
+                <CustomizeTile label="Tagline"><CustomizeInput value={pwhTagline} onChange={setPwhTagline} placeholder="Tailored pieces..." /></CustomizeTile>
+                <CustomizeTile label="Bag Count"><CustomizeSlider value={pwhBag} onChange={setPwhBag} min={0} max={12} step={1} /></CustomizeTile>
+                <CustomizeTile label="Gravity"><CustomizeSlider value={pwhGravity} onChange={setPwhGravity} min={2} max={9} step={0.2} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Air Damping"><CustomizeSlider value={pwhDamping} onChange={setPwhDamping} min={0.05} max={0.8} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Autoplay Pump"><CustomizeSwitch checked={pwhAutoplay} onChange={setPwhAutoplay} label="Keep pendulum swinging while idle" /></CustomizeTile>
+                <CustomizeTile label="Show Navbar"><CustomizeSwitch checked={pwhShowNav} onChange={setPwhShowNav} label="Display storefront header" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "grow-reveal-hero" && (
+              <>
+                <CustomizeTile label="Portal Shape"><CustomizeSelect value={grhShape} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["rounded-card", "circle-iris", "arch-vault", "pill-capsule"]} /></CustomizeTile>
+                <CustomizeTile label="Palette"><CustomizeSelect value={grhPalette} onChange={(val) => setGrhPalette(val as GrowHeroPalette)} options={["obsidian-ivory", "ivory-emerald", "carbon-saffron", "slate-cobalt"]} /></CustomizeTile>
+                <CustomizeTile label="Trigger Mode"><CustomizeSelect value={grhTrigger} onChange={(val) => setGrhTrigger(val as GrowTriggerMode)} options={["interactive", "auto-breathe", "click-toggle"]} /></CustomizeTile>
+                <CustomizeTile label="Initial Portal Size"><CustomizeSlider value={grhInitialSize} onChange={setGrhInitialSize} min={18} max={55} step={1} formatValue={(v) => `${v}%`} /></CustomizeTile>
+                <CustomizeTile label="Spring Speed"><CustomizeSlider value={grhSpring} onChange={setGrhSpring} min={3} max={12} step={0.4} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Brand"><CustomizeInput value={grhBrand} onChange={setGrhBrand} placeholder="KILO / ATELIER" /></CustomizeTile>
+                <CustomizeTile label="CTA Label"><CustomizeInput value={grhCta} onChange={setGrhCta} placeholder="Enter Studio" /></CustomizeTile>
+                <CustomizeTile label="Show Navbar"><CustomizeSwitch checked={grhShowNav} onChange={setGrhShowNav} label="Display studio header" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "curtain-split-hero" && (
+              <>
+                <CustomizeTile label="Palette"><CustomizeSelect value={cshPalette} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["carbon-bone", "noir-lime", "indigo-sand", "espresso-cream"]} /></CustomizeTile>
+                <CustomizeTile label="Wipe Angle"><CustomizeSlider value={cshAngle} onChange={setCshAngle} min={-25} max={25} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Spring Stiffness"><CustomizeSlider value={cshSpring} onChange={setCshSpring} min={3} max={14} step={0.5} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Brand"><CustomizeInput value={cshBrand} onChange={setCshBrand} placeholder="MERIDIAN / 01" /></CustomizeTile>
+                <CustomizeTile label="CTA Label"><CustomizeInput value={cshCta} onChange={setCshCta} placeholder="Explore Primitives" /></CustomizeTile>
+                <CustomizeTile label="Idle Autoplay"><CustomizeSwitch checked={cshAutoplay} onChange={setCshAutoplay} label="Autonomous curtain sweep" /></CustomizeTile>
+                <CustomizeTile label="Show Navbar"><CustomizeSwitch checked={cshShowNav} onChange={setCshShowNav} label="Display top header" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "spotlight-iris-hero" && (
+              <>
+                <CustomizeTile label="Palette"><CustomizeSelect value={sihPalette} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["monochrome-xray", "obsidian-emerald", "paper-blueprint", "noir-amber"]} /></CustomizeTile>
+                <CustomizeTile label="Lens Shape"><CustomizeSelect value={sihShape} onChange={(val) => setSihShape(val as SpotlightLensShape)} options={["circle", "squircle", "pill"]} /></CustomizeTile>
+                <CustomizeTile label="Lens Radius"><CustomizeSlider value={sihRadius} onChange={setSihRadius} min={80} max={260} step={5} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Brand"><CustomizeInput value={sihBrand} onChange={setSihBrand} placeholder="OPTIC // LABS" /></CustomizeTile>
+                <CustomizeTile label="Orbit Autoplay"><CustomizeSwitch checked={sihAutoplay} onChange={setSihAutoplay} label="Autonomous figure-8 orbit" /></CustomizeTile>
+                <CustomizeTile label="Hold to Flood"><CustomizeSwitch checked={sihHoldExpand} onChange={setSihHoldExpand} label="Press & hold expands full screen" /></CustomizeTile>
+                <CustomizeTile label="Optical Reticle"><CustomizeSwitch checked={sihReticle} onChange={setSihReticle} label="Show rim & live X/Y coordinates" /></CustomizeTile>
+                <CustomizeTile label="Show Navbar"><CustomizeSwitch checked={sihShowNav} onChange={setSihShowNav} label="Display top header" /></CustomizeTile>
               </>
             )}
           </div>

@@ -27,6 +27,14 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel
   const latestComponents = [
+    REGISTRY_DATA["pendulum-wipe-hero"],
+    REGISTRY_DATA["grow-reveal-hero"],
+    REGISTRY_DATA["curtain-split-hero"],
+    REGISTRY_DATA["spotlight-iris-hero"],
+    REGISTRY_DATA["reading-morph-card"],
+    REGISTRY_DATA["notched-corner-card"],
+    REGISTRY_DATA["ghost-accordion"],
+    REGISTRY_DATA["collapsible-cards"],
     REGISTRY_DATA["grainient"],
     REGISTRY_DATA["craft-buttons"],
     REGISTRY_DATA["gradient-ascii"],
@@ -109,7 +117,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.38.11 • Component Library &amp; Interactive Playground
+                  v1.38.12 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>

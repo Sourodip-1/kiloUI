@@ -15,7 +15,7 @@ const MCP_TOOLS = [
         category: {
           type: "string",
           description:
-            'Filter by category (e.g. "Actions", "Forms & Inputs", "Overlays", "Data Display", "Navigation", "Media & Layout", "Backgrounds & Shaders", "Cursors", "Mobile App"). If omitted, returns all primitives.',
+            'Filter by category (e.g. "Heroes", "Actions", "Forms & Inputs", "Overlays", "Data Display", "Navigation", "Media & Layout", "Backgrounds & Shaders", "Cursors", "Mobile App"). If omitted, returns all primitives.',
         },
       },
       required: [],
@@ -118,7 +118,7 @@ function handleRpc(body: any): any {
           },
           serverInfo: {
             name: "kilo-ui-hosted",
-            version: "1.38.11",
+            version: "1.38.12",
           },
         },
       };
@@ -412,7 +412,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(
     {
       name: "kilo-ui-hosted-mcp",
-      version: "1.38.11",
+      version: "1.38.12",
       description: "Official Kilo UI Hosted Model Context Protocol (MCP) Server",
       protocolVersion: "2024-11-05",
       transports: ["streamable-http", "sse", "http-post"],

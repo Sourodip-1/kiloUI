@@ -39,6 +39,7 @@ KNOWN_SLOT_NAMES: Set[str] = {
 
 # Categories standard order
 STANDARD_CATEGORIES: List[str] = [
+    "Heroes",
     "Actions",
     "Forms & Inputs",
     "Overlays",
@@ -468,7 +469,7 @@ def get_registry_catalog(registry_data: Dict[str, Any] | None = None) -> Dict[st
 
     return {
         "name": "kilo-ui",
-        "version": "1.38.11",
+        "version": "1.38.12",
         "description": "Authoritative Kilo UI Component Registry",
         "total": len(primitives),
         "total_primitives": len(primitives),

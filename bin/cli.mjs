@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.38.11";
+const VERSION = "1.38.12";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -145,6 +145,18 @@ const COMPONENT_ALIASES = {
   "editorial-accordion": "ghost-accordion",
   "collapsible-cards": "collapsible-cards",
   "expandable-cards": "collapsible-cards",
+  "reading-morph-card": "reading-morph-card",
+  "morph-card": "reading-morph-card",
+  "notched-corner-card": "notched-corner-card",
+  "corner-tick-card": "notched-corner-card",
+  "pendulum-wipe-hero": "pendulum-wipe-hero",
+  "pendulum-hero": "pendulum-wipe-hero",
+  "grow-reveal-hero": "grow-reveal-hero",
+  "grow-hero": "grow-reveal-hero",
+  "curtain-split-hero": "curtain-split-hero",
+  "split-hero": "curtain-split-hero",
+  "spotlight-iris-hero": "spotlight-iris-hero",
+  "iris-hero": "spotlight-iris-hero",
 };
 
 // Associated companion files (e.g. CSS files)
@@ -172,7 +184,8 @@ const COMPONENT_DEPS = {
     "font-preset-switcher", "region-language-switcher", "floating-navbar", "dashboard-shell",
     "marketplace-tabs", "jali-splash-screen", "cookie-consent", "animated-env-guide",
     "wizard-onboarding-modal", "searchable-picker-modal", "inspector-detail-drawer",
-    "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards"
+    "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards",
+    "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",

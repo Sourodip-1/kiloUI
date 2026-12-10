@@ -97,6 +97,7 @@ function ComponentsDiscoveryContent() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
               {filteredItems.map((item) => {
                 const isWide =
+                  item.category === "Heroes" ||
                   item.name === "blurred-carousel" ||
                   item.name === "footer" ||
                   item.name === "scroll-marquee" ||
@@ -203,6 +204,7 @@ function ComponentsDiscoveryContent() {
                 .map((item) => {
                   const isCursor = item.category === "Cursors";
                   const isWide =
+                    item.category === "Heroes" ||
                     item.name === "blurred-carousel" ||
                     item.name === "footer" ||
                     item.name === "scroll-marquee" ||

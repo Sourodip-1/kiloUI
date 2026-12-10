@@ -598,7 +598,7 @@ Please query the Kilo UI registry whenever composing components, ensuring zero n
               Connect your AI agent to Kilo UI.
             </h1>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              Expose 129 primitives, Material 3 design tokens, and AST validation directly to your agent.
+              Expose 137 primitives, Material 3 design tokens, and AST validation directly to your agent.
             </p>
           </div>
         </div>
@@ -739,7 +739,7 @@ Please query the Kilo UI registry whenever composing components, ensuring zero n
             {[
               {
                 tool: "list_kilo_primitives",
-                desc: "Returns all 129 registered components with categories, variants, and descriptions",
+                desc: "Returns all 137 registered components with categories, variants, and descriptions",
               },
               {
                 tool: "get_primitive_schema",

@@ -118,10 +118,11 @@ import { ContainerTransform, SharedAxis, FadeThrough } from "@/components/ui/mot
 
 ---
 
-## 🛠 Available Primitives (129 across 9 categories)
+## 🛠 Available Primitives (137 across 10 categories)
 
 | Category | Highlight Primitives |
 | :--- | :--- |
+| **Heroes** | `pendulum-wipe-hero`, `grow-reveal-hero`, `curtain-split-hero`, `spotlight-iris-hero` |
 | **Cursors** | `target-cursor`, `firefly-cursor`, `spotlight-cursor`, `quantum-particles-cursor`, `neon-ribbon-cursor`, `elastic-blob-cursor` |
 | **Backgrounds & Shaders** | `contour-tide`, `liquid-metal-background`, `grainient`, `gradient-ascii`, `noisy-duotone-bg`, `ethereal-smoke-shader`, `grainy-grid-shader`, `grainy-horizon-shader`, `morph-node-ring`, `prismatic-slats-bg`, `glass-reveal` |
 | **Actions & Craft Buttons** | `button`, `craft-buttons`, `zari-silk-pill`, `theme-toggle`, `magnetic-button`, `border-beam-button`, `cyber-glitch-button`, `liquid-wave-button`, `particle-burst-button`, `elastic-slot-button`, `glass-prism-button` |

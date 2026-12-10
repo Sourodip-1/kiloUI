@@ -102,7 +102,7 @@ def _load_registry_catalog() -> dict[str, Any]:
                     )
                 return {
                     "name": "kilo-ui",
-                    "version": "1.38.11",
+                    "version": "1.38.12",
                     "description": "Authoritative Kilo UI Component Registry",
                     "total": len(items),
                     "total_primitives": len(items),
@@ -111,7 +111,7 @@ def _load_registry_catalog() -> dict[str, Any]:
                 }
         return {
             "name": "kilo-ui",
-            "version": "1.38.11",
+            "version": "1.38.12",
             "description": "Authoritative Kilo UI Component Registry",
             "total": 0,
             "total_primitives": 0,
@@ -276,7 +276,7 @@ def list_kilo_primitives(category: str | None = None) -> list[dict[str, Any]]:
     """List available Kilo UI primitives, optionally filtered by category name.
 
     Args:
-        category: Optional category name filter (e.g. 'Actions', 'Forms & Inputs',
+        category: Optional category name filter (e.g. 'Heroes', 'Actions', 'Forms & Inputs',
                   'Overlays', 'Data Display', 'Navigation', 'Media & Layout',
                   'Backgrounds & Shaders', 'Cursors', 'Mobile App').
     """

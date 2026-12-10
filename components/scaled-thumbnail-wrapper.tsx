@@ -35,6 +35,7 @@ export function ScaledThumbnailWrapper({
   // Widescreen / Complex / Full-bleed components render in a desktop canvas
   // UI control atoms (buttons, badges, switches) render in a compact canvas
   const isLarge =
+    category === "Heroes" ||
     category === "Backgrounds & Shaders" ||
     category === "Media & Layout" ||
     name === "table" ||
@@ -106,6 +107,19 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 340;
       targetBaseHeight = 180;
       defaultInitialScale = 0.9;
+    } else if (name === "reading-morph-card") {
+      targetBaseWidth = 500;
+      targetBaseHeight = 560;
+      defaultInitialScale = 0.45;
+    } else if (
+      name === "pendulum-wipe-hero" ||
+      name === "grow-reveal-hero" ||
+      name === "curtain-split-hero" ||
+      name === "spotlight-iris-hero"
+    ) {
+      targetBaseWidth = 860;
+      targetBaseHeight = 520;
+      defaultInitialScale = 0.36;
     } else if (
       name === "dashboard-shell" ||
       name === "dynamic-bento-grid" ||
@@ -130,7 +144,8 @@ export function ScaledThumbnailWrapper({
       name === "artisanal-emblems" ||
       name === "animated-env-guide" ||
       name === "cookie-consent" ||
-      name === "ghost-accordion"
+      name === "ghost-accordion" ||
+      name === "notched-corner-card"
     ) {
       targetBaseWidth = 480;
       targetBaseHeight = 280;
@@ -149,6 +164,31 @@ export function ScaledThumbnailWrapper({
   // Initialize with sensible scale to avoid initial render flicker - ALL HOOKS UNCONDITIONAL
   const [scale, setScale] = React.useState<number>(defaultInitialScale);
   const [ready, setReady] = React.useState<boolean>(false);
+  // Lazy-mount off-screen thumbnails so 130+ cards & 20+ WebGL contexts never mount at once ("Aw, Snap!" GPU OOM fix)
+  const [inView, setInView] = React.useState<boolean>(() => !enabled);
+
+  React.useEffect(() => {
+    if (!enabled) {
+      setInView(true);
+      return;
+    }
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setInView(entry.isIntersecting);
+        }
+      },
+      { rootMargin: "320px 200px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [enabled]);
 
   React.useEffect(() => {
     if (!enabled || category === "Cursors") return;
@@ -156,37 +196,53 @@ export function ScaledThumbnailWrapper({
     const el = containerRef.current;
     if (!el) return;
 
+    let rafId = 0;
     const measure = () => {
-      const rect = el.getBoundingClientRect();
-      const parentRect = el.parentElement?.getBoundingClientRect();
-      const availW = rect.width > 0 ? rect.width : (parentRect?.width || targetBaseWidth);
-      const availH = rect.height > 0 ? rect.height : (parentRect?.height || targetBaseHeight);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const parentRect = el.parentElement?.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
+        // Prefer parent width so sizerWidth/sizerHeight changes inside `el` cannot self-trigger ResizeObserver loops
+        const availW =
+          parentRect && parentRect.width > 0
+            ? parentRect.width
+            : rect.width > 0
+            ? rect.width
+            : targetBaseWidth;
+        const availH =
+          parentRect && parentRect.height > 20
+            ? parentRect.height
+            : targetBaseHeight;
 
-      if (availW > 0 && availH > 0) {
-        const sX = availW / targetBaseWidth;
-        const sY = availH / targetBaseHeight;
-        // Fit completely inside the container (contain)
-        const computed = Math.min(sX, sY, 1.0);
-        setScale(Math.max(computed, 0.05));
-        setReady(true);
-      }
+        if (availW > 0 && availH > 0) {
+          const sX = availW / targetBaseWidth;
+          const sY = availH / targetBaseHeight;
+          const computed = Math.max(Math.min(sX, sY, 1.0), 0.05);
+          setScale((prev) => (Math.abs(prev - computed) > 0.005 ? computed : prev));
+          setReady(true);
+        }
+      });
     };
 
     measure();
+    const targetToObserve = el.parentElement || el;
     const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    if (el.parentElement) {
-      ro.observe(el.parentElement);
-    }
-    return () => ro.disconnect();
+    ro.observe(targetToObserve);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, [enabled, category, targetBaseWidth, targetBaseHeight]);
 
   // When disabled (e.g. in full playground mode) or for full-bleed interactive cursors,
   // return AFTER hooks have run so hook call order remains 100% constant across renders
   if (!enabled || category === "Cursors") {
     return (
-      <div className={cn("w-full h-full min-h-[280px] flex items-center justify-center relative overflow-hidden", className)}>
-        {children}
+      <div
+        ref={containerRef}
+        className={cn("w-full h-full min-h-[280px] flex items-center justify-center relative overflow-hidden", className)}
+      >
+        {inView ? children : null}
       </div>
     );
   }
@@ -212,25 +268,29 @@ export function ScaledThumbnailWrapper({
         }}
         className="pointer-events-auto flex items-center justify-center max-w-full max-h-full"
       >
-        <div
-          style={{
-            width: `${targetBaseWidth}px`,
-            height: `${targetBaseHeight}px`,
-            transform: `scale(${scale})`,
-            transformOrigin: "top left",
-            position: "absolute",
-            top: 0,
-            left: 0,
-            opacity: ready ? 1 : 0.95,
-            transition: "transform 140ms ease-out, opacity 100ms ease-out",
-          }}
-          className="w-full h-full flex items-center justify-center"
-        >
-          {!ready && (
-            <div className="absolute inset-0 pointer-events-none kilo-shimmer opacity-35 z-20 rounded-md" />
-          )}
-          {children}
-        </div>
+        {inView ? (
+          <div
+            style={{
+              width: `${targetBaseWidth}px`,
+              height: `${targetBaseHeight}px`,
+              transform: `scale(${scale})`,
+              transformOrigin: "top left",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              opacity: ready ? 1 : 0.95,
+              transition: "transform 140ms ease-out, opacity 100ms ease-out",
+            }}
+            className="w-full h-full flex items-center justify-center"
+          >
+            {!ready && (
+              <div className="absolute inset-0 pointer-events-none kilo-shimmer opacity-35 z-20 rounded-md" />
+            )}
+            {children}
+          </div>
+        ) : (
+          <div className="w-full h-full rounded-md bg-[var(--surface-secondary)]/30" />
+        )}
       </div>
     </div>
   );

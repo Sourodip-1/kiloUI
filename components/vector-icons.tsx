@@ -835,6 +835,38 @@ export function VectorCategoryIcon({
     );
   }
 
+  // 5.5 Heroes -> Widescreen Stage Viewport with Split Wipe Slash & Headline Bar
+  if (norm.includes("hero")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`${className} transition-colors ${
+          isActive ? "stroke-[var(--accent-green)]" : "group-hover:stroke-[var(--accent-green)]"
+        }`}
+      >
+        <rect
+          x="2.5"
+          y="4"
+          width="19"
+          height="16"
+          rx="3"
+          className={isActive ? "fill-[var(--accent-green-subtle)]" : ""}
+        />
+        <path
+          d="M14.5 4 L9.5 20"
+          className="transition-transform duration-300 group-hover:translate-x-0.5"
+        />
+        <path d="M6 9.5 H9.5" strokeWidth="1.6" />
+        <path d="M14.5 14.5 H18" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+
   // 6. Media & Layout -> Asymmetric 4-Squircle Moments Bento Grid
   if (norm.includes("media") || norm.includes("layout") || norm.includes("bento")) {
     return (
