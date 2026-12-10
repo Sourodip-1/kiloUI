@@ -24,7 +24,7 @@ export function SpotlightModal({
   onOpenChange,
   variant = "theatrical-glow",
   title = "Unlock Next.js WebGL Pipeline",
-  badge = "v1.38.12 • PRO CAPABILITY",
+  badge = "v1.39.0 • PRO CAPABILITY",
   description = "Activate real-time Navier-Stokes fluid GPU simulation with zero-dependency native copy-paste components.",
   primaryActionLabel = "Deploy Architecture",
   showReticle = true,

@@ -522,8 +522,18 @@ export function ReadingMorphCard({
             aria-hidden={j === current ? undefined : true}
             width={1536}
             height={1024}
-            loading={j === 0 ? "eager" : "lazy"}
+            loading="eager"
             decoding="async"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              const el = e.currentTarget;
+              if (!el.dataset.fallbackApplied) {
+                el.dataset.fallbackApplied = "1";
+                el.src = "/images/sunflowers.jpg";
+              } else {
+                el.style.display = "none";
+              }
+            }}
             draggable={false}
             style={{ maxWidth: "none", width: "100%", height: "100%" }}
           />

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.38.12";
+const VERSION = "1.39.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -157,6 +157,36 @@ const COMPONENT_ALIASES = {
   "split-hero": "curtain-split-hero",
   "spotlight-iris-hero": "spotlight-iris-hero",
   "iris-hero": "spotlight-iris-hero",
+  "circular-gallery": "circular-gallery",
+  "ring-gallery": "circular-gallery",
+  "not-found-screen": "not-found-screen",
+  "404-screen": "not-found-screen",
+  "not-found": "not-found-screen",
+  "glass-cursor": "glass-cursor",
+  "refraction-cursor": "glass-cursor",
+  "animated-code-block": "animated-code-block",
+  "code-block-animated": "animated-code-block",
+  "particle-image": "particle-image",
+  "particles-image": "particle-image",
+  "tessera-trail": "tessera-trail",
+  "tile-trail": "tessera-trail",
+  "vinyl-sleeve-carousel": "vinyl-sleeve-carousel",
+  "vinyl-carousel": "vinyl-sleeve-carousel",
+  "record-carousel": "vinyl-sleeve-carousel",
+  "notification-feed": "notification-feed",
+  "activity-feed": "notification-feed",
+  "ascii-ripple": "ascii-ripple",
+  "ripple-ascii": "ascii-ripple",
+  "orbital-horizon": "orbital-horizon",
+  "planetary-dawn": "orbital-horizon",
+  "prism-carousel": "prism-carousel",
+  "prism-coverflow": "prism-carousel",
+  "particle-morph": "particle-morph",
+  "morph-particles": "particle-morph",
+  "segmented-tabs": "segmented-tabs",
+  "rolling-counter": "rolling-counter",
+  "hairline-accordion": "hairline-accordion",
+  "command-sheet": "command-sheet",
 };
 
 // Associated companion files (e.g. CSS files)

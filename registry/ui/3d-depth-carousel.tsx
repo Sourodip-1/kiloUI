@@ -337,6 +337,16 @@ export function Depth3dCarousel({
               <img
                 src={item.imageUrl}
                 alt={item.imageAlt}
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const el = e.currentTarget;
+                  if (!el.dataset.fallbackApplied) {
+                    el.dataset.fallbackApplied = "1";
+                    el.src = "/images/sunflowers.jpg";
+                  } else {
+                    el.style.display = "none";
+                  }
+                }}
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-out"
                 draggable={false}
               />
@@ -574,16 +584,36 @@ export function HostTrustCard({
   item: SanctuaryCardData;
   onChat?: () => void;
 }) {
+  const [avatarFailed, setAvatarFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setAvatarFailed(false);
+  }, [item.host.avatarUrl]);
+
+  const initials =
+    item.host.name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join("") || "H";
+
   return (
     <div className="p-4 rounded-2xl bg-[#181c24] border border-white/5 flex items-center justify-between font-sans select-none shadow-sm">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="relative w-11 h-11 rounded-full overflow-hidden bg-neutral-800 shrink-0 border border-white/10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={item.host.avatarUrl}
-            alt={item.host.name}
-            className="w-full h-full object-cover"
-          />
+        <div className="relative w-11 h-11 rounded-full overflow-hidden bg-neutral-800 shrink-0 border border-white/10 flex items-center justify-center">
+          {item.host.avatarUrl && !avatarFailed ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={item.host.avatarUrl}
+              alt={item.host.name}
+              referrerPolicy="no-referrer"
+              onError={() => setAvatarFailed(true)}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <span className="text-xs font-semibold text-white/90">{initials}</span>
+          )}
         </div>
 
         <div className="flex flex-col min-w-0">

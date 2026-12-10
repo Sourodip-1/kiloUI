@@ -34,7 +34,7 @@ const DEFAULT_ITEMS: BentoClusterItem[] = [
   {
     id: "moment-2",
     title: "Vanilla & Chocolate Cake",
-    src: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=700&q=80",
+    src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80",
     alt: "Artisanal celebration cake with chocolate drizzle",
     caption: "Birthday cake",
   },
@@ -115,9 +115,9 @@ export function BentoCluster({
             <img
               src={displayItems[0]?.src}
               alt={displayItems[0]?.alt || "Moment 1"}
+              referrerPolicy="no-referrer"
               onError={() => handleImageError(displayItems[0]?.id)}
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
-              loading="lazy"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-indigo-950/60 to-slate-900 p-2 text-center">
@@ -137,9 +137,9 @@ export function BentoCluster({
             <img
               src={displayItems[1]?.src}
               alt={displayItems[1]?.alt || "Moment 2"}
+              referrerPolicy="no-referrer"
               onError={() => handleImageError(displayItems[1]?.id)}
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
-              loading="lazy"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-amber-950/50 to-slate-900 p-3 text-center">
@@ -159,9 +159,9 @@ export function BentoCluster({
             <img
               src={displayItems[2]?.src}
               alt={displayItems[2]?.alt || "Moment 3"}
+              referrerPolicy="no-referrer"
               onError={() => handleImageError(displayItems[2]?.id)}
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
-              loading="lazy"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-emerald-950/50 to-slate-900 p-2 text-center">
@@ -180,9 +180,9 @@ export function BentoCluster({
             <img
               src={displayItems[3]?.src}
               alt={displayItems[3]?.alt || "Moment 4"}
+              referrerPolicy="no-referrer"
               onError={() => handleImageError(displayItems[3]?.id)}
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
-              loading="lazy"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-rose-950/50 to-slate-900 p-2 text-center">
@@ -270,6 +270,14 @@ export function BentoCluster({
               <img
                 src={activePreview.src}
                 alt={activePreview.alt || "Preview"}
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const el = e.currentTarget;
+                  if (!el.dataset.fallbackApplied) {
+                    el.dataset.fallbackApplied = "1";
+                    el.src = "/images/sunflowers.jpg";
+                  }
+                }}
                 className="w-full h-full object-cover"
               />
             </div>

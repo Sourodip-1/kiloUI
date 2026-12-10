@@ -786,7 +786,17 @@ export function PendulumWipeHero({
           style={{ width: charmSize, height: charmSize * 1.2167 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={charm} alt="" width={Math.round(charmSize)} height={Math.round(charmSize * 1.2167)} draggable={false} />
+          <img
+            src={charm}
+            alt=""
+            width={Math.round(charmSize)}
+            height={Math.round(charmSize * 1.2167)}
+            draggable={false}
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
         </button>
       </div>
       <div

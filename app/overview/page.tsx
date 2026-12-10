@@ -117,7 +117,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.38.12 • Component Library &amp; Interactive Playground
+                  v1.39.0 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>

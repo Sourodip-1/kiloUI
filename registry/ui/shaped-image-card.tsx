@@ -346,8 +346,17 @@ export function ShapedImageCard({
             <img
               src={imageSrc}
               alt={imageAlt}
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                const el = e.currentTarget;
+                if (!el.dataset.fallbackApplied) {
+                  el.dataset.fallbackApplied = "1";
+                  el.src = "/images/sunflowers.jpg";
+                } else {
+                  el.style.display = "none";
+                }
+              }}
               className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108 will-change-transform"
-              loading="lazy"
             />
 
             {/* Scrim Overlay */}
@@ -487,8 +496,17 @@ export function ShapedImageCard({
           <img
             src={imageSrc}
             alt={imageAlt}
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              const el = e.currentTarget;
+              if (!el.dataset.fallbackApplied) {
+                el.dataset.fallbackApplied = "1";
+                el.src = "/images/sunflowers.jpg";
+              } else {
+                el.style.display = "none";
+              }
+            }}
             className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108 will-change-transform"
-            loading="lazy"
           />
 
           {badge && (

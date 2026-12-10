@@ -406,45 +406,66 @@ export function GlassReveal({
     };
   }, []);
 
-  // 2. Load Image Texture with Cross-Origin Support
+  // 2. Load Image Texture with Cross-Origin & Local Fallback Support
   React.useEffect(() => {
     const gl = glRef.current;
     if (!gl || !image) return;
 
     let isMounted = true;
-    const img = new Image();
-    img.crossOrigin = "anonymous";
+    const FALLBACK_LOCAL = "/images/sunflowers.jpg";
 
-    img.onload = () => {
-      if (!isMounted || !glRef.current) return;
-      const gl = glRef.current;
-
-      imageSizeRef.current = { width: img.naturalWidth || img.width, height: img.naturalHeight || img.height };
-
-      let tex = textureRef.current;
-      if (!tex) {
-        tex = gl.createTexture();
-        textureRef.current = tex;
+    const loadTex = (src: string, allowFallback: boolean) => {
+      const img = new Image();
+      if (/^https?:\/\//i.test(src)) {
+        img.crossOrigin = "anonymous";
+        img.referrerPolicy = "no-referrer";
       }
 
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      img.onload = () => {
+        if (!isMounted || !glRef.current) return;
+        const currentGl = glRef.current;
 
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        imageSizeRef.current = { width: img.naturalWidth || img.width, height: img.naturalHeight || img.height };
 
-      setHasTexture(true);
+        let tex = textureRef.current;
+        if (!tex) {
+          tex = currentGl.createTexture();
+          textureRef.current = tex;
+        }
+
+        try {
+          currentGl.bindTexture(currentGl.TEXTURE_2D, tex);
+          currentGl.pixelStorei(currentGl.UNPACK_FLIP_Y_WEBGL, true);
+          currentGl.texImage2D(currentGl.TEXTURE_2D, 0, currentGl.RGBA, currentGl.RGBA, currentGl.UNSIGNED_BYTE, img);
+
+          currentGl.texParameteri(currentGl.TEXTURE_2D, currentGl.TEXTURE_WRAP_S, currentGl.CLAMP_TO_EDGE);
+          currentGl.texParameteri(currentGl.TEXTURE_2D, currentGl.TEXTURE_WRAP_T, currentGl.CLAMP_TO_EDGE);
+          currentGl.texParameteri(currentGl.TEXTURE_2D, currentGl.TEXTURE_MIN_FILTER, currentGl.LINEAR);
+          currentGl.texParameteri(currentGl.TEXTURE_2D, currentGl.TEXTURE_MAG_FILTER, currentGl.LINEAR);
+
+          setHasTexture(true);
+        } catch {
+          if (allowFallback && src !== FALLBACK_LOCAL) {
+            loadTex(FALLBACK_LOCAL, false);
+          } else {
+            setHasTexture(false);
+          }
+        }
+      };
+
+      img.onerror = () => {
+        if (!isMounted) return;
+        if (allowFallback && src !== FALLBACK_LOCAL) {
+          loadTex(FALLBACK_LOCAL, false);
+        } else {
+          setHasTexture(false);
+        }
+      };
+
+      img.src = src;
     };
 
-    img.onerror = () => {
-      console.warn("GlassReveal: Failed to load image texture from", image);
-      setHasTexture(false);
-    };
-
-    img.src = image;
+    loadTex(image, true);
 
     return () => {
       isMounted = false;

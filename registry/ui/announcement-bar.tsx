@@ -18,8 +18,8 @@ export interface AnnouncementBarProps extends React.HTMLAttributes<HTMLDivElemen
 
 export function AnnouncementBar({
   variant = "cyber-gradient",
-  badge = "v1.38.12 Released",
-  message = "Explore 137+ interactive heroes, morph cards, WebGL shaders, and CLI tools.",
+  badge = "v1.39.0 Released",
+  message = "Explore 153+ interactive heroes, morph cards, WebGL shaders, and CLI tools.",
   actionLabel = "Explore Docs",
   actionHref = "/components",
   onActionClick,

@@ -31,20 +31,60 @@ export function M3SearchBar({
 }: M3SearchBarProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState("");
   const [isExpanded, setIsExpanded] = React.useState(false);
+  const [activeIndex, setActiveIndex] = React.useState(-1);
   const searchVal = controlledValue !== undefined ? controlledValue : uncontrolledValue;
 
   const isMinimal = design === "minimal" || variant === "minimal";
+  const allSuggestions = React.useMemo(
+    () => (recentSearches && recentSearches.length > 0 ? recentSearches : suggestions),
+    [recentSearches, suggestions]
+  );
+  const filteredSuggestions = React.useMemo(() => {
+    const q = searchVal.trim().toLowerCase();
+    if (!q) return allSuggestions;
+    const matched = allSuggestions.filter((item) => item.toLowerCase().includes(q));
+    return matched.length > 0 ? matched : allSuggestions;
+  }, [allSuggestions, searchVal]);
+
+  React.useEffect(() => {
+    setActiveIndex(-1);
+  }, [searchVal, isExpanded]);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUncontrolledValue(e.target.value);
     onChange?.(e.target.value);
   };
 
+  const selectSuggestion = (item: string) => {
+    setUncontrolledValue(item);
+    onChange?.(item);
+    onSearch?.(item);
+    setIsExpanded(false);
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      onSearch?.(searchVal);
-      setIsExpanded(false);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (filteredSuggestions.length > 0) {
+        setActiveIndex((prev) => (prev + 1) % filteredSuggestions.length);
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (filteredSuggestions.length > 0) {
+        setActiveIndex((prev) =>
+          prev <= 0 ? filteredSuggestions.length - 1 : prev - 1
+        );
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (activeIndex >= 0 && filteredSuggestions[activeIndex]) {
+        selectSuggestion(filteredSuggestions[activeIndex]);
+      } else {
+        onSearch?.(searchVal);
+        setIsExpanded(false);
+      }
     } else if (e.key === "Escape") {
+      e.preventDefault();
       setIsExpanded(false);
     }
   };
@@ -53,7 +93,15 @@ export function M3SearchBar({
     <div className={cn("relative w-full select-none", className)}>
       {/* Docked Search Bar */}
       <div
+        role="button"
+        tabIndex={0}
         onClick={() => setIsExpanded(true)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setIsExpanded(true);
+          }
+        }}
         className={cn(
           "flex items-center transition-all duration-200 cursor-pointer shadow-xs",
           isMinimal
@@ -117,6 +165,8 @@ export function M3SearchBar({
             <input
               autoFocus
               type="text"
+              role="combobox"
+              aria-expanded={isExpanded}
               value={searchVal}
               onChange={handleInput}
               onKeyDown={handleKeyDown}
@@ -139,29 +189,35 @@ export function M3SearchBar({
           </div>
 
           {/* Suggestions & Recent queries */}
-          <div className="pt-2 space-y-1">
+          <div className="pt-2 space-y-1" role="listbox">
             <div className="px-2 py-1 text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider">
               Recent Queries
             </div>
-            {suggestions.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => {
-                  setUncontrolledValue(item);
-                  onChange?.(item);
-                  onSearch?.(item);
-                  setIsExpanded(false);
-                }}
-                className="flex items-center justify-between w-full px-2.5 py-2 rounded-lg text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] transition-colors text-left cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Clock className="h-3.5 w-3.5 text-[var(--text-muted)] shrink-0" />
-                  <span>{item}</span>
-                </div>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-              </button>
-            ))}
+            {filteredSuggestions.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  role="option"
+                  aria-selected={isActive}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => selectSuggestion(item)}
+                  className={cn(
+                    "flex items-center justify-between w-full px-2.5 py-2 rounded-lg text-xs transition-colors text-left cursor-pointer",
+                    isActive
+                      ? "bg-[var(--surface-secondary)] text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
+                  )}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Clock className="h-3.5 w-3.5 text-[var(--text-muted)] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

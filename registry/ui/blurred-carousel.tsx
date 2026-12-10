@@ -166,6 +166,7 @@ export const BlurredCarousel = React.forwardRef<HTMLDivElement, BlurredCarouselP
     ref
   ) => {
     const [currentIndex, setCurrentIndex] = React.useState(0);
+    const [failedAvatars, setFailedAvatars] = React.useState<Record<string | number, boolean>>({});
     const trackRef = React.useRef<HTMLDivElement>(null);
     const [trackOffset, setTrackOffset] = React.useState(0);
     const maxIndex = Math.max(0, items.length - 1);
@@ -300,8 +301,17 @@ export const BlurredCarousel = React.forwardRef<HTMLDivElement, BlurredCarouselP
                       <img
                         src={item.image}
                         alt={item.title}
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          const el = e.currentTarget;
+                          if (!el.dataset.fallbackApplied) {
+                            el.dataset.fallbackApplied = "1";
+                            el.src = "/images/sunflowers.jpg";
+                          } else {
+                            el.style.display = "none";
+                          }
+                        }}
                         className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                        loading="lazy"
                       />
 
                       {/* Gradient Overlay */}
@@ -328,11 +338,15 @@ export const BlurredCarousel = React.forwardRef<HTMLDivElement, BlurredCarouselP
                     <div className="mt-3 flex items-center justify-between gap-2 px-1">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {/* Author Avatar or Icon */}
-                        {item.author.avatar ? (
+                        {item.author.avatar && !failedAvatars[item.id] ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={item.author.avatar}
                             alt={item.author.name}
+                            referrerPolicy="no-referrer"
+                            onError={() =>
+                              setFailedAvatars((prev) => ({ ...prev, [item.id]: true }))
+                            }
                             className="h-6 w-6 rounded-full object-cover border border-[var(--border)] shrink-0"
                           />
                         ) : (

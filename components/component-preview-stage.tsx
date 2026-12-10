@@ -85,6 +85,52 @@ import { NeonRibbonCursor, NeonRibbonVariant } from "@/registry/ui/neon-ribbon-c
 import { QuantumParticlesCursor, QuantumVariant } from "@/registry/ui/quantum-particles-cursor";
 import { SpotlightCursor, SpotlightVariant } from "@/registry/ui/spotlight-cursor";
 import { ElasticBlobCursor, ElasticBlobVariant } from "@/registry/ui/elastic-blob-cursor";
+import { GlassCursor } from "@/registry/ui/glass-cursor";
+import { ParticleImage } from "@/registry/ui/particle-image";
+import { TesseraTrail, TESSERA_PRESETS, type TesseraPreset } from "@/registry/ui/tessera-trail";
+import { VinylSleeveCarousel, VINYL_PRESETS, type VinylPreset } from "@/registry/ui/vinyl-sleeve-carousel";
+import {
+  NotificationFeed,
+  NOTIFICATION_PRESETS,
+  type NotificationPreset,
+  type NotificationLayout,
+  type NotificationPosition,
+  type NotificationEntrance,
+  type NotificationTheme,
+} from "@/registry/ui/notification-feed";
+import { AsciiRipple, type AsciiRippleEdgeMode } from "@/registry/ui/ascii-ripple";
+import {
+  OrbitalHorizon,
+  ORBITAL_HORIZON_PRESETS,
+  type OrbitalHorizonPreset,
+} from "@/registry/ui/orbital-horizon";
+import {
+  PrismCarousel,
+  PRISM_PRESETS,
+  type PrismPreset,
+} from "@/registry/ui/prism-carousel";
+import {
+  ParticleMorph,
+  PARTICLE_MORPH_PRESETS,
+  type ParticleMorphPreset,
+  type ParticleMorphShape,
+  type ParticleMorphLayout,
+  type ParticleMorphColorMode,
+} from "@/registry/ui/particle-morph";
+import { SegmentedTabs } from "@/registry/ui/segmented-tabs";
+import { RollingCounter } from "@/registry/ui/rolling-counter";
+import { HairlineAccordion } from "@/registry/ui/hairline-accordion";
+import { CommandSheet } from "@/registry/ui/command-sheet";
+import {
+  AnimatedCodeBlock,
+  DEFAULT_CONFIG as ACB_DEFAULT_CONFIG,
+  type AnimatedCodeBlockConfig,
+  type CodeChrome,
+  type CodeDots,
+  type CodeFrame,
+  type CodePreset,
+  type CodeTheme,
+} from "@/registry/ui/animated-code-block";
 import { EtherealSmokeShader, ETHEREAL_SMOKE_PRESETS } from "@/registry/ui/ethereal-smoke-shader";
 import { LiquidMetalBackground } from "@/registry/ui/liquid-metal-background";
 import { ContourTide, ContourTidePreset, CONTOUR_TIDE_PRESETS } from "@/registry/ui/contour-tide";
@@ -167,6 +213,8 @@ import PendulumWipeHero, { PendulumWipePalette } from "@/registry/ui/pendulum-wi
 import { GrowRevealHero, GrowPortalShape, GrowHeroPalette, GrowTriggerMode } from "@/registry/ui/grow-reveal-hero";
 import { CurtainSplitHero, CurtainHeroPalette } from "@/registry/ui/curtain-split-hero";
 import { SpotlightIrisHero, SpotlightHeroPalette, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
+import { CircularGallery } from "@/registry/ui/circular-gallery";
+import { NotFoundScreen } from "@/registry/ui/not-found-screen";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -556,9 +604,16 @@ function CustomizeImageSelect({
           <img
             src={value}
             alt=""
+            referrerPolicy="no-referrer"
             className="h-4 w-4 rounded-sm object-cover border border-white/20 shrink-0"
             onError={(e) => {
-              (e.target as HTMLElement).style.display = "none";
+              const el = e.target as HTMLImageElement;
+              if (!el.dataset.fallbackApplied) {
+                el.dataset.fallbackApplied = "1";
+                el.src = "/images/sunflowers.jpg";
+              } else {
+                el.style.display = "none";
+              }
             }}
           />
           <span className="truncate font-medium text-[var(--text-primary)]">
@@ -604,6 +659,16 @@ function CustomizeImageSelect({
                   <img
                     src={preset.url}
                     alt={preset.name}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const el = e.currentTarget;
+                      if (!el.dataset.fallbackApplied) {
+                        el.dataset.fallbackApplied = "1";
+                        el.src = "/images/sunflowers.jpg";
+                      } else {
+                        el.style.display = "none";
+                      }
+                    }}
                     className="h-7 w-7 rounded-md object-cover border border-white/10 shrink-0"
                   />
                   <span className="flex-1 truncate font-medium">{preset.name}</span>
@@ -932,7 +997,7 @@ export function ComponentPreviewStage({
       title: "Komorebi Forest",
       subtitle: "Biophilic Retreat",
       badge: "Nature",
-      url: "https://images.unsplash.com/photo-1511497584788-87676104235f?q=80&w=800&auto=format&fit=crop",
+      url: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=800&auto=format&fit=crop",
       desc: "Filtered sunlight piercing morning mist through ancient Yakushima cedar canopies.",
     },
     {
@@ -1894,6 +1959,245 @@ export function ComponentPreviewStage({
   const [sihReticle, setSihReticle] = React.useState<boolean>(true);
   const [sihShowNav, setSihShowNav] = React.useState<boolean>(true);
   const [sihBrand, setSihBrand] = React.useState<string>("OPTIC // LABS");
+  // Circular Gallery state
+  const [cgVariant, setCgVariant] = React.useState<string>("compact-spin");
+  const [cgRadiusPercent, setCgRadiusPercent] = React.useState<number>(15);
+  const [cgItemWidth, setCgItemWidth] = React.useState<number>(200);
+  const [cgItemHeight, setCgItemHeight] = React.useState<number>(250);
+  const [cgItemScale, setCgItemScale] = React.useState<number>(0.85);
+  const [cgBorderRadius, setCgBorderRadius] = React.useState<number>(16);
+  const [cgThrowResistance, setCgThrowResistance] = React.useState<number>(0.35);
+  const [cgAnimationDuration, setCgAnimationDuration] = React.useState<number>(0.9);
+  const [cgAutoSpin, setCgAutoSpin] = React.useState<number>(5);
+  const [cgEnableDrag, setCgEnableDrag] = React.useState<boolean>(true);
+  const [cgEnableLightbox, setCgEnableLightbox] = React.useState<boolean>(true);
+  const [cgShowNumbers, setCgShowNumbers] = React.useState<boolean>(true);
+  // Not Found Screen state
+  const [nfsVariant, setNfsVariant] = React.useState<"default" | "minimal">("default");
+  const [nfsEyebrow, setNfsEyebrow] = React.useState<string>("Oops!");
+  const [nfsTitle, setNfsTitle] = React.useState<string>("That page doesn't seem to exist.");
+  const [nfsErrorCode, setNfsErrorCode] = React.useState<string>("Error 404");
+  const [nfsCtaLabel, setNfsCtaLabel] = React.useState<string>("Go to homepage");
+  const [nfsShowCounts, setNfsShowCounts] = React.useState<boolean>(true);
+  // Glass Cursor state
+  const [gcImageUrl, setGcImageUrl] = React.useState<string>("https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1400&q=80");
+  const [gcDampening, setGcDampening] = React.useState<number>(0.4);
+  const [gcBlobSize, setGcBlobSize] = React.useState<number>(0.095);
+  const [gcTrailLength, setGcTrailLength] = React.useState<number>(5);
+  const [gcOpacity, setGcOpacity] = React.useState<number>(1.0);
+  const [gcBackgroundColor, setGcBackgroundColor] = React.useState<string>("#000000");
+  const [gcTailFade, setGcTailFade] = React.useState<number>(0.3);
+  const [gcThreshold, setGcThreshold] = React.useState<number>(0.6);
+  const [gcRefraction, setGcRefraction] = React.useState<number>(0.2);
+  const [gcBlurSpread, setGcBlurSpread] = React.useState<number>(0.7);
+  const [gcBorderGlow, setGcBorderGlow] = React.useState<number>(0.15);
+  const [gcSpecularGain, setGcSpecularGain] = React.useState<number>(0.6);
+  const [gcBlobWarpAmount, setGcBlobWarpAmount] = React.useState<number>(16);
+  const [gcBlobWarpScale, setGcBlobWarpScale] = React.useState<number>(8);
+  // Animated Code Block state
+  const [acbConfig, setAcbConfig] = React.useState<AnimatedCodeBlockConfig>(ACB_DEFAULT_CONFIG);
+  // Particle Image state
+  const [piImageUrl, setPiImageUrl] = React.useState<string>("https://images.unsplash.com/photo-1578926375605-eaf7559b1458?auto=format&fit=crop&w=900&q=80");
+  const [piParticleCount, setPiParticleCount] = React.useState<number>(500000);
+  const [piParticleSize, setPiParticleSize] = React.useState<number>(2.0);
+  const [piParticleOpacity, setPiParticleOpacity] = React.useState<number>(0.65);
+  const [piSpeed, setPiSpeed] = React.useState<number>(1.0);
+  const [piNoiseScale, setPiNoiseScale] = React.useState<number>(0.0005);
+  const [piNoiseStrength, setPiNoiseStrength] = React.useState<number>(0.05);
+  const [piDampening, setPiDampening] = React.useState<number>(0.95);
+  const [piLifespan, setPiLifespan] = React.useState<number>(200);
+  const [piImageOpacity, setPiImageOpacity] = React.useState<number>(1.0);
+  const [piCursorStrength, setPiCursorStrength] = React.useState<number>(0.1);
+  const [piCursorRadius, setPiCursorRadius] = React.useState<number>(100);
+  const [piBackgroundColor, setPiBackgroundColor] = React.useState<string>("#ffffff");
+  const [piShowImage, setPiShowImage] = React.useState<boolean>(true);
+  const [piCursorInteraction, setPiCursorInteraction] = React.useState<boolean>(true);
+  const [piPaused, setPiPaused] = React.useState<boolean>(false);
+  // Tessera Trail state
+  const [ttPreset, setTtPreset] = React.useState<TesseraPreset>("Candy");
+  const [ttText, setTtText] = React.useState<string>("CREATE");
+  const [ttColorA, setTtColorA] = React.useState<string>("#5227FF");
+  const [ttColorB, setTtColorB] = React.useState<string>("#FF9FFC");
+  const [ttLetters, setTtLetters] = React.useState<string>("#FFFFFF");
+  const [ttCellSize, setTtCellSize] = React.useState<number>(40);
+  const [ttGap, setTtGap] = React.useState<number>(4.0);
+  const [ttRadius, setTtRadius] = React.useState<number>(9);
+  const [ttLife, setTtLife] = React.useState<number>(1.1);
+  const [ttMaxTiles, setTtMaxTiles] = React.useState<number>(60);
+  const [ttPop, setTtPop] = React.useState<number>(1.0);
+  const [ttExitScale, setTtExitScale] = React.useState<number>(0.5);
+  const [ttJitter, setTtJitter] = React.useState<number>(0.4);
+  const [ttGloss, setTtGloss] = React.useState<number>(0.6);
+  const [ttSpread, setTtSpread] = React.useState<number>(3);
+  const [ttFontWeight, setTtFontWeight] = React.useState<number>(600);
+  const [ttAutoplaySpeed, setTtAutoplaySpeed] = React.useState<number>(1.0);
+  const [ttIdleDelay, setTtIdleDelay] = React.useState<number>(1.5);
+  const [ttBurst, setTtBurst] = React.useState<boolean>(true);
+  const [ttAutoplay, setTtAutoplay] = React.useState<boolean>(true);
+  const [ttInteractive, setTtInteractive] = React.useState<boolean>(true);
+  // Vinyl Sleeve Carousel state
+  const [vscPreset, setVscPreset] = React.useState<VinylPreset>("Sleeve");
+  const [vscBg, setVscBg] = React.useState<string>("#0A0A0A");
+  const [vscAccent, setVscAccent] = React.useState<string>("#B19EEF");
+  const [vscVinylColor, setVscVinylColor] = React.useState<string>("#131116");
+  const [vscAspect, setVscAspect] = React.useState<number>(1.0);
+  const [vscSize, setVscSize] = React.useState<number>(0.62);
+  const [vscSpread, setVscSpread] = React.useState<number>(0.58);
+  const [vscStack, setVscStack] = React.useState<number>(0.5);
+  const [vscFan, setVscFan] = React.useState<number>(6.0);
+  const [vscTurn, setVscTurn] = React.useState<number>(22);
+  const [vscDepth, setVscDepth] = React.useState<number>(0.5);
+  const [vscVisible, setVscVisible] = React.useState<number>(3);
+  const [vscRadius, setVscRadius] = React.useState<number>(14);
+  const [vscDim, setVscDim] = React.useState<number>(0.45);
+  const [vscShadow, setVscShadow] = React.useState<number>(0.6);
+  const [vscRpm, setVscRpm] = React.useState<number>(33);
+  const [vscInterval, setVscInterval] = React.useState<number>(4.0);
+  const [vscAlbumAccent, setVscAlbumAccent] = React.useState<boolean>(true);
+  const [vscVinyl, setVscVinyl] = React.useState<boolean>(true);
+  const [vscAutoplay, setVscAutoplay] = React.useState<boolean>(true);
+  const [vscPauseOnHover, setVscPauseOnHover] = React.useState<boolean>(true);
+  const [vscLoop, setVscLoop] = React.useState<boolean>(true);
+  const [vscDraggable, setVscDraggable] = React.useState<boolean>(true);
+  const [vscWheel, setVscWheel] = React.useState<boolean>(true);
+  const [vscCaptions, setVscCaptions] = React.useState<boolean>(true);
+  const [vscControls, setVscControls] = React.useState<boolean>(true);
+  const [vscPaused, setVscPaused] = React.useState<boolean>(false);
+  // Notification Feed state
+  const [nfPreset, setNfPreset] = React.useState<NotificationPreset>("Feed");
+  const [nfLayout, setNfLayout] = React.useState<NotificationLayout>("List");
+  const [nfPosition, setNfPosition] = React.useState<NotificationPosition>("Top");
+  const [nfEntrance, setNfEntrance] = React.useState<NotificationEntrance>("Morph");
+  const [nfTheme, setNfTheme] = React.useState<NotificationTheme>("Auto");
+  const [nfInterval, setNfInterval] = React.useState<number>(2600);
+  const [nfDuration, setNfDuration] = React.useState<number>(0.85);
+  const [nfInitialItems, setNfInitialItems] = React.useState<number>(4);
+  const [nfMaxItems, setNfMaxItems] = React.useState<number>(8);
+  const [nfGap, setNfGap] = React.useState<number>(10);
+  const [nfRadius, setNfRadius] = React.useState<number>(20);
+  const [nfPadding, setNfPadding] = React.useState<number>(12);
+  const [nfIconSize, setNfIconSize] = React.useState<number>(40);
+  const [nfEdgeFade, setNfEdgeFade] = React.useState<number>(120);
+  const [nfDepthDim, setNfDepthDim] = React.useState<number>(0.35);
+  const [nfStackPeek, setNfStackPeek] = React.useState<number>(12);
+  const [nfStackDepth, setNfStackDepth] = React.useState<number>(3);
+  const [nfExpandOnHover, setNfExpandOnHover] = React.useState<boolean>(true);
+  const [nfPauseOnHover, setNfPauseOnHover] = React.useState<boolean>(true);
+  const [nfSwipeToDismiss, setNfSwipeToDismiss] = React.useState<boolean>(true);
+  const [nfLiveTime, setNfLiveTime] = React.useState<boolean>(true);
+  const [nfUnreadDot, setNfUnreadDot] = React.useState<boolean>(true);
+  const [nfIntro, setNfIntro] = React.useState<boolean>(true);
+  const [nfAccent, setNfAccent] = React.useState<string>("#5227FF");
+  const [nfCard, setNfCard] = React.useState<string>("#191919");
+  // ASCII Ripple state
+  const [arGlyphs, setArGlyphs] = React.useState<string>(".:;~=*#%@");
+  const [arEdges, setArEdges] = React.useState<AsciiRippleEdgeMode>("Absorb");
+  const [arInteractive, setArInteractive] = React.useState<boolean>(true);
+  const [arTextColor, setArTextColor] = React.useState<string>("#f5f5f4");
+  const [arCrestColor, setArCrestColor] = React.useState<string>("#ffffff");
+  const [arTroughColor, setArTroughColor] = React.useState<string>("#ad57ff");
+  const [arFontSize, setArFontSize] = React.useState<number>(16);
+  const [arLineHeight, setArLineHeight] = React.useState<number>(1.2);
+  const [arTextOpacity, setArTextOpacity] = React.useState<number>(0.15);
+  const [arResolution, setArResolution] = React.useState<number>(3);
+  const [arSpeed, setArSpeed] = React.useState<number>(0.55);
+  const [arDamping, setArDamping] = React.useState<number>(0.045);
+  const [arViscosity, setArViscosity] = React.useState<number>(0.4);
+  const [arDropStrength, setArDropStrength] = React.useState<number>(1.2);
+  const [arDropRadius, setArDropRadius] = React.useState<number>(26);
+  const [arDragStrength, setArDragStrength] = React.useState<number>(0.3);
+  const [arDragRadius, setArDragRadius] = React.useState<number>(16);
+  const [arRain, setArRain] = React.useState<number>(0.0);
+  const [arRainStrength, setArRainStrength] = React.useState<number>(0.6);
+  const [arSensitivity, setArSensitivity] = React.useState<number>(2.2);
+  const [arSlopeGain, setArSlopeGain] = React.useState<number>(1.0);
+  const [arRefraction, setArRefraction] = React.useState<number>(4.0);
+  const [arScramble, setArScramble] = React.useState<number>(1.0);
+  const [arScrambleSpeed, setArScrambleSpeed] = React.useState<number>(90);
+  const [arDither, setArDither] = React.useState<number>(0.5);
+  const [arVignette, setArVignette] = React.useState<number>(0.6);
+  // Orbital Horizon state
+  const [ohPreset, setOhPreset] = React.useState<OrbitalHorizonPreset>("Dawn");
+  const [ohWarm, setOhWarm] = React.useState<string>("#FF9FFC");
+  const [ohCool, setOhCool] = React.useState<string>("#5227FF");
+  const [ohBg, setOhBg] = React.useState<string>("#0A0A0A");
+  const [ohHorizon, setOhHorizon] = React.useState<number>(0.72);
+  const [ohCurvature, setOhCurvature] = React.useState<number>(1.0);
+  const [ohTilt, setOhTilt] = React.useState<number>(0);
+  const [ohSunPos, setOhSunPos] = React.useState<number>(0.15);
+  const [ohSunrise, setOhSunrise] = React.useState<number>(1.0);
+  const [ohSpread, setOhSpread] = React.useState<number>(0.4);
+  const [ohAtmosphere, setOhAtmosphere] = React.useState<number>(1.0);
+  const [ohThickness, setOhThickness] = React.useState<number>(1.0);
+  const [ohRim, setOhRim] = React.useState<number>(1.0);
+  const [ohFlare, setOhFlare] = React.useState<number>(1.0);
+  const [ohAirglow, setOhAirglow] = React.useState<number>(0.5);
+  const [ohClouds, setOhClouds] = React.useState<number>(0.5);
+  const [ohStars, setOhStars] = React.useState<number>(0.5);
+  const [ohAurora, setOhAurora] = React.useState<number>(1.0);
+  const [ohSpeed, setOhSpeed] = React.useState<number>(0.5);
+  const [ohDrift, setOhDrift] = React.useState<number>(0.5);
+  const [ohParallax, setOhParallax] = React.useState<number>(0.5);
+  const [ohBloom, setOhBloom] = React.useState<number>(0.5);
+  const [ohGrain, setOhGrain] = React.useState<number>(0.25);
+  const [ohAutoAurora, setOhAutoAurora] = React.useState<boolean>(false);
+  const [ohInteractive, setOhInteractive] = React.useState<boolean>(true);
+  const [ohIntro, setOhIntro] = React.useState<boolean>(true);
+  const [ohPaused, setOhPaused] = React.useState<boolean>(false);
+  // Prism Carousel state
+  const [pcPreset, setPcPreset] = React.useState<PrismPreset>("Prism");
+  const [pcBg, setPcBg] = React.useState<string>("#0A0A0A");
+  const [pcAspect, setPcAspect] = React.useState<number>(1.5);
+  const [pcSize, setPcSize] = React.useState<number>(0.62);
+  const [pcNeighborScale, setPcNeighborScale] = React.useState<number>(0.66);
+  const [pcGap, setPcGap] = React.useState<number>(14);
+  const [pcRadius, setPcRadius] = React.useState<number>(18);
+  const [pcSaturation, setPcSaturation] = React.useState<number>(0.0);
+  const [pcDim, setPcDim] = React.useState<number>(0.2);
+  const [pcSweep, setPcSweep] = React.useState<number>(1.0);
+  const [pcSweepDuration, setPcSweepDuration] = React.useState<number>(1.1);
+  const [pcDispersion, setPcDispersion] = React.useState<number>(1.0);
+  const [pcInterval, setPcInterval] = React.useState<number>(4.5);
+  const [pcAutoplay, setPcAutoplay] = React.useState<boolean>(true);
+  const [pcLoop, setPcLoop] = React.useState<boolean>(true);
+  const [pcCaptions, setPcCaptions] = React.useState<boolean>(true);
+  const [pcControls, setPcControls] = React.useState<boolean>(true);
+  const [pcDraggable, setPcDraggable] = React.useState<boolean>(true);
+  const [pcWheel, setPcWheel] = React.useState<boolean>(true);
+  const [pcPauseOnHover, setPcPauseOnHover] = React.useState<boolean>(true);
+  const [pcPaused, setPcPaused] = React.useState<boolean>(false);
+  // Particle Morph state
+  const [pmPreset, setPmPreset] = React.useState<ParticleMorphPreset>("Chaos");
+  const [pmShape, setPmShape] = React.useState<ParticleMorphShape>("Cube");
+  const [pmLayout, setPmLayout] = React.useState<ParticleMorphLayout>("Matrix");
+  const [pmColorMode, setPmColorMode] = React.useState<ParticleMorphColorMode>("Gradient");
+  const [pmFirstColor, setPmFirstColor] = React.useState<string>("#5227FF");
+  const [pmSecondColor, setPmSecondColor] = React.useState<string>("#FF9FFC");
+  const [pmSolidColor, setPmSolidColor] = React.useState<string>("#ffffff");
+  const [pmBg, setPmBg] = React.useState<string>("#0a0a0a");
+  const [pmDensity, setPmDensity] = React.useState<number>(3.0);
+  const [pmSize, setPmSize] = React.useState<number>(6.0);
+  const [pmSizeLum, setPmSizeLum] = React.useState<number>(0.75);
+  const [pmHalo, setPmHalo] = React.useState<number>(0.4);
+  const [pmOpacity, setPmOpacity] = React.useState<number>(0.9);
+  const [pmTransition, setPmTransition] = React.useState<number>(1800);
+  const [pmInterval, setPmInterval] = React.useState<number>(2600);
+  const [pmDispersion, setPmDispersion] = React.useState<number>(1.4);
+  const [pmChaos, setPmChaos] = React.useState<number>(1.0);
+  const [pmIdleDrift, setPmIdleDrift] = React.useState<number>(1.0);
+  const [pmIdleSpeed, setPmIdleSpeed] = React.useState<number>(1.0);
+  const [pmTilt, setPmTilt] = React.useState<number>(1.0);
+  const [pmPtrStrength, setPmPtrStrength] = React.useState<number>(1.0);
+  const [pmPtrRadius, setPmPtrRadius] = React.useState<number>(120);
+  const [pmGlow, setPmGlow] = React.useState<number>(0.35);
+  const [pmAberration, setPmAberration] = React.useState<number>(0.0);
+  const [pmAutoplay, setPmAutoplay] = React.useState<boolean>(true);
+  const [pmLoop, setPmLoop] = React.useState<boolean>(true);
+  // Minimalist primitives state
+  const [rcDigits, setRcDigits] = React.useState<number>(4);
+  const [rcLabel, setRcLabel] = React.useState<string>("Total Units");
+  const [haAllowMultiple, setHaAllowMultiple] = React.useState<boolean>(false);
+  const [csPlaceholder, setCsPlaceholder] = React.useState<string>("Type a command...");
 
   // Available semantic variants for this component
   const variants = React.useMemo(() => {
@@ -2398,6 +2702,53 @@ export function ComponentPreviewStage({
       else if (item.name === "grow-reveal-hero") setGrhShape(v as GrowPortalShape);
       else if (item.name === "curtain-split-hero") setCshPalette(v as CurtainHeroPalette);
       else if (item.name === "spotlight-iris-hero") setSihPalette(v as SpotlightHeroPalette);
+      else if (item.name === "circular-gallery") {
+        setCgVariant(v);
+        if (v === "compact-spin") {
+          setCgRadiusPercent(15);
+          setCgItemWidth(200);
+          setCgItemHeight(250);
+          setCgItemScale(0.85);
+          setCgBorderRadius(16);
+          setCgThrowResistance(0.35);
+          setCgAnimationDuration(0.9);
+          setCgAutoSpin(5);
+          setCgEnableDrag(true);
+          setCgShowNumbers(true);
+        } else if (v === "wide-ring") {
+          setCgRadiusPercent(38);
+          setCgItemWidth(240);
+          setCgItemHeight(320);
+          setCgItemScale(0.85);
+          setCgBorderRadius(8);
+          setCgThrowResistance(0.25);
+          setCgAnimationDuration(0.9);
+          setCgAutoSpin(12);
+          setCgEnableDrag(true);
+          setCgShowNumbers(true);
+        } else {
+          setCgRadiusPercent(38);
+          setCgItemWidth(280);
+          setCgItemHeight(400);
+          setCgItemScale(0.85);
+          setCgBorderRadius(8);
+          setCgThrowResistance(0.35);
+          setCgAnimationDuration(0.9);
+          setCgAutoSpin(0);
+          setCgEnableDrag(true);
+          setCgShowNumbers(true);
+        }
+      } else if (item.name === "not-found-screen") {
+        const nextVariant = v === "minimal" ? "minimal" : "default";
+        setNfsVariant(nextVariant);
+        if (nextVariant === "minimal") {
+          setNfsShowCounts(false);
+          setNfsErrorCode("");
+        } else {
+          setNfsShowCounts(true);
+          setNfsErrorCode("Error 404");
+        }
+      }
     },
     [
       item.name,
@@ -2617,6 +2968,10 @@ export function ComponentPreviewStage({
                                                                                                                                                                                                 ? cshPalette
                                                                                                                                                                                                 : item.name === "spotlight-iris-hero"
                                                                                                                                                                                                 ? sihPalette
+                                                                                                                                                                  : item.name === "circular-gallery"
+                                                                                                                                                                  ? cgVariant
+                                                                                                                                                                  : item.name === "not-found-screen"
+                                                                                                                                                                  ? nfsVariant
                                                                                                                                                                                                 : activeVariant || variants[0] || "default";
 
   const currentIndex = Math.max(0, variants.indexOf(currentVariant));
@@ -2768,6 +3123,18 @@ export function ComponentPreviewStage({
     setStatTitle("Active Registry Users");
     setStatValue("12,840");
     setStatChange("+14.2%");
+
+    setCgVariant("compact-spin");
+    setCgRadiusPercent(15);
+    setCgItemWidth(200);
+    setCgItemHeight(250);
+    setCgItemScale(0.85);
+    setCgBorderRadius(16);
+    setCgThrowResistance(0.35);
+    setCgAnimationDuration(0.9);
+    setCgAutoSpin(5);
+    setCgEnableDrag(true);
+    setCgShowNumbers(true);
     setStatTrend("up");
     setStatBadge(true);
 
@@ -2779,6 +3146,169 @@ export function ComponentPreviewStage({
     setSearchBarPlaceholder("Search components...");
     setSearchBarVariant("downward-expand");
     setSearchBarSelectedTitle(null);
+
+    setVscPreset("Sleeve");
+    setVscBg("#0A0A0A");
+    setVscAccent("#B19EEF");
+    setVscVinylColor("#131116");
+    setVscAspect(1.0);
+    setVscSize(0.62);
+    setVscSpread(0.58);
+    setVscStack(0.5);
+    setVscFan(6.0);
+    setVscTurn(22);
+    setVscDepth(0.5);
+    setVscVisible(3);
+    setVscRadius(14);
+    setVscDim(0.45);
+    setVscShadow(0.6);
+    setVscRpm(33);
+    setVscInterval(4.0);
+    setVscAlbumAccent(true);
+    setVscVinyl(true);
+    setVscAutoplay(true);
+    setVscPauseOnHover(true);
+    setVscLoop(true);
+    setVscDraggable(true);
+    setVscWheel(true);
+    setVscCaptions(true);
+    setVscControls(true);
+    setVscPaused(false);
+
+    setNfPreset("Feed");
+    setNfLayout("List");
+    setNfPosition("Top");
+    setNfEntrance("Morph");
+    setNfTheme("Auto");
+    setNfInterval(2600);
+    setNfDuration(0.85);
+    setNfInitialItems(4);
+    setNfMaxItems(8);
+    setNfGap(10);
+    setNfRadius(20);
+    setNfPadding(12);
+    setNfIconSize(40);
+    setNfEdgeFade(120);
+    setNfDepthDim(0.35);
+    setNfStackPeek(12);
+    setNfStackDepth(3);
+    setNfExpandOnHover(true);
+    setNfPauseOnHover(true);
+    setNfSwipeToDismiss(true);
+    setNfLiveTime(true);
+    setNfUnreadDot(true);
+    setNfIntro(true);
+    setNfAccent("#5227FF");
+    setNfCard("#191919");
+
+    setArGlyphs(".:;~=*#%@");
+    setArEdges("Absorb");
+    setArInteractive(true);
+    setArTextColor("#f5f5f4");
+    setArCrestColor("#ffffff");
+    setArTroughColor("#ad57ff");
+    setArFontSize(16);
+    setArLineHeight(1.2);
+    setArTextOpacity(0.15);
+    setArResolution(3);
+    setArSpeed(0.55);
+    setArDamping(0.045);
+    setArViscosity(0.4);
+    setArDropStrength(1.2);
+    setArDropRadius(26);
+    setArDragStrength(0.3);
+    setArDragRadius(16);
+    setArRain(0.0);
+    setArRainStrength(0.6);
+    setArSensitivity(2.2);
+    setArSlopeGain(1.0);
+    setArRefraction(4.0);
+    setArScramble(1.0);
+    setArScrambleSpeed(90);
+    setArDither(0.5);
+    setArVignette(0.6);
+
+    setOhPreset("Dawn");
+    setOhWarm("#FF9FFC");
+    setOhCool("#5227FF");
+    setOhBg("#0A0A0A");
+    setOhHorizon(0.72);
+    setOhCurvature(1.0);
+    setOhTilt(0);
+    setOhSunPos(0.15);
+    setOhSunrise(1.0);
+    setOhSpread(0.4);
+    setOhAtmosphere(1.0);
+    setOhThickness(1.0);
+    setOhRim(1.0);
+    setOhFlare(1.0);
+    setOhAirglow(0.5);
+    setOhClouds(0.5);
+    setOhStars(0.5);
+    setOhAurora(1.0);
+    setOhSpeed(0.5);
+    setOhDrift(0.5);
+    setOhParallax(0.5);
+    setOhBloom(0.5);
+    setOhGrain(0.25);
+    setOhAutoAurora(false);
+    setOhInteractive(true);
+    setOhIntro(true);
+    setOhPaused(false);
+
+    setPcPreset("Prism");
+    setPcBg("#0A0A0A");
+    setPcAspect(1.5);
+    setPcSize(0.62);
+    setPcNeighborScale(0.66);
+    setPcGap(14);
+    setPcRadius(18);
+    setPcSaturation(0.0);
+    setPcDim(0.2);
+    setPcSweep(1.0);
+    setPcSweepDuration(1.1);
+    setPcDispersion(1.0);
+    setPcInterval(4.5);
+    setPcAutoplay(true);
+    setPcLoop(true);
+    setPcCaptions(true);
+    setPcControls(true);
+    setPcDraggable(true);
+    setPcWheel(true);
+    setPcPauseOnHover(true);
+    setPcPaused(false);
+
+    setPmPreset("Chaos");
+    setPmShape("Cube");
+    setPmLayout("Matrix");
+    setPmColorMode("Gradient");
+    setPmFirstColor("#5227FF");
+    setPmSecondColor("#FF9FFC");
+    setPmSolidColor("#ffffff");
+    setPmBg("#0a0a0a");
+    setPmDensity(3.0);
+    setPmSize(6.0);
+    setPmSizeLum(0.75);
+    setPmHalo(0.4);
+    setPmOpacity(0.9);
+    setPmTransition(1800);
+    setPmInterval(2600);
+    setPmDispersion(1.4);
+    setPmChaos(1.0);
+    setPmIdleDrift(1.0);
+    setPmIdleSpeed(1.0);
+    setPmTilt(1.0);
+    setPmPtrStrength(1.0);
+    setPmPtrRadius(120);
+    setPmGlow(0.35);
+    setPmAberration(0.0);
+    setPmAutoplay(true);
+    setPmLoop(true);
+
+    setRcDigits(4);
+    setRcLabel("Total Units");
+    setHaAllowMultiple(false);
+    setCsPlaceholder("Type a command...");
     onReset?.();
   };
 
@@ -2909,7 +3439,7 @@ export function ComponentPreviewStage({
     } else if (item.name === "spotlight-modal") {
       code = `<SpotlightModal\n  variant="${spotlightModalVariant}"\n  open={${spotlightModalOpen}}\n  onOpenChange={setOpen}\n  title="Cluster Node Deployment"\n  subtitle="VERIFIED SECURE RUNTIME"${spotlightReticle ? "\n  showReticle" : ""}\n/>`;
     } else if (item.name === "announcement-bar") {
-      code = `<AnnouncementBar\n  variant="${announcementVariant}"\n  badge="v1.38.12 Released"\n  message="Explore 137+ interactive heroes, morph cards, WebGL shaders, and CLI tools."\n  actionLabel="Explore Docs"${announcementCountdown ? "\n  showCountdown" : ""}\n/>`;
+      code = `<AnnouncementBar\n  variant="${announcementVariant}"\n  badge="v1.39.0 Released"\n  message="Explore 153+ interactive heroes, morph cards, WebGL shaders, and CLI tools."\n  actionLabel="Explore Docs"${announcementCountdown ? "\n  showCountdown" : ""}\n/>`;
     } else if (item.name === "toast-stack") {
       code = `<ToastStack\n  variant="${toastStackVariant}"\n  gap="${toastStackGap}"${toastStackExpand ? "\n  isExpanded={true}" : ""}\n  maxVisible={3}\n/>`;
     } else if (item.name === "ticker-notification") {
@@ -3277,6 +3807,278 @@ export function ComponentPreviewStage({
     <p className="text-sm text-neutral-400 mt-1">SVG Gooey Filter with Viscous Surface Tension</p>
   </div>
 </ElasticBlobCursor>`;
+    } else if (item.name === "glass-cursor") {
+      code = `<GlassCursor
+  imageUrl="${gcImageUrl}"
+  dampening={${gcDampening.toFixed(2)}}
+  blobSize={${gcBlobSize.toFixed(3)}}
+  trailLength={${gcTrailLength}}
+  opacity={${gcOpacity.toFixed(2)}}
+  backgroundColor="${gcBackgroundColor}"
+  tailFade={${gcTailFade.toFixed(1)}}
+  threshold={${gcThreshold.toFixed(2)}}
+  refraction={${gcRefraction.toFixed(2)}}
+  blurSpread={${gcBlurSpread.toFixed(1)}}
+  borderGlow={${gcBorderGlow.toFixed(2)}}
+  specularGain={${gcSpecularGain.toFixed(1)}}
+  blobWarpAmount={${gcBlobWarpAmount}}
+  blobWarpScale={${gcBlobWarpScale}}
+  className="w-full h-96 rounded-2xl"
+/>`;
+    } else if (item.name === "animated-code-block") {
+      code = `<AnimatedCodeBlock
+  config={{
+    preset: "${acbConfig.preset}",
+    chrome: "${acbConfig.chrome}",
+    frame: "${acbConfig.frame}",
+    dots: "${acbConfig.dots}",
+    theme: "${acbConfig.theme}",
+    accentColor: "${acbConfig.accentColor}",
+    windowColor: "${acbConfig.windowColor}",
+    textColor: "${acbConfig.textColor}",
+    fontSize: ${acbConfig.fontSize.toFixed(1)},
+    lineHeight: ${acbConfig.lineHeight.toFixed(2)},
+    radius: ${acbConfig.radius},
+    duration: ${acbConfig.duration},
+    interval: ${acbConfig.interval},
+    lineNumbers: ${acbConfig.lineNumbers},
+    focus: ${acbConfig.focus},
+    fit: ${acbConfig.fit},
+    autoplay: ${acbConfig.autoplay},
+    loop: ${acbConfig.loop},
+    pauseOnHover: ${acbConfig.pauseOnHover},
+    copyable: ${acbConfig.copyable},
+  }}
+/>`;
+    } else if (item.name === "particle-image") {
+      code = `<ParticleImage
+  imageUrl="${piImageUrl}"
+  particleCount={${piParticleCount}}
+  particleSize={${piParticleSize.toFixed(1)}}
+  particleOpacity={${piParticleOpacity.toFixed(2)}}
+  speed={${piSpeed.toFixed(1)}}
+  noiseScale={${piNoiseScale.toFixed(4)}}
+  noiseStrength={${piNoiseStrength.toFixed(2)}}
+  dampening={${piDampening.toFixed(3)}}
+  lifespan={${piLifespan}}
+  imageOpacity={${piImageOpacity.toFixed(2)}}
+  cursorStrength={${piCursorStrength.toFixed(2)}}
+  cursorRadius={${piCursorRadius}}
+  backgroundColor="${piBackgroundColor}"
+  showImage={${piShowImage}}
+  cursorInteraction={${piCursorInteraction}}
+  paused={${piPaused}}
+  className="w-full h-96 rounded-2xl"
+/>`;
+    } else if (item.name === "tessera-trail") {
+      code = `<TesseraTrail
+  preset="${ttPreset}"
+  text="${ttText}"
+  colorA="${ttColorA}"
+  colorB="${ttColorB}"
+  letterColor="${ttLetters}"
+  cellSize={${ttCellSize}}
+  gap={${ttGap.toFixed(1)}}
+  radius={${ttRadius}}
+  life={${ttLife.toFixed(2)}}
+  maxTiles={${ttMaxTiles}}
+  pop={${ttPop.toFixed(2)}}
+  exitScale={${ttExitScale.toFixed(2)}}
+  jitter={${ttJitter.toFixed(2)}}
+  gloss={${ttGloss.toFixed(2)}}
+  spread={${ttSpread}}
+  fontWeight={${ttFontWeight}}
+  autoplaySpeed={${ttAutoplaySpeed.toFixed(2)}}
+  idleDelay={${ttIdleDelay.toFixed(2)}}
+  burst={${ttBurst}}
+  autoplay={${ttAutoplay}}
+  interactive={${ttInteractive}}
+  className="w-full h-96 rounded-2xl"
+/>`;
+    } else if (item.name === "vinyl-sleeve-carousel") {
+      code = `<VinylSleeveCarousel
+  preset="${vscPreset}"
+  backgroundColor="${vscBg}"
+  accentColor="${vscAccent}"
+  vinylColor="${vscVinylColor}"
+  aspect={${vscAspect.toFixed(2)}}
+  size={${vscSize.toFixed(2)}}
+  spread={${vscSpread.toFixed(2)}}
+  stack={${vscStack.toFixed(2)}}
+  fan={${vscFan.toFixed(1)}}
+  turn={${vscTurn}}
+  depth={${vscDepth.toFixed(2)}}
+  visible={${vscVisible}}
+  radius={${vscRadius}}
+  dim={${vscDim.toFixed(2)}}
+  shadow={${vscShadow.toFixed(2)}}
+  rpm={${vscRpm}}
+  interval={${vscInterval.toFixed(1)}}
+  albumAccent={${vscAlbumAccent}}
+  vinyl={${vscVinyl}}
+  autoplay={${vscAutoplay}}
+  pauseOnHover={${vscPauseOnHover}}
+  loop={${vscLoop}}
+  draggable={${vscDraggable}}
+  wheel={${vscWheel}}
+  captions={${vscCaptions}}
+  controls={${vscControls}}
+  paused={${vscPaused}}
+  className="w-full h-[460px] rounded-2xl"
+/>`;
+    } else if (item.name === "notification-feed") {
+      code = `<NotificationFeed
+  preset="${nfPreset}"
+  layout="${nfLayout}"
+  position="${nfPosition}"
+  entrance="${nfEntrance}"
+  theme="${nfTheme}"
+  interval={${nfInterval}}
+  duration={${nfDuration.toFixed(2)}}
+  initialItems={${nfInitialItems}}
+  maxItems={${nfMaxItems}}
+  gap={${nfGap}}
+  radius={${nfRadius}}
+  padding={${nfPadding}}
+  iconSize={${nfIconSize}}
+  edgeFade={${nfEdgeFade}}
+  depthDim={${nfDepthDim.toFixed(2)}}
+  stackPeek={${nfStackPeek}}
+  stackDepth={${nfStackDepth}}
+  expandOnHover={${nfExpandOnHover}}
+  pauseOnHover={${nfPauseOnHover}}
+  swipeToDismiss={${nfSwipeToDismiss}}
+  liveTime={${nfLiveTime}}
+  unreadDot={${nfUnreadDot}}
+  intro={${nfIntro}}
+  accentColor="${nfAccent}"
+  cardColor="${nfCard}"
+  className="w-full h-[460px] rounded-2xl"
+/>`;
+    } else if (item.name === "ascii-ripple") {
+      code = `<AsciiRipple
+  glyphs="${arGlyphs}"
+  edges="${arEdges}"
+  interactive={${arInteractive}}
+  textColor="${arTextColor}"
+  crestColor="${arCrestColor}"
+  troughColor="${arTroughColor}"
+  fontSize={${arFontSize}}
+  lineHeight={${arLineHeight.toFixed(2)}}
+  textOpacity={${arTextOpacity.toFixed(2)}}
+  resolution={${arResolution}}
+  speed={${arSpeed.toFixed(2)}}
+  damping={${arDamping.toFixed(3)}}
+  viscosity={${arViscosity.toFixed(2)}}
+  dropStrength={${arDropStrength.toFixed(1)}}
+  dropRadius={${arDropRadius}}
+  dragStrength={${arDragStrength.toFixed(2)}}
+  dragRadius={${arDragRadius}}
+  rain={${arRain.toFixed(1)}}
+  rainStrength={${arRainStrength.toFixed(1)}}
+  sensitivity={${arSensitivity.toFixed(1)}}
+  slopeGain={${arSlopeGain.toFixed(1)}}
+  refraction={${arRefraction.toFixed(1)}}
+  scramble={${arScramble.toFixed(2)}}
+  scrambleSpeed={${arScrambleSpeed}}
+  dither={${arDither.toFixed(2)}}
+  vignette={${arVignette.toFixed(2)}}
+  className="w-full h-[460px] rounded-2xl"
+/>`;
+    } else if (item.name === "orbital-horizon") {
+      code = `<OrbitalHorizon
+  preset="${ohPreset}"
+  warmColor="${ohWarm}"
+  coolColor="${ohCool}"
+  backgroundColor="${ohBg}"
+  horizon={${ohHorizon.toFixed(2)}}
+  curvature={${ohCurvature.toFixed(2)}}
+  tilt={${ohTilt}}
+  sunPosition={${ohSunPos.toFixed(2)}}
+  sunrise={${ohSunrise.toFixed(2)}}
+  spread={${ohSpread.toFixed(2)}}
+  atmosphere={${ohAtmosphere.toFixed(2)}}
+  thickness={${ohThickness.toFixed(2)}}
+  rim={${ohRim.toFixed(2)}}
+  flare={${ohFlare.toFixed(2)}}
+  airglow={${ohAirglow.toFixed(2)}}
+  clouds={${ohClouds.toFixed(2)}}
+  stars={${ohStars.toFixed(2)}}
+  aurora={${ohAurora.toFixed(2)}}
+  speed={${ohSpeed.toFixed(2)}}
+  drift={${ohDrift.toFixed(2)}}
+  parallax={${ohParallax.toFixed(2)}}
+  bloom={${ohBloom.toFixed(2)}}
+  grain={${ohGrain.toFixed(2)}}
+  autoAurora={${ohAutoAurora}}
+  interactive={${ohInteractive}}
+  intro={${ohIntro}}
+  paused={${ohPaused}}
+  className="w-full h-[460px] rounded-2xl"
+/>`;
+    } else if (item.name === "prism-carousel") {
+      code = `<PrismCarousel
+  preset="${pcPreset}"
+  backgroundColor="${pcBg}"
+  aspect={${pcAspect.toFixed(2)}}
+  size={${pcSize.toFixed(2)}}
+  neighborScale={${pcNeighborScale.toFixed(2)}}
+  gap={${pcGap}}
+  radius={${pcRadius}}
+  saturation={${pcSaturation.toFixed(2)}}
+  dim={${pcDim.toFixed(2)}}
+  sweep={${pcSweep.toFixed(2)}}
+  sweepDuration={${pcSweepDuration.toFixed(2)}}
+  dispersion={${pcDispersion.toFixed(2)}}
+  interval={${pcInterval.toFixed(1)}}
+  autoplay={${pcAutoplay}}
+  loop={${pcLoop}}
+  captions={${pcCaptions}}
+  controls={${pcControls}}
+  draggable={${pcDraggable}}
+  wheel={${pcWheel}}
+  pauseOnHover={${pcPauseOnHover}}
+  paused={${pcPaused}}
+  className="w-full h-[460px] rounded-2xl"
+/>`;
+    } else if (item.name === "particle-morph") {
+      code = `<ParticleMorph
+  preset="${pmPreset}"
+  activeImage="${pmShape}"
+  layout="${pmLayout}"
+  colorMode="${pmColorMode}"
+  firstColor="${pmFirstColor}"
+  secondColor="${pmSecondColor}"
+  solidColor="${pmSolidColor}"
+  backgroundColor="${pmBg}"
+  density={${pmDensity.toFixed(1)}}
+  particleSize={${pmSize.toFixed(1)}}
+  sizeByLuminance={${pmSizeLum.toFixed(2)}}
+  halo={${pmHalo.toFixed(2)}}
+  opacity={${pmOpacity.toFixed(2)}}
+  transition={${pmTransition}}
+  interval={${pmInterval}}
+  dispersion={${pmDispersion.toFixed(2)}}
+  chaos={${pmChaos.toFixed(2)}}
+  idleDrift={${pmIdleDrift.toFixed(2)}}
+  idleSpeed={${pmIdleSpeed.toFixed(2)}}
+  tilt={${pmTilt.toFixed(2)}}
+  pointerStrength={${pmPtrStrength.toFixed(2)}}
+  pointerRadius={${pmPtrRadius}}
+  glow={${pmGlow.toFixed(2)}}
+  aberration={${pmAberration.toFixed(2)}}
+  autoplay={${pmAutoplay}}
+  loop={${pmLoop}}
+  className="w-full h-[460px] rounded-2xl"
+/>`;
+    } else if (item.name === "segmented-tabs") {
+      code = `<SegmentedTabs />`;
+    } else if (item.name === "rolling-counter") {
+      code = `<RollingCounter digits={${rcDigits}} label="${rcLabel}" />`;
+    } else if (item.name === "hairline-accordion") {
+      code = `<HairlineAccordion allowMultiple={${haAllowMultiple}} />`;
+    } else if (item.name === "command-sheet") {
+      code = `<CommandSheet placeholder="${csPlaceholder}" />`;
     } else if (item.name === "dynamic-bento-grid") {
       code = `<DynamicBentoGrid
   items={items.slice(0, ${bentoCount})}
@@ -3374,6 +4176,29 @@ export function ComponentPreviewStage({
   showReticle={${sihReticle}}
   brand="${sihBrand}"
   showNav={${sihShowNav}}
+/>`;
+    } else if (item.name === "circular-gallery") {
+      code = `<CircularGallery
+  radiusPercent={${cgRadiusPercent}}
+  itemWidth={${cgItemWidth}}
+  itemHeight={${cgItemHeight}}
+  itemScale={${cgItemScale}}
+  borderRadius={${cgBorderRadius}}
+  enableDrag={${cgEnableDrag}}
+  throwResistance={${cgThrowResistance}}
+  animationDuration={${cgAnimationDuration}}
+  showNumbers={${cgShowNumbers}}
+  autoSpin={${cgAutoSpin}}
+  enableLightbox={${cgEnableLightbox}}
+/>`;
+    } else if (item.name === "not-found-screen") {
+      code = `<NotFoundScreen
+  eyebrow="${nfsEyebrow}"
+  title="${nfsTitle}"
+  errorCode="${nfsErrorCode}"
+  ctaLabel="${nfsCtaLabel}"
+  ctaHref="/"
+  showCounts={${nfsShowCounts}}
 />`;
     }
     onConfiguredCodeChange(code);
@@ -3621,6 +4446,22 @@ export function ComponentPreviewStage({
     bentoCount,
     bentoGap,
     bentoInset,
+    cgRadiusPercent,
+    cgItemWidth,
+    cgItemHeight,
+    cgItemScale,
+    cgBorderRadius,
+    cgEnableDrag,
+    cgEnableLightbox,
+    cgThrowResistance,
+    cgAnimationDuration,
+    cgShowNumbers,
+    cgAutoSpin,
+    nfsEyebrow,
+    nfsTitle,
+    nfsErrorCode,
+    nfsCtaLabel,
+    nfsShowCounts,
     onConfiguredCodeChange,
   ]);
 
@@ -5731,7 +6572,351 @@ export function ComponentPreviewStage({
             </div>
           )}
 
-          {/* Skeleton */}
+          {/* Glass Cursor Live Interactive Preview */}
+          {item.name === "glass-cursor" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-black relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-black relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <GlassCursor
+                imageUrl={gcImageUrl}
+                dampening={gcDampening}
+                blobSize={gcBlobSize}
+                trailLength={gcTrailLength}
+                opacity={gcOpacity}
+                backgroundColor={gcBackgroundColor}
+                tailFade={gcTailFade}
+                threshold={gcThreshold}
+                refraction={gcRefraction}
+                blurSpread={gcBlurSpread}
+                borderGlow={gcBorderGlow}
+                specularGain={gcSpecularGain}
+                blobWarpAmount={gcBlobWarpAmount}
+                blobWarpScale={gcBlobWarpScale}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Animated Code Block Live Preview */}
+          {item.name === "animated-code-block" && (
+            <div className={showKnobs ? "w-full max-w-3xl min-w-0 mx-auto p-4 sm:p-6 flex items-center justify-center" : "w-full h-full min-w-0 p-4 flex items-center justify-center"}>
+              <AnimatedCodeBlock config={acbConfig} />
+            </div>
+          )}
+
+          {/* Particle Image Live Interactive Preview */}
+          {item.name === "particle-image" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <ParticleImage
+                imageUrl={piImageUrl}
+                particleCount={piParticleCount}
+                particleSize={piParticleSize}
+                particleOpacity={piParticleOpacity}
+                speed={piSpeed}
+                noiseScale={piNoiseScale}
+                noiseStrength={piNoiseStrength}
+                dampening={piDampening}
+                lifespan={piLifespan}
+                imageOpacity={piImageOpacity}
+                cursorStrength={piCursorStrength}
+                cursorRadius={piCursorRadius}
+                backgroundColor={piBackgroundColor}
+                showImage={piShowImage}
+                cursorInteraction={piCursorInteraction}
+                paused={piPaused}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Tessera Trail Live Interactive Preview */}
+          {item.name === "tessera-trail" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#09090b] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#09090b] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <TesseraTrail
+                preset={ttPreset}
+                text={ttText}
+                colorA={ttColorA}
+                colorB={ttColorB}
+                letterColor={ttLetters}
+                cellSize={ttCellSize}
+                gap={ttGap}
+                radius={ttRadius}
+                life={ttLife}
+                maxTiles={ttMaxTiles}
+                pop={ttPop}
+                exitScale={ttExitScale}
+                jitter={ttJitter}
+                gloss={ttGloss}
+                spread={ttSpread}
+                fontWeight={ttFontWeight}
+                autoplaySpeed={ttAutoplaySpeed}
+                idleDelay={ttIdleDelay}
+                burst={ttBurst}
+                autoplay={ttAutoplay}
+                interactive={ttInteractive}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Vinyl Sleeve Carousel Live Interactive Preview */}
+          {item.name === "vinyl-sleeve-carousel" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#0A0A0A] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#0A0A0A] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <VinylSleeveCarousel
+                preset={vscPreset}
+                backgroundColor={vscBg}
+                accentColor={vscAccent}
+                vinylColor={vscVinylColor}
+                aspect={vscAspect}
+                size={vscSize}
+                spread={vscSpread}
+                stack={vscStack}
+                fan={vscFan}
+                turn={vscTurn}
+                depth={vscDepth}
+                visible={vscVisible}
+                radius={vscRadius}
+                dim={vscDim}
+                shadow={vscShadow}
+                rpm={vscRpm}
+                interval={vscInterval}
+                albumAccent={vscAlbumAccent}
+                vinyl={vscVinyl}
+                autoplay={vscAutoplay}
+                pauseOnHover={vscPauseOnHover}
+                loop={vscLoop}
+                draggable={vscDraggable}
+                wheel={vscWheel}
+                captions={vscCaptions}
+                controls={vscControls}
+                paused={vscPaused}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Notification Feed Live Interactive Preview */}
+          {item.name === "notification-feed" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#0A0A0A] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#0A0A0A] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <NotificationFeed
+                preset={nfPreset}
+                layout={nfLayout}
+                position={nfPosition}
+                entrance={nfEntrance}
+                theme={nfTheme}
+                interval={nfInterval}
+                duration={nfDuration}
+                initialItems={nfInitialItems}
+                maxItems={nfMaxItems}
+                gap={nfGap}
+                radius={nfRadius}
+                padding={nfPadding}
+                iconSize={nfIconSize}
+                edgeFade={nfEdgeFade}
+                depthDim={nfDepthDim}
+                stackPeek={nfStackPeek}
+                stackDepth={nfStackDepth}
+                expandOnHover={nfExpandOnHover}
+                pauseOnHover={nfPauseOnHover}
+                swipeToDismiss={nfSwipeToDismiss}
+                liveTime={nfLiveTime}
+                unreadDot={nfUnreadDot}
+                intro={nfIntro}
+                accentColor={nfAccent}
+                cardColor={nfCard}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* ASCII Ripple Live Interactive Preview */}
+          {item.name === "ascii-ripple" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#09090b] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#09090b] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <AsciiRipple
+                glyphs={arGlyphs}
+                edges={arEdges}
+                interactive={arInteractive}
+                textColor={arTextColor}
+                crestColor={arCrestColor}
+                troughColor={arTroughColor}
+                fontSize={arFontSize}
+                lineHeight={arLineHeight}
+                textOpacity={arTextOpacity}
+                resolution={arResolution}
+                speed={arSpeed}
+                damping={arDamping}
+                viscosity={arViscosity}
+                dropStrength={arDropStrength}
+                dropRadius={arDropRadius}
+                dragStrength={arDragStrength}
+                dragRadius={arDragRadius}
+                rain={arRain}
+                rainStrength={arRainStrength}
+                sensitivity={arSensitivity}
+                slopeGain={arSlopeGain}
+                refraction={arRefraction}
+                scramble={arScramble}
+                scrambleSpeed={arScrambleSpeed}
+                dither={arDither}
+                vignette={arVignette}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Orbital Horizon Live Interactive Preview */}
+          {item.name === "orbital-horizon" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#0A0A0A] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#0A0A0A] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <OrbitalHorizon
+                preset={ohPreset}
+                warmColor={ohWarm}
+                coolColor={ohCool}
+                backgroundColor={ohBg}
+                horizon={ohHorizon}
+                curvature={ohCurvature}
+                tilt={ohTilt}
+                sunPosition={ohSunPos}
+                sunrise={ohSunrise}
+                spread={ohSpread}
+                atmosphere={ohAtmosphere}
+                thickness={ohThickness}
+                rim={ohRim}
+                flare={ohFlare}
+                airglow={ohAirglow}
+                clouds={ohClouds}
+                stars={ohStars}
+                aurora={ohAurora}
+                speed={ohSpeed}
+                drift={ohDrift}
+                parallax={ohParallax}
+                bloom={ohBloom}
+                grain={ohGrain}
+                autoAurora={ohAutoAurora}
+                interactive={ohInteractive}
+                intro={ohIntro}
+                paused={ohPaused}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Prism Carousel Live Interactive Preview */}
+          {item.name === "prism-carousel" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#0A0A0A] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#0A0A0A] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <PrismCarousel
+                preset={pcPreset}
+                backgroundColor={pcBg}
+                aspect={pcAspect}
+                size={pcSize}
+                neighborScale={pcNeighborScale}
+                gap={pcGap}
+                radius={pcRadius}
+                saturation={pcSaturation}
+                dim={pcDim}
+                sweep={pcSweep}
+                sweepDuration={pcSweepDuration}
+                dispersion={pcDispersion}
+                interval={pcInterval}
+                autoplay={pcAutoplay}
+                loop={pcLoop}
+                captions={pcCaptions}
+                controls={pcControls}
+                draggable={pcDraggable}
+                wheel={pcWheel}
+                pauseOnHover={pcPauseOnHover}
+                paused={pcPaused}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Particle Morph Live Interactive Preview */}
+          {item.name === "particle-morph" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#0a0a0a] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#0a0a0a] relative select-none"}
+              style={{ height: showKnobs ? 460 : "100%", minHeight: showKnobs ? 460 : 340 }}
+            >
+              <ParticleMorph
+                preset={pmPreset}
+                activeImage={pmShape}
+                layout={pmLayout}
+                colorMode={pmColorMode}
+                firstColor={pmFirstColor}
+                secondColor={pmSecondColor}
+                solidColor={pmSolidColor}
+                backgroundColor={pmBg}
+                density={pmDensity}
+                particleSize={pmSize}
+                sizeByLuminance={pmSizeLum}
+                halo={pmHalo}
+                opacity={pmOpacity}
+                transition={pmTransition}
+                interval={pmInterval}
+                dispersion={pmDispersion}
+                chaos={pmChaos}
+                idleDrift={pmIdleDrift}
+                idleSpeed={pmIdleSpeed}
+                tilt={pmTilt}
+                pointerStrength={pmPtrStrength}
+                pointerRadius={pmPtrRadius}
+                glow={pmGlow}
+                aberration={pmAberration}
+                autoplay={pmAutoplay}
+                loop={pmLoop}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Segmented Tabs */}
+          {item.name === "segmented-tabs" && (
+            <div className="flex items-center justify-center p-4 sm:p-6 w-full">
+              <SegmentedTabs />
+            </div>
+          )}
+
+          {/* Rolling Counter */}
+          {item.name === "rolling-counter" && (
+            <div className="flex items-center justify-center p-4 sm:p-6 w-full">
+              <RollingCounter digits={rcDigits} label={rcLabel} />
+            </div>
+          )}
+
+          {/* Hairline Accordion */}
+          {item.name === "hairline-accordion" && (
+            <div className="flex items-center justify-center p-4 sm:p-6 w-full">
+              <HairlineAccordion allowMultiple={haAllowMultiple} />
+            </div>
+          )}
+
+          {/* Command Sheet */}
+          {item.name === "command-sheet" && (
+            <div className="flex items-center justify-center p-4 sm:p-6 w-full">
+              <CommandSheet placeholder={csPlaceholder} />
+            </div>
+          )}
           {item.name === "skeleton" && (
             <div className="flex flex-col items-center justify-center p-4 sm:p-6 w-full max-w-md mx-auto">
               {skeletonVariant === "card" ? (
@@ -8397,6 +9582,53 @@ export function ComponentPreviewStage({
                 showReticle={sihReticle}
                 brand={sihBrand}
                 showNav={sihShowNav}
+              />
+            </div>
+          )}
+
+          {/* Circular Gallery */}
+          {item.name === "circular-gallery" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full h-[500px] sm:h-[560px] rounded-2xl overflow-hidden border border-[var(--border)] bg-[#111111] shadow-2xl"
+                  : "w-full h-full min-h-[320px] rounded-2xl overflow-hidden bg-[#111111]"
+              }
+            >
+              <CircularGallery
+                radiusPercent={cgRadiusPercent}
+                itemWidth={cgItemWidth}
+                itemHeight={cgItemHeight}
+                itemScale={cgItemScale}
+                borderRadius={cgBorderRadius}
+                enableDrag={cgEnableDrag}
+                throwResistance={cgThrowResistance}
+                animationDuration={cgAnimationDuration}
+                showNumbers={cgShowNumbers}
+                autoSpin={cgAutoSpin}
+                enableLightbox={showKnobs ? cgEnableLightbox : false}
+              />
+            </div>
+          )}
+
+          {/* Not Found Screen */}
+          {item.name === "not-found-screen" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0d0d0d] shadow-2xl"
+                  : "w-full h-full rounded-2xl overflow-hidden bg-[#0d0d0d]"
+              }
+            >
+              <NotFoundScreen
+                eyebrow={nfsEyebrow}
+                title={nfsTitle}
+                errorCode={nfsErrorCode}
+                ctaLabel={nfsCtaLabel}
+                ctaHref="/"
+                showCounts={nfsShowCounts}
+                onCtaClick={(e) => e.preventDefault()}
+                onCardClick={(_card, _idx, e) => e.preventDefault()}
               />
             </div>
           )}
@@ -13583,6 +14815,631 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Hold to Flood"><CustomizeSwitch checked={sihHoldExpand} onChange={setSihHoldExpand} label="Press & hold expands full screen" /></CustomizeTile>
                 <CustomizeTile label="Optical Reticle"><CustomizeSwitch checked={sihReticle} onChange={setSihReticle} label="Show rim & live X/Y coordinates" /></CustomizeTile>
                 <CustomizeTile label="Show Navbar"><CustomizeSwitch checked={sihShowNav} onChange={setSihShowNav} label="Display top header" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "circular-gallery" && (
+              <>
+                <CustomizeTile label="Circle Radius %"><CustomizeSlider value={cgRadiusPercent} onChange={setCgRadiusPercent} min={10} max={50} step={1} formatValue={(v) => `${v}%`} /></CustomizeTile>
+                <CustomizeTile label="Item Width"><CustomizeSlider value={cgItemWidth} onChange={setCgItemWidth} min={120} max={360} step={10} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Item Height"><CustomizeSlider value={cgItemHeight} onChange={setCgItemHeight} min={160} max={480} step={10} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Item Scale"><CustomizeSlider value={cgItemScale} onChange={setCgItemScale} min={0.5} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Border Radius"><CustomizeSlider value={cgBorderRadius} onChange={setCgBorderRadius} min={0} max={32} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Throw Resistance"><CustomizeSlider value={cgThrowResistance} onChange={setCgThrowResistance} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Animation Duration"><CustomizeSlider value={cgAnimationDuration} onChange={setCgAnimationDuration} min={0.2} max={2.0} step={0.1} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+                <CustomizeTile label="Auto Spin (deg/s)"><CustomizeSlider value={cgAutoSpin} onChange={setCgAutoSpin} min={0} max={60} step={1} formatValue={(v) => `${v}°/s`} /></CustomizeTile>
+                <CustomizeTile label="Enable Drag"><CustomizeSwitch checked={cgEnableDrag} onChange={setCgEnableDrag} /></CustomizeTile>
+                <CustomizeTile label="Show Numbers"><CustomizeSwitch checked={cgShowNumbers} onChange={setCgShowNumbers} /></CustomizeTile>
+                <CustomizeTile label="Click to Expand"><CustomizeSwitch checked={cgEnableLightbox} onChange={setCgEnableLightbox} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "not-found-screen" && (
+              <>
+                <CustomizeTile label="Eyebrow"><CustomizeInput value={nfsEyebrow} onChange={setNfsEyebrow} placeholder="Oops!" /></CustomizeTile>
+                <CustomizeTile label="Headline"><CustomizeInput value={nfsTitle} onChange={setNfsTitle} placeholder="That page doesn't seem to exist." /></CustomizeTile>
+                <CustomizeTile label="Error Code"><CustomizeInput value={nfsErrorCode} onChange={setNfsErrorCode} placeholder="Error 404" /></CustomizeTile>
+                <CustomizeTile label="CTA Label"><CustomizeInput value={nfsCtaLabel} onChange={setNfsCtaLabel} placeholder="Go to homepage" /></CustomizeTile>
+                <CustomizeTile label="Show Card Counts"><CustomizeSwitch checked={nfsShowCounts} onChange={setNfsShowCounts} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "glass-cursor" && (
+              <>
+                <CustomizeTile label="Image URL"><CustomizeInput value={gcImageUrl} onChange={setGcImageUrl} placeholder="https://images.unsplash.com/..." /></CustomizeTile>
+                <CustomizeTile label="Dampening"><CustomizeSlider value={gcDampening} onChange={setGcDampening} min={0} max={0.95} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Blob Size"><CustomizeSlider value={gcBlobSize} onChange={setGcBlobSize} min={0.01} max={0.15} step={0.005} formatValue={(v) => v.toFixed(3)} /></CustomizeTile>
+                <CustomizeTile label="Trail Length"><CustomizeSlider value={gcTrailLength} onChange={setGcTrailLength} min={4} max={80} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Opacity"><CustomizeSlider value={gcOpacity} onChange={setGcOpacity} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Background Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={gcBackgroundColor} onChange={setGcBackgroundColor} placeholder="#000000" />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(gcBackgroundColor) ? gcBackgroundColor : "#000000"}
+                      onChange={(e) => setGcBackgroundColor(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Tail Fade"><CustomizeSlider value={gcTailFade} onChange={setGcTailFade} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Threshold"><CustomizeSlider value={gcThreshold} onChange={setGcThreshold} min={0.1} max={0.95} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Refraction"><CustomizeSlider value={gcRefraction} onChange={setGcRefraction} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Blur Spread"><CustomizeSlider value={gcBlurSpread} onChange={setGcBlurSpread} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Border Glow"><CustomizeSlider value={gcBorderGlow} onChange={setGcBorderGlow} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Specular Gain"><CustomizeSlider value={gcSpecularGain} onChange={setGcSpecularGain} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Blob Warp Amount"><CustomizeSlider value={gcBlobWarpAmount} onChange={setGcBlobWarpAmount} min={0} max={80} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Blob Warp Scale"><CustomizeSlider value={gcBlobWarpScale} onChange={setGcBlobWarpScale} min={1} max={20} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "animated-code-block" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect value={acbConfig.preset} onChange={(v) => setAcbConfig((p) => ({ ...p, preset: v as CodePreset }))} options={["Component", "Hook", "API"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Chrome">
+                  <CustomizeSelect value={acbConfig.chrome} onChange={(v) => setAcbConfig((p) => ({ ...p, chrome: v as CodeChrome }))} options={["Tabs", "Window", "Minimal"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Frame">
+                  <CustomizeSelect value={acbConfig.frame} onChange={(v) => setAcbConfig((p) => ({ ...p, frame: v as CodeFrame }))} options={["Inset", "Flat", "None"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Dots">
+                  <CustomizeSelect value={acbConfig.dots} onChange={(v) => setAcbConfig((p) => ({ ...p, dots: v as CodeDots }))} options={["Mono", "Color", "None"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Theme">
+                  <CustomizeSelect value={acbConfig.theme} onChange={(v) => setAcbConfig((p) => ({ ...p, theme: v as CodeTheme }))} options={["Auto", "Dark", "Light"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Accent">
+                  <CustomizeInput value={acbConfig.accentColor} onChange={(v) => setAcbConfig((p) => ({ ...p, accentColor: v }))} placeholder="#A99BFF" />
+                </CustomizeTile>
+                <CustomizeTile label="Window">
+                  <CustomizeInput value={acbConfig.windowColor} onChange={(v) => setAcbConfig((p) => ({ ...p, windowColor: v }))} placeholder="#111113" />
+                </CustomizeTile>
+                <CustomizeTile label="Text">
+                  <CustomizeInput value={acbConfig.textColor} onChange={(v) => setAcbConfig((p) => ({ ...p, textColor: v }))} placeholder="#E7E7EA" />
+                </CustomizeTile>
+                <CustomizeTile label="Font Size">
+                  <CustomizeSlider value={acbConfig.fontSize} onChange={(v) => setAcbConfig((p) => ({ ...p, fontSize: v }))} min={10} max={18} step={0.5} formatValue={(v) => `${v.toFixed(1)}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Line Height">
+                  <CustomizeSlider value={acbConfig.lineHeight} onChange={(v) => setAcbConfig((p) => ({ ...p, lineHeight: v }))} min={1.3} max={2.1} step={0.05} formatValue={(v) => v.toFixed(2)} />
+                </CustomizeTile>
+                <CustomizeTile label="Radius">
+                  <CustomizeSlider value={acbConfig.radius} onChange={(v) => setAcbConfig((p) => ({ ...p, radius: v }))} min={0} max={24} step={2} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Duration">
+                  <CustomizeSlider value={acbConfig.duration} onChange={(v) => setAcbConfig((p) => ({ ...p, duration: v }))} min={200} max={1400} step={100} formatValue={(v) => `${v}ms`} />
+                </CustomizeTile>
+                <CustomizeTile label="Interval">
+                  <CustomizeSlider value={acbConfig.interval} onChange={(v) => setAcbConfig((p) => ({ ...p, interval: v }))} min={1800} max={8000} step={400} formatValue={(v) => `${v}ms`} />
+                </CustomizeTile>
+                <CustomizeTile label="Line Numbers"><CustomizeSwitch checked={acbConfig.lineNumbers} onChange={(v) => setAcbConfig((p) => ({ ...p, lineNumbers: v }))} /></CustomizeTile>
+                <CustomizeTile label="Focus"><CustomizeSwitch checked={acbConfig.focus} onChange={(v) => setAcbConfig((p) => ({ ...p, focus: v }))} /></CustomizeTile>
+                <CustomizeTile label="Fit"><CustomizeSwitch checked={acbConfig.fit} onChange={(v) => setAcbConfig((p) => ({ ...p, fit: v }))} /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={acbConfig.autoplay} onChange={(v) => setAcbConfig((p) => ({ ...p, autoplay: v }))} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={acbConfig.loop} onChange={(v) => setAcbConfig((p) => ({ ...p, loop: v }))} /></CustomizeTile>
+                <CustomizeTile label="Pause On Hover"><CustomizeSwitch checked={acbConfig.pauseOnHover} onChange={(v) => setAcbConfig((p) => ({ ...p, pauseOnHover: v }))} /></CustomizeTile>
+                <CustomizeTile label="Copyable"><CustomizeSwitch checked={acbConfig.copyable} onChange={(v) => setAcbConfig((p) => ({ ...p, copyable: v }))} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "particle-image" && (
+              <>
+                <CustomizeTile label="Image URL"><CustomizeInput value={piImageUrl} onChange={setPiImageUrl} placeholder="https://images.unsplash.com/..." /></CustomizeTile>
+                <CustomizeTile label="Particle Count"><CustomizeSlider value={piParticleCount} onChange={setPiParticleCount} min={5000} max={500000} step={5000} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Particle Size"><CustomizeSlider value={piParticleSize} onChange={setPiParticleSize} min={0.5} max={8.0} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Particle Opacity"><CustomizeSlider value={piParticleOpacity} onChange={setPiParticleOpacity} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={piSpeed} onChange={setPiSpeed} min={0.1} max={4.0} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Noise Scale"><CustomizeSlider value={piNoiseScale} onChange={setPiNoiseScale} min={0.0001} max={0.005} step={0.0001} formatValue={(v) => v.toFixed(4)} /></CustomizeTile>
+                <CustomizeTile label="Noise Strength"><CustomizeSlider value={piNoiseStrength} onChange={setPiNoiseStrength} min={0} max={0.5} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Dampening"><CustomizeSlider value={piDampening} onChange={setPiDampening} min={0.5} max={0.99} step={0.005} formatValue={(v) => v.toFixed(3)} /></CustomizeTile>
+                <CustomizeTile label="Lifespan"><CustomizeSlider value={piLifespan} onChange={setPiLifespan} min={40} max={600} step={10} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Image Opacity"><CustomizeSlider value={piImageOpacity} onChange={setPiImageOpacity} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Cursor Strength"><CustomizeSlider value={piCursorStrength} onChange={setPiCursorStrength} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Cursor Radius"><CustomizeSlider value={piCursorRadius} onChange={setPiCursorRadius} min={20} max={300} step={10} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={piBackgroundColor} onChange={setPiBackgroundColor} placeholder="#ffffff" />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(piBackgroundColor) ? piBackgroundColor : "#ffffff"}
+                      onChange={(e) => setPiBackgroundColor(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Show Image"><CustomizeSwitch checked={piShowImage} onChange={setPiShowImage} /></CustomizeTile>
+                <CustomizeTile label="Cursor Interaction"><CustomizeSwitch checked={piCursorInteraction} onChange={setPiCursorInteraction} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={piPaused} onChange={setPiPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "tessera-trail" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={ttPreset}
+                    onChange={(v) => {
+                      const p = v as TesseraPreset;
+                      setTtPreset(p);
+                      const c = TESSERA_PRESETS[p];
+                      if (c) {
+                        setTtColorA(c.colorA);
+                        setTtColorB(c.colorB);
+                        setTtLetters(c.letterColor);
+                      }
+                    }}
+                    options={["Candy", "Sunset", "Cyber", "Mono", "Emerald"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Text"><CustomizeInput value={ttText} onChange={setTtText} placeholder="CREATE" /></CustomizeTile>
+                <CustomizeTile label="Color A">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={ttColorA} onChange={setTtColorA} placeholder="#5227FF" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(ttColorA) ? ttColorA : "#5227FF"} onChange={(e) => setTtColorA(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Color B">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={ttColorB} onChange={setTtColorB} placeholder="#FF9FFC" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(ttColorB) ? ttColorB : "#FF9FFC"} onChange={(e) => setTtColorB(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Letters">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={ttLetters} onChange={setTtLetters} placeholder="#FFFFFF" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(ttLetters) ? ttLetters : "#FFFFFF"} onChange={(e) => setTtLetters(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Cell Size"><CustomizeSlider value={ttCellSize} onChange={setTtCellSize} min={20} max={80} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Gap"><CustomizeSlider value={ttGap} onChange={setTtGap} min={0} max={16} step={0.5} formatValue={(v) => `${v.toFixed(1)}px`} /></CustomizeTile>
+                <CustomizeTile label="Radius"><CustomizeSlider value={ttRadius} onChange={setTtRadius} min={0} max={24} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Life"><CustomizeSlider value={ttLife} onChange={setTtLife} min={0.3} max={3.0} step={0.05} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+                <CustomizeTile label="Max Tiles"><CustomizeSlider value={ttMaxTiles} onChange={setTtMaxTiles} min={10} max={160} step={5} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Pop"><CustomizeSlider value={ttPop} onChange={setTtPop} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Exit Scale"><CustomizeSlider value={ttExitScale} onChange={setTtExitScale} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Jitter"><CustomizeSlider value={ttJitter} onChange={setTtJitter} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Gloss"><CustomizeSlider value={ttGloss} onChange={setTtGloss} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Spread"><CustomizeSlider value={ttSpread} onChange={setTtSpread} min={1} max={8} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Font Weight"><CustomizeSlider value={ttFontWeight} onChange={setTtFontWeight} min={400} max={900} step={100} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Autoplay Speed"><CustomizeSlider value={ttAutoplaySpeed} onChange={setTtAutoplaySpeed} min={0.2} max={3.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Idle Delay"><CustomizeSlider value={ttIdleDelay} onChange={setTtIdleDelay} min={0.2} max={5.0} step={0.1} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+                <CustomizeTile label="Burst"><CustomizeSwitch checked={ttBurst} onChange={setTtBurst} /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={ttAutoplay} onChange={setTtAutoplay} /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={ttInteractive} onChange={setTtInteractive} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "vinyl-sleeve-carousel" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={vscPreset}
+                    onChange={(v) => {
+                      const p = v as VinylPreset;
+                      setVscPreset(p);
+                      const cfg = VINYL_PRESETS[p];
+                      if (cfg) {
+                        setVscBg(cfg.backgroundColor);
+                        setVscAccent(cfg.accentColor);
+                        setVscVinylColor(cfg.vinylColor);
+                        setVscAspect(cfg.aspect);
+                        setVscSize(cfg.size);
+                        setVscSpread(cfg.spread);
+                        setVscStack(cfg.stack);
+                        setVscFan(cfg.fan);
+                        setVscTurn(cfg.turn);
+                        setVscDepth(cfg.depth);
+                        setVscVisible(cfg.visible);
+                        setVscRadius(cfg.radius);
+                        setVscDim(cfg.dim);
+                        setVscShadow(cfg.shadow);
+                        setVscRpm(cfg.rpm);
+                      }
+                    }}
+                    options={["Sleeve", "Crate", "Turntable", "Showcase", "Minimal"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={vscBg} onChange={setVscBg} placeholder="#0A0A0A" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(vscBg) ? vscBg : "#0A0A0A"} onChange={(e) => setVscBg(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Accent">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={vscAccent} onChange={setVscAccent} placeholder="#B19EEF" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(vscAccent) ? vscAccent : "#B19EEF"} onChange={(e) => setVscAccent(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Vinyl">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={vscVinylColor} onChange={setVscVinylColor} placeholder="#131116" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(vscVinylColor) ? vscVinylColor : "#131116"} onChange={(e) => setVscVinylColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Aspect"><CustomizeSlider value={vscAspect} onChange={setVscAspect} min={0.6} max={1.4} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Size"><CustomizeSlider value={vscSize} onChange={setVscSize} min={0.35} max={0.85} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Spread"><CustomizeSlider value={vscSpread} onChange={setVscSpread} min={0.15} max={1.0} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Stack"><CustomizeSlider value={vscStack} onChange={setVscStack} min={0} max={1} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Fan"><CustomizeSlider value={vscFan} onChange={setVscFan} min={0} max={20} step={0.5} formatValue={(v) => `${v.toFixed(1)}°`} /></CustomizeTile>
+                <CustomizeTile label="Turn"><CustomizeSlider value={vscTurn} onChange={setVscTurn} min={0} max={60} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Depth"><CustomizeSlider value={vscDepth} onChange={setVscDepth} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Visible"><CustomizeSlider value={vscVisible} onChange={setVscVisible} min={1} max={5} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Radius"><CustomizeSlider value={vscRadius} onChange={setVscRadius} min={0} max={32} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Dim"><CustomizeSlider value={vscDim} onChange={setVscDim} min={0} max={0.9} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Shadow"><CustomizeSlider value={vscShadow} onChange={setVscShadow} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="RPM"><CustomizeSlider value={vscRpm} onChange={setVscRpm} min={10} max={78} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={vscInterval} onChange={setVscInterval} min={1} max={10} step={0.5} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+                <CustomizeTile label="Album Accent"><CustomizeSwitch checked={vscAlbumAccent} onChange={setVscAlbumAccent} /></CustomizeTile>
+                <CustomizeTile label="Vinyl"><CustomizeSwitch checked={vscVinyl} onChange={setVscVinyl} /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={vscAutoplay} onChange={setVscAutoplay} /></CustomizeTile>
+                <CustomizeTile label="Pause On Hover"><CustomizeSwitch checked={vscPauseOnHover} onChange={setVscPauseOnHover} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={vscLoop} onChange={setVscLoop} /></CustomizeTile>
+                <CustomizeTile label="Draggable"><CustomizeSwitch checked={vscDraggable} onChange={setVscDraggable} /></CustomizeTile>
+                <CustomizeTile label="Wheel"><CustomizeSwitch checked={vscWheel} onChange={setVscWheel} /></CustomizeTile>
+                <CustomizeTile label="Captions"><CustomizeSwitch checked={vscCaptions} onChange={setVscCaptions} /></CustomizeTile>
+                <CustomizeTile label="Controls"><CustomizeSwitch checked={vscControls} onChange={setVscControls} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={vscPaused} onChange={setVscPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "notification-feed" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={nfPreset}
+                    onChange={(v) => {
+                      const p = v as NotificationPreset;
+                      setNfPreset(p);
+                      const cfg = NOTIFICATION_PRESETS[p];
+                      if (cfg) {
+                        setNfLayout(cfg.layout);
+                        setNfPosition(cfg.position);
+                        setNfEntrance(cfg.entrance);
+                        setNfGap(cfg.gap);
+                        setNfRadius(cfg.radius);
+                        setNfPadding(cfg.padding);
+                        setNfIconSize(cfg.iconSize);
+                        setNfEdgeFade(cfg.edgeFade);
+                        setNfDepthDim(cfg.depthDim);
+                        setNfStackPeek(cfg.stackPeek);
+                        setNfStackDepth(cfg.stackDepth);
+                        setNfAccent(cfg.accentColor);
+                        setNfCard(cfg.cardColor);
+                      }
+                    }}
+                    options={["Feed", "Stack", "Compact", "Alerts", "Inbox"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Layout">
+                  <CustomizeSelect value={nfLayout} onChange={(v) => setNfLayout(v as NotificationLayout)} options={["List", "Stack"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Position">
+                  <CustomizeSelect value={nfPosition} onChange={(v) => setNfPosition(v as NotificationPosition)} options={["Top", "Bottom"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Entrance">
+                  <CustomizeSelect value={nfEntrance} onChange={(v) => setNfEntrance(v as NotificationEntrance)} options={["Morph", "Slide", "Scale", "Fade"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Theme">
+                  <CustomizeSelect value={nfTheme} onChange={(v) => setNfTheme(v as NotificationTheme)} options={["Auto", "Dark", "Light"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={nfInterval} onChange={setNfInterval} min={800} max={6000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={nfDuration} onChange={setNfDuration} min={0.2} max={1.5} step={0.05} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+                <CustomizeTile label="Initial Items"><CustomizeSlider value={nfInitialItems} onChange={setNfInitialItems} min={1} max={6} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Max Items"><CustomizeSlider value={nfMaxItems} onChange={setNfMaxItems} min={2} max={12} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Gap"><CustomizeSlider value={nfGap} onChange={setNfGap} min={4} max={24} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Radius"><CustomizeSlider value={nfRadius} onChange={setNfRadius} min={6} max={28} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Padding"><CustomizeSlider value={nfPadding} onChange={setNfPadding} min={6} max={24} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Icon Size"><CustomizeSlider value={nfIconSize} onChange={setNfIconSize} min={28} max={56} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Edge Fade"><CustomizeSlider value={nfEdgeFade} onChange={setNfEdgeFade} min={0} max={200} step={10} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Depth Dim"><CustomizeSlider value={nfDepthDim} onChange={setNfDepthDim} min={0} max={0.8} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Stack Peek"><CustomizeSlider value={nfStackPeek} onChange={setNfStackPeek} min={4} max={28} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Stack Depth"><CustomizeSlider value={nfStackDepth} onChange={setNfStackDepth} min={1} max={5} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Expand on Hover"><CustomizeSwitch checked={nfExpandOnHover} onChange={setNfExpandOnHover} /></CustomizeTile>
+                <CustomizeTile label="Pause on Hover"><CustomizeSwitch checked={nfPauseOnHover} onChange={setNfPauseOnHover} /></CustomizeTile>
+                <CustomizeTile label="Swipe to Dismiss"><CustomizeSwitch checked={nfSwipeToDismiss} onChange={setNfSwipeToDismiss} /></CustomizeTile>
+                <CustomizeTile label="Live Time"><CustomizeSwitch checked={nfLiveTime} onChange={setNfLiveTime} /></CustomizeTile>
+                <CustomizeTile label="Unread Dot"><CustomizeSwitch checked={nfUnreadDot} onChange={setNfUnreadDot} /></CustomizeTile>
+                <CustomizeTile label="Intro"><CustomizeSwitch checked={nfIntro} onChange={setNfIntro} /></CustomizeTile>
+                <CustomizeTile label="Accent">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={nfAccent} onChange={setNfAccent} placeholder="#5227FF" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(nfAccent) ? nfAccent : "#5227FF"} onChange={(e) => setNfAccent(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Card">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={nfCard} onChange={setNfCard} placeholder="#191919" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(nfCard) ? nfCard : "#191919"} onChange={(e) => setNfCard(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "ascii-ripple" && (
+              <>
+                <CustomizeTile label="Glyphs"><CustomizeInput value={arGlyphs} onChange={setArGlyphs} placeholder=".:;~=*#%@" /></CustomizeTile>
+                <CustomizeTile label="Edges">
+                  <CustomizeSelect value={arEdges} onChange={(v) => setArEdges(v as AsciiRippleEdgeMode)} options={["Absorb", "Reflect", "Wrap"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={arInteractive} onChange={setArInteractive} /></CustomizeTile>
+                <CustomizeTile label="Text">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={arTextColor} onChange={setArTextColor} placeholder="#f5f5f4" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(arTextColor) ? arTextColor : "#f5f5f4"} onChange={(e) => setArTextColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Crest">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={arCrestColor} onChange={setArCrestColor} placeholder="#ffffff" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(arCrestColor) ? arCrestColor : "#ffffff"} onChange={(e) => setArCrestColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Trough">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={arTroughColor} onChange={setArTroughColor} placeholder="#ad57ff" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(arTroughColor) ? arTroughColor : "#ad57ff"} onChange={(e) => setArTroughColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Font Size"><CustomizeSlider value={arFontSize} onChange={setArFontSize} min={10} max={24} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Line Height"><CustomizeSlider value={arLineHeight} onChange={setArLineHeight} min={0.9} max={1.8} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Text Opacity"><CustomizeSlider value={arTextOpacity} onChange={setArTextOpacity} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Resolution"><CustomizeSlider value={arResolution} onChange={setArResolution} min={1} max={6} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={arSpeed} onChange={setArSpeed} min={0.1} max={1.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Damping"><CustomizeSlider value={arDamping} onChange={setArDamping} min={0.005} max={0.15} step={0.005} formatValue={(v) => v.toFixed(3)} /></CustomizeTile>
+                <CustomizeTile label="Viscosity"><CustomizeSlider value={arViscosity} onChange={setArViscosity} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Drop Strength"><CustomizeSlider value={arDropStrength} onChange={setArDropStrength} min={0.2} max={3.0} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Drop Radius"><CustomizeSlider value={arDropRadius} onChange={setArDropRadius} min={8} max={60} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Drag Strength"><CustomizeSlider value={arDragStrength} onChange={setArDragStrength} min={0.05} max={1.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Drag Radius"><CustomizeSlider value={arDragRadius} onChange={setArDragRadius} min={6} max={40} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Rain"><CustomizeSlider value={arRain} onChange={setArRain} min={0} max={10} step={0.5} formatValue={(v) => `${v.toFixed(1)}/s`} /></CustomizeTile>
+                <CustomizeTile label="Rain Strength"><CustomizeSlider value={arRainStrength} onChange={setArRainStrength} min={0.1} max={2.0} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Sensitivity"><CustomizeSlider value={arSensitivity} onChange={setArSensitivity} min={0.5} max={5.0} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Slope Gain"><CustomizeSlider value={arSlopeGain} onChange={setArSlopeGain} min={0} max={3} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Refraction"><CustomizeSlider value={arRefraction} onChange={setArRefraction} min={0} max={10} step={0.5} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Scramble"><CustomizeSlider value={arScramble} onChange={setArScramble} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Scramble Speed"><CustomizeSlider value={arScrambleSpeed} onChange={setArScrambleSpeed} min={20} max={200} step={10} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Dither"><CustomizeSlider value={arDither} onChange={setArDither} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Vignette"><CustomizeSlider value={arVignette} onChange={setArVignette} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "orbital-horizon" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={ohPreset}
+                    onChange={(v) => {
+                      const p = v as OrbitalHorizonPreset;
+                      setOhPreset(p);
+                      const cfg = ORBITAL_HORIZON_PRESETS[p];
+                      if (cfg) {
+                        setOhWarm(cfg.warmColor);
+                        setOhCool(cfg.coolColor);
+                        setOhBg(cfg.backgroundColor);
+                        setOhHorizon(cfg.horizon);
+                        setOhCurvature(cfg.curvature);
+                        setOhSunPos(cfg.sunPosition);
+                        setOhSunrise(cfg.sunrise);
+                        setOhSpread(cfg.spread);
+                        setOhAtmosphere(cfg.atmosphere);
+                        setOhThickness(cfg.thickness);
+                        setOhRim(cfg.rim);
+                        setOhFlare(cfg.flare);
+                        setOhAirglow(cfg.airglow);
+                        setOhClouds(cfg.clouds);
+                        setOhStars(cfg.stars);
+                        setOhAurora(cfg.aurora);
+                        setOhBloom(cfg.bloom);
+                      }
+                    }}
+                    options={["Dawn", "Eclipse", "Solaris", "Nebula", "Cryo"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Warm Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={ohWarm} onChange={setOhWarm} placeholder="#FF9FFC" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(ohWarm) ? ohWarm : "#FF9FFC"} onChange={(e) => setOhWarm(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Cool Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={ohCool} onChange={setOhCool} placeholder="#5227FF" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(ohCool) ? ohCool : "#5227FF"} onChange={(e) => setOhCool(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={ohBg} onChange={setOhBg} placeholder="#0A0A0A" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(ohBg) ? ohBg : "#0A0A0A"} onChange={(e) => setOhBg(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Horizon"><CustomizeSlider value={ohHorizon} onChange={setOhHorizon} min={0.2} max={0.95} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Curvature"><CustomizeSlider value={ohCurvature} onChange={setOhCurvature} min={0.2} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Tilt"><CustomizeSlider value={ohTilt} onChange={setOhTilt} min={-30} max={30} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Sun Position"><CustomizeSlider value={ohSunPos} onChange={setOhSunPos} min={-1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Sunrise"><CustomizeSlider value={ohSunrise} onChange={setOhSunrise} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Spread"><CustomizeSlider value={ohSpread} onChange={setOhSpread} min={0.1} max={1.0} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Atmosphere"><CustomizeSlider value={ohAtmosphere} onChange={setOhAtmosphere} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Thickness"><CustomizeSlider value={ohThickness} onChange={setOhThickness} min={0.2} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Rim"><CustomizeSlider value={ohRim} onChange={setOhRim} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Flare"><CustomizeSlider value={ohFlare} onChange={setOhFlare} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Airglow"><CustomizeSlider value={ohAirglow} onChange={setOhAirglow} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Clouds"><CustomizeSlider value={ohClouds} onChange={setOhClouds} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Stars"><CustomizeSlider value={ohStars} onChange={setOhStars} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Aurora"><CustomizeSlider value={ohAurora} onChange={setOhAurora} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={ohSpeed} onChange={setOhSpeed} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Drift"><CustomizeSlider value={ohDrift} onChange={setOhDrift} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Parallax"><CustomizeSlider value={ohParallax} onChange={setOhParallax} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Bloom"><CustomizeSlider value={ohBloom} onChange={setOhBloom} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={ohGrain} onChange={setOhGrain} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Auto Aurora"><CustomizeSwitch checked={ohAutoAurora} onChange={setOhAutoAurora} /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={ohInteractive} onChange={setOhInteractive} /></CustomizeTile>
+                <CustomizeTile label="Intro"><CustomizeSwitch checked={ohIntro} onChange={setOhIntro} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={ohPaused} onChange={setOhPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "prism-carousel" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={pcPreset}
+                    onChange={(v) => {
+                      const p = v as PrismPreset;
+                      setPcPreset(p);
+                      const cfg = PRISM_PRESETS[p];
+                      if (cfg) {
+                        setPcBg(cfg.backgroundColor);
+                        setPcAspect(cfg.aspect);
+                        setPcSize(cfg.size);
+                        setPcNeighborScale(cfg.neighborScale);
+                        setPcGap(cfg.gap);
+                        setPcRadius(cfg.radius);
+                        setPcSaturation(cfg.saturation);
+                        setPcDim(cfg.dim);
+                        setPcSweep(cfg.sweep);
+                        setPcSweepDuration(cfg.sweepDuration);
+                        setPcDispersion(cfg.dispersion);
+                      }
+                    }}
+                    options={["Prism", "Gallery", "Cinema", "Editorial", "Minimal"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={pcBg} onChange={setPcBg} placeholder="#0A0A0A" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(pcBg) ? pcBg : "#0A0A0A"} onChange={(e) => setPcBg(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Aspect"><CustomizeSlider value={pcAspect} onChange={setPcAspect} min={0.8} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Size"><CustomizeSlider value={pcSize} onChange={setPcSize} min={0.35} max={0.85} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Neighbor Scale"><CustomizeSlider value={pcNeighborScale} onChange={setPcNeighborScale} min={0.4} max={0.9} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Gap"><CustomizeSlider value={pcGap} onChange={setPcGap} min={4} max={36} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Radius"><CustomizeSlider value={pcRadius} onChange={setPcRadius} min={0} max={32} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Saturation"><CustomizeSlider value={pcSaturation} onChange={setPcSaturation} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Dim"><CustomizeSlider value={pcDim} onChange={setPcDim} min={0} max={0.8} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Sweep"><CustomizeSlider value={pcSweep} onChange={setPcSweep} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Sweep Duration"><CustomizeSlider value={pcSweepDuration} onChange={setPcSweepDuration} min={0.3} max={2.5} step={0.05} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+                <CustomizeTile label="Dispersion"><CustomizeSlider value={pcDispersion} onChange={setPcDispersion} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={pcInterval} onChange={setPcInterval} min={1.5} max={10.0} step={0.5} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={pcAutoplay} onChange={setPcAutoplay} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={pcLoop} onChange={setPcLoop} /></CustomizeTile>
+                <CustomizeTile label="Captions"><CustomizeSwitch checked={pcCaptions} onChange={setPcCaptions} /></CustomizeTile>
+                <CustomizeTile label="Controls"><CustomizeSwitch checked={pcControls} onChange={setPcControls} /></CustomizeTile>
+                <CustomizeTile label="Draggable"><CustomizeSwitch checked={pcDraggable} onChange={setPcDraggable} /></CustomizeTile>
+                <CustomizeTile label="Wheel"><CustomizeSwitch checked={pcWheel} onChange={setPcWheel} /></CustomizeTile>
+                <CustomizeTile label="Pause On Hover"><CustomizeSwitch checked={pcPauseOnHover} onChange={setPcPauseOnHover} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={pcPaused} onChange={setPcPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "particle-morph" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={pmPreset}
+                    onChange={(v) => {
+                      const p = v as ParticleMorphPreset;
+                      setPmPreset(p);
+                      const cfg = PARTICLE_MORPH_PRESETS[p];
+                      if (cfg) {
+                        setPmLayout(cfg.layout);
+                        setPmColorMode(cfg.colorMode);
+                        setPmFirstColor(cfg.firstColor);
+                        setPmSecondColor(cfg.secondColor);
+                        setPmSolidColor(cfg.solidColor);
+                        setPmBg(cfg.backgroundColor);
+                        setPmDensity(cfg.density);
+                        setPmSize(cfg.particleSize);
+                        setPmSizeLum(cfg.sizeByLuminance);
+                        setPmHalo(cfg.halo);
+                        setPmOpacity(cfg.opacity);
+                        setPmTransition(cfg.transition);
+                        setPmDispersion(cfg.dispersion);
+                        setPmChaos(cfg.chaos);
+                        setPmIdleDrift(cfg.idleDrift);
+                        setPmIdleSpeed(cfg.idleSpeed);
+                        setPmTilt(cfg.tilt);
+                        setPmGlow(cfg.glow);
+                        setPmAberration(cfg.aberration);
+                      }
+                    }}
+                    options={["Chaos", "Calm", "Nebula", "Matrix", "Prism"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Active Image">
+                  <CustomizeSelect value={pmShape} onChange={(v) => setPmShape(v as ParticleMorphShape)} options={["Cube", "Sphere", "Torus", "Spiral", "Diamond"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Layout">
+                  <CustomizeSelect value={pmLayout} onChange={(v) => setPmLayout(v as ParticleMorphLayout)} options={["Matrix", "Radial", "Scatter"]} />
+                </CustomizeTile>
+                <CustomizeTile label="Color Mode">
+                  <CustomizeSelect value={pmColorMode} onChange={(v) => setPmColorMode(v as ParticleMorphColorMode)} options={["Gradient", "Solid"]} />
+                </CustomizeTile>
+                <CustomizeTile label="First Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={pmFirstColor} onChange={setPmFirstColor} placeholder="#5227FF" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(pmFirstColor) ? pmFirstColor : "#5227FF"} onChange={(e) => setPmFirstColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Second Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={pmSecondColor} onChange={setPmSecondColor} placeholder="#FF9FFC" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(pmSecondColor) ? pmSecondColor : "#FF9FFC"} onChange={(e) => setPmSecondColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Solid Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={pmSolidColor} onChange={setPmSolidColor} placeholder="#ffffff" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(pmSolidColor) ? pmSolidColor : "#ffffff"} onChange={(e) => setPmSolidColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={pmBg} onChange={setPmBg} placeholder="#0a0a0a" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(pmBg) ? pmBg : "#0a0a0a"} onChange={(e) => setPmBg(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Density"><CustomizeSlider value={pmDensity} onChange={setPmDensity} min={1} max={5} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Particle Size"><CustomizeSlider value={pmSize} onChange={setPmSize} min={2} max={12} step={0.5} formatValue={(v) => `${v.toFixed(1)}px`} /></CustomizeTile>
+                <CustomizeTile label="Size by Luminance"><CustomizeSlider value={pmSizeLum} onChange={setPmSizeLum} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Halo"><CustomizeSlider value={pmHalo} onChange={setPmHalo} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Opacity"><CustomizeSlider value={pmOpacity} onChange={setPmOpacity} min={0.1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Transition"><CustomizeSlider value={pmTransition} onChange={setPmTransition} min={400} max={4000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={pmInterval} onChange={setPmInterval} min={1000} max={6000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Dispersion"><CustomizeSlider value={pmDispersion} onChange={setPmDispersion} min={0} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Chaos"><CustomizeSlider value={pmChaos} onChange={setPmChaos} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Idle Drift"><CustomizeSlider value={pmIdleDrift} onChange={setPmIdleDrift} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Idle Speed"><CustomizeSlider value={pmIdleSpeed} onChange={setPmIdleSpeed} min={0.1} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Tilt"><CustomizeSlider value={pmTilt} onChange={setPmTilt} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Pointer Strength"><CustomizeSlider value={pmPtrStrength} onChange={setPmPtrStrength} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Pointer Radius"><CustomizeSlider value={pmPtrRadius} onChange={setPmPtrRadius} min={40} max={260} step={10} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Glow"><CustomizeSlider value={pmGlow} onChange={setPmGlow} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Aberration"><CustomizeSlider value={pmAberration} onChange={setPmAberration} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={pmAutoplay} onChange={setPmAutoplay} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={pmLoop} onChange={setPmLoop} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "rolling-counter" && (
+              <>
+                <CustomizeTile label="Digits"><CustomizeSlider value={rcDigits} onChange={setRcDigits} min={2} max={6} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Label"><CustomizeInput value={rcLabel} onChange={setRcLabel} placeholder="Total Units" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "hairline-accordion" && (
+              <>
+                <CustomizeTile label="Allow Multiple"><CustomizeSwitch checked={haAllowMultiple} onChange={setHaAllowMultiple} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "command-sheet" && (
+              <>
+                <CustomizeTile label="Placeholder"><CustomizeInput value={csPlaceholder} onChange={setCsPlaceholder} placeholder="Type a command..." /></CustomizeTile>
               </>
             )}
           </div>

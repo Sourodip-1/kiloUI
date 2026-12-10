@@ -386,6 +386,16 @@ export function ConcaveCarousel({
                     <img
                       src={item.image}
                       alt={item.title || "Carousel item"}
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        const el = e.currentTarget;
+                        if (!el.dataset.fallbackApplied) {
+                          el.dataset.fallbackApplied = "1";
+                          el.src = "/images/sunflowers.jpg";
+                        } else {
+                          el.style.display = "none";
+                        }
+                      }}
                       className="w-full h-full object-cover pointer-events-none"
                     />
                   )}

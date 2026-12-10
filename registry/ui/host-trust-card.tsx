@@ -33,6 +33,20 @@ export function HostTrustCard({
   className,
   ...props
 }: HostTrustCardProps) {
+  const [imgFailed, setImgFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setImgFailed(false);
+  }, [avatarUrl]);
+
+  const initials =
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join("") || "H";
+
   return (
     <div
       className={cn(
@@ -44,12 +58,20 @@ export function HostTrustCard({
       {/* Avatar & Host Information */}
       <div className="flex items-center gap-3 min-w-0">
         <div className="relative shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={avatarUrl}
-            alt={name}
-            className="h-11 w-11 rounded-full object-cover border-2 border-[#8083ff]/40 shadow-sm"
-          />
+          {avatarUrl && !imgFailed ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarUrl}
+              alt={name}
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className="h-11 w-11 rounded-full object-cover border-2 border-[#8083ff]/40 shadow-sm"
+            />
+          ) : (
+            <div className="h-11 w-11 rounded-full bg-gradient-to-br from-[#6366f1] to-[#312e81] border-2 border-[#8083ff]/40 shadow-sm flex items-center justify-center text-xs font-semibold text-white">
+              {initials}
+            </div>
+          )}
           {verified && (
             <div className="absolute -bottom-0.5 -right-0.5 bg-[#111622] rounded-full p-0.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#8083ff] fill-[#111622]" />

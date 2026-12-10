@@ -115,7 +115,8 @@ export function ScaledThumbnailWrapper({
       name === "pendulum-wipe-hero" ||
       name === "grow-reveal-hero" ||
       name === "curtain-split-hero" ||
-      name === "spotlight-iris-hero"
+      name === "spotlight-iris-hero" ||
+      name === "not-found-screen"
     ) {
       targetBaseWidth = 860;
       targetBaseHeight = 520;
@@ -131,7 +132,9 @@ export function ScaledThumbnailWrapper({
       name === "floating-navbar" ||
       name === "craft-buttons" ||
       name === "item-reviews-section" ||
-      name === "collapsible-cards"
+      name === "collapsible-cards" ||
+      name === "circular-gallery" ||
+      name === "vinyl-sleeve-carousel"
     ) {
       targetBaseWidth = 680;
       targetBaseHeight = 360;
@@ -145,7 +148,20 @@ export function ScaledThumbnailWrapper({
       name === "animated-env-guide" ||
       name === "cookie-consent" ||
       name === "ghost-accordion" ||
-      name === "notched-corner-card"
+      name === "notched-corner-card" ||
+      name === "glass-cursor" ||
+      name === "animated-code-block" ||
+      name === "particle-image" ||
+      name === "tessera-trail" ||
+      name === "notification-feed" ||
+      name === "ascii-ripple" ||
+      name === "orbital-horizon" ||
+      name === "prism-carousel" ||
+      name === "particle-morph" ||
+      name === "segmented-tabs" ||
+      name === "rolling-counter" ||
+      name === "hairline-accordion" ||
+      name === "command-sheet"
     ) {
       targetBaseWidth = 480;
       targetBaseHeight = 280;

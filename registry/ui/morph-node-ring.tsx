@@ -532,8 +532,8 @@ export function MorphNodeRing({
                 >
                   {mode === "image" ? (
                     <>
-                      {/* Dark backing disc */}
-                      <path d={activeD} fill="#0d0e15" opacity="0.9" />
+                      {/* Backing gradient disc in case remote avatar fails */}
+                      <path d={activeD} fill={`url(#${gradId})`} opacity="0.85" />
 
                       {/* Image clipped to morphing shape */}
                       <g clipPath={`url(#morph-clip-${instanceId})`}>
@@ -545,6 +545,9 @@ export function MorphNodeRing({
                             width={104}
                             height={104}
                             preserveAspectRatio="xMidYMid slice"
+                            onError={(e) => {
+                              e.currentTarget.style.display = "none";
+                            }}
                             className="transition-opacity duration-300"
                             style={{
                               opacity: isHovered ? 1 : 0.9,

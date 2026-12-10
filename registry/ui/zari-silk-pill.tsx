@@ -20,6 +20,10 @@ export function ZariGrainySilkPill({
 }: ZariGrainySilkPillProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
+  React.useEffect(() => {
+    setImgFailed(false);
+  }, [avatarUrl]);
+
   const baseClasses = `group relative inline-flex h-[38px] items-center gap-2 rounded-full border border-[#E5DFD5] dark:border-[#222222] bg-[#FFFFFF] dark:bg-[#111111] pl-[7px] pr-3.5 text-[13px] font-medium tracking-[-0.01em] text-[#141413] dark:text-[#F5F5F5] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(234,88,12,0.5)] dark:hover:border-[rgba(234,88,12,0.42)] hover:bg-[#F5F3EE] dark:hover:bg-[#161618] active:scale-[0.97] focus-visible:outline focus-visible:outline-[1.5px] focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] cursor-pointer shadow-xs select-none ${className}`;
 
   const initials = label.trim().charAt(0).toUpperCase() || "K";
@@ -31,6 +35,7 @@ export function ZariGrainySilkPill({
         <img
           src={avatarUrl}
           alt={label}
+          referrerPolicy="no-referrer"
           className="h-6 w-6 rounded-full object-cover border border-black/10 dark:border-[#343438] shrink-0"
           onError={() => setImgFailed(true)}
         />

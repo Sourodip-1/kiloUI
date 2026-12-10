@@ -108,8 +108,17 @@ export const ExpandingCard = React.forwardRef<HTMLDivElement, ExpandingCardProps
                 <img
                   src={img.src}
                   alt={img.alt}
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const el = e.currentTarget;
+                    if (!el.dataset.fallbackApplied) {
+                      el.dataset.fallbackApplied = "1";
+                      el.src = "/images/sunflowers.jpg";
+                    } else {
+                      el.style.display = "none";
+                    }
+                  }}
                   className="h-full w-full object-cover"
-                  loading="lazy"
                 />
                 {/* Dark vignette gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -151,6 +160,16 @@ export const ExpandingCard = React.forwardRef<HTMLDivElement, ExpandingCardProps
             <img
               src={firstImg.src}
               alt={firstImg.alt}
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                const el = e.currentTarget;
+                if (!el.dataset.fallbackApplied) {
+                  el.dataset.fallbackApplied = "1";
+                  el.src = "/images/sunflowers.jpg";
+                } else {
+                  el.style.display = "none";
+                }
+              }}
               className={cn(
                 "h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
                 isHovered ? "scale-105" : "scale-100"

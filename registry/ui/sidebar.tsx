@@ -20,6 +20,25 @@ import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
 import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-preview";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
+const NEW_COMPONENTS = new Set<string>([
+  "segmented-tabs",
+  "rolling-counter",
+  "hairline-accordion",
+  "command-sheet",
+  "particle-morph",
+  "prism-carousel",
+  "orbital-horizon",
+  "ascii-ripple",
+  "notification-feed",
+  "vinyl-sleeve-carousel",
+  "tessera-trail",
+  "particle-image",
+  "animated-code-block",
+  "glass-cursor",
+  "not-found-screen",
+  "circular-gallery",
+]);
+
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   className?: string;
   variant?: "scrollable-categories" | "default";
@@ -955,6 +974,15 @@ function SidebarBase({
                                     )}
                                   />
                                   <span className="truncate font-medium">{comp.title}</span>
+                                  {NEW_COMPONENTS.has(comp.name) && (
+                                    <span
+                                      className="ml-1.5 inline-flex items-center gap-1 rounded-full border border-[var(--accent-green)]/30 bg-[var(--accent-green)]/10 px-1.5 py-[1px] font-mono text-[8.5px] font-semibold uppercase tracking-wider text-[var(--accent-green)] shrink-0"
+                                      title="New component"
+                                    >
+                                      <span className="h-1 w-1 rounded-full bg-[var(--accent-green)]" />
+                                      New
+                                    </span>
+                                  )}
                                 </Link>
 
                                 {hasVariants && (
@@ -1357,7 +1385,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.38.12
+            v1.39.0
           </span>
         </a>
       </div>
