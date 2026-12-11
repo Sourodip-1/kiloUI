@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import Lenis from "lenis";
 import {
   Search,
   Moon,
@@ -22,7 +23,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sidebar } from "@/components/sidebar";
-import { Footer } from "@/registry/ui/footer";
+import { KiloTuckFooter } from "@/components/kilo-tuck-footer";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 import {
   VectorKiloLogo,
@@ -192,6 +193,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, [theme]);
+
+  // Smooth scrolling via Lenis on the main scroll container (no CSS double-smoothing)
+  React.useEffect(() => {
+    const wrapper = mainScrollRef.current;
+    const content = mainScrollContentRef.current;
+    if (!wrapper || !content || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const lenis = new Lenis({
+      wrapper,
+      content,
+      autoRaf: true,
+      lerp: 0.14,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      anchors: true,
+      allowNestedScroll: true,
+      stopInertiaOnNavigate: true,
+    });
+    lenisRef.current = lenis;
+
+    const ro = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    ro.observe(content);
+    ro.observe(wrapper);
+
+    return () => {
+      ro.disconnect();
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
 
   // Synchronize favorites with localStorage
   React.useEffect(() => {
@@ -368,6 +402,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   // Main content scroll container ref
   const mainScrollRef = React.useRef<HTMLDivElement>(null);
+  const mainScrollContentRef = React.useRef<HTMLDivElement>(null);
+  const lenisRef = React.useRef<Lenis | null>(null);
 
   // Splash Screen State & Route Transition Control
   const [splashState, setSplashState] = React.useState<{
@@ -522,7 +558,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // Reset scroll to top whenever navigating to a different component/route
   React.useEffect(() => {
     const scrollToTop = () => {
-      if (mainScrollRef.current) {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else if (mainScrollRef.current) {
         mainScrollRef.current.scrollTop = 0;
       }
       if (typeof window !== "undefined") {
@@ -583,8 +621,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div
             ref={mainScrollRef}
             id="main-scroll-container"
-            className="flex flex-1 flex-col h-full overflow-y-auto overflow-x-hidden min-w-0"
+            className="flex-1 h-full overflow-y-auto overflow-x-hidden min-w-0 kilo-main-scrollbar"
           >
+            <div ref={mainScrollContentRef} className="flex flex-col min-h-full w-full">
             {/* Top Sticky Header */}
             <header className="sticky top-0 z-[60] flex min-h-14 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-main)]/95 backdrop-blur px-3 sm:px-6 py-2 shrink-0">
               <div className="flex items-center gap-3">
@@ -864,8 +903,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {children}
           </main>
 
-          {/* Overflown Blended Footer */}
-          <Footer brandText="kilo/ui" blurBlend={true} className="mt-auto shrink-0" />
+          {/* Tuck Pile Footer */}
+          <KiloTuckFooter className="mt-auto shrink-0" />
+            </div>
         </div>
 
         {/* Global Command Palette / Search Modal */}

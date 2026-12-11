@@ -109,18 +109,26 @@ export function ScaledThumbnailWrapper({
       defaultInitialScale = 0.9;
     } else if (name === "reading-morph-card") {
       targetBaseWidth = 500;
-      targetBaseHeight = 560;
-      defaultInitialScale = 0.45;
+      targetBaseHeight = 580;
+      defaultInitialScale = 0.35;
+    } else if (name === "not-found-screen" || name === "arc-list" || name === "tuck-pile-footer") {
+      targetBaseWidth = 960;
+      targetBaseHeight = 600;
+      defaultInitialScale = 0.32;
     } else if (
       name === "pendulum-wipe-hero" ||
       name === "grow-reveal-hero" ||
       name === "curtain-split-hero" ||
       name === "spotlight-iris-hero" ||
-      name === "not-found-screen"
+      name === "bloom-reveal-hero"
     ) {
       targetBaseWidth = 860;
       targetBaseHeight = 520;
       defaultInitialScale = 0.36;
+    } else if (name === "circular-gallery" || name === "browser-window" || name === "ghost-type") {
+      targetBaseWidth = 680;
+      targetBaseHeight = 425;
+      defaultInitialScale = 0.45;
     } else if (
       name === "dashboard-shell" ||
       name === "dynamic-bento-grid" ||
@@ -133,7 +141,6 @@ export function ScaledThumbnailWrapper({
       name === "craft-buttons" ||
       name === "item-reviews-section" ||
       name === "collapsible-cards" ||
-      name === "circular-gallery" ||
       name === "vinyl-sleeve-carousel"
     ) {
       targetBaseWidth = 680;
@@ -161,11 +168,29 @@ export function ScaledThumbnailWrapper({
       name === "segmented-tabs" ||
       name === "rolling-counter" ||
       name === "hairline-accordion" ||
-      name === "command-sheet"
+      name === "command-sheet" ||
+      name === "specs-grid-card" ||
+      name === "host-trust-card"
     ) {
       targetBaseWidth = 480;
       targetBaseHeight = 280;
       defaultInitialScale = 0.6;
+    } else if (
+      name === "shaped-image-card" ||
+      name === "3d-depth-carousel" ||
+      name === "hero-lotus-dome" ||
+      name === "jali-splash-screen" ||
+      name === "smooth-scroll-provider" ||
+      name === "grain-dissolve" ||
+      name === "dot-matrix-loader"
+    ) {
+      targetBaseWidth = 560;
+      targetBaseHeight = 350;
+      defaultInitialScale = 0.55;
+    } else if (category === "Backgrounds & Shaders") {
+      targetBaseWidth = 560;
+      targetBaseHeight = 350;
+      defaultInitialScale = 0.55;
     } else if (isLarge) {
       targetBaseWidth = 640;
       targetBaseHeight = 320;
@@ -218,15 +243,17 @@ export function ScaledThumbnailWrapper({
       rafId = requestAnimationFrame(() => {
         const parentRect = el.parentElement?.getBoundingClientRect();
         const rect = el.getBoundingClientRect();
-        // Prefer parent width so sizerWidth/sizerHeight changes inside `el` cannot self-trigger ResizeObserver loops
+        // Prefer explicit container dimensions so sizerWidth/sizerHeight inside `el` cannot self-trigger ResizeObserver loops
         const availW =
-          parentRect && parentRect.width > 0
-            ? parentRect.width
-            : rect.width > 0
+          rect.width > 0
             ? rect.width
+            : parentRect && parentRect.width > 0
+            ? parentRect.width
             : targetBaseWidth;
         const availH =
-          parentRect && parentRect.height > 20
+          rect.height > 20
+            ? rect.height
+            : parentRect && parentRect.height > 20
             ? parentRect.height
             : targetBaseHeight;
 
@@ -256,7 +283,11 @@ export function ScaledThumbnailWrapper({
     return (
       <div
         ref={containerRef}
-        className={cn("w-full h-full min-h-[280px] flex items-center justify-center relative overflow-hidden", className)}
+        className={cn(
+          "w-full h-full flex items-center justify-center relative overflow-hidden",
+          !enabled && "min-h-[280px]",
+          className
+        )}
       >
         {inView ? children : null}
       </div>

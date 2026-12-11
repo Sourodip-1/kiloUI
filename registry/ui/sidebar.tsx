@@ -21,22 +21,26 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
-  "segmented-tabs",
-  "rolling-counter",
-  "hairline-accordion",
-  "command-sheet",
-  "particle-morph",
-  "prism-carousel",
-  "orbital-horizon",
-  "ascii-ripple",
-  "notification-feed",
-  "vinyl-sleeve-carousel",
-  "tessera-trail",
-  "particle-image",
-  "animated-code-block",
-  "glass-cursor",
+  "ghost-type",
+  "browser-window",
+  "bloom-reveal-hero",
+  "dot-matrix-loader",
+  "grain-dissolve",
+  "tuck-pile-footer",
+  "arc-list",
   "not-found-screen",
   "circular-gallery",
+  "pendulum-wipe-hero",
+  "grow-reveal-hero",
+  "curtain-split-hero",
+  "spotlight-iris-hero",
+  "reading-morph-card",
+  "notched-corner-card",
+  "ghost-accordion",
+  "collapsible-cards",
+  "orbital-horizon",
+  "glass-cursor",
+  "animated-code-block",
 ]);
 
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
@@ -856,7 +860,10 @@ function SidebarBase({
                   <div
                     data-hover-item="true"
                     className={cn(
-                      "group/cat relative z-10 flex w-full items-center justify-between rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150",
+                      "group/cat flex w-full items-center justify-between rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150",
+                      !isCollapsed && isExpanded
+                        ? "sticky top-0 z-20 bg-[var(--surface-primary)]/95 backdrop-blur-md"
+                        : "relative z-10",
                       isCategoryActive
                         ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
@@ -1096,7 +1103,10 @@ function SidebarBase({
                   <div
                     data-hover-item="true"
                     className={cn(
-                      "group/cat relative z-10 flex w-full items-center justify-between rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150",
+                      "group/cat flex w-full items-center justify-between rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150",
+                      !isCollapsed && isExpanded
+                        ? "sticky top-0 z-20 bg-[var(--surface-primary)]/95 backdrop-blur-md"
+                        : "relative z-10",
                       isCategoryActive
                         ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
@@ -1385,7 +1395,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.39.0
+            v1.40.0
           </span>
         </a>
       </div>

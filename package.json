@@ -1,6 +1,6 @@
 {
   "name": "@kilo-ui/cli",
-  "version": "1.39.0",
+  "version": "1.40.0",
   "description": "Minimal, high-performance copy-paste UI primitives, shaders, and animations for React and Next.js",
   "license": "MIT",
   "author": "Sourodip",
@@ -41,6 +41,7 @@
   "dependencies": {
     "@types/three": "^0.186.0",
     "clsx": "^2.1.1",
+    "lenis": "^1.3.30",
     "lucide-react": "^1.61.0",
     "motion": "^14.10.1",
     "next": "16.4.6",

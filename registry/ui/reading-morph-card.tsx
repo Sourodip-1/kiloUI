@@ -315,10 +315,19 @@ export function ReadingMorphCard({
     const B = ghostB.current;
     if (!card || !A || !B) return;
     const cr = card.getBoundingClientRect();
+    const cw = card.offsetWidth || cr.width;
+    const ch = card.offsetHeight || cr.height;
+    const sx = cw > 0 && cr.width > 0 ? cr.width / cw : 1;
+    const sy = ch > 0 && cr.height > 0 ? cr.height / ch : 1;
     const r = (el: Element | null): Box => {
       if (!el) return { x: 0, y: 0, w: 0, h: 0 };
       const q = el.getBoundingClientRect();
-      return { x: q.left - cr.left, y: q.top - cr.top, w: q.width, h: q.height };
+      return {
+        x: (q.left - cr.left) / sx,
+        y: (q.top - cr.top) / sy,
+        w: q.width / sx,
+        h: q.height / sy,
+      };
     };
     const q = (root: HTMLElement, sel: string) => root.querySelector(sel);
     const qa = (root: HTMLElement, sel: string) => Array.prototype.slice.call(root.querySelectorAll(sel)) as Element[];
@@ -336,7 +345,7 @@ export function ReadingMorphCard({
     });
     const dividers = qa(A, ".rmc-gdiv").map(r);
     geo.current = {
-      frame: [{ x: -1, y: -1, w: cr.width + 2, h: cr.height + 2 }, r(q(B, ".rmc-gframe"))],
+      frame: [{ x: -1, y: -1, w: cw + 2, h: ch + 2 }, r(q(B, ".rmc-gframe"))],
       title: [r(q(A, ".rmc-t")), r(q(B, ".rmc-t"))],
       author: [r(q(A, ".rmc-a")), r(q(B, ".rmc-a"))],
       btn: [r(q(A, ".rmc-gbtn")), r(q(B, ".rmc-gbtn"))],

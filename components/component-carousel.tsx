@@ -2,18 +2,18 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ArrowRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { RegistryItem } from "@/registry/registry-data";
-import { VectorComponentIcon } from "@/components/vector-icons";
-import { ComponentPreviewStage } from "@/components/component-preview-stage";
-import { cn } from "@/lib/utils";
+import { ComponentShowcaseCard } from "@/components/component-showcase-card";
 
 interface ComponentCarouselProps {
   title?: string;
   category?: string;
   items: RegistryItem[];
+  totalCount?: number;
   seeAllHref?: string;
   seeAllLabel?: string;
+  itemBadge?: string | null;
   className?: string;
 }
 
@@ -21,8 +21,10 @@ export function ComponentCarousel({
   title,
   category,
   items,
+  totalCount,
   seeAllHref,
   seeAllLabel = "See all",
+  itemBadge,
   className = "",
 }: ComponentCarouselProps) {
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
@@ -68,7 +70,7 @@ export function ComponentCarousel({
               <span>{title}</span>
               {category && (
                 <span className="text-[10px] text-[var(--text-muted)] font-normal rounded border border-[var(--border)] px-1.5 py-0.5">
-                  {items.length}
+                  {totalCount ?? items.length}
                 </span>
               )}
             </h2>
@@ -110,152 +112,20 @@ export function ComponentCarousel({
         </div>
       </div>
 
-      {/* Horizontal Carousel Container with bottom-aligned cards */}
+      {/* Horizontal Carousel Container with uniform-height cards */}
       <div
         ref={scrollContainerRef}
-        className="flex gap-4 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory scroll-smooth items-end"
+        className="flex gap-4 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory scroll-smooth items-stretch"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {items.map((item) => (
-          <CarouselItem key={item.name} item={item} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function getCarouselCardConfig(name: string, category?: string): {
-  widthClass: string;
-  previewHeightClass: string;
-  previewMaxWidthClass: string;
-} {
-  if (
-    category === "Cursors" ||
-    name === "firefly-cursor" ||
-    name === "magnetic-cursor" ||
-    name === "neon-ribbon-cursor" ||
-    name === "quantum-particles-cursor" ||
-    name === "spotlight-cursor" ||
-    name === "elastic-blob-cursor"
-  ) {
-    return {
-      widthClass: "w-[min(440px,calc(100vw-2rem))] sm:w-[500px]",
-      previewHeightClass: "h-60 sm:h-64",
-      previewMaxWidthClass: "max-w-none w-full",
-    };
-  }
-  if (
-    name === "blurred-carousel" ||
-    name === "footer" ||
-    name === "scroll-marquee" ||
-    name === "directional-marquee"
-  ) {
-    return {
-      widthClass: "w-[min(440px,calc(100vw-2rem))] sm:w-[520px]",
-      previewHeightClass: "h-48 sm:h-56",
-      previewMaxWidthClass: "max-w-none w-full",
-    };
-  }
-  if (name === "expanding-card" || name === "kinetic-text") {
-    return {
-      widthClass: "w-[min(330px,calc(100vw-2rem))] sm:w-[370px]",
-      previewHeightClass: "h-48 sm:h-56",
-      previewMaxWidthClass: "max-w-xs sm:max-w-sm",
-    };
-  }
-  if (name === "content-slider") {
-    return {
-      widthClass: "w-[min(290px,calc(100vw-2rem))] sm:w-[310px]",
-      previewHeightClass: "h-44 sm:h-48",
-      previewMaxWidthClass: "max-w-[260px]",
-    };
-  }
-  if (name === "sidebar" || name === "tabs" || name === "card" || name === "stat-card" || name === "accordion" || name === "notched-navbar") {
-    return {
-      widthClass: "w-[min(280px,calc(100vw-2rem))] sm:w-[310px]",
-      previewHeightClass: "h-40 sm:h-36",
-      previewMaxWidthClass: "max-w-[270px]",
-    };
-  }
-  // Compact default (button, input, switch, badge, dialog)
-  return {
-    widthClass: "w-[min(250px,calc(100vw-2rem))] sm:w-[270px]",
-    previewHeightClass: "h-36 sm:h-32",
-    previewMaxWidthClass: "max-w-[220px]",
-  };
-}
-
-function CarouselItem({ item }: { item: RegistryItem }) {
-  const config = getCarouselCardConfig(item.name, item.category);
-
-  return (
-    <div
-      className={cn(
-        "shrink-0 snap-start rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]/60 hover:border-[var(--border-hover)] transition-all flex flex-col group overflow-hidden",
-        config.widthClass
-      )}
-    >
-      {/* Top Header */}
-      <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--border)] bg-[var(--surface-secondary)]/30">
-        <Link
-          href={`/components/${item.name}`}
-          className="flex items-center gap-1.5 group/title hover:opacity-90 transition-opacity"
-        >
-          <VectorComponentIcon
-            name={item.name}
-            className="h-3.5 w-3.5 text-[var(--text-primary)] group-hover/title:text-[var(--accent-green)] transition-colors"
-          />
-          <span className="font-mono text-xs font-semibold text-[var(--text-primary)] group-hover/title:text-[var(--accent-green)] transition-colors">
-            {item.title}
-          </span>
-        </Link>
-
-        <div className="flex items-center gap-1.5">
-          <span className="font-mono text-[9px] text-[var(--text-muted)] rounded bg-[var(--surface-secondary)]/60 px-1.5 py-0.5">
-            {item.category}
-          </span>
-          <Link
-            href={`/components/${item.name}`}
-            className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] rounded transition-colors"
-            title={`View ${item.title} docs`}
-          >
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-        </div>
-      </div>
-
-      {/* Live Compact Preview */}
-      <div
-        className={cn(
-          "p-3 flex items-center justify-center bg-[var(--bg-main)]/40 relative overflow-hidden",
-          config.previewHeightClass
-        )}
-        onClick={(e) => {
-          // Prevent click inside preview from navigating
-          e.stopPropagation();
-        }}
-      >
-        <div className={cn("pointer-events-auto flex items-center justify-center w-full", config.previewMaxWidthClass)}>
-          <ComponentPreviewStage
+          <ComponentShowcaseCard
+            key={item.name}
             item={item}
-            interactive={true}
-            showKnobs={false}
-            className="border-none bg-transparent p-0 shadow-none space-y-0 w-full"
+            badge={itemBadge}
+            className="w-[min(300px,calc(100vw-2rem))] sm:w-[325px] shrink-0 snap-start"
           />
-        </div>
-      </div>
-
-      {/* Bottom Footer Description */}
-      <div className="px-3 py-2 border-t border-[var(--border)] bg-[var(--surface-secondary)]/20 mt-auto flex items-center justify-between text-[11px]">
-        <p className="line-clamp-1 text-[var(--text-muted)] pr-2">
-          {item.description}
-        </p>
-        <Link
-          href={`/components/${item.name}`}
-          className="font-mono text-[10px] text-[var(--accent-green)] hover:underline whitespace-nowrap shrink-0"
-        >
-          Explore →
-        </Link>
+        ))}
       </div>
     </div>
   );

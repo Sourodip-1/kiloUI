@@ -12,10 +12,8 @@ import {
   Layers,
 } from "lucide-react";
 import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
-import { VectorComponentIcon } from "@/components/vector-icons";
-import { ComponentPreviewStage } from "@/components/component-preview-stage";
+import { ComponentShowcaseCard } from "@/components/component-showcase-card";
 import { useAppShell } from "@/components/app-shell";
-import { cn } from "@/lib/utils";
 
 export default function LikedComponentsPage() {
   const { favorites, toggleFavorite, clearFavorites, showToast } = useAppShell();
@@ -117,96 +115,40 @@ export default function LikedComponentsPage() {
           No liked components matching &quot;{filterQuery}&quot;
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredItems.map((item) => (
-            <div
+            <ComponentShowcaseCard
               key={item.name}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 hover:border-[var(--border-hover)] transition-all flex flex-col overflow-hidden shadow-xs group"
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] bg-[var(--surface-secondary)]/30">
-                <Link
-                  href={`/components/${item.name}`}
-                  className="flex items-center gap-2 group/link min-w-0"
-                >
-                  <VectorComponentIcon
-                    name={item.name}
-                    className="h-4 w-4 text-[var(--text-primary)] group-hover/link:text-[var(--accent-green)] transition-colors shrink-0"
-                  />
-                  <span className="font-mono text-sm font-semibold text-[var(--text-primary)] group-hover/link:text-[var(--accent-green)] transition-colors truncate">
-                    {item.title}
-                  </span>
-                </Link>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono text-[10px] text-[var(--text-muted)] rounded bg-[var(--surface-secondary)] px-1.5 py-0.5 border border-[var(--border)]">
-                    {item.category}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => toggleFavorite(item.name, item.title)}
-                    className="p-1.5 rounded text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                    title="Remove from favorites"
-                    aria-label={`Remove ${item.title} from favorites`}
-                  >
-                    <Heart className="h-4 w-4 fill-rose-500" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Preview Stage */}
-              <div
-                className={cn(
-                  "flex items-center justify-center bg-[var(--bg-main)]/60 relative overflow-hidden",
-                  item.category === "Cursors"
-                    ? "p-0 h-[320px] w-full"
-                    : "p-6 min-h-[180px]"
-                )}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div
-                  className={cn(
-                    "w-full flex items-center justify-center",
-                    item.category === "Cursors" ? "w-full h-full max-w-full" : "max-w-sm"
-                  )}
-                >
-                  <ComponentPreviewStage
-                    item={item}
-                    interactive={true}
-                    showKnobs={false}
-                    className={cn(
-                      "border-none bg-transparent p-0 shadow-none",
-                      item.category === "Cursors" ? "w-full h-full min-h-[320px]" : ""
-                    )}
-                  />
-                </div>
-              </div>
-
-              {/* Footer with CLI Copy & Link */}
-              <div className="px-4 py-3 border-t border-[var(--border)] bg-[var(--surface-secondary)]/20 text-xs text-[var(--text-secondary)] flex items-center justify-between gap-3">
+              item={item}
+              headerAction={
                 <button
                   type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText(`npx @kilo-ui/cli add ${item.name}`);
-                    showToast(`Copied "npx @kilo-ui/cli add ${item.name}"`);
-                  }}
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer truncate"
-                  title="Copy install command"
+                  onClick={() => toggleFavorite(item.name, item.title)}
+                  className="p-1 rounded text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                  title="Remove from favorites"
+                  aria-label={`Remove ${item.title} from favorites`}
                 >
-                  <Terminal className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">npx @kilo-ui/cli add {item.name}</span>
-                  <Copy className="h-3 w-3 opacity-60 shrink-0" />
+                  <Heart className="h-3.5 w-3.5 fill-rose-500" />
                 </button>
-
-                <Link
-                  href={`/components/${item.name}`}
-                  className="font-mono text-xs text-[var(--accent-green)] hover:underline shrink-0 inline-flex items-center gap-0.5 font-semibold"
-                >
-                  <span>Inspect</span>
-                  <ChevronRight className="h-3 w-3" />
-                </Link>
-              </div>
-            </div>
+              }
+              footerExtra={
+                <div className="pt-2 mt-1 border-t border-[var(--border)]/60 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(`npx @kilo-ui/cli add ${item.name}`);
+                      showToast(`Copied "npx @kilo-ui/cli add ${item.name}"`);
+                    }}
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer truncate"
+                    title="Copy install command"
+                  >
+                    <Terminal className="h-3 w-3 shrink-0" />
+                    <span className="truncate">npx @kilo-ui/cli add {item.name}</span>
+                    <Copy className="h-2.5 w-2.5 opacity-60 shrink-0" />
+                  </button>
+                </div>
+              }
+            />
           ))}
         </div>
       )}

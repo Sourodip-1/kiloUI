@@ -2916,102 +2916,6 @@ export const REGISTRY_DATA: Record<string, RegistryItem> = {
       }
     ]
   },
-  "quantum-particles-cursor": {
-    "name": "quantum-particles-cursor",
-    "category": "Cursors",
-    "title": "Quantum Particles Cursor",
-    "description": "Interactive celestial particle constellation featuring gravitational/repulsion force fields, dynamic synaptic laser filaments, and explosive shockwave particle bursts.",
-    "variants": [
-      "cyber-constellation",
-      "synaptic-neural",
-      "cosmic-supernova",
-      "bioluminescent",
-      "matrix-grid"
-    ],
-    "dependencies": [
-      "clsx",
-      "tailwind-merge"
-    ],
-    "registryDependencies": [
-      "utils"
-    ],
-    "usage": "import { QuantumParticlesCursor } from \"@/registry/ui/quantum-particles-cursor\";\n\nexport function QuantumParticlesCursorDemo() {\n  return (\n    <div style={{ width: \"100%\", height: 420, borderRadius: 16, overflow: \"hidden\", position: \"relative\" }}>\n      <QuantumParticlesCursor\n        variant=\"cyber-constellation\"\n        particleCount={65}\n        connectDistance={90}\n        forceMode=\"attract\"\n        gravity={0.8}\n        cursorRadius={130}\n        particleSize={2.5}\n        lineWidth={1.0}\n        shockwave={true}\n      >\n        <div style={{ display: \"flex\", flexDirection: \"column\", alignItems: \"center\", justifyContent: \"center\", height: \"100%\", gap: 12 }}>\n          <h3 style={{ color: \"white\", fontSize: 24, fontWeight: 700 }}>Quantum Synaptic Constellation</h3>\n          <p style={{ color: \"rgba(255,255,255,0.6)\", fontSize: 13, fontFamily: \"monospace\" }}>Hover to pull laser filaments • Click to trigger quantum shockwave</p>\n        </div>\n      </QuantumParticlesCursor>\n    </div>\n  );\n}",
-    "props": [
-      {
-        "name": "variant",
-        "type": "'cyber-constellation' | 'synaptic-neural' | 'cosmic-supernova' | 'bioluminescent' | 'matrix-grid'",
-        "defaultValue": "'cyber-constellation'",
-        "description": "Synaptic theme and energy color scheme."
-      },
-      {
-        "name": "color",
-        "type": "string",
-        "defaultValue": "undefined",
-        "description": "Primary node and filament laser color hex."
-      },
-      {
-        "name": "secondaryColor",
-        "type": "string",
-        "defaultValue": "undefined",
-        "description": "Secondary shockwave and accent color hex."
-      },
-      {
-        "name": "particleCount",
-        "type": "number",
-        "defaultValue": "65",
-        "description": "Total capacity of quantum particles."
-      },
-      {
-        "name": "connectDistance",
-        "type": "number",
-        "defaultValue": "90",
-        "description": "Max distance in px to draw connecting laser filament."
-      },
-      {
-        "name": "forceMode",
-        "type": "'attract' | 'repel' | 'orbit'",
-        "defaultValue": "'attract'",
-        "description": "Gravitational force behavior relative to pointer."
-      },
-      {
-        "name": "gravity",
-        "type": "number",
-        "defaultValue": "0.8",
-        "description": "Force multiplier exerted by cursor gravitational field."
-      },
-      {
-        "name": "cursorRadius",
-        "type": "number",
-        "defaultValue": "130",
-        "description": "Radius of influence around cursor in px."
-      },
-      {
-        "name": "particleSize",
-        "type": "number",
-        "defaultValue": "2.5",
-        "description": "Base radius of quantum node spheres."
-      },
-      {
-        "name": "lineWidth",
-        "type": "number",
-        "defaultValue": "1.0",
-        "description": "Thickness of laser connection lines."
-      },
-      {
-        "name": "shockwave",
-        "type": "boolean",
-        "defaultValue": "true",
-        "description": "Emits expanding shockwave ripple on click."
-      }
-    ],
-    "files": [
-      {
-        "name": "quantum-particles-cursor.tsx",
-        "type": "components:ui",
-        "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type QuantumVariant =\n  | \"cyber-constellation\"\n  | \"synaptic-neural\"\n  | \"cosmic-supernova\"\n  | \"bioluminescent\"\n  | \"matrix-grid\";\n\nexport interface QuantumParticlesCursorProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Visual theme preset */\n  variant?: QuantumVariant;\n  /** Primary node & filament laser color (hex) */\n  color?: string;\n  /** Secondary highlight / pulse color (hex) */\n  secondaryColor?: string;\n  /** Maximum number of ambient quantum particles (20 to 120, default: 65) */\n  particleCount?: number;\n  /** Distance in px to draw synaptic laser connection (40 to 150, default: 90) */\n  connectDistance?: number;\n  /** Interaction mode with cursor (\"attract\" | \"repel\" | \"orbit\") */\n  forceMode?: \"attract\" | \"repel\" | \"orbit\";\n  /** Strength of gravitational force from pointer (0.1 to 2.0, default: 0.8) */\n  gravity?: number;\n  /** Radius of influence around cursor (60 to 250, default: 130) */\n  cursorRadius?: number;\n  /** Base particle size (1 to 6, default: 2.5) */\n  particleSize?: number;\n  /** Laser connection line thickness (0.5 to 3.0, default: 1.0) */\n  lineWidth?: number;\n  /** Emits explosive shockwave ripple on click */\n  shockwave?: boolean;\n  /** Children overlay content */\n  children?: React.ReactNode;\n}\n\ninterface Particle {\n  x: number;\n  y: number;\n  vx: number;\n  vy: number;\n  originX: number;\n  originY: number;\n  size: number;\n  alpha: number;\n  pulsePhase: number;\n}\n\ninterface Shockwave {\n  x: number;\n  y: number;\n  radius: number;\n  maxRadius: number;\n  alpha: number;\n}\n\nexport function QuantumParticlesCursor({\n  variant = \"cyber-constellation\",\n  color,\n  secondaryColor,\n  particleCount = 65,\n  connectDistance = 90,\n  forceMode = \"attract\",\n  gravity = 0.8,\n  cursorRadius = 130,\n  particleSize = 2.5,\n  lineWidth = 1.0,\n  shockwave = true,\n  children,\n  className,\n  style,\n  ...props\n}: QuantumParticlesCursorProps) {\n  const containerRef = React.useRef<HTMLDivElement>(null);\n  const canvasRef = React.useRef<HTMLCanvasElement>(null);\n\n  // Preset palette resolution\n  const palette = React.useMemo(() => {\n    if (color && secondaryColor) {\n      return { primary: color, secondary: secondaryColor };\n    }\n    switch (variant) {\n      case \"synaptic-neural\":\n        return { primary: \"#a855f7\", secondary: \"#ec4899\" };\n      case \"cosmic-supernova\":\n        return { primary: \"#f59e0b\", secondary: \"#ef4444\" };\n      case \"bioluminescent\":\n        return { primary: \"#10b981\", secondary: \"#06b6d4\" };\n      case \"matrix-grid\":\n        return { primary: \"#22c55e\", secondary: \"#86efac\" };\n      case \"cyber-constellation\":\n      default:\n        return { primary: color || \"#38bdf8\", secondary: secondaryColor || \"#6366f1\" };\n    }\n  }, [variant, color, secondaryColor]);\n\n  React.useEffect(() => {\n    const canvas = canvasRef.current;\n    const container = containerRef.current;\n    if (!canvas || !container) return;\n    const ctx = canvas.getContext(\"2d\", { alpha: true });\n    if (!ctx) return;\n\n    let particles: Particle[] = [];\n    let waves: Shockwave[] = [];\n    let pointerX = -1000;\n    let pointerY = -1000;\n    let isInside = false;\n    let rafId: number;\n\n    const initParticles = (w: number, h: number) => {\n      particles = [];\n      for (let i = 0; i < particleCount; i++) {\n        const x = Math.random() * w;\n        const y = Math.random() * h;\n        particles.push({\n          x,\n          y,\n          originX: x,\n          originY: y,\n          vx: (Math.random() - 0.5) * 0.8,\n          vy: (Math.random() - 0.5) * 0.8,\n          size: Math.random() * (particleSize * 0.8) + (particleSize * 0.5),\n          alpha: Math.random() * 0.5 + 0.5,\n          pulsePhase: Math.random() * Math.PI * 2,\n        });\n      }\n    };\n\n    const resize = () => {\n      const rect = container.getBoundingClientRect();\n      const dpr = window.devicePixelRatio || 1;\n      canvas.width = Math.round(rect.width * dpr);\n      canvas.height = Math.round(rect.height * dpr);\n      canvas.style.width = `${rect.width}px`;\n      canvas.style.height = `${rect.height}px`;\n\n      if (particles.length === 0) {\n        initParticles(rect.width, rect.height);\n      }\n    };\n\n    const onPointerMove = (e: PointerEvent) => {\n      const rect = container.getBoundingClientRect();\n      pointerX = e.clientX - rect.left;\n      pointerY = e.clientY - rect.top;\n      isInside =\n        pointerX >= 0 && pointerX <= rect.width && pointerY >= 0 && pointerY <= rect.height;\n    };\n\n    const onPointerDown = (e: PointerEvent) => {\n      if (!shockwave) return;\n      const rect = container.getBoundingClientRect();\n      const px = e.clientX - rect.left;\n      const py = e.clientY - rect.top;\n\n      waves.push({\n        x: px,\n        y: py,\n        radius: 5,\n        maxRadius: cursorRadius * 1.5,\n        alpha: 1.0,\n      });\n\n      // Blast nearby particles outward\n      particles.forEach((p) => {\n        const dx = p.x - px;\n        const dy = p.y - py;\n        const dist = Math.hypot(dx, dy);\n        if (dist < cursorRadius * 1.2 && dist > 1) {\n          const force = (1 - dist / (cursorRadius * 1.2)) * 14;\n          p.vx += (dx / dist) * force;\n          p.vy += (dy / dist) * force;\n        }\n      });\n    };\n\n    const onPointerLeave = () => {\n      isInside = false;\n      pointerX = -1000;\n      pointerY = -1000;\n    };\n\n    const animate = () => {\n      const dpr = window.devicePixelRatio || 1;\n      const w = canvas.width / dpr;\n      const h = canvas.height / dpr;\n\n      ctx.save();\n      ctx.scale(dpr, dpr);\n      ctx.clearRect(0, 0, w, h);\n\n      // 1. Update and draw Shockwaves\n      for (let i = waves.length - 1; i >= 0; i--) {\n        const sw = waves[i];\n        sw.radius += 5;\n        sw.alpha -= 0.035;\n\n        if (sw.alpha <= 0 || sw.radius >= sw.maxRadius) {\n          waves.splice(i, 1);\n          continue;\n        }\n\n        ctx.beginPath();\n        ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);\n        ctx.strokeStyle = palette.secondary;\n        ctx.lineWidth = 2.5 * sw.alpha;\n        ctx.globalAlpha = sw.alpha * 0.7;\n        ctx.shadowColor = palette.secondary;\n        ctx.shadowBlur = 12;\n        ctx.stroke();\n        ctx.globalAlpha = 1.0;\n      }\n\n      // 2. Update Particles with drift and cursor gravitational force\n      for (let i = 0; i < particles.length; i++) {\n        const p = particles[i];\n\n        // Drift\n        p.x += p.vx;\n        p.y += p.vy;\n        p.vx *= 0.96;\n        p.vy *= 0.96;\n\n        // Keep inside bounds\n        if (p.x < 0) { p.x = 0; p.vx *= -1; }\n        if (p.x > w) { p.x = w; p.vx *= -1; }\n        if (p.y < 0) { p.y = 0; p.vy *= -1; }\n        if (p.y > h) { p.y = h; p.vy *= -1; }\n\n        // Cursor Force Field\n        if (isInside) {\n          const dx = pointerX - p.x;\n          const dy = pointerY - p.y;\n          const dist = Math.hypot(dx, dy);\n\n          if (dist < cursorRadius && dist > 2) {\n            const norm = (1 - dist / cursorRadius);\n            const strength = norm * gravity * 0.4;\n\n            if (forceMode === \"attract\") {\n              p.vx += (dx / dist) * strength;\n              p.vy += (dy / dist) * strength;\n            } else if (forceMode === \"repel\") {\n              p.vx -= (dx / dist) * strength * 1.5;\n              p.vy -= (dy / dist) * strength * 1.5;\n            } else if (forceMode === \"orbit\") {\n              // Tangential rotational force + slight inward pull\n              const angle = Math.atan2(dy, dx) + Math.PI / 2;\n              p.vx += Math.cos(angle) * strength + (dx / dist) * strength * 0.3;\n              p.vy += Math.sin(angle) * strength + (dy / dist) * strength * 0.3;\n            }\n          }\n        }\n\n        // Return tendency to maintain even distribution\n        p.vx += (Math.random() - 0.5) * 0.1;\n        p.vy += (Math.random() - 0.5) * 0.1;\n\n        // Pulse\n        p.pulsePhase += 0.04;\n      }\n\n      // 3. Draw Synaptic Laser Filaments between proximate nodes\n      ctx.lineWidth = lineWidth;\n      for (let i = 0; i < particles.length; i++) {\n        const p1 = particles[i];\n        for (let j = i + 1; j < particles.length; j++) {\n          const p2 = particles[j];\n          const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);\n\n          if (dist < connectDistance) {\n            const alpha = (1 - dist / connectDistance) * 0.65;\n            ctx.beginPath();\n            ctx.moveTo(p1.x, p1.y);\n            ctx.lineTo(p2.x, p2.y);\n            ctx.strokeStyle = palette.primary;\n            ctx.globalAlpha = alpha;\n            ctx.stroke();\n          }\n        }\n\n        // Connect directly to pointer if proximate\n        if (isInside) {\n          const pDist = Math.hypot(p1.x - pointerX, p1.y - pointerY);\n          if (pDist < cursorRadius) {\n            const pAlpha = (1 - pDist / cursorRadius) * 0.85;\n            ctx.beginPath();\n            ctx.moveTo(p1.x, p1.y);\n            ctx.lineTo(pointerX, pointerY);\n            ctx.strokeStyle = palette.secondary;\n            ctx.globalAlpha = pAlpha;\n            ctx.stroke();\n          }\n        }\n      }\n      ctx.globalAlpha = 1.0;\n\n      // 4. Draw Quantum Nodes\n      for (let i = 0; i < particles.length; i++) {\n        const p = particles[i];\n        const pulse = Math.sin(p.pulsePhase) * 0.3 + 1.0;\n        const currentR = p.size * pulse;\n\n        ctx.beginPath();\n        ctx.arc(p.x, p.y, currentR, 0, Math.PI * 2);\n        ctx.fillStyle = palette.primary;\n        ctx.shadowColor = palette.primary;\n        ctx.shadowBlur = 8;\n        ctx.fill();\n\n        // Bright white center core\n        ctx.beginPath();\n        ctx.arc(p.x, p.y, currentR * 0.45, 0, Math.PI * 2);\n        ctx.fillStyle = \"#ffffff\";\n        ctx.shadowBlur = 0;\n        ctx.fill();\n      }\n\n      // 5. Draw Pointer Quantum Core\n      if (isInside) {\n        ctx.beginPath();\n        ctx.arc(pointerX, pointerY, 6, 0, Math.PI * 2);\n        ctx.fillStyle = palette.secondary;\n        ctx.shadowColor = palette.secondary;\n        ctx.shadowBlur = 16;\n        ctx.fill();\n\n        ctx.beginPath();\n        ctx.arc(pointerX, pointerY, 2.5, 0, Math.PI * 2);\n        ctx.fillStyle = \"#ffffff\";\n        ctx.shadowBlur = 0;\n        ctx.fill();\n      }\n\n      ctx.restore();\n      rafId = requestAnimationFrame(animate);\n    };\n\n    const ro = new ResizeObserver(resize);\n    ro.observe(container);\n\n    container.addEventListener(\"pointermove\", onPointerMove, { passive: true });\n    container.addEventListener(\"pointerdown\", onPointerDown, { passive: true });\n    container.addEventListener(\"pointerleave\", onPointerLeave);\n\n    resize();\n    rafId = requestAnimationFrame(animate);\n\n    return () => {\n      cancelAnimationFrame(rafId);\n      ro.disconnect();\n      container.removeEventListener(\"pointermove\", onPointerMove);\n      container.removeEventListener(\"pointerdown\", onPointerDown);\n      container.removeEventListener(\"pointerleave\", onPointerLeave);\n    };\n  }, [\n    palette,\n    particleCount,\n    connectDistance,\n    forceMode,\n    gravity,\n    cursorRadius,\n    particleSize,\n    lineWidth,\n    shockwave,\n  ]);\n\n  return (\n    <div\n      ref={containerRef}\n      className={cn(\n        \"relative w-full h-full overflow-hidden select-none bg-black/90 cursor-none\",\n        className\n      )}\n      style={style}\n      {...props}\n    >\n      <canvas\n        ref={canvasRef}\n        className=\"absolute inset-0 block w-full h-full pointer-events-none z-10\"\n        aria-hidden=\"true\"\n      />\n      {children && (\n        <div className=\"relative z-20 w-full h-full pointer-events-auto\">\n          {children}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default QuantumParticlesCursor;\n"
-      }
-    ]
-  },
   "spotlight-cursor": {
     "name": "spotlight-cursor",
     "category": "Cursors",
@@ -10194,6 +10098,797 @@ export const REGISTRY_DATA: Record<string, RegistryItem> = {
         "name": "command-sheet.tsx",
         "type": "components:ui",
         "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Check, CornerDownLeft, Search } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CommandSheetAction {\n  id: string;\n  label: string;\n  group?: string;\n  shortcut?: string;\n}\n\nconst DEFAULT_ACTIONS: CommandSheetAction[] = [\n  { id: \"new-doc\", label: \"Create new document\", group: \"File\", shortcut: \"⌘N\" },\n  { id: \"copy-link\", label: \"Copy permalink to selection\", group: \"Share\", shortcut: \"⌘L\" },\n  { id: \"toggle-theme\", label: \"Switch color theme\", group: \"View\", shortcut: \"⌘T\" },\n  { id: \"export-json\", label: \"Export tokens as JSON\", group: \"Build\", shortcut: \"⌘E\" },\n  { id: \"run-lint\", label: \"Run workspace diagnostics\", group: \"Build\", shortcut: \"⌘D\" },\n  { id: \"open-docs\", label: \"Open keyboard shortcuts\", group: \"Help\", shortcut: \"?\" },\n];\n\nexport interface CommandSheetProps extends React.HTMLAttributes<HTMLDivElement> {\n  actions?: CommandSheetAction[];\n  placeholder?: string;\n  onExecute?: (action: CommandSheetAction) => void;\n}\n\n/**\n * CommandSheet renders a minimalist inline keyboard command sheet with zero shadows\n * or dark glassmorphism, instant filtering, and a gliding offsetTop/offsetHeight bar.\n */\nexport function CommandSheet({\n  actions = DEFAULT_ACTIONS,\n  placeholder = \"Type a command...\",\n  onExecute,\n  className,\n  ...props\n}: CommandSheetProps) {\n  const safeActions = actions.length > 0 ? actions : DEFAULT_ACTIONS;\n  const [query, setQuery] = React.useState(\"\");\n  const [activeIndex, setActiveIndex] = React.useState(0);\n  const [statusMessage, setStatusMessage] = React.useState<string | null>(null);\n\n  const listRef = React.useRef<HTMLDivElement>(null);\n  const rowRefs = React.useRef<Array<HTMLButtonElement | null>>([]);\n  const [highlight, setHighlight] = React.useState<{\n    top: number;\n    height: number;\n    visible: boolean;\n  }>({ top: 0, height: 0, visible: false });\n\n  const filtered = React.useMemo(() => {\n    const q = query.trim().toLowerCase();\n    if (!q) return safeActions;\n    return safeActions.filter(\n      (a) =>\n        a.label.toLowerCase().includes(q) ||\n        (a.group && a.group.toLowerCase().includes(q))\n    );\n  }, [query, safeActions]);\n\n  React.useEffect(() => {\n    setActiveIndex(0);\n  }, [query]);\n\n  const measureActiveRow = React.useCallback(() => {\n    const row = rowRefs.current[activeIndex];\n    if (!row || filtered.length === 0) {\n      setHighlight((prev) => ({ ...prev, visible: false }));\n      return;\n    }\n    setHighlight({\n      top: row.offsetTop,\n      height: row.offsetHeight,\n      visible: true,\n    });\n  }, [activeIndex, filtered.length]);\n\n  React.useLayoutEffect(() => {\n    measureActiveRow();\n  }, [measureActiveRow, filtered]);\n\n  React.useEffect(() => {\n    const el = listRef.current;\n    if (!el || typeof ResizeObserver === \"undefined\") return;\n    const ro = new ResizeObserver(measureActiveRow);\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, [measureActiveRow]);\n\n  const executeAction = (action: CommandSheetAction) => {\n    onExecute?.(action);\n    setStatusMessage(`Executed: ${action.label}`);\n  };\n\n  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {\n    if (e.key === \"ArrowDown\") {\n      e.preventDefault();\n      if (filtered.length > 0) {\n        setActiveIndex((prev) => (prev + 1) % filtered.length);\n      }\n    } else if (e.key === \"ArrowUp\") {\n      e.preventDefault();\n      if (filtered.length > 0) {\n        setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);\n      }\n    } else if (e.key === \"Enter\") {\n      e.preventDefault();\n      const target = filtered[activeIndex];\n      if (target) {\n        executeAction(target);\n      }\n    }\n  };\n\n  return (\n    <div\n      className={cn(\n        \"w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--bg-main)] overflow-hidden select-none\",\n        className\n      )}\n      {...props}\n    >\n      <style>{`\n        @media (prefers-reduced-motion: reduce) {\n          .kilo-cs-highlight {\n            transition: none !important;\n          }\n        }\n      `}</style>\n\n      {/* Borderless Hairline Search Input */}\n      <div className=\"flex items-center gap-2.5 border-b border-[var(--border)] px-3.5 py-2.5\">\n        <Search className=\"h-3.5 w-3.5 text-[var(--text-muted)] shrink-0\" />\n        <input\n          type=\"text\"\n          value={query}\n          onChange={(e) => setQuery(e.target.value)}\n          onKeyDown={handleKeyDown}\n          placeholder={placeholder}\n          aria-label=\"Filter commands\"\n          className=\"w-full bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none\"\n        />\n        <span className=\"font-mono text-[10px] text-[var(--text-muted)] shrink-0\">\n          ↑↓ ↵\n        </span>\n      </div>\n\n      {/* Action List with Gliding Highlight Bar */}\n      <div ref={listRef} role=\"listbox\" className=\"relative p-1.5\">\n        <div\n          aria-hidden=\"true\"\n          style={{\n            transform: `translateY(${highlight.top - 6}px)`,\n            height: `${highlight.height}px`,\n            opacity: highlight.visible ? 1 : 0,\n            transition:\n              \"transform 240ms cubic-bezier(0.22, 1, 0.36, 1), height 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease\",\n          }}\n          className=\"kilo-cs-highlight pointer-events-none absolute left-1.5 right-1.5 top-1.5 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)]\"\n        />\n\n        {filtered.length === 0 ? (\n          <div className=\"px-3 py-6 text-center font-mono text-[11px] text-[var(--text-muted)]\">\n            No matching commands\n          </div>\n        ) : (\n          filtered.map((action, idx) => {\n            const isActive = idx === activeIndex;\n            return (\n              <button\n                key={action.id}\n                ref={(node) => {\n                  rowRefs.current[idx] = node;\n                }}\n                type=\"button\"\n                role=\"option\"\n                aria-selected={isActive}\n                onMouseEnter={() => setActiveIndex(idx)}\n                onClick={() => {\n                  setActiveIndex(idx);\n                  executeAction(action);\n                }}\n                className=\"relative z-10 flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left cursor-pointer focus:outline-none\"\n              >\n                <div className=\"flex items-center gap-2 min-w-0\">\n                  {action.group && (\n                    <span className=\"font-mono text-[10px] text-[var(--text-muted)] w-10 shrink-0\">\n                      {action.group}\n                    </span>\n                  )}\n                  <span\n                    className={cn(\n                      \"text-xs truncate transition-colors\",\n                      isActive\n                        ? \"text-[var(--text-primary)] font-medium\"\n                        : \"text-[var(--text-secondary)]\"\n                    )}\n                  >\n                    {action.label}\n                  </span>\n                </div>\n\n                <div className=\"flex items-center gap-1.5 shrink-0\">\n                  {action.shortcut && (\n                    <kbd className=\"font-mono text-[10px] text-[var(--text-muted)]\">\n                      {action.shortcut}\n                    </kbd>\n                  )}\n                  {isActive && (\n                    <CornerDownLeft className=\"h-3 w-3 text-[var(--text-muted)]\" />\n                  )}\n                </div>\n              </button>\n            );\n          })\n        )}\n      </div>\n\n      {/* Quiet Confirmation Status */}\n      <div\n        aria-live=\"polite\"\n        className=\"flex items-center justify-between border-t border-[var(--border)] px-3.5 py-2 text-[11px] font-mono text-[var(--text-muted)]\"\n      >\n        <span className=\"flex items-center gap-1.5 truncate\">\n          {statusMessage ? (\n            <>\n              <Check className=\"h-3 w-3 text-[var(--accent-green)] shrink-0\" />\n              <span className=\"text-[var(--text-secondary)] truncate\">{statusMessage}</span>\n            </>\n          ) : (\n            <span>Ready</span>\n          )}\n        </span>\n        <span className=\"shrink-0\">{filtered.length} actions</span>\n      </div>\n    </div>\n  );\n}\n"
+      }
+    ]
+  },
+  "arc-list": {
+    "name": "arc-list",
+    "category": "Media & Layout",
+    "title": "Arc List",
+    "description": "Curved arc list of titles with sweeping highlight, wheel/drag inertia, autoplay, and a synced rounded image preview.",
+    "variants": [
+      "arc",
+      "editorial",
+      "minimal",
+      "tight",
+      "wide"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { ArcList } from \"@/components/ui/arc-list\";\n\nexport function ArcListDemo() {\n  return (\n    <ArcList\n      preset=\"arc\"\n      imageSide=\"left\"\n      transition=\"blur\"\n      activeColor=\"#B19EEF\"\n      autoplay={true}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "items",
+        "type": "ArcListItem[]",
+        "defaultValue": "DEFAULT_ARC_LIST_ITEMS",
+        "description": "Items displayed in the arc list and image preview"
+      },
+      {
+        "name": "preset",
+        "type": "\"arc\" | \"editorial\" | \"minimal\" | \"tight\" | \"wide\"",
+        "defaultValue": "\"arc\"",
+        "description": "Visual curve preset"
+      },
+      {
+        "name": "orientation",
+        "type": "\"auto\" | \"vertical\" | \"horizontal\"",
+        "defaultValue": "\"auto\"",
+        "description": "Layout orientation"
+      },
+      {
+        "name": "imageSide",
+        "type": "\"left\" | \"right\"",
+        "defaultValue": "\"left\"",
+        "description": "Which side the preview image sits on"
+      },
+      {
+        "name": "transition",
+        "type": "\"blur\" | \"fade\" | \"slide\" | \"scale\"",
+        "defaultValue": "\"blur\"",
+        "description": "Image transition style"
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "\"#737373\"",
+        "description": "Inactive title text color"
+      },
+      {
+        "name": "activeColor",
+        "type": "string",
+        "defaultValue": "\"#B19EEF\"",
+        "description": "Active title highlight color"
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "\"#0A0A0A\"",
+        "description": "Container background color"
+      },
+      {
+        "name": "curve",
+        "type": "number",
+        "defaultValue": "0.5",
+        "description": "Curvature intensity of the arc (0 to 1)"
+      },
+      {
+        "name": "spacing",
+        "type": "number",
+        "defaultValue": "76",
+        "description": "Spacing between items in px"
+      },
+      {
+        "name": "visible",
+        "type": "number",
+        "defaultValue": "3",
+        "description": "Number of visible items on each side"
+      },
+      {
+        "name": "fade",
+        "type": "number",
+        "defaultValue": "0.35",
+        "description": "Opacity falloff per step from center"
+      },
+      {
+        "name": "shrink",
+        "type": "number",
+        "defaultValue": "0.1",
+        "description": "Scale reduction per step from center"
+      },
+      {
+        "name": "blur",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Blur amount on inactive items in px"
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "30",
+        "description": "Font size for item titles in px"
+      },
+      {
+        "name": "fontWeight",
+        "type": "number",
+        "defaultValue": "600",
+        "description": "Font weight for item titles"
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "defaultValue": "3.5",
+        "description": "Autoplay interval in seconds"
+      },
+      {
+        "name": "smoothing",
+        "type": "number",
+        "defaultValue": "0.45",
+        "description": "Transition smoothing duration in seconds"
+      },
+      {
+        "name": "inertia",
+        "type": "number",
+        "defaultValue": "0.6",
+        "description": "Drag/wheel inertia factor (0 to 1)"
+      },
+      {
+        "name": "imageWidth",
+        "type": "number",
+        "defaultValue": "340",
+        "description": "Preview image width in px"
+      },
+      {
+        "name": "imageAspect",
+        "type": "number",
+        "defaultValue": "0.78",
+        "description": "Preview image aspect ratio"
+      },
+      {
+        "name": "imageRadius",
+        "type": "number",
+        "defaultValue": "14",
+        "description": "Preview image border radius in px"
+      },
+      {
+        "name": "gap",
+        "type": "number",
+        "defaultValue": "64",
+        "description": "Gap between image preview and arc list in px"
+      },
+      {
+        "name": "imageBlur",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Peak blur in px during blur transition"
+      },
+      {
+        "name": "showIndicator",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show chevron indicator next to active item"
+      },
+      {
+        "name": "showSubtitles",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show item subtitles below the active title"
+      },
+      {
+        "name": "autoplay",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically cycle through items"
+      },
+      {
+        "name": "pauseOnHover",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Pause autoplay when pointer hovers"
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Loop infinitely around items"
+      },
+      {
+        "name": "wheel",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Allow mouse wheel to scrub through items"
+      },
+      {
+        "name": "draggable",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Allow pointer drag to scrub through items"
+      }
+    ],
+    "files": [
+      {
+        "name": "arc-list.tsx",
+        "type": "components:ui",
+        "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type ArcListPreset = \"arc\" | \"editorial\" | \"minimal\" | \"tight\" | \"wide\";\nexport type ArcListOrientation = \"auto\" | \"vertical\" | \"horizontal\";\nexport type ArcListImageSide = \"left\" | \"right\";\nexport type ArcListTransition = \"blur\" | \"fade\" | \"slide\" | \"scale\";\n\nexport interface ArcListItem {\n  title: string;\n  subtitle?: string;\n  image: string;\n  href?: string;\n}\n\nexport interface ArcListProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\"> {\n  /** Items displayed in the arc list and image preview */\n  items?: ArcListItem[];\n  /** Visual preset */\n  preset?: ArcListPreset;\n  /** Layout orientation */\n  orientation?: ArcListOrientation;\n  /** Which side the preview image sits on */\n  imageSide?: ArcListImageSide;\n  /** Image transition style */\n  transition?: ArcListTransition;\n  /** Inactive title text color */\n  textColor?: string;\n  /** Active title highlight color */\n  activeColor?: string;\n  /** Container background color */\n  backgroundColor?: string;\n  /** Curvature intensity of the arc (0 to 1) */\n  curve?: number;\n  /** Vertical/horizontal spacing between items in px */\n  spacing?: number;\n  /** Number of visible items on each side of the active item */\n  visible?: number;\n  /** Opacity falloff per step from center (0 to 1) */\n  fade?: number;\n  /** Scale reduction per step from center (0 to 0.4) */\n  shrink?: number;\n  /** Blur amount on inactive items in px */\n  blur?: number;\n  /** Base font size for item titles in px */\n  fontSize?: number;\n  /** Font weight for item titles */\n  fontWeight?: number;\n  /** Autoplay interval in seconds */\n  interval?: number;\n  /** Transition smoothing duration in seconds */\n  smoothing?: number;\n  /** Drag/wheel inertia factor (0 to 1) */\n  inertia?: number;\n  /** Preview image width in px */\n  imageWidth?: number;\n  /** Preview image aspect ratio (width / height) */\n  imageAspect?: number;\n  /** Preview image border radius in px */\n  imageRadius?: number;\n  /** Gap between image preview and arc list in px */\n  gap?: number;\n  /** Peak blur in px during blur image transition */\n  imageBlur?: number;\n  /** Show chevron indicator next to active item */\n  showIndicator?: boolean;\n  /** Show item subtitles below the active title */\n  showSubtitles?: boolean;\n  /** Automatically cycle through items */\n  autoplay?: boolean;\n  /** Pause autoplay when pointer hovers */\n  pauseOnHover?: boolean;\n  /** Loop infinitely around items */\n  loop?: boolean;\n  /** Allow mouse wheel to scrub through items */\n  wheel?: boolean;\n  /** Allow pointer drag to scrub through items */\n  draggable?: boolean;\n  /** Callback when active item changes */\n  onActiveChange?: (index: number, item: ArcListItem) => void;\n}\n\nexport const DEFAULT_ARC_LIST_ITEMS: ArcListItem[] = [\n  {\n    title: \"Courtyard\",\n    subtitle: \"Elena Vance\",\n    image:\n      \"https://images.unsplash.com/photo-1513694203232-719a280e022f?w=900&auto=format&fit=crop&q=80\",\n  },\n  {\n    title: \"Monolith\",\n    subtitle: \"Marcus Thorne\",\n    image:\n      \"https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=900&auto=format&fit=crop&q=80\",\n  },\n  {\n    title: \"Ribbons\",\n    subtitle: \"Kenji Ara\",\n    image:\n      \"https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&auto=format&fit=crop&q=80\",\n  },\n  {\n    title: \"Whitewash\",\n    subtitle: \"Clara Lindqvist\",\n    image:\n      \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop&q=80\",\n  },\n  {\n    title: \"Twist\",\n    subtitle: \"Soren Kael\",\n    image:\n      \"https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=900&auto=format&fit=crop&q=80\",\n  },\n  {\n    title: \"Atrium\",\n    subtitle: \"Nadia Solis\",\n    image:\n      \"https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=900&auto=format&fit=crop&q=80\",\n  },\n  {\n    title: \"Solstice\",\n    subtitle: \"Henrik Mikkelsen\",\n    image:\n      \"https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=900&auto=format&fit=crop&q=80\",\n  },\n];\n\nfunction wrapIndex(index: number, length: number): number {\n  if (length <= 0) return 0;\n  return ((index % length) + length) % length;\n}\n\nfunction clamp(v: number, min: number, max: number): number {\n  return Math.min(max, Math.max(min, v));\n}\n\nexport function ArcList({\n  items = DEFAULT_ARC_LIST_ITEMS,\n  preset = \"arc\",\n  orientation = \"auto\",\n  imageSide = \"left\",\n  transition = \"blur\",\n  textColor = \"#737373\",\n  activeColor = \"#B19EEF\",\n  backgroundColor = \"#0A0A0A\",\n  curve = 0.5,\n  spacing = 76,\n  visible = 3,\n  fade = 0.35,\n  shrink = 0.1,\n  blur = 0,\n  fontSize = 30,\n  fontWeight = 600,\n  interval = 3.5,\n  smoothing = 0.45,\n  inertia = 0.6,\n  imageWidth = 340,\n  imageAspect = 0.78,\n  imageRadius = 14,\n  gap = 64,\n  imageBlur = 18,\n  showIndicator = true,\n  showSubtitles = true,\n  autoplay = true,\n  pauseOnHover = true,\n  loop = true,\n  wheel = true,\n  draggable = true,\n  onActiveChange,\n  className,\n  style,\n  ...props\n}: ArcListProps) {\n  const activeItems = items.length > 0 ? items : DEFAULT_ARC_LIST_ITEMS;\n  const count = activeItems.length;\n\n  const rootRef = React.useRef<HTMLDivElement>(null);\n  const [containerWidth, setContainerWidth] = React.useState(920);\n  const [isHovered, setIsHovered] = React.useState(false);\n\n  // Continuous virtual index (can be fractional during drag/scroll, snaps to integer)\n  const targetPosRef = React.useRef<number>(2);\n  const currentPosRef = React.useRef<number>(2);\n  const velocityRef = React.useRef<number>(0);\n  const [renderPos, setRenderPos] = React.useState<number>(2);\n\n  const dragRef = React.useRef({\n    active: false,\n    startX: 0,\n    startY: 0,\n    lastY: 0,\n    lastX: 0,\n    lastTime: 0,\n    moved: false,\n  });\n\n  const lastReportedIdxRef = React.useRef<number>(2);\n  const activeIndex = loop\n    ? wrapIndex(Math.round(renderPos), count)\n    : clamp(Math.round(renderPos), 0, count - 1);\n\n  // Notify on active index change\n  React.useEffect(() => {\n    if (lastReportedIdxRef.current !== activeIndex) {\n      lastReportedIdxRef.current = activeIndex;\n      onActiveChange?.(activeIndex, activeItems[activeIndex]);\n    }\n  }, [activeIndex, activeItems, onActiveChange]);\n\n  // Measure container width for responsive auto-orientation & image scaling\n  React.useEffect(() => {\n    const el = rootRef.current;\n    if (!el) return;\n    const measure = () => {\n      const w = el.offsetWidth;\n      if (w > 0) setContainerWidth(w);\n    };\n    measure();\n    const ro = new ResizeObserver(measure);\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, []);\n\n  const isHorizontal =\n    orientation === \"horizontal\" ||\n    (orientation === \"auto\" && containerWidth < 560);\n\n  // Smooth spring/exponential animation loop\n  React.useEffect(() => {\n    let rafId = 0;\n    let last = performance.now();\n\n    const tick = (now: number) => {\n      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));\n      last = now;\n\n      if (!dragRef.current.active) {\n        if (Math.abs(velocityRef.current) > 0.01) {\n          targetPosRef.current += velocityRef.current * dt;\n          const damping = Math.pow(0.04 + (1 - clamp(inertia, 0, 0.98)) * 0.5, dt * 3);\n          velocityRef.current *= damping;\n\n          if (!loop) {\n            targetPosRef.current = clamp(targetPosRef.current, 0, count - 1);\n          }\n          if (Math.abs(velocityRef.current) <= 0.05) {\n            velocityRef.current = 0;\n            targetPosRef.current = loop\n              ? Math.round(targetPosRef.current)\n              : clamp(Math.round(targetPosRef.current), 0, count - 1);\n          }\n        }\n\n        const smoothTime = Math.max(0.08, smoothing);\n        const factor = 1 - Math.exp((-4.2 / smoothTime) * dt);\n        const diff = targetPosRef.current - currentPosRef.current;\n\n        if (Math.abs(diff) > 0.0005) {\n          currentPosRef.current += diff * factor;\n          setRenderPos(currentPosRef.current);\n        } else if (currentPosRef.current !== targetPosRef.current) {\n          currentPosRef.current = targetPosRef.current;\n          setRenderPos(currentPosRef.current);\n        }\n      } else {\n        setRenderPos(currentPosRef.current);\n      }\n\n      rafId = requestAnimationFrame(tick);\n    };\n\n    rafId = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(rafId);\n  }, [smoothing, inertia, loop, count]);\n\n  // Autoplay timer\n  React.useEffect(() => {\n    if (!autoplay || (pauseOnHover && isHovered)) return;\n    const ms = Math.max(800, interval * 1000);\n    const id = window.setInterval(() => {\n      if (dragRef.current.active) return;\n      if (loop) {\n        targetPosRef.current = Math.round(targetPosRef.current) + 1;\n      } else {\n        const cur = Math.round(targetPosRef.current);\n        targetPosRef.current = cur >= count - 1 ? 0 : cur + 1;\n      }\n    }, ms);\n    return () => window.clearInterval(id);\n  }, [autoplay, pauseOnHover, isHovered, interval, loop, count]);\n\n  const stepTo = React.useCallback(\n    (delta: number) => {\n      const next = Math.round(targetPosRef.current) + delta;\n      targetPosRef.current = loop ? next : clamp(next, 0, count - 1);\n      velocityRef.current = 0;\n    },\n    [loop, count]\n  );\n\n  // Wheel handler\n  const wheelAccumRef = React.useRef(0);\n  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {\n    if (!wheel) return;\n    e.preventDefault();\n    e.stopPropagation();\n    const raw = isHorizontal && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;\n    wheelAccumRef.current += raw;\n    if (Math.abs(wheelAccumRef.current) >= 42) {\n      const steps = Math.sign(wheelAccumRef.current);\n      wheelAccumRef.current = 0;\n      stepTo(steps);\n    }\n  };\n\n  // Pointer drag handlers\n  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {\n    if (!draggable) return;\n    if (e.button !== 0 && e.pointerType === \"mouse\") return;\n    dragRef.current = {\n      active: true,\n      startX: e.clientX,\n      startY: e.clientY,\n      lastX: e.clientX,\n      lastY: e.clientY,\n      lastTime: performance.now(),\n      moved: false,\n    };\n    velocityRef.current = 0;\n  };\n\n  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {\n    if (!dragRef.current.active || !draggable) return;\n    const now = performance.now();\n    const dt = Math.max(0.004, (now - dragRef.current.lastTime) / 1000);\n    const deltaPx = isHorizontal\n      ? e.clientX - dragRef.current.lastX\n      : e.clientY - dragRef.current.lastY;\n\n    const totalMove = Math.hypot(\n      e.clientX - dragRef.current.startX,\n      e.clientY - dragRef.current.startY\n    );\n    if (totalMove > 5) {\n      dragRef.current.moved = true;\n    }\n\n    const stepDelta = -deltaPx / Math.max(36, spacing);\n    currentPosRef.current += stepDelta;\n    if (!loop) {\n      currentPosRef.current = clamp(currentPosRef.current, -0.35, count - 0.65);\n    }\n    targetPosRef.current = currentPosRef.current;\n\n    const instantVel = stepDelta / dt;\n    velocityRef.current = velocityRef.current * 0.5 + instantVel * 0.5;\n\n    dragRef.current.lastX = e.clientX;\n    dragRef.current.lastY = e.clientY;\n    dragRef.current.lastTime = now;\n  };\n\n  const endDrag = () => {\n    if (!dragRef.current.active) return;\n    dragRef.current.active = false;\n    if (performance.now() - dragRef.current.lastTime > 90) {\n      velocityRef.current = 0;\n    }\n    if (Math.abs(velocityRef.current) < 0.25) {\n      velocityRef.current = 0;\n      targetPosRef.current = loop\n        ? Math.round(currentPosRef.current)\n        : clamp(Math.round(currentPosRef.current), 0, count - 1);\n    }\n  };\n\n  // Compute responsive image dimensions\n  const effectiveImageWidth = isHorizontal\n    ? Math.min(imageWidth, Math.max(180, containerWidth - 48))\n    : Math.min(imageWidth, Math.max(180, Math.round(containerWidth * 0.42)));\n  const effectiveImageHeight = Math.round(\n    effectiveImageWidth / Math.max(0.4, imageAspect)\n  );\n\n  // Build visible slot offsets [-visible .. +visible]\n  const slots = React.useMemo(() => {\n    const arr: number[] = [];\n    for (let i = -visible; i <= visible; i++) {\n      arr.push(i);\n    }\n    return arr;\n  }, [visible]);\n\n  const baseFloat = renderPos;\n  const centerFloor = Math.round(baseFloat);\n\n  // Preset curve multiplier\n  const curveFactor =\n    preset === \"minimal\" ? 0 : preset === \"tight\" ? curve * 0.65 : preset === \"wide\" ? curve * 1.35 : curve;\n\n  const listNode = (\n    <div\n      className={cn(\n        \"relative flex-1 flex items-center select-none\",\n        isHorizontal ? \"justify-center w-full h-24\" : \"justify-start min-h-[340px]\",\n        draggable && \"cursor-grab active:cursor-grabbing\"\n      )}\n      onWheel={handleWheel}\n      onPointerDown={handlePointerDown}\n      onPointerMove={handlePointerMove}\n      onPointerUp={endDrag}\n      onPointerCancel={endDrag}\n      onPointerLeave={endDrag}\n      tabIndex={0}\n      role=\"listbox\"\n      aria-label=\"Arc List\"\n      onKeyDown={(e) => {\n        if (e.key === \"ArrowDown\" || e.key === \"ArrowRight\") {\n          e.preventDefault();\n          stepTo(1);\n        } else if (e.key === \"ArrowUp\" || e.key === \"ArrowLeft\") {\n          e.preventDefault();\n          stepTo(-1);\n        }\n      }}\n    >\n      <div\n        className={cn(\n          \"relative\",\n          isHorizontal ? \"w-full h-full\" : \"w-full h-[360px]\"\n        )}\n      >\n        {slots.map((slotOffset) => {\n          const virtualIdx = centerFloor + slotOffset;\n          if (!loop && (virtualIdx < 0 || virtualIdx >= count)) {\n            return null;\n          }\n          const itemIdx = wrapIndex(virtualIdx, count);\n          const item = activeItems[itemIdx];\n          const d = virtualIdx - baseFloat; // signed distance from center\n          const absD = Math.abs(d);\n\n          if (absD > visible + 0.65) return null;\n\n          // Arc geometry\n          const arcRadius = 280;\n          const xOffset = isHorizontal\n            ? d * spacing * 1.6\n            : Math.sin(absD * 0.48) * arcRadius * curveFactor * 0.42;\n          const yOffset = isHorizontal\n            ? Math.sin(absD * 0.48) * 32 * curveFactor\n            : d * spacing;\n          const rotateDeg = isHorizontal\n            ? d * 6 * curveFactor\n            : d * -9.5 * curveFactor;\n\n          const itemScale = Math.max(0.45, 1 - absD * shrink);\n          const itemOpacity = clamp(1 - absD * fade, 0.06, 1);\n          const itemBlur = absD > 0.25 ? absD * blur : 0;\n\n          // Smooth active highlight sweep (1 when d=0, 0 when |d|>=0.65)\n          const activeMix = clamp(1 - absD / 0.65, 0, 1);\n\n          return (\n            <button\n              key={`slot-${virtualIdx}`}\n              type=\"button\"\n              role=\"option\"\n              aria-selected={absD < 0.35}\n              onClick={() => {\n                if (dragRef.current.moved) return;\n                targetPosRef.current = virtualIdx;\n                velocityRef.current = 0;\n              }}\n              className=\"absolute left-0 top-1/2 text-left focus:outline-none cursor-pointer group\"\n              style={{\n                transform: isHorizontal\n                  ? `translate3d(calc(50% + ${xOffset.toFixed(1)}px), calc(-50% + ${yOffset.toFixed(1)}px), 0) translateX(-50%) rotate(${rotateDeg.toFixed(2)}deg) scale(${itemScale.toFixed(3)})`\n                  : `translate3d(${xOffset.toFixed(1)}px, calc(-50% + ${yOffset.toFixed(1)}px), 0) rotate(${rotateDeg.toFixed(2)}deg) scale(${itemScale.toFixed(3)})`,\n                transformOrigin: isHorizontal ? \"center center\" : \"left center\",\n                opacity: itemOpacity,\n                filter: itemBlur > 0.05 ? `blur(${itemBlur.toFixed(1)}px)` : undefined,\n                zIndex: Math.round(20 - absD * 3),\n                willChange: \"transform, opacity\",\n              }}\n            >\n              <div className=\"flex items-center gap-2.5\">\n                {showIndicator && (\n                  <svg\n                    width=\"12\"\n                    height=\"12\"\n                    viewBox=\"0 0 24 24\"\n                    fill=\"none\"\n                    stroke=\"currentColor\"\n                    strokeWidth=\"2.2\"\n                    strokeLinecap=\"round\"\n                    strokeLinejoin=\"round\"\n                    aria-hidden=\"true\"\n                    className=\"shrink-0 transition-opacity duration-200\"\n                    style={{\n                      opacity: activeMix,\n                      color: textColor,\n                      transform: `translateX(${((1 - activeMix) * -6).toFixed(1)}px)`,\n                    }}\n                  >\n                    <path d=\"m9 18 6-6-6-6\" />\n                  </svg>\n                )}\n\n                <div className=\"flex flex-col\">\n                  <span\n                    className=\"relative inline-block whitespace-nowrap tracking-tight leading-none\"\n                    style={{\n                      fontSize: `${fontSize}px`,\n                      fontWeight,\n                      color: textColor,\n                    }}\n                  >\n                    {item.title}\n                    {activeMix > 0.01 && (\n                      <span\n                        aria-hidden=\"true\"\n                        className=\"absolute inset-0 whitespace-nowrap pointer-events-none\"\n                        style={{\n                          color: activeColor,\n                          clipPath: `inset(0 ${((1 - activeMix) * 100).toFixed(1)}% 0 0)`,\n                        }}\n                      >\n                        {item.title}\n                      </span>\n                    )}\n                  </span>\n\n                  {showSubtitles && item.subtitle && (\n                    <span\n                      className=\"text-xs font-normal tracking-normal mt-1 whitespace-nowrap transition-opacity duration-200\"\n                      style={{\n                        color: textColor,\n                        opacity: activeMix,\n                      }}\n                    >\n                      {item.subtitle}\n                    </span>\n                  )}\n                </div>\n              </div>\n            </button>\n          );\n        })}\n      </div>\n    </div>\n  );\n\n  const previewNode = (\n    <div\n      className=\"relative shrink-0 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.55)] ring-1 ring-white/10 bg-black/40\"\n      style={{\n        width: `${effectiveImageWidth}px`,\n        height: `${effectiveImageHeight}px`,\n        borderRadius: `${imageRadius}px`,\n      }}\n    >\n      {activeItems.map((item, idx) => {\n        const isCurrent = idx === activeIndex;\n        const blurPx = !isCurrent && transition === \"blur\" ? imageBlur : 0;\n        const transformVal =\n          transition === \"slide\"\n            ? isCurrent\n              ? \"translate3d(0, 0, 0)\"\n              : \"translate3d(0, 14px, 0)\"\n            : transition === \"scale\"\n            ? isCurrent\n              ? \"scale(1)\"\n              : \"scale(1.06)\"\n            : \"scale(1)\";\n\n        return (\n          <img\n            key={`${item.title}-${idx}`}\n            src={item.image}\n            alt={item.title}\n            draggable={false}\n            loading=\"eager\"\n            className=\"absolute inset-0 h-full w-full object-cover select-none pointer-events-none\"\n            style={{\n              opacity: isCurrent ? 1 : 0,\n              filter: blurPx > 0 ? `blur(${blurPx}px)` : \"blur(0px)\",\n              transform: transformVal,\n              transition: `opacity ${Math.max(0.18, smoothing)}s cubic-bezier(0.16, 1, 0.3, 1), filter ${Math.max(0.22, smoothing)}s cubic-bezier(0.16, 1, 0.3, 1), transform ${Math.max(0.22, smoothing)}s cubic-bezier(0.16, 1, 0.3, 1)`,\n            }}\n          />\n        );\n      })}\n    </div>\n  );\n\n  return (\n    <div\n      ref={rootRef}\n      onMouseEnter={() => setIsHovered(true)}\n      onMouseLeave={() => setIsHovered(false)}\n      className={cn(\n        \"relative w-full overflow-hidden px-6 py-8 sm:px-12 sm:py-10 flex items-center justify-center\",\n        isHorizontal ? \"flex-col\" : \"flex-row\",\n        className\n      )}\n      style={{\n        backgroundColor,\n        gap: `${isHorizontal ? Math.min(gap, 32) : gap}px`,\n        ...style,\n      }}\n      {...props}\n    >\n      {imageSide === \"left\" || isHorizontal ? (\n        <>\n          {previewNode}\n          {listNode}\n        </>\n      ) : (\n        <>\n          {listNode}\n          {previewNode}\n        </>\n      )}\n    </div>\n  );\n}\n\nexport default ArcList;\n"
+      }
+    ]
+  },
+  "tuck-pile-footer": {
+    "name": "tuck-pile-footer",
+    "category": "Navigation",
+    "title": "Tuck Pile Footer",
+    "description": "Interactive closing footer with a tactile pile of tucked cards, handwritten note, chalk sketch, pointer-lean physics, and a hidden sticker.",
+    "variants": [
+      "default"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "usage": "import TuckPileFooter from \"@/components/ui/tuck-pile-footer\";\n\nexport function TuckPileFooterDemo() {\n  return <TuckPileFooter height=\"640px\" />;\n}",
+    "props": [
+      {
+        "name": "headline",
+        "type": "[string, string]",
+        "defaultValue": "[\"Built in the open.\", \"Shipped to your stack.\"]",
+        "description": "Two short headline lines, top left"
+      },
+      {
+        "name": "intro",
+        "type": "string",
+        "defaultValue": "\"Copy-pasteable React primitives...\"",
+        "description": "Introductory paragraph, top right"
+      },
+      {
+        "name": "photos",
+        "type": "TuckPhoto[]",
+        "defaultValue": "DEFAULT_PHOTOS",
+        "description": "Four portrait cards in pile order"
+      },
+      {
+        "name": "renderPhoto",
+        "type": "(photo: TuckPhoto, index: number) => React.ReactNode",
+        "defaultValue": "undefined",
+        "description": "Optional custom renderer for photo cards (e.g., live components)"
+      },
+      {
+        "name": "note",
+        "type": "string[]",
+        "defaultValue": "[\"kilo/ui\", \"v1.40.0 • Open Source\", \"152+ UI Primitives\", \"MIT Licensed\"]",
+        "description": "Handwritten lines on the note card"
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "defaultValue": "\"hello@kiloui.dev\"",
+        "description": "Email address for the hidden sticker link"
+      },
+      {
+        "name": "columns",
+        "type": "TuckColumn[]",
+        "defaultValue": "DEFAULT_COLUMNS",
+        "description": "Navigation link columns"
+      },
+      {
+        "name": "tagline",
+        "type": "[string, string, string]",
+        "defaultValue": "[\"Sketch it. Build it.\", \"Ship it with CLI.\", \"Then the next one.\"]",
+        "description": "Three tagline lines, bottom left"
+      },
+      {
+        "name": "height",
+        "type": "string",
+        "defaultValue": "\"640px\"",
+        "description": "Minimum height of the footer"
+      }
+    ],
+    "files": [
+      {
+        "name": "tuck-pile-footer.tsx",
+        "type": "components:ui",
+        "content": "\"use client\";\n\nimport * as React from \"react\";\nimport {\n  useEffect,\n  useRef,\n  useState,\n  type CSSProperties,\n  type PointerEvent as RPointerEvent,\n} from \"react\";\n\n/**\n * TuckPileFooter\n *\n * A dark closing footer with one physical idea: a loose pile of snapshots, a handwritten\n * note and a chalk sketch, tucked behind the link panel like prints pushed into a pocket.\n * Point at one and it slides up out of the pile, straightens and leans toward the pointer;\n * let go and it drops back in. Lifting the note uncovers a hidden sticker that mails you.\n */\n\nexport interface TuckLink {\n  label: string;\n  href: string;\n  /** Shows the link as the current page (dimmed, underlined). */\n  current?: boolean;\n  /** A small count badge after the label. */\n  badge?: string;\n}\n\nexport interface TuckColumn {\n  title: string;\n  links: TuckLink[];\n}\n\nexport interface TuckPhoto {\n  src: string;\n  alt: string;\n  /** CSS object-position for the crop inside the print */\n  position?: string;\n}\n\nexport interface TuckPileFooterProps {\n  /** Two short lines, top left. */\n  headline?: [string, string];\n  /** The quiet paragraph, top right. */\n  intro?: string;\n  /** Four photos, in pile order: desk, street, people, table. */\n  photos?: TuckPhoto[];\n  /** Optional custom renderer for each photo card (e.g. live UI component previews). */\n  renderPhoto?: (photo: TuckPhoto, index: number) => React.ReactNode;\n  /** The note card's handwritten lines. */\n  note?: string[];\n  columns?: TuckColumn[];\n  /** Three tagline lines, bottom left; the last one is muted. */\n  tagline?: [string, string, string];\n  /** Oversized signature wordmark rendered below the footer columns. */\n  wordmark?: string;\n  /** Footer height, a definite length (used as min-height). */\n  height?: string;\n  className?: string;\n  style?: CSSProperties;\n}\n\nconst DEFAULT_PHOTOS: TuckPhoto[] = [\n  {\n    src: \"https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=700&auto=format&fit=crop&q=80\",\n    alt: \"Minimalist architectural facade in soft light\",\n  },\n  {\n    src: \"https://images.unsplash.com/photo-1513694203232-719a280e022f?w=700&auto=format&fit=crop&q=80\",\n    alt: \"Sunlit interior studio corner\",\n    position: \"40% 78%\",\n  },\n  {\n    src: \"https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&auto=format&fit=crop&q=80\",\n    alt: \"Curved geometric architectural ribbons\",\n  },\n  {\n    src: \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&auto=format&fit=crop&q=80\",\n    alt: \"Clean modern pavilion courtyard\",\n  },\n];\n\nconst DEFAULT_COLUMNS: TuckColumn[] = [\n  {\n    title: \"Primitives\",\n    links: [\n      { label: \"Arc List\", href: \"/components/arc-list\", badge: \"New\" },\n      { label: \"Not Found Screen\", href: \"/components/not-found-screen\", badge: \"New\" },\n      { label: \"Circular Gallery\", href: \"/components/circular-gallery\", badge: \"New\" },\n      { label: \"Orbital Horizon\", href: \"/components/orbital-horizon\", badge: \"New\" },\n      { label: \"Spotlight Iris\", href: \"/components/spotlight-iris-hero\" },\n      { label: \"Reading Morph\", href: \"/components/reading-morph-card\" },\n    ],\n  },\n  {\n    title: \"Registry\",\n    links: [\n      { label: \"All Components\", href: \"/components\", current: true },\n      { label: \"Overview\", href: \"/overview\" },\n      { label: \"Kilo/Icons\", href: \"/icons\" },\n      { label: \"Mobile Primitives\", href: \"/mobile-primitives\" },\n      { label: \"MCP Connect\", href: \"/mcp\" },\n    ],\n  },\n  {\n    title: \"Elsewhere\",\n    links: [\n      { label: \"GitHub\", href: \"https://github.com/Sourodip-1/kiloUI\" },\n      { label: \"NPM Package\", href: \"https://www.npmjs.com/package/@kilo-ui/cli\" },\n      { label: \"API Registry\", href: \"/api/registry\" },\n      { label: \"Releases\", href: \"https://github.com/Sourodip-1/kiloUI/releases\" },\n      { label: \"MIT License\", href: \"https://github.com/Sourodip-1/kiloUI/blob/main/LICENSE\" },\n    ],\n  },\n];\n\nexport type CardKind = \"photo\" | \"note\" | \"sketch\";\n\nexport interface PileCard {\n  id: string;\n  kind: CardKind;\n  photo?: number;\n  cx: number;\n  ncx: number;\n  rest: number;\n  nrest: number;\n  lift: number;\n  nlift: number;\n  rr: number;\n  lr: number;\n  dx: number;\n  z: number;\n}\n\nexport const ASPECT = 1.6;\n\nexport const PILE: PileCard[] = [\n  { id: \"desk\", kind: \"photo\", photo: 0, cx: 0.137, ncx: 0.17, rest: 0.75, nrest: 0.62, lift: 1.56, nlift: 1.45, rr: 3, lr: -3, dx: 0, z: 1 },\n  { id: \"cafe\", kind: \"photo\", photo: 1, cx: 0.268, ncx: 0.31, rest: 0.42, nrest: 0.38, lift: 1.5, nlift: 1.4, rr: -14, lr: -5, dx: 0, z: 2 },\n  { id: \"note\", kind: \"note\", cx: 0.44, ncx: 0.46, rest: 0.82, nrest: 0.98, lift: 1.52, nlift: 1.55, rr: 3, lr: 4, dx: 0, z: 3 },\n  { id: \"sketch\", kind: \"sketch\", cx: 0.565, ncx: 0.6, rest: 0.54, nrest: 0.46, lift: 1.72, nlift: 1.5, rr: -3, lr: 5, dx: 0.02, z: 5 },\n  { id: \"hug\", kind: \"photo\", photo: 2, cx: 0.703, ncx: 0.73, rest: 1.02, nrest: 0.86, lift: 2.0, nlift: 1.62, rr: -4, lr: 5, dx: 0.17, z: 4 },\n  { id: \"toast\", kind: \"photo\", photo: 3, cx: 0.872, ncx: 0.8, rest: 0.72, nrest: 0.6, lift: 1.55, nlift: 1.45, rr: 9, lr: 13, dx: -0.05, z: 6 },\n];\n\nexport function leanFor(offset: number, cw: number) {\n  const o = Math.max(-1, Math.min(1, offset));\n  return { tilt: o * 2.4, shift: o * cw * 0.035 };\n}\n\nexport function nextPin(pinned: number | null, clicked: number): number | null {\n  return pinned === clicked ? null : clicked;\n}\n\nconst CSS =\n  \".tpf-root{position:relative;box-sizing:border-box;width:100%;display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;\" +\n  \"font-family:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;--cw:clamp(118px,17.9cqw,250px)}\" +\n  \".tpf-root *,.tpf-root *::before,.tpf-root *::after{box-sizing:border-box}\" +\n  \".tpf-top{position:relative;flex:1 0 auto;display:flex;flex-direction:column;min-height:calc(var(--cw) * 2.13)}\" +\n  \".tpf-copy{position:relative;z-index:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:32px;padding:40px 32px 0}\" +\n  \".tpf-h{margin:0;font-weight:600;font-size:clamp(26px,3.05cqw,44px);line-height:1.14;letter-spacing:-0.02em;color:#f2f1ee}\" +\n  \".tpf-h span{display:block}\" +\n  \".tpf-p{margin:0;max-width:460px;font-size:clamp(14px,1.44cqw,17px);line-height:1.5;color:#8d8d8a;font-weight:400}\" +\n  \".tpf-stage{position:relative;flex:1 0 auto;min-height:calc(var(--cw) * 1.18);clip-path:inset(-200vh -200vw 0 -200vw);z-index:1}\" +\n  \".tpf-card{--cx:var(--wcx);--rest:var(--wrest);--lift:var(--wlift);position:absolute;left:calc(var(--cx) * 100% - var(--cw) / 2);\" +\n  \"bottom:calc((var(--rest) - 1.6) * var(--cw));width:var(--cw);height:calc(var(--cw) * 1.6);margin:0;padding:0;border:0;background:none;\" +\n  \"cursor:pointer;z-index:var(--z);transform:translate(0,0) rotate(calc(var(--rr) * 1deg));\" +\n  \"transition:transform .62s cubic-bezier(.22,.8,.24,1),opacity .5s ease;-webkit-tap-highlight-color:transparent;outline:none}\" +\n  \".tpf-root:not(.is-in) .tpf-card{transform:translate(0,calc((var(--rest) + .12) * var(--cw))) rotate(calc(var(--rr) * 1deg))}\" +\n  \".tpf-root.is-intro .tpf-card{transition-duration:.78s;transition-delay:calc(var(--i) * 95ms + 120ms)}\" +\n  \".tpf-card.is-up{z-index:30;transform:translate(calc(var(--dx) * var(--cw) + var(--shift,0px)),calc((var(--rest) - var(--lift)) * var(--cw))) rotate(calc(var(--lr) * 1deg + var(--tilt,0deg)))}\" +\n  \".tpf-card.is-settling{z-index:20}\" +\n  \".tpf-face{position:absolute;inset:0;display:block;padding:calc(var(--cw) * .03);background:#f3f1ec;border-radius:4px;\" +\n  \"box-shadow:0 1px 0 rgba(255,255,255,.04),0 10px 26px -8px rgba(0,0,0,.65);transition:box-shadow .6s ease}\" +\n  \".tpf-card.is-up .tpf-face{box-shadow:0 2px 0 rgba(255,255,255,.04),0 26px 48px -12px rgba(0,0,0,.8)}\" +\n  \".tpf-card:focus-visible .tpf-face{outline:2px solid #f2f1ee;outline-offset:4px}\" +\n  \".tpf-img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;background:#2a2a28;user-select:none;-webkit-user-drag:none}\" +\n  \".tpf-slot{display:block;width:100%;height:100%;overflow:hidden;border-radius:2px;background:#0d0e11;position:relative}\" +\n  \".tpf-note .tpf-face{background:#1c1c1b;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 10px 26px -8px rgba(0,0,0,.7)}\" +\n  \".tpf-holes{position:absolute;left:8%;right:8%;top:calc(var(--cw) * .05);display:flex;justify-content:space-between}\" +\n  \".tpf-holes i{display:block;width:calc(var(--cw) * .032);height:calc(var(--cw) * .032);border-radius:50%;background:#0d0d0d;box-shadow:inset 0 1px 1px rgba(0,0,0,.8)}\" +\n  \".tpf-hand{position:absolute;left:8%;right:5%;top:calc(var(--cw) * .2);margin:0;transform:rotate(3deg);transform-origin:0 0;\" +\n  \"font-family:'Gochi Hand','Comic Sans MS',cursive;font-size:calc(var(--cw) * .056);line-height:1.75;color:#ecebe6;text-align:left}\" +\n  \".tpf-hand span{display:block;white-space:nowrap}\" +\n  \".tpf-sketch .tpf-face svg{display:block;width:100%;height:100%;max-width:none;background:#1d211f}\" +\n  \".tpf-bottom{position:relative;z-index:2;display:grid;grid-template-columns:calc(51% - 32px) repeat(3,minmax(0,1fr));column-gap:16px;\" +\n  \"padding:64px 32px 40px;background:#141414;border-top:1px solid rgba(255,255,255,.06)}\" +\n  \".tpf-brand{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:100%}\" +\n  \".tpf-mark{display:inline-flex;width:24px;height:24px;color:#f2f1ee;outline:none;border-radius:4px}\" +\n  \".tpf-mark:focus-visible{outline:2px solid #f2f1ee;outline-offset:4px}\" +\n  \".tpf-mark svg{display:block;width:100%;height:100%;max-width:none}\" +\n  \".tpf-tag{margin:0;font-weight:600;font-size:clamp(18px,1.86cqw,24px);line-height:1.22;letter-spacing:-0.015em;color:#f2f1ee}\" +\n  \".tpf-tag span{display:block}.tpf-tag span:last-child{color:#7f7f7c}\" +\n  \".tpf-col{min-width:0}\" +\n  \".tpf-ct{margin:0 0 14px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#77776f}\" +\n  \".tpf-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}\" +\n  \".tpf-a{position:relative;display:inline-flex;align-items:center;gap:7px;padding:2px 0;font-size:14.5px;line-height:18px;color:#e9e8e4;text-decoration:none;\" +\n  \"outline:none;border-radius:2px;transition:color .3s ease}\" +\n  \".tpf-a>b{font-weight:inherit;position:relative}\" +\n  \".tpf-a>b::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;\" +\n  \"transition:transform .45s cubic-bezier(.22,.8,.24,1)}\" +\n  \".tpf-a:hover>b::after,.tpf-a:focus-visible>b::after{transform:scaleX(1);transform-origin:0 50%}\" +\n  \".tpf-a:focus-visible{outline:2px solid #f2f1ee;outline-offset:3px}\" +\n  \".tpf-a[aria-current]{color:#7f7f7c}.tpf-a[aria-current]>b::after{transform:scaleX(1);opacity:.6}\" +\n  \".tpf-badge{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 5px;border-radius:8px;background:#2a2a28;color:#bdbcb6;font-size:10px;line-height:1;font-weight:600}\" +\n  \".tpf-wordmark{position:relative;z-index:2;width:100%;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;background:#141414;padding:8px 16px 0;margin-bottom:-0.08em;user-select:none}\" +\n  \".tpf-wm-text{font-family:'Inter Tight','Inter',system-ui,sans-serif;font-weight:700;font-size:clamp(72px,18.5cqw,230px);line-height:0.84;letter-spacing:-0.045em;white-space:nowrap;\" +\n  \"background:linear-gradient(180deg,rgba(242,241,238,0.42) 0%,rgba(242,241,238,0.16) 62%,rgba(242,241,238,0.03) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}\" +\n  \".tpf-wm-slash{color:var(--accent-green,#5ca904);opacity:0.85}\" +\n  \".tpf-copy,.tpf-bottom{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.24,1)}\" +\n  \".tpf-root:not(.is-in) .tpf-copy,.tpf-root:not(.is-in) .tpf-bottom .tpf-col,.tpf-root:not(.is-in) .tpf-brand{opacity:0;transform:translateY(14px)}\" +\n  \".tpf-bottom .tpf-col,.tpf-brand{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.24,1);transition-delay:calc(var(--i) * 80ms + 250ms)}\" +\n  \"@container (max-width: 900px){.tpf-copy{grid-template-columns:minmax(0,1fr) minmax(0,46%);padding:32px 24px 0}.tpf-bottom{padding:48px 24px 32px}\" +\n  \".tpf-ul{gap:3px}.tpf-ct{margin-bottom:10px}}\" +\n  \"@container (max-width: 759px){.tpf-root{--cw:clamp(100px,29cqw,180px)}\" +\n  \".tpf-card{--cx:var(--ncx);--rest:var(--nrest);--lift:var(--nlift)}\" +\n  \".tpf-top{min-height:0}.tpf-copy{grid-template-columns:1fr;gap:14px;padding:52px 20px 0}.tpf-note{z-index:7}.tpf-p{max-width:none}\" +\n  \".tpf-stage{min-height:calc(var(--cw) * 1.5)}.tpf-hand{font-size:max(9.5px,calc(var(--cw) * .07));line-height:1.55;left:7%;right:3%;top:calc(var(--cw) * .16)}\" +\n  \".tpf-bottom{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:32px;padding:40px 20px 32px}\" +\n  \".tpf-brand{grid-column:1 / -1;grid-row:auto;min-height:0;gap:24px;order:9}}\" +\n  \"@media (prefers-reduced-motion: reduce){.tpf-card,.tpf-copy,.tpf-bottom .tpf-col,.tpf-brand,.tpf-a>b::after,.tpf-face{transition:none!important}}\";\n\nfunction Sketch() {\n  return (\n    <svg viewBox=\"0 0 200 320\" aria-hidden=\"true\">\n      <g fill=\"none\" stroke=\"#e9e7df\" strokeWidth=\"2.2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" opacity=\".88\">\n        <path d=\"M22 26 L176 24 L178 128 L24 130 Z\" />\n        <path d=\"M22 40 L177 38\" />\n        <circle cx=\"31\" cy=\"32\" r=\"2\" />\n        <circle cx=\"39\" cy=\"32\" r=\"2\" />\n        <path d=\"M38 62 L118 60 M38 74 L96 73\" strokeWidth=\"3.4\" />\n        <path d=\"M38 96 L72 95 L72 110 L38 111 Z\" />\n        <path d=\"M128 58 L164 57 L165 116 L130 117 Z M130 117 L164 58\" />\n        <path d=\"M100 140 C98 162 102 178 98 196 M90 186 L98 198 L107 187\" />\n      </g>\n      <g fill=\"none\" stroke=\"#e9e7df\" strokeWidth=\"1.8\" strokeLinecap=\"round\" opacity=\".55\">\n        <path d=\"M46 64 C60 60 70 66 84 62\" />\n      </g>\n      <ellipse cx=\"62\" cy=\"236\" rx=\"44\" ry=\"24\" fill=\"none\" stroke=\"#e9e7df\" strokeWidth=\"2\" transform=\"rotate(-6 62 236)\" opacity=\".9\" />\n      <ellipse cx=\"148\" cy=\"226\" rx=\"34\" ry=\"20\" fill=\"none\" stroke=\"#e45d6a\" strokeWidth=\"2\" transform=\"rotate(4 148 226)\" opacity=\".85\" />\n      <path d=\"M122 212 L176 244 M176 210 L122 242\" stroke=\"#e45d6a\" strokeWidth=\"2.4\" strokeLinecap=\"round\" opacity=\".85\" />\n      <g fontFamily=\"'Gochi Hand','Comic Sans MS',cursive\" fill=\"#ecebe6\">\n        <text x=\"40\" y=\"242\" fontSize=\"17\" transform=\"rotate(-6 62 236)\">hero v3</text>\n        <text x=\"128\" y=\"231\" fontSize=\"15\" opacity=\".7\">v2</text>\n        <text x=\"110\" y=\"162\" fontSize=\"13\" opacity=\".8\">scroll</text>\n        <text x=\"30\" y=\"292\" fontSize=\"19\" transform=\"rotate(-3 30 292)\">ship it &#8594;</text>\n      </g>\n    </svg>\n  );\n}\n\nfunction Mark() {\n  return (\n    <svg viewBox=\"0 0 512 512\" aria-hidden=\"true\">\n      <path d=\"m144.4 264.7l-5.6 12.1v106.2h-79.6v-251.1h79.6v110.6l56.8-110.6h92.9l-72 120.4 72 130.7h-92.9z\" fill=\"currentColor\" />\n      <path d=\"m385.2 127.1h85.2l-73.8 261.1h-79.6z\" fill=\"var(--accent-green, #5ca904)\" />\n    </svg>\n  );\n}\n\nexport function TuckPileFooter({\n  headline = [\"Built in the open.\", \"Shipped to your stack.\"],\n  intro = \"Copy-pasteable React primitives, WebGL2 shaders, and kinetic motion systems engineered for Next.js & Tailwind CSS. Pick up any card in the pile or inspect the full registry.\",\n  photos = DEFAULT_PHOTOS,\n  renderPhoto,\n  note = [\"kilo/ui\", \"v1.40.0 • Open Source\", \"152+ UI Primitives\", \"MIT Licensed\"],\n  columns = DEFAULT_COLUMNS,\n  tagline = [\"Sketch it. Build it.\", \"Ship it with CLI.\", \"Then the next one.\"],\n  wordmark = \"KILO/UI\",\n  height = \"640px\",\n  className,\n  style,\n}: TuckPileFooterProps) {\n  const root = useRef(null as HTMLElement | null);\n  const stage = useRef(null as HTMLDivElement | null);\n  const cards = useRef([] as (HTMLDivElement | null)[]);\n  const [inView, setInView] = useState(false);\n  const [arriving, setArriving] = useState(true);\n  const [hover, setHover] = useState(null as number | null);\n  const [focus, setFocus] = useState(null as number | null);\n  const [pinned, setPinned] = useState(null as number | null);\n  const [settling, setSettling] = useState([] as number[]);\n  const timers = useRef(new Map() as Map<number, number>);\n  const prevUp = useRef(new Set() as Set<number>);\n\n  useEffect(() => {\n    const el = root.current;\n    if (!el) return;\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    if (reduce || typeof IntersectionObserver === \"undefined\") {\n      setInView(true);\n      setArriving(false);\n      return;\n    }\n    let t = 0;\n    const io = new IntersectionObserver(\n      (es) => {\n        if (es.some((e) => e.isIntersecting)) {\n          setInView(true);\n          io.disconnect();\n          t = window.setTimeout(() => setArriving(false), 1500);\n        }\n      },\n      { threshold: 0.15 }\n    );\n    io.observe(el);\n    return () => {\n      io.disconnect();\n      window.clearTimeout(t);\n    };\n  }, []);\n\n  const isUp = (i: number) => inView && (hover === i || focus === i || pinned === i);\n\n  const upKey = PILE.map((_, i) => (isUp(i) ? 1 : 0)).join(\"\");\n  useEffect(() => {\n    const now = new Set() as Set<number>;\n    PILE.forEach((_, i) => {\n      if (upKey[i] === \"1\") now.add(i);\n    });\n    prevUp.current.forEach((i) => {\n      if (now.has(i)) return;\n      setSettling((s) => (s.includes(i) ? s : [...s, i]));\n      if (!window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n      const old = timers.current.get(i);\n      if (old) window.clearTimeout(old);\n      timers.current.set(\n        i,\n        window.setTimeout(() => {\n          setSettling((s) => s.filter((x) => x !== i));\n          timers.current.delete(i);\n        }, 60)\n      );\n    });\n    now.forEach((i) => {\n      const old = timers.current.get(i);\n      if (old) window.clearTimeout(old);\n      timers.current.delete(i);\n      const el = cards.current[i];\n      if (el) {\n        el.style.setProperty(\"--tilt\", \"0deg\");\n        el.style.setProperty(\"--shift\", \"0px\");\n      }\n    });\n    if (now.size) setSettling((s) => s.filter((x) => !now.has(x)));\n    prevUp.current = now;\n  }, [upKey]);\n\n  useEffect(() => {\n    const map = timers.current;\n    return () => map.forEach((t) => window.clearTimeout(t));\n  }, []);\n\n  const onMove = (e: RPointerEvent) => {\n    if (e.pointerType !== \"mouse\") return;\n    const i = hover ?? pinned;\n    if (i == null) return;\n    const el = cards.current[i];\n    if (!el) return;\n    const r = el.getBoundingClientRect();\n    const cw = el.offsetWidth;\n    const { tilt, shift } = leanFor((e.clientX - (r.left + r.width / 2)) / cw, cw);\n    el.style.setProperty(\"--tilt\", tilt.toFixed(2) + \"deg\");\n    el.style.setProperty(\"--shift\", shift.toFixed(1) + \"px\");\n  };\n\n  const enter = (i: number) => (e: RPointerEvent) => {\n    if (e.pointerType === \"mouse\") setHover(i);\n  };\n  const leave = (i: number) => (e: RPointerEvent) => {\n    if (e.pointerType === \"mouse\") setHover((h) => (h === i ? null : h));\n  };\n\n  const rootCls = [\"tpf-root\", inView ? \"is-in\" : \"\", inView && arriving ? \"is-intro\" : \"\", className || \"\"]\n    .filter(Boolean)\n    .join(\" \");\n\n  return (\n    <footer\n      ref={root}\n      className={rootCls}\n      style={{ minHeight: height, background: \"#141414\", color: \"#f2f1ee\", ...style }}\n      aria-label=\"Site footer\"\n    >\n      <style>{CSS}</style>\n\n      <div className=\"tpf-top\">\n        <div className=\"tpf-copy\">\n          <h2 className=\"tpf-h\">\n            <span>{headline[0]}</span>\n            <span>{headline[1]}</span>\n          </h2>\n          <p className=\"tpf-p\">{intro}</p>\n        </div>\n\n        <div className=\"tpf-stage\" ref={stage} onPointerMove={onMove}>\n          {PILE.map((c, i) => {\n            const vars = {\n              \"--wcx\": c.cx,\n              \"--ncx\": c.ncx,\n              \"--wrest\": c.rest,\n              \"--nrest\": c.nrest,\n              \"--wlift\": c.lift,\n              \"--nlift\": c.nlift,\n              \"--rr\": c.rr,\n              \"--lr\": c.lr,\n              \"--dx\": c.dx,\n              \"--z\": c.z,\n              \"--i\": i,\n            } as CSSProperties;\n            const up = isUp(i);\n            const cls = [\n              \"tpf-card\",\n              \"tpf-\" + c.kind,\n              up ? \"is-up\" : \"\",\n              !up && settling.includes(i) ? \"is-settling\" : \"\",\n            ]\n              .filter(Boolean)\n              .join(\" \");\n            const photoIdx = c.photo ?? 0;\n            const ph = c.kind === \"photo\" ? photos[photoIdx] : null;\n            const customSlot = c.kind === \"photo\" && ph && renderPhoto ? renderPhoto(ph, photoIdx) : null;\n            const label =\n              c.kind === \"note\"\n                ? \"Note: \" + note.join(\", \")\n                : c.kind === \"sketch\"\n                ? \"Chalk sketch of a hero layout\"\n                : ph\n                ? ph.alt\n                : \"Component preview\";\n            return (\n              <div\n                key={c.id}\n                role=\"button\"\n                tabIndex={0}\n                ref={(el) => {\n                  cards.current[i] = el;\n                }}\n                className={cls}\n                style={vars}\n                aria-pressed={pinned === i}\n                aria-label={label}\n                onPointerEnter={enter(i)}\n                onPointerLeave={leave(i)}\n                onFocus={() => setFocus(i)}\n                onBlur={() => setFocus((f) => (f === i ? null : f))}\n                onClick={() => setPinned((p) => nextPin(p, i))}\n                onKeyDown={(e) => {\n                  if (e.key === \"Enter\" || e.key === \" \") {\n                    e.preventDefault();\n                    setPinned((p) => nextPin(p, i));\n                  }\n                }}\n                onTransitionEnd={(e) => {\n                  if (\n                    e.target === e.currentTarget &&\n                    e.propertyName === \"transform\" &&\n                    !e.currentTarget.classList.contains(\"is-up\")\n                  ) {\n                    setSettling((s) => (s.includes(i) ? s.filter((x) => x !== i) : s));\n                  }\n                }}\n              >\n                <span className=\"tpf-face\">\n                  {c.kind === \"photo\" && customSlot ? (\n                    <span className=\"tpf-slot\">{customSlot}</span>\n                  ) : c.kind === \"photo\" && ph ? (\n                    <img\n                      className=\"tpf-img\"\n                      src={ph.src}\n                      alt=\"\"\n                      width={420}\n                      height={672}\n                      loading=\"lazy\"\n                      decoding=\"async\"\n                      draggable={false}\n                      style={{ maxWidth: \"none\", objectPosition: ph.position || \"50% 50%\" }}\n                    />\n                  ) : null}\n                  {c.kind === \"note\" ? (\n                    <>\n                      <span className=\"tpf-holes\" aria-hidden=\"true\">\n                        {Array.from({ length: 9 }, (_, k) => (\n                          <i key={k} />\n                        ))}\n                      </span>\n                      <span className=\"tpf-hand\" aria-hidden=\"true\">\n                        {note.map((l, k) => (\n                          <span key={k}>{l}</span>\n                        ))}\n                      </span>\n                    </>\n                  ) : null}\n                  {c.kind === \"sketch\" ? <Sketch /> : null}\n                </span>\n              </div>\n            );\n          })}\n        </div>\n      </div>\n\n      <div className=\"tpf-bottom\">\n        <div className=\"tpf-brand\" style={{ \"--i\": 0 } as CSSProperties}>\n          <a className=\"tpf-mark\" href=\"#\" aria-label=\"kilo/ui, back to top\">\n            <Mark />\n          </a>\n          <p className=\"tpf-tag\">\n            <span>{tagline[0]}</span>\n            <span>{tagline[1]}</span>\n            <span>{tagline[2]}</span>\n          </p>\n        </div>\n        {columns.map((col, ci) => (\n          <nav className=\"tpf-col\" key={col.title} aria-label={col.title} style={{ \"--i\": ci + 1 } as CSSProperties}>\n            <p className=\"tpf-ct\">{col.title}</p>\n            <ul className=\"tpf-ul\">\n              {col.links.map((l) => (\n                <li key={l.label}>\n                  <a className=\"tpf-a\" href={l.href} aria-current={l.current ? \"page\" : undefined}>\n                    <b>{l.label}</b>\n                    {l.badge ? <span className=\"tpf-badge\">{l.badge}</span> : null}\n                  </a>\n                </li>\n              ))}\n            </ul>\n          </nav>\n        ))}\n      </div>\n\n      {wordmark && (\n        <div className=\"tpf-wordmark\" aria-hidden=\"true\">\n          <span className=\"tpf-wm-text\">\n            {wordmark.includes(\"/\") ? (\n              <>\n                {wordmark.split(\"/\")[0]}\n                <span className=\"tpf-wm-slash\">/</span>\n                {wordmark.split(\"/\").slice(1).join(\"/\")}\n              </>\n            ) : (\n              wordmark\n            )}\n          </span>\n        </div>\n      )}\n    </footer>\n  );\n}\n\nexport default TuckPileFooter;\n"
+      }
+    ]
+  },
+  "grain-dissolve": {
+    "name": "grain-dissolve",
+    "category": "Media & Layout",
+    "title": "Grain Dissolve",
+    "description": "WebGL2 point-cloud image dissolve where fine grains gather from dust, swirl away from the pointer on soft springs, and ripple on click — supporting any colored or monochrome image.",
+    "variants": [
+      "photo",
+      "mono"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { GrainDissolve } from \"@/components/ui/grain-dissolve\";\n\nexport function GrainDissolveDemo() {\n  return (\n    <div className=\"h-[460px] w-full rounded-2xl overflow-hidden\">\n      <GrainDissolve\n        src=\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000&auto=format&fit=crop&q=80\"\n        alt=\"Interactive grain dissolve portrait\"\n        mode=\"photo\"\n        density={1}\n        force={1}\n      />\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "defaultValue": "DEFAULT_GRAIN_DISSOLVE_IMAGE",
+        "description": "Image URL (supports both colored and monochrome images)"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "defaultValue": "\"Interactive grain dissolve image\"",
+        "description": "Accessible image description"
+      },
+      {
+        "name": "mode",
+        "type": "\"photo\" | \"mono\"",
+        "defaultValue": "\"photo\"",
+        "description": "photo preserves original colors; mono prints light in one color"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "defaultValue": "\"#f3efe8\"",
+        "description": "Grain color used in mono mode"
+      },
+      {
+        "name": "density",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Grain packing density (0.5 to 2)"
+      },
+      {
+        "name": "force",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Pointer swirl force multiplier (0 to 2)"
+      },
+      {
+        "name": "focus",
+        "type": "[number, number]",
+        "defaultValue": "[0.5, 0.4]",
+        "description": "Normalized focal point [x, y] to keep centered"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes"
+      }
+    ],
+    "files": [
+      {
+        "name": "grain-dissolve.tsx",
+        "type": "components:ui",
+        "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { useEffect, useRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/*\n * Grain Dissolve: a photo printed in fine grains, like a stipple, each grain a WebGL2 point.\n * The grains gather out of a dust cloud on arrival, blow away from the pointer in a swirl and\n * drift back home on soft springs, and a press sends a shockwave through the print.\n * Supports both full-color (\"photo\") and monochrome (\"mono\") modes for any image.\n */\n\nexport type GrainDissolveMode = \"photo\" | \"mono\";\n\nexport interface GrainDissolveProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, \"color\"> {\n  /** The photo URL. Works with both colored and monochrome images. */\n  src?: string;\n  /** What the photo shows, for screen readers. */\n  alt?: string;\n  /** Grain colour in mono mode; ignored in photo mode. */\n  color?: string;\n  /** \"photo\" preserves full original colors; \"mono\" prints the photo's light in one colour. */\n  mode?: GrainDissolveMode;\n  /** How densely the grains are packed, 0.5 to 2. */\n  density?: number;\n  /** How hard the pointer blows the grains, 0 to 2. */\n  force?: number;\n  /**\n   * The point of the photo to keep in the middle of the box, as fractions of its width and height\n   * ([0.5, 0.5] is the centre).\n   */\n  focus?: [number, number];\n  className?: string;\n}\n\nexport const DEFAULT_GRAIN_DISSOLVE_IMAGE =\n  \"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000&auto=format&fit=crop&q=80\";\n\nconst VS = `#version 300 es\nin vec2 aPos;\nin vec4 aCol;\nin float aSize;\nin float aDelay;\nuniform vec2 uRes;\nuniform float uTime;\nuniform float uDpr;\nout vec4 vCol;\nvoid main() {\n  vec2 p = aPos / uRes * 2.0 - 1.0;\n  gl_Position = vec4(p.x, -p.y, 0.0, 1.0);\n  gl_PointSize = aSize * uDpr;\n  vCol = vec4(aCol.rgb, aCol.a * smoothstep(aDelay, aDelay + 0.6, uTime));\n}`;\n\nconst FS = `#version 300 es\nprecision mediump float;\nin vec4 vCol;\nout vec4 outColor;\nvoid main() {\n  float d = length(gl_PointCoord - 0.5);\n  outColor = vec4(vCol.rgb, vCol.a * smoothstep(0.5, 0.15, d));\n}`;\n\nconst hex = (c: string): [number, number, number] => {\n  const h = c.replace(\"#\", \"\");\n  const n = parseInt(h.length === 3 ? h.replace(/./g, \"$&$&\") : h, 16);\n  if (Number.isNaN(n)) return [0.95, 0.94, 0.91];\n  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];\n};\n\nexport function GrainDissolve({\n  src = DEFAULT_GRAIN_DISSOLVE_IMAGE,\n  alt = \"Interactive grain dissolve image\",\n  color = \"#f3efe8\",\n  mode = \"photo\",\n  density = 1,\n  force = 1,\n  focus = [0.5, 0.4],\n  className = \"\",\n  ...props\n}: GrainDissolveProps) {\n  const [fx, fy] = focus;\n  const box = useRef<HTMLDivElement>(null);\n  const canvas = useRef<HTMLCanvasElement>(null);\n  const fallback = useRef<HTMLImageElement>(null);\n  const settings = useRef({ force });\n\n  useEffect(() => {\n    settings.current = { force };\n  }, [force]);\n\n  useEffect(() => {\n    const el = box.current;\n    const cv = canvas.current;\n    if (!el || !cv) return;\n\n    const gl = cv.getContext(\"webgl2\", { premultipliedAlpha: false, antialias: false });\n    if (!gl) {\n      if (fallback.current) fallback.current.style.opacity = \"1\";\n      return;\n    }\n    const reduced = matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n    const shader = (type: number, code: string) => {\n      const s = gl.createShader(type)!;\n      gl.shaderSource(s, code);\n      gl.compileShader(s);\n      return s;\n    };\n    const prog = gl.createProgram()!;\n    const vs = shader(gl.VERTEX_SHADER, VS);\n    const fs = shader(gl.FRAGMENT_SHADER, FS);\n    gl.attachShader(prog, vs);\n    gl.attachShader(prog, fs);\n    gl.linkProgram(prog);\n    gl.useProgram(prog);\n\n    const loc = (n: string) => gl.getAttribLocation(prog, n);\n    const uRes = gl.getUniformLocation(prog, \"uRes\");\n    const uTime = gl.getUniformLocation(prog, \"uTime\");\n    const uDpr = gl.getUniformLocation(prog, \"uDpr\");\n\n    const vao = gl.createVertexArray();\n    gl.bindVertexArray(vao);\n    const posBuf = gl.createBuffer();\n    const colBuf = gl.createBuffer();\n    const sizeBuf = gl.createBuffer();\n    const delayBuf = gl.createBuffer();\n\n    const attach = (buf: WebGLBuffer | null, name: string, size: number) => {\n      const location = loc(name);\n      if (location < 0) return;\n      gl.bindBuffer(gl.ARRAY_BUFFER, buf);\n      gl.enableVertexAttribArray(location);\n      gl.vertexAttribPointer(location, size, gl.FLOAT, false, 0, 0);\n    };\n    attach(posBuf, \"aPos\", 2);\n    attach(colBuf, \"aCol\", 4);\n    attach(sizeBuf, \"aSize\", 1);\n    attach(delayBuf, \"aDelay\", 1);\n\n    gl.enable(gl.BLEND);\n    if (mode === \"mono\") gl.blendFunc(gl.SRC_ALPHA, gl.ONE);\n    else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);\n\n    let w = 0;\n    let h = 0;\n    let dpr = 1;\n    let n = 0;\n    let pos = new Float32Array(0);\n    let vel = new Float32Array(0);\n    let home = new Float32Array(0);\n    let delay = new Float32Array(0);\n    let img: HTMLImageElement | null = null;\n    const pointer = { x: -1e4, y: -1e4, px: -1e4, py: -1e4, speed: 0, last: 0, inside: false };\n    let t0 = 0;\n    let time = 0;\n    let visible = false;\n    let running = false;\n    let started = false;\n    let raf = 0;\n    let last = 0;\n\n    const draw = () => {\n      gl.clearColor(0, 0, 0, 0);\n      gl.clear(gl.COLOR_BUFFER_BIT);\n      gl.uniform2f(uRes, w, h);\n      gl.uniform1f(uTime, reduced ? 99 : time);\n      gl.uniform1f(uDpr, dpr);\n      gl.bindVertexArray(vao);\n      if (n > 0) gl.drawArrays(gl.POINTS, 0, n);\n    };\n\n    const build = () => {\n      if (!img || !img.naturalWidth) return;\n      const rect = el.getBoundingClientRect();\n      w = rect.width;\n      h = rect.height;\n      if (!w || !h) return;\n\n      dpr = Math.min(2, window.devicePixelRatio || 1);\n      cv.width = Math.round(w * dpr);\n      cv.height = Math.round(h * dpr);\n      gl.viewport(0, 0, cv.width, cv.height);\n\n      const c = document.createElement(\"canvas\");\n      c.width = Math.ceil(w);\n      c.height = Math.ceil(h);\n      const g = c.getContext(\"2d\", { willReadFrequently: true });\n      if (!g) return;\n\n      const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);\n      g.drawImage(\n        img,\n        w / 2 - img.naturalWidth * s * fx,\n        h / 2 - img.naturalHeight * s * fy,\n        img.naturalWidth * s,\n        img.naturalHeight * s\n      );\n\n      let data: Uint8ClampedArray;\n      try {\n        data = g.getImageData(0, 0, c.width, c.height).data;\n      } catch {\n        // Fallback to standard <img> if image server lacks CORS headers\n        if (fallback.current) fallback.current.style.opacity = \"1\";\n        n = 0;\n        draw();\n        return;\n      }\n\n      if (fallback.current) fallback.current.style.opacity = \"0\";\n\n      const hist = new Uint32Array(256);\n      for (let k = 0; k < data.length; k += 16) {\n        hist[Math.round(0.2126 * data[k] + 0.7152 * data[k + 1] + 0.0722 * data[k + 2])]++;\n      }\n      const total = hist.reduce((a, b) => a + b, 0);\n      let lo = 0;\n      let hi = 255;\n      let acc = 0;\n      for (let v = 0; v < 256; v++) {\n        acc += hist[v];\n        if (acc < total * 0.04) lo = v;\n        if (acc < total * 0.985) hi = v;\n      }\n      const span = Math.max(24, hi - lo);\n\n      const gap = 2.1 / Math.sqrt(Math.max(0.3, density));\n      const ink = hex(color);\n      const P: number[] = [];\n      const C: number[] = [];\n      const S: number[] = [];\n      const D: number[] = [];\n\n      for (let y = gap / 2; y < h; y += gap) {\n        for (let x = gap / 2; x < w; x += gap) {\n          const jx = Math.min(c.width - 1, Math.max(0, x + (Math.random() - 0.5) * gap));\n          const jy = Math.min(c.height - 1, Math.max(0, y + (Math.random() - 0.5) * gap));\n          const k = (Math.floor(jy) * c.width + Math.floor(jx)) * 4;\n          const r = data[k] / 255;\n          const gg = data[k + 1] / 255;\n          const b = data[k + 2] / 255;\n          const a = data[k + 3] / 255;\n          if (a < 0.05) continue;\n\n          const lum = Math.min(\n            1,\n            Math.max(0, ((0.2126 * r + 0.7152 * gg + 0.0722 * b) * 255 - lo) / span)\n          );\n\n          if (mode === \"mono\") {\n            if (Math.random() > Math.pow(lum, 1.15) * 0.97 + 0.015) continue;\n            P.push(jx, jy);\n            C.push(ink[0], ink[1], ink[2], 0.4 + 0.6 * lum);\n            S.push(1.2 + lum * 1.3 + Math.random() * 0.7);\n          } else {\n            // In photo mode, preserve both luminance and chroma saturation so colored regions stay dense and vibrant\n            const sat = Math.max(r, gg, b) - Math.min(r, gg, b);\n            const energy = Math.min(1, Math.max(lum, sat * 0.72));\n            const keepProb = Math.pow(energy, 0.75) * 0.86 + 0.14;\n            if (Math.random() > keepProb) continue;\n            P.push(jx, jy);\n            C.push(r, gg, b, 0.92 * a);\n            S.push(1.35 + energy * 1.15 + Math.random() * 0.65);\n          }\n          D.push((jx / w) * 0.9 + Math.random() * 0.45);\n        }\n      }\n\n      n = P.length / 2;\n      home = new Float32Array(P);\n      delay = new Float32Array(D);\n      vel = new Float32Array(n * 2);\n      pos = new Float32Array(P);\n\n      if (!reduced && !started) {\n        for (let i = 0; i < n; i++) {\n          pos[i * 2] -= w * (0.12 + Math.random() * 0.4);\n          pos[i * 2 + 1] += (Math.random() - 0.5) * h * 0.22;\n        }\n      }\n\n      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);\n      gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);\n      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);\n      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(C), gl.STATIC_DRAW);\n      gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);\n      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(S), gl.STATIC_DRAW);\n      gl.bindBuffer(gl.ARRAY_BUFFER, delayBuf);\n      gl.bufferData(\n        gl.ARRAY_BUFFER,\n        reduced || started ? new Float32Array(n) : delay,\n        gl.STATIC_DRAW\n      );\n      draw();\n    };\n\n    const frame = (now: number) => {\n      const dt = Math.min(0.033, (now - last) / 1000);\n      last = now;\n      time = (now - t0) / 1000;\n      const rect = el.getBoundingClientRect();\n      const mx = pointer.x - rect.left;\n      const my = pointer.y - rect.top;\n      pointer.speed *= Math.exp(-dt * 5);\n      const R = Math.min(w, h) * 0.14 * (1 + Math.min(1, pointer.speed / 2500));\n      const R2 = R * R;\n      const push =\n        5200 * settings.current.force * (0.4 + Math.min(1.6, pointer.speed / 1200));\n      const k = 16;\n      const c = 6.2;\n      let energy = 0;\n\n      for (let i = 0; i < n; i++) {\n        if (time < delay[i] && !reduced) continue;\n        const ix = i * 2;\n        const iy = ix + 1;\n        let ax = (home[ix] - pos[ix]) * k - vel[ix] * c;\n        let ay = (home[iy] - pos[iy]) * k - vel[iy] * c;\n\n        if (pointer.inside) {\n          const dx = pos[ix] - mx;\n          const dy = pos[iy] - my;\n          const d2 = dx * dx + dy * dy;\n          if (d2 < R2 && d2 > 0.01) {\n            const d = Math.sqrt(d2);\n            const f = push * (1 - d / R) * (1 - d / R);\n            ax += (dx / d) * f - (dy / d) * f * 0.55;\n            ay += (dy / d) * f + (dx / d) * f * 0.55;\n          }\n        }\n\n        const off = Math.abs(home[ix] - pos[ix]) + Math.abs(home[iy] - pos[iy]);\n        if (off > 2) {\n          ax += (Math.random() - 0.5) * Math.min(600, off * 9);\n          ay += (Math.random() - 0.5) * Math.min(600, off * 9);\n        }\n\n        vel[ix] += ax * dt;\n        vel[iy] += ay * dt;\n        pos[ix] += vel[ix] * dt;\n        pos[iy] += vel[iy] * dt;\n        energy = Math.max(energy, Math.abs(vel[ix]) + Math.abs(vel[iy]), off * 4);\n      }\n\n      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);\n      gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);\n      draw();\n\n      const arriving = time < 2.2;\n      if (visible && (energy > 1.2 || arriving || now - pointer.last < 150)) {\n        raf = requestAnimationFrame(frame);\n      } else {\n        running = false;\n      }\n    };\n\n    const wake = () => {\n      if (running || !visible || !n || reduced) return;\n      running = true;\n      last = performance.now();\n      raf = requestAnimationFrame(frame);\n    };\n\n    const onMove = (e: PointerEvent) => {\n      const now = performance.now();\n      const d = Math.hypot(e.clientX - pointer.px, e.clientY - pointer.py);\n      pointer.speed = Math.max(pointer.speed * 0.7, (d / Math.max(8, now - pointer.last)) * 1000);\n      pointer.x = pointer.px = e.clientX;\n      pointer.y = pointer.py = e.clientY;\n      pointer.last = now;\n      const r = el.getBoundingClientRect();\n      pointer.inside =\n        e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;\n      if (pointer.inside) wake();\n    };\n\n    const onDown = (e: PointerEvent) => {\n      if (reduced) return;\n      const r = el.getBoundingClientRect();\n      const mx = e.clientX - r.left;\n      const my = e.clientY - r.top;\n      if (mx < 0 || my < 0 || mx > w || my > h) return;\n      const reach = Math.min(w, h) * 0.45;\n      for (let i = 0; i < n; i++) {\n        const dx = pos[i * 2] - mx;\n        const dy = pos[i * 2 + 1] - my;\n        const d = Math.hypot(dx, dy);\n        if (d > reach || d < 0.1) continue;\n        const f = 900 * (1 - d / reach) * (0.6 + Math.random() * 0.8);\n        vel[i * 2] += (dx / d) * f;\n        vel[i * 2 + 1] += (dy / d) * f;\n      }\n      pointer.last = performance.now();\n      wake();\n    };\n\n    const onOut = (e: PointerEvent) => {\n      if (!e.relatedTarget || e.pointerType !== \"mouse\") pointer.inside = false;\n    };\n\n    const io = new IntersectionObserver(\n      ([en]) => {\n        visible = en.isIntersecting;\n        if (visible && !started && n) {\n          started = true;\n          t0 = performance.now();\n        }\n        if (visible) wake();\n        else {\n          cancelAnimationFrame(raf);\n          running = false;\n        }\n      },\n      { threshold: 0.15 }\n    );\n\n    let resizeTimer = 0;\n    const ro = new ResizeObserver(() => {\n      window.clearTimeout(resizeTimer);\n      resizeTimer = window.setTimeout(() => {\n        const was = started;\n        build();\n        if (was) {\n          gl.bindBuffer(gl.ARRAY_BUFFER, delayBuf);\n          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(n), gl.STATIC_DRAW);\n          draw();\n        }\n      }, 120);\n    });\n\n    let retriedWithoutCors = false;\n    img = new Image();\n    img.crossOrigin = \"anonymous\";\n    img.decoding = \"async\";\n    img.onload = () => {\n      build();\n      io.observe(el);\n      ro.observe(el);\n    };\n    img.onerror = () => {\n      if (!retriedWithoutCors && img) {\n        retriedWithoutCors = true;\n        img.crossOrigin = null;\n        img.src = src;\n      } else if (fallback.current) {\n        fallback.current.style.opacity = \"1\";\n      }\n    };\n    img.src = src;\n\n    window.addEventListener(\"pointermove\", onMove, { passive: true });\n    window.addEventListener(\"pointerdown\", onDown, { passive: true });\n    document.addEventListener(\"pointerout\", onOut);\n\n    return () => {\n      cancelAnimationFrame(raf);\n      window.clearTimeout(resizeTimer);\n      io.disconnect();\n      ro.disconnect();\n      window.removeEventListener(\"pointermove\", onMove);\n      window.removeEventListener(\"pointerdown\", onDown);\n      document.removeEventListener(\"pointerout\", onOut);\n      if (img) {\n        img.onload = null;\n        img.onerror = null;\n      }\n      gl.deleteProgram(prog);\n      gl.deleteShader(vs);\n      gl.deleteShader(fs);\n      gl.deleteVertexArray(vao);\n      [posBuf, colBuf, sizeBuf, delayBuf].forEach((b) => gl.deleteBuffer(b));\n    };\n  }, [src, color, mode, density, fx, fy]);\n\n  return (\n    <div\n      ref={box}\n      role=\"img\"\n      aria-label={alt}\n      className={cn(\"relative w-full h-full overflow-hidden bg-[#070707]\", className)}\n      {...props}\n    >\n      {/* Shown when WebGL2 isn't available or cross-origin image pixels cannot be read */}\n      {/* eslint-disable-next-line @next/next/no-img-element */}\n      <img\n        ref={fallback}\n        src={src}\n        alt=\"\"\n        className=\"absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300\"\n        style={{ objectPosition: `${fx * 100}% ${fy * 100}%` }}\n      />\n      <canvas ref={canvas} className=\"absolute inset-0 w-full h-full block\" />\n    </div>\n  );\n}\n\nexport default GrainDissolve;\n"
+      }
+    ]
+  },
+  "dot-matrix-loader": {
+    "name": "dot-matrix-loader",
+    "category": "Data Display",
+    "title": "Dot Matrix Loader",
+    "description": "Circular dot-ring progress loader with a glowing leading orb and morphing dot-matrix counter that settles into a custom completion mark.",
+    "variants": [
+      "default",
+      "emerald",
+      "amber"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { DotMatrixLoader } from \"@/components/ui/dot-matrix-loader\";\n\nexport function DotMatrixLoaderDemo() {\n  return (\n    <DotMatrixLoader\n      mark=\"Ready\"\n      color=\"#F3EFE6\"\n      duration={4.6}\n      size={320}\n      loop={true}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "mark",
+        "type": "string",
+        "defaultValue": "\"Ready\"",
+        "description": "Final label shown in the center dot-matrix at 100%"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "defaultValue": "\"#F3EFE6\"",
+        "description": "Dot color (hex)"
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "defaultValue": "4.6",
+        "description": "Count-up duration in seconds"
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "defaultValue": "320",
+        "description": "Diameter of the loader canvas in px"
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Restart animation after pausing on the final mark"
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "defaultValue": "undefined",
+        "description": "Optional controlled progress (0 to 100)"
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "\"#0a0a0c\"",
+        "description": "Container background color"
+      },
+      {
+        "name": "onComplete",
+        "type": "() => void",
+        "defaultValue": "undefined",
+        "description": "Callback fired when progress reaches 100%"
+      }
+    ],
+    "files": [
+      {
+        "name": "dot-matrix-loader.tsx",
+        "type": "components:ui",
+        "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DotMatrixLoaderProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, \"color\"> {\n  /** Final label shown in the center dot-matrix when loading reaches 100% */\n  mark?: string;\n  /** Dot color (hex) */\n  color?: string;\n  /** Total count-up duration in seconds */\n  duration?: number;\n  /** Diameter of the loader canvas in pixels */\n  size?: number;\n  /** Loop the loading animation after pausing on the final mark */\n  loop?: boolean;\n  /** Optional controlled progress (0 to 100); if provided, overrides auto count-up */\n  progress?: number;\n  /** Background color of the loader container */\n  backgroundColor?: string;\n  /** Callback fired when progress reaches 100% */\n  onComplete?: () => void;\n}\n\nfunction parseHexRgb(hex: string): [number, number, number] {\n  const cleaned = hex.replace(\"#\", \"\").trim();\n  const full =\n    cleaned.length === 3\n      ? cleaned\n          .split(\"\")\n          .map((c) => c + c)\n          .join(\"\")\n      : cleaned;\n  const num = parseInt(full, 16);\n  if (Number.isNaN(num)) return [243, 239, 230];\n  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];\n}\n\nfunction easeInOutCubic(t: number): number {\n  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;\n}\n\nexport function DotMatrixLoader({\n  mark = \"Ready\",\n  color = \"#F3EFE6\",\n  duration = 4.6,\n  size = 320,\n  loop = true,\n  progress,\n  backgroundColor = \"#0a0a0c\",\n  onComplete,\n  className,\n  style,\n  ...props\n}: DotMatrixLoaderProps) {\n  const canvasRef = React.useRef<HTMLCanvasElement>(null);\n  const onCompleteRef = React.useRef(onComplete);\n\n  React.useEffect(() => {\n    onCompleteRef.current = onComplete;\n  }, [onComplete]);\n\n  React.useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const reducedMotion =\n      typeof window !== \"undefined\" &&\n      window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n    const dpr = Math.min(2, typeof window !== \"undefined\" ? window.devicePixelRatio || 1 : 1);\n    canvas.width = Math.round(size * dpr);\n    canvas.height = Math.round(size * dpr);\n\n    const [r, g, b] = parseHexRgb(color);\n\n    // Dot-matrix sampling grid inside the center circle\n    const gridCols = 34;\n    const gridRows = 22;\n    const sampleW = 170;\n    const sampleH = 110;\n    const offscreen = document.createElement(\"canvas\");\n    offscreen.width = sampleW;\n    offscreen.height = sampleH;\n    const octx = offscreen.getContext(\"2d\", { willReadFrequently: true });\n\n    const matrixCache = new Map<string, Float32Array>();\n\n    const getPattern = (label: string): Float32Array => {\n      const cached = matrixCache.get(label);\n      if (cached) return cached;\n\n      const weights = new Float32Array(gridCols * gridRows);\n      if (!octx) return weights;\n\n      octx.clearRect(0, 0, sampleW, sampleH);\n      octx.fillStyle = \"#ffffff\";\n      octx.textAlign = \"center\";\n      octx.textBaseline = \"middle\";\n\n      const isNumeric = /^\\d+$/.test(label);\n      const fontSize = isNumeric\n        ? 82\n        : label.length <= 4\n        ? 54\n        : label.length <= 6\n        ? 42\n        : 32;\n      octx.font = `700 ${fontSize}px \"JetBrains Mono\", \"Inter\", ui-sans-serif, system-ui, sans-serif`;\n      octx.fillText(label, sampleW / 2, sampleH / 2 + 2, sampleW - 12);\n\n      const img = octx.getImageData(0, 0, sampleW, sampleH).data;\n      const cellW = sampleW / gridCols;\n      const cellH = sampleH / gridRows;\n\n      for (let row = 0; row < gridRows; row++) {\n        for (let col = 0; col < gridCols; col++) {\n          const sx = Math.min(sampleW - 1, Math.floor((col + 0.5) * cellW));\n          const sy = Math.min(sampleH - 1, Math.floor((row + 0.5) * cellH));\n          const alpha = img[(sy * sampleW + sx) * 4 + 3] / 255;\n          weights[row * gridCols + col] = alpha > 0.2 ? Math.min(1, alpha * 1.15) : 0;\n        }\n      }\n\n      matrixCache.set(label, weights);\n      return weights;\n    };\n\n    // Smoothly interpolated dot weights for morphing between digits/mark\n    const currentWeights = new Float32Array(gridCols * gridRows);\n    let lastLabel = \"\";\n    let startTime = performance.now();\n    let completedFired = false;\n    let visible = true;\n    let rafId = 0;\n    let prevNow = performance.now();\n\n    const io = new IntersectionObserver(\n      (entries) => {\n        visible = entries[0] ? entries[0].isIntersecting : true;\n      },\n      { threshold: 0.05 }\n    );\n    io.observe(canvas);\n\n    const drawFrame = (now: number) => {\n      const dt = Math.min(0.05, Math.max(0.001, (now - prevNow) / 1000));\n      prevNow = now;\n\n      if (!visible) {\n        rafId = requestAnimationFrame(drawFrame);\n        return;\n      }\n\n      const durMs = Math.max(800, duration * 1000);\n      const holdMs = 1500;\n      const cycleMs = durMs + holdMs;\n\n      let pct = 0;\n      let isDone = false;\n\n      if (typeof progress === \"number\") {\n        pct = Math.max(0, Math.min(100, progress));\n        isDone = pct >= 100;\n      } else if (reducedMotion) {\n        pct = 100;\n        isDone = true;\n      } else {\n        const elapsed = now - startTime;\n        const cycleElapsed = loop ? elapsed % cycleMs : Math.min(elapsed, durMs);\n        if (loop && elapsed % cycleMs < dt * 1000 * 1.5) {\n          completedFired = false;\n        }\n        const rawT = Math.min(1, cycleElapsed / durMs);\n        pct = easeInOutCubic(rawT) * 100;\n        isDone = rawT >= 0.999;\n      }\n\n      if (isDone && !completedFired) {\n        completedFired = true;\n        onCompleteRef.current?.();\n      }\n\n      const displayValue = Math.min(99, Math.floor(pct));\n      const label = isDone && mark ? mark : String(displayValue).padStart(2, \"0\");\n\n      if (label !== lastLabel) {\n        lastLabel = label;\n      }\n      const targetWeights = getPattern(label);\n      const morphSpeed = reducedMotion ? 1 : 1 - Math.exp(-18 * dt);\n\n      ctx.save();\n      ctx.scale(dpr, dpr);\n      ctx.clearRect(0, 0, size, size);\n\n      const cx = size / 2;\n      const cy = size / 2;\n      const ringRadius = size * 0.39;\n      const ringDotCount = 84;\n      const activeFloat = (pct / 100) * ringDotCount;\n      const headIdx = Math.min(ringDotCount - 1, Math.floor(activeFloat));\n\n      // 1. Outer dot ring\n      for (let i = 0; i < ringDotCount; i++) {\n        const angle = -Math.PI / 2 + (i / ringDotCount) * Math.PI * 2;\n        const x = cx + Math.cos(angle) * ringRadius;\n        const y = cy + Math.sin(angle) * ringRadius;\n\n        const isLit = i <= activeFloat;\n        const isHead = i === headIdx && pct > 0.5 && pct < 99.8;\n\n        if (isHead) {\n          // Soft radial glow around leading orb\n          const glow = ctx.createRadialGradient(x, y, 0, x, y, size * 0.045);\n          glow.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.55)`);\n          glow.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.16)`);\n          glow.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);\n          ctx.fillStyle = glow;\n          ctx.beginPath();\n          ctx.arc(x, y, size * 0.045, 0, Math.PI * 2);\n          ctx.fill();\n        }\n\n        const dotRadius = isHead ? size * 0.0082 : isLit ? size * 0.0048 : size * 0.0038;\n        const alpha = isHead ? 1 : isLit ? 0.92 : 0.16;\n        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;\n        ctx.beginPath();\n        ctx.arc(x, y, dotRadius, 0, Math.PI * 2);\n        ctx.fill();\n      }\n\n      // 2. Center dot-matrix morphing digits / mark\n      const matrixW = size * 0.44;\n      const matrixH = size * 0.28;\n      const startX = cx - matrixW / 2;\n      const startY = cy - matrixH / 2;\n      const stepX = matrixW / gridCols;\n      const stepY = matrixH / gridRows;\n      const maxDotR = Math.min(stepX, stepY) * 0.41;\n\n      for (let row = 0; row < gridRows; row++) {\n        for (let col = 0; col < gridCols; col++) {\n          const idx = row * gridCols + col;\n          const tw = targetWeights[idx];\n          currentWeights[idx] += (tw - currentWeights[idx]) * morphSpeed;\n          const w = currentWeights[idx];\n          if (w < 0.04) continue;\n\n          const x = startX + (col + 0.5) * stepX;\n          const y = startY + (row + 0.5) * stepY;\n          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.25 + 0.75 * w).toFixed(3)})`;\n          ctx.beginPath();\n          ctx.arc(x, y, maxDotR * (0.35 + 0.65 * w), 0, Math.PI * 2);\n          ctx.fill();\n        }\n      }\n\n      ctx.restore();\n      rafId = requestAnimationFrame(drawFrame);\n    };\n\n    rafId = requestAnimationFrame(drawFrame);\n\n    return () => {\n      cancelAnimationFrame(rafId);\n      io.disconnect();\n    };\n  }, [mark, color, duration, size, loop, progress]);\n\n  return (\n    <div\n      role=\"progressbar\"\n      aria-label=\"Loading progress\"\n      aria-valuemin={0}\n      aria-valuemax={100}\n      aria-valuenow={typeof progress === \"number\" ? Math.round(progress) : undefined}\n      className={cn(\n        \"relative flex items-center justify-center overflow-hidden select-none\",\n        className\n      )}\n      style={{\n        backgroundColor,\n        minHeight: `${size}px`,\n        ...style,\n      }}\n      {...props}\n    >\n      <canvas\n        ref={canvasRef}\n        style={{ width: `${size}px`, height: `${size}px` }}\n        className=\"block\"\n      />\n    </div>\n  );\n}\n\nexport default DotMatrixLoader;\n"
+      }
+    ]
+  },
+  "bloom-reveal-hero": {
+    "name": "bloom-reveal-hero",
+    "category": "Heroes",
+    "title": "Bloom Reveal Hero",
+    "description": "A two-layer spotlight reveal hero where a compositor-driven radial mask beam wakes dormant moss and wildflowers across charred timber, or reveals any second layered image through the first.",
+    "variants": [
+      "charred-orchard",
+      "obsidian-meadow",
+      "twilight-fern"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "usage": "import { BloomRevealHero } from \"@/components/ui/bloom-reveal-hero\";\n\nexport function BloomRevealHeroDemo() {\n  return (\n    <BloomRevealHero\n      headline={\"From dark bark.\\nNew life blooms.\"}\n      baseImage=\"https://imgh.in/host/meyzsj\"\n      revealImage=\"https://imgh.in/host/uopuuf\"\n      palette=\"charred-orchard\"\n      spotlightSize={1}\n      speed={1}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "height",
+        "type": "number | string",
+        "defaultValue": "\"100svh\"",
+        "description": "Height of the hero container"
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"From dark bark.\\nNew life blooms.\"",
+        "description": "Editorial display headline (supports \n line breaks)"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Move your pointer across the surface...\"",
+        "description": "Supporting editorial paragraph"
+      },
+      {
+        "name": "baseImage",
+        "type": "string",
+        "defaultValue": "\"https://imgh.in/host/meyzsj\"",
+        "description": "Bottom/resting image URL shown outside the spotlight"
+      },
+      {
+        "name": "revealImage",
+        "type": "string",
+        "defaultValue": "\"https://imgh.in/host/uopuuf\"",
+        "description": "Top/revealed image URL masked by the spotlight beam"
+      },
+      {
+        "name": "palette",
+        "type": "\"charred-orchard\" | \"obsidian-meadow\" | \"twilight-fern\"",
+        "defaultValue": "\"charred-orchard\"",
+        "description": "Color mood preset for the spotlight glow"
+      },
+      {
+        "name": "spotlightSize",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Multiplier for the radial spotlight beam radius"
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Multiplier for the autonomous idle beam drift speed"
+      }
+    ],
+    "files": [
+      {
+        "name": "bloom-reveal-hero.tsx",
+        "type": "components:ui",
+        "content": "\"use client\";\n\nimport React, { useEffect, useRef, type CSSProperties } from \"react\";\nimport { motion, useAnimationFrame, useInView, useReducedMotion } from \"motion/react\";\n\nexport type BloomHeroPalette = \"charred-orchard\" | \"obsidian-meadow\" | \"twilight-fern\";\n\nexport interface BloomRevealHeroProps {\n  height?: number | string;\n  headline?: string;\n  description?: string;\n  /** Bottom/resting image URL (shown outside the spotlight) */\n  baseImage?: string;\n  /** Top/revealed image URL (shown inside the spotlight) */\n  revealImage?: string;\n  /** Alias for baseImage */\n  charredImage?: string;\n  /** Alias for revealImage */\n  bloomImage?: string;\n  charredSrcSet?: string;\n  bloomSrcSet?: string;\n  imageAspectRatio?: number;\n  spotlightSize?: number;\n  speed?: number;\n  palette?: BloomHeroPalette;\n  className?: string;\n}\n\nconst GROUND = \"#07080a\";\n\nexport const DEFAULT_BASE_IMAGE = \"https://imgh.in/host/meyzsj\";\nexport const DEFAULT_REVEAL_IMAGE = \"https://imgh.in/host/uopuuf\";\nconst IMAGE_RATIO = 16 / 9;\n\nconst BRANCH: [number, number][] = [\n  [0.16, 0.78],\n  [0.3, 0.67],\n  [0.42, 0.56],\n  [0.52, 0.44],\n  [0.62, 0.34],\n  [0.74, 0.31],\n  [0.86, 0.26],\n];\n\nconst REST: [number, number] = [0.58, 0.37];\n\nconst BEAM =\n  \"radial-gradient(circle var(--r, 0px) at var(--sx,50%) var(--sy,44%), #000 0%, #000 32%, rgba(0,0,0,0.72) 52%, rgba(0,0,0,0.36) 70%, rgba(0,0,0,0.1) 86%, transparent 100%)\";\n\nconst HEADLINE_FADE =\n  \"radial-gradient(125% 150% at 80% 85%, #000 36%, rgba(0,0,0,0.78) 62%, rgba(0,0,0,0.5) 100%)\";\n\nconst PALETTE_TOKENS: Record<\n  BloomHeroPalette,\n  {\n    glowStrong: string;\n    glowSoft: string;\n  }\n> = {\n  \"charred-orchard\": {\n    glowStrong: \"rgba(238,240,222,0.09)\",\n    glowSoft: \"rgba(238,240,222,0.035)\",\n  },\n  \"obsidian-meadow\": {\n    glowStrong: \"rgba(186,238,200,0.11)\",\n    glowSoft: \"rgba(186,238,200,0.04)\",\n  },\n  \"twilight-fern\": {\n    glowStrong: \"rgba(202,190,248,0.11)\",\n    glowSoft: \"rgba(202,190,248,0.04)\",\n  },\n};\n\nconst STYLES = `\n@media (max-height: 600px) and (min-width: 560px) {\n  .kbr-hero .kbr-layout { padding: 18px 32px; }\n  .kbr-hero .kbr-heading { padding: 22px 0 16px; }\n  .kbr-hero .kbr-heading h1 { font-size: clamp(30px,5vw,54px); }\n  .kbr-hero .kbr-layout p { font-size: 13px; max-width: 45ch; line-height: 1.45; }\n}\n`;\n\nconst EASE = [0.22, 1, 0.36, 1] as const;\n\nfunction branchY(x: number) {\n  if (x <= BRANCH[0][0]) return BRANCH[0][1];\n  for (let i = 1; i < BRANCH.length; i++) {\n    const [x1, y1] = BRANCH[i];\n    if (x <= x1) {\n      const [x0, y0] = BRANCH[i - 1];\n      return y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);\n    }\n  }\n  return BRANCH[BRANCH.length - 1][1];\n}\n\nexport function BloomRevealHero({\n  height = \"100svh\",\n  headline = \"From dark bark.\\nNew life blooms.\",\n  description = \"Move your pointer across the surface to wake the hidden layer beneath—powered by a compositor-friendly radial mask beam.\",\n  baseImage,\n  revealImage,\n  charredImage = DEFAULT_BASE_IMAGE,\n  bloomImage = DEFAULT_REVEAL_IMAGE,\n  charredSrcSet,\n  bloomSrcSet,\n  imageAspectRatio = IMAGE_RATIO,\n  spotlightSize = 1,\n  speed = 1,\n  palette = \"charred-orchard\",\n  className = \"\",\n}: BloomRevealHeroProps = {}) {\n  const reduced = !!useReducedMotion();\n  const stage = useRef<HTMLDivElement>(null);\n  const target = useRef({ x: 0.58, y: 0.37 });\n  const current = useRef({ x: 0.58, y: 0.37 });\n  const grabbed = useRef(false);\n  const start = useRef<number | null>(null);\n  const bloomLoaded = useRef(false);\n  const bloomImg = useRef<HTMLImageElement>(null);\n  const size = useRef({ w: 0, h: 0 });\n  const tokens = PALETTE_TOKENS[palette] ?? PALETTE_TOKENS[\"charred-orchard\"];\n\n  const bottomSrc = baseImage || charredImage;\n  const topSrc = revealImage || bloomImage;\n\n  const resolvedHeight = typeof height === \"number\" ? `${height}px` : height;\n  const lines = headline\n    .split(\"\\n\")\n    .map((line) => line.trim().split(/\\s+/).filter(Boolean))\n    .filter((line) => line.length > 0);\n\n  useEffect(() => {\n    const el = stage.current;\n    if (!el) return;\n    const observer = new ResizeObserver(([entry]) => {\n      size.current = { w: entry.contentRect.width, h: entry.contentRect.height };\n    });\n    observer.observe(el);\n    if (bloomImg.current?.complete && bloomImg.current.naturalWidth > 0) {\n      bloomLoaded.current = true;\n    }\n    return () => observer.disconnect();\n  }, []);\n\n  const viewRef = useRef<HTMLElement>(null);\n  const inView = useInView(viewRef, { amount: 0.05 });\n\n  useAnimationFrame((t) => {\n    if (!inView) return;\n    const el = stage.current;\n    const { w, h } = size.current;\n    if (!el || !w || !h) return;\n\n    const shownW = Math.max(w, h * imageAspectRatio);\n    const shownH = shownW / imageAspectRatio;\n    const offX = (w - shownW) / 2;\n    const offY = (h - shownH) / 2;\n    const toStage = (xi: number, yi: number) => ({\n      x: (offX + xi * shownW) / w,\n      y: (offY + yi * shownH) / h,\n    });\n\n    if (!reduced && start.current === null) {\n      if (!bloomLoaded.current) return;\n      start.current = t;\n    }\n\n    const run =\n      reduced || start.current === null\n        ? 1\n        : Math.max(0, Math.min(1, (t - start.current - 250) / 1600));\n    const e = 1 - Math.pow(1 - run, 3);\n    const full = Math.max(190, Math.min(400, w * 0.27)) * Math.max(0.25, spotlightSize);\n\n    if (reduced && !grabbed.current) {\n      const rest = toStage(REST[0], REST[1]);\n      target.current.x = rest.x;\n      target.current.y = rest.y;\n    } else if (!grabbed.current) {\n      const visibleFrom = -offX / shownW;\n      const visibleTo = (w - offX) / shownW;\n      const margin = (visibleTo - visibleFrom) * 0.12;\n      const from = Math.max(h > w ? 0.5 : 0.22, visibleFrom + margin);\n      const to = Math.min(0.76, visibleTo - margin);\n      const xi = from + (to - from) * (0.5 + 0.5 * Math.sin((t * speed) / 5200));\n      const yi = branchY(xi) + Math.sin((t * speed) / 2300) * 0.05;\n      const wander = toStage(xi, yi);\n      target.current.x = -0.08 + (wander.x + 0.08) * e;\n      target.current.y = 0.6 + (wander.y - 0.6) * e;\n    }\n\n    const k = (reduced && !grabbed.current) || run < 1 ? 1 : 0.075;\n    current.current.x += (target.current.x - current.current.x) * k;\n    current.current.y += (target.current.y - current.current.y) * k;\n    el.style.setProperty(\"--sx\", `${(current.current.x * 100).toFixed(2)}%`);\n    el.style.setProperty(\"--sy\", `${(current.current.y * 100).toFixed(2)}%`);\n    el.style.setProperty(\"--r\", `${(full * e).toFixed(1)}px`);\n  });\n\n  const lead = (clientX: number, clientY: number) => {\n    if (reduced) return;\n    const el = stage.current;\n    if (!el) return;\n    const r = el.getBoundingClientRect();\n    grabbed.current = true;\n    target.current.x = (clientX - r.left) / r.width;\n    target.current.y = (clientY - r.top) / r.height;\n  };\n\n  const entrance = (delay: number, origin: { x?: number; y?: number }) => ({\n    initial: reduced ? false : { opacity: 0, ...origin },\n    whileInView: { opacity: 1, x: 0, y: 0 },\n    viewport: { once: true, margin: \"-60px\" },\n    transition: reduced ? { duration: 0 } : { duration: 0.85, ease: EASE, delay },\n  });\n\n  return (\n    <section\n      ref={viewRef}\n      className={`kbr-hero relative w-full min-w-0 overflow-hidden ${className}`}\n      style={{ background: GROUND }}\n    >\n      <style>{STYLES}</style>\n      <div\n        ref={stage}\n        data-slot=\"spotlight-stage\"\n        onPointerMove={(e) => lead(e.clientX, e.clientY)}\n        onTouchMove={(e) => {\n          const t = e.touches[0];\n          if (t) lead(t.clientX, t.clientY);\n        }}\n        className=\"relative w-full touch-pan-y select-none\"\n        style={\n          {\n            minHeight: resolvedHeight,\n            \"--sx\": \"58%\",\n            \"--sy\": \"37%\",\n            \"--r\": reduced ? \"390px\" : \"0px\",\n          } as CSSProperties\n        }\n      >\n        {/* Base / resting image layer */}\n        <img\n          src={bottomSrc}\n          srcSet={!baseImage ? charredSrcSet : undefined}\n          sizes=\"100vw\"\n          alt=\"\"\n          aria-hidden\n          draggable={false}\n          className=\"absolute inset-0 h-full w-full object-cover select-none\"\n        />\n\n        {/* Top / revealed image layer masked by the radial beam */}\n        <img\n          ref={bloomImg}\n          src={topSrc}\n          srcSet={!revealImage ? bloomSrcSet : undefined}\n          sizes=\"100vw\"\n          alt=\"\"\n          aria-hidden\n          draggable={false}\n          onLoad={() => {\n            bloomLoaded.current = true;\n          }}\n          className=\"pointer-events-none absolute inset-0 h-full w-full object-cover select-none\"\n          style={{ maskImage: BEAM, WebkitMaskImage: BEAM }}\n        />\n\n        <div\n          aria-hidden\n          className=\"pointer-events-none absolute inset-0\"\n          style={{\n            background: `radial-gradient(circle calc(var(--r, 0px) * 1.15) at var(--sx,50%) var(--sy,44%), ${tokens.glowStrong} 0%, ${tokens.glowSoft} 45%, rgba(0,0,0,0) 72%)`,\n          }}\n        />\n\n        <div\n          aria-hidden\n          className=\"pointer-events-none absolute inset-0 hidden md:block\"\n          style={{\n            background:\n              \"radial-gradient(ellipse 68% 90% at 18% 58%, rgba(7,8,10,0.82) 0%, rgba(7,8,10,0.52) 48%, rgba(7,8,10,0) 80%), linear-gradient(to top, rgba(7,8,10,0.68) 0%, rgba(7,8,10,0.3) 33%, rgba(7,8,10,0) 47%)\",\n          }}\n        />\n\n        <div\n          aria-hidden\n          className=\"pointer-events-none absolute inset-0 md:hidden\"\n          style={{\n            background:\n              \"linear-gradient(to top, rgba(7,8,10,0.94) 0%, rgba(7,8,10,0.86) 34%, rgba(7,8,10,0.55) 48%, rgba(7,8,10,0.2) 62%, rgba(7,8,10,0) 74%)\",\n          }}\n        />\n\n        <div\n          className=\"kbr-layout relative z-20 mx-auto flex w-full max-w-[1400px] flex-col justify-between px-6 py-10 md:px-14 md:py-14\"\n          style={{ minHeight: resolvedHeight }}\n        >\n          <div className=\"kbr-heading pt-4 pb-10 md:pt-8 md:pb-12\">\n            <h1\n              className=\"m-0 max-w-[19ch] text-[clamp(2.35rem,5.4vw,4.8rem)] leading-[0.96] font-medium tracking-[-0.04em] text-white\"\n              style={{ maskImage: HEADLINE_FADE, WebkitMaskImage: HEADLINE_FADE }}\n            >\n              {lines.map((line, z) => (\n                <span key={z} className=\"block\">\n                  {line.map((word, w) => (\n                    <span\n                      key={`${z}-${w}`}\n                      className=\"inline-block overflow-hidden pb-[0.08em] not-last:mr-[0.24em]\"\n                    >\n                      <motion.span\n                        className=\"inline-block\"\n                        initial={reduced ? false : { y: \"105%\" }}\n                        animate={{ y: \"0%\" }}\n                        transition={\n                          reduced\n                            ? { duration: 0 }\n                            : {\n                                duration: 0.95,\n                                ease: EASE,\n                                delay: 0.22 + (z * 3 + w) * 0.06,\n                              }\n                        }\n                      >\n                        {word}\n                        {w < line.length - 1 ? \" \" : \"\"}\n                      </motion.span>\n                    </span>\n                  ))}\n                </span>\n              ))}\n            </h1>\n          </div>\n\n          <div>\n            <motion.p\n              {...entrance(0.5, { x: -60 })}\n              className=\"relative z-10 m-0 max-w-[44ch] text-[15px] leading-relaxed text-white/75\"\n            >\n              {description}\n            </motion.p>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default BloomRevealHero;\n"
+      }
+    ]
+  },
+  "browser-window": {
+    "name": "browser-window",
+    "category": "Media & Layout",
+    "title": "Browser Window",
+    "description": "A browser window that navigates through your pages and screenshots with animated URL typing, chrome presets, loader sweep, and transition modes.",
+    "variants": [
+      "studio",
+      "minimal",
+      "showcase",
+      "editorial"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { BrowserWindow } from \"@/components/ui/browser-window\";\n\nexport function BrowserWindowDemo() {\n  return (\n    <BrowserWindow\n      preset=\"studio\"\n      chrome=\"compact\"\n      frame=\"inset\"\n      dots=\"mono\"\n      transition=\"blur\"\n      typing={true}\n      loader={true}\n      controls={true}\n      autoplay={true}\n      loop={true}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "preset",
+        "type": "\"studio\" | \"minimal\" | \"showcase\" | \"editorial\"",
+        "defaultValue": "\"studio\"",
+        "description": "Overall browser window preset"
+      },
+      {
+        "name": "chrome",
+        "type": "\"compact\" | \"tall\" | \"tabs\"",
+        "defaultValue": "\"compact\"",
+        "description": "Top toolbar layout style"
+      },
+      {
+        "name": "frame",
+        "type": "\"inset\" | \"flush\" | \"bordered\"",
+        "defaultValue": "\"inset\"",
+        "description": "Inner viewport framing"
+      },
+      {
+        "name": "dots",
+        "type": "\"mono\" | \"traffic\" | \"none\"",
+        "defaultValue": "\"mono\"",
+        "description": "Window control dots style"
+      },
+      {
+        "name": "transition",
+        "type": "\"blur\" | \"slide\" | \"fade\" | \"scale\"",
+        "defaultValue": "\"blur\"",
+        "description": "Page transition animation"
+      },
+      {
+        "name": "theme",
+        "type": "\"auto\" | \"dark\" | \"light\"",
+        "defaultValue": "\"auto\"",
+        "description": "Color theme override"
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "defaultValue": "\"#A99BFF\"",
+        "description": "Accent color for loader bar, cursor, and active indicator"
+      },
+      {
+        "name": "windowBg",
+        "type": "string",
+        "defaultValue": "\"#111113\"",
+        "description": "Browser chrome background color"
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "\"#E7E7EA\"",
+        "description": "Primary text color"
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Outer border radius in px"
+      },
+      {
+        "name": "aspect",
+        "type": "number",
+        "defaultValue": "1.6",
+        "description": "Viewport aspect ratio"
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "defaultValue": "4600",
+        "description": "Autoplay interval in ms"
+      },
+      {
+        "name": "typing",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Animate URL typing on navigation"
+      },
+      {
+        "name": "loader",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show top progress bar sweep on page change"
+      },
+      {
+        "name": "scroll",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Gently pan tall screenshots vertically"
+      },
+      {
+        "name": "controls",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show navigation, reload, and page dot controls"
+      },
+      {
+        "name": "autoplay",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically cycle through pages"
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Wrap around at the end of pages"
+      },
+      {
+        "name": "pauseOnHover",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Pause autoplay while hovered"
+      }
+    ],
+    "files": [
+      {
+        "name": "browser-window.tsx",
+        "type": "components:ui",
+        "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { ChevronLeft, ChevronRight, Lock, RotateCw } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type BrowserWindowPreset = \"studio\" | \"minimal\" | \"showcase\" | \"editorial\";\nexport type BrowserWindowChrome = \"compact\" | \"tall\" | \"tabs\";\nexport type BrowserWindowFrame = \"inset\" | \"flush\" | \"bordered\";\nexport type BrowserWindowDots = \"mono\" | \"traffic\" | \"none\";\nexport type BrowserWindowTransition = \"blur\" | \"slide\" | \"fade\" | \"scale\";\nexport type BrowserWindowTheme = \"auto\" | \"dark\" | \"light\";\n\nexport interface BrowserPage {\n  url: string;\n  title: string;\n  image: string;\n  caption?: string;\n}\n\nexport interface BrowserWindowProps {\n  pages?: BrowserPage[];\n  preset?: BrowserWindowPreset;\n  chrome?: BrowserWindowChrome;\n  frame?: BrowserWindowFrame;\n  dots?: BrowserWindowDots;\n  transition?: BrowserWindowTransition;\n  theme?: BrowserWindowTheme;\n  accent?: string;\n  windowBg?: string;\n  textColor?: string;\n  radius?: number;\n  aspect?: number;\n  interval?: number;\n  typing?: boolean;\n  loader?: boolean;\n  scroll?: boolean;\n  controls?: boolean;\n  autoplay?: boolean;\n  loop?: boolean;\n  pauseOnHover?: boolean;\n  className?: string;\n}\n\nexport const DEFAULT_BROWSER_PAGES: BrowserPage[] = [\n  {\n    url: \"atelier.studio/projects\",\n    title: \"Projects\",\n    image:\n      \"https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85\",\n    caption: \"Architectural Light Study\",\n  },\n  {\n    url: \"atelier.studio/monolith\",\n    title: \"Monolith\",\n    image:\n      \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85\",\n    caption: \"Concrete & Timber Pavilion\",\n  },\n  {\n    url: \"atelier.studio/materials\",\n    title: \"Materials\",\n    image:\n      \"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85\",\n    caption: \"Warm Minimalist Interior\",\n  },\n  {\n    url: \"atelier.studio/journal\",\n    title: \"Journal\",\n    image:\n      \"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85\",\n    caption: \"Glass Facade Geometry\",\n  },\n];\n\nfunction splitUrl(url: string): { host: string; path: string } {\n  const clean = url.replace(/^https?:\\/\\//, \"\");\n  const slash = clean.indexOf(\"/\");\n  if (slash === -1) return { host: clean, path: \"\" };\n  return { host: clean.slice(0, slash), path: clean.slice(slash) };\n}\n\nexport function BrowserWindow({\n  pages = DEFAULT_BROWSER_PAGES,\n  preset = \"studio\",\n  chrome = \"compact\",\n  frame = \"inset\",\n  dots = \"mono\",\n  transition = \"blur\",\n  theme = \"auto\",\n  accent = \"#A99BFF\",\n  windowBg = \"#111113\",\n  textColor = \"#E7E7EA\",\n  radius = 16,\n  aspect = 1.6,\n  interval = 4600,\n  typing = true,\n  loader = true,\n  scroll = false,\n  controls = true,\n  autoplay = true,\n  loop = true,\n  pauseOnHover = true,\n  className,\n}: BrowserWindowProps) {\n  const safePages = pages.length > 0 ? pages : DEFAULT_BROWSER_PAGES;\n  const [index, setIndex] = React.useState(0);\n  const [direction, setDirection] = React.useState(1);\n  const [hovered, setHovered] = React.useState(false);\n  const [reloadTick, setReloadTick] = React.useState(0);\n  const [loading, setLoading] = React.useState(false);\n  const [typedChars, setTypedChars] = React.useState<number>(\n    safePages[0]?.url.length ?? 0\n  );\n\n  const activePage = safePages[index % safePages.length] ?? safePages[0];\n  const fullUrl = activePage.url;\n\n  const isLight =\n    theme === \"light\" ||\n    (theme === \"auto\" &&\n      (windowBg.toLowerCase().startsWith(\"#f\") ||\n        windowBg.toLowerCase().startsWith(\"#e\")));\n\n  const effectiveBg =\n    theme === \"light\" ? \"#F5F5F7\" : theme === \"dark\" ? \"#111113\" : windowBg;\n  const effectiveText =\n    theme === \"light\" ? \"#18181B\" : theme === \"dark\" ? \"#E7E7EA\" : textColor;\n\n  const borderSubtle = isLight\n    ? \"rgba(24, 24, 27, 0.1)\"\n    : \"rgba(255, 255, 255, 0.08)\";\n  const surfaceMuted = isLight\n    ? \"rgba(24, 24, 27, 0.06)\"\n    : \"rgba(255, 255, 255, 0.055)\";\n  const textMuted = isLight\n    ? \"rgba(24, 24, 27, 0.5)\"\n    : \"rgba(231, 231, 234, 0.48)\";\n\n  const goTo = React.useCallback(\n    (nextIdx: number, dir?: number) => {\n      const len = safePages.length;\n      if (len === 0) return;\n      let target = nextIdx;\n      if (loop) {\n        target = ((nextIdx % len) + len) % len;\n      } else {\n        target = Math.max(0, Math.min(len - 1, nextIdx));\n      }\n      if (target === index && !dir) return;\n      setDirection(dir ?? (target >= index ? 1 : -1));\n      setIndex(target);\n      setReloadTick((t) => t + 1);\n    },\n    [index, loop, safePages.length]\n  );\n\n  const handleNext = React.useCallback(() => {\n    if (!loop && index >= safePages.length - 1) return;\n    goTo(index + 1, 1);\n  }, [goTo, index, loop, safePages.length]);\n\n  const handlePrev = React.useCallback(() => {\n    if (!loop && index <= 0) return;\n    goTo(index - 1, -1);\n  }, [goTo, index, loop]);\n\n  const handleReload = React.useCallback(() => {\n    setReloadTick((t) => t + 1);\n  }, []);\n\n  // Autoplay timer\n  React.useEffect(() => {\n    if (!autoplay || safePages.length <= 1) return;\n    if (pauseOnHover && hovered) return;\n    if (!loop && index >= safePages.length - 1) return;\n    const id = window.setInterval(() => {\n      goTo(index + 1, 1);\n    }, Math.max(1200, interval));\n    return () => window.clearInterval(id);\n  }, [autoplay, pauseOnHover, hovered, interval, loop, index, safePages.length, goTo]);\n\n  // Loader bar pulse on navigation/reload\n  React.useEffect(() => {\n    if (!loader) {\n      setLoading(false);\n      return;\n    }\n    setLoading(true);\n    const id = window.setTimeout(() => setLoading(false), 620);\n    return () => window.clearTimeout(id);\n  }, [index, reloadTick, loader]);\n\n  // Typewriter URL effect on navigation/reload\n  React.useEffect(() => {\n    if (!typing) {\n      setTypedChars(fullUrl.length);\n      return;\n    }\n    setTypedChars(0);\n    let current = 0;\n    const stepMs = Math.max(14, Math.min(34, Math.round(420 / Math.max(1, fullUrl.length))));\n    const id = window.setInterval(() => {\n      current += 1;\n      setTypedChars(current);\n      if (current >= fullUrl.length) {\n        window.clearInterval(id);\n      }\n    }, stepMs);\n    return () => window.clearInterval(id);\n  }, [fullUrl, typing, reloadTick]);\n\n  const visibleUrl = typing ? fullUrl.slice(0, typedChars) : fullUrl;\n  const { host, path } = splitUrl(visibleUrl);\n\n  const outerPad =\n    frame === \"inset\" ? \"p-2.5 sm:p-3 pt-0 sm:pt-0\" : frame === \"bordered\" ? \"p-1.5 pt-0\" : \"p-0\";\n  const innerRadius =\n    frame === \"inset\" ? Math.max(4, radius - 6) : frame === \"bordered\" ? Math.max(2, radius - 4) : 0;\n\n  const variants = {\n    blur: {\n      initial: { opacity: 0, filter: \"blur(12px)\", scale: 1.02 },\n      animate: { opacity: 1, filter: \"blur(0px)\", scale: 1 },\n      exit: { opacity: 0, filter: \"blur(10px)\", scale: 0.99 },\n    },\n    slide: {\n      initial: (d: number) => ({ opacity: 0, x: d > 0 ? 48 : -48 }),\n      animate: { opacity: 1, x: 0 },\n      exit: (d: number) => ({ opacity: 0, x: d > 0 ? -48 : 48 }),\n    },\n    fade: {\n      initial: { opacity: 0 },\n      animate: { opacity: 1 },\n      exit: { opacity: 0 },\n    },\n    scale: {\n      initial: { opacity: 0, scale: 0.95 },\n      animate: { opacity: 1, scale: 1 },\n      exit: { opacity: 0, scale: 1.04 },\n    },\n  }[transition];\n\n  const renderDots = () => {\n    if (dots === \"none\") return null;\n    const colors =\n      dots === \"traffic\"\n        ? [\"#FF5F57\", \"#FEBC2E\", \"#28C840\"]\n        : isLight\n          ? [\"rgba(24,24,27,0.22)\", \"rgba(24,24,27,0.18)\", \"rgba(24,24,27,0.14)\"]\n          : [\"rgba(255,255,255,0.24)\", \"rgba(255,255,255,0.18)\", \"rgba(255,255,255,0.14)\"];\n    return (\n      <div className=\"flex items-center gap-1.5 shrink-0\" aria-hidden=\"true\">\n        {colors.map((c, i) => (\n          <span\n            key={i}\n            className=\"h-2.5 w-2.5 rounded-full transition-colors\"\n            style={{ backgroundColor: c }}\n          />\n        ))}\n      </div>\n    );\n  };\n\n  return (\n    <div\n      data-preset={preset}\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}\n      className={cn(\n        \"relative w-full overflow-hidden select-none shadow-[0_24px_64px_-16px_rgba(0,0,0,0.65)]\",\n        className\n      )}\n      style={{\n        backgroundColor: effectiveBg,\n        color: effectiveText,\n        borderRadius: `${radius}px`,\n        border: `1px solid ${borderSubtle}`,\n      }}\n    >\n      {/* Top Tabs Strip (when chrome === \"tabs\") */}\n      {chrome === \"tabs\" && (\n        <div\n          className=\"flex items-center gap-2 px-3 pt-2.5 pb-1 border-b overflow-x-auto no-scrollbar\"\n          style={{ borderColor: borderSubtle }}\n        >\n          {renderDots()}\n          <div className=\"flex items-center gap-1 ml-1\">\n            {safePages.map((p, i) => {\n              const active = i === index;\n              return (\n                <button\n                  key={p.url}\n                  type=\"button\"\n                  onClick={() => goTo(i)}\n                  className=\"px-3 py-1 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap\"\n                  style={{\n                    backgroundColor: active ? surfaceMuted : \"transparent\",\n                    color: active ? effectiveText : textMuted,\n                    borderBottom: active ? `1.5px solid ${accent}` : \"1.5px solid transparent\",\n                  }}\n                >\n                  {p.title}\n                </button>\n              );\n            })}\n          </div>\n        </div>\n      )}\n\n      {/* Chrome Toolbar */}\n      <div\n        className={cn(\n          \"relative flex items-center justify-between gap-3 px-3.5\",\n          chrome === \"tall\" ? \"h-13\" : \"h-10\"\n        )}\n      >\n        <div className=\"flex items-center gap-3 min-w-0\">\n          {chrome !== \"tabs\" && renderDots()}\n          {controls && (\n            <div className=\"flex items-center gap-0.5\">\n              <button\n                type=\"button\"\n                onClick={handlePrev}\n                aria-label=\"Previous page\"\n                disabled={!loop && index === 0}\n                className=\"p-1 rounded hover:bg-white/10 disabled:opacity-30 transition-colors\"\n                style={{ color: textMuted }}\n              >\n                <ChevronLeft className=\"h-3.5 w-3.5\" />\n              </button>\n              <button\n                type=\"button\"\n                onClick={handleNext}\n                aria-label=\"Next page\"\n                disabled={!loop && index === safePages.length - 1}\n                className=\"p-1 rounded hover:bg-white/10 disabled:opacity-30 transition-colors\"\n                style={{ color: textMuted }}\n              >\n                <ChevronRight className=\"h-3.5 w-3.5\" />\n              </button>\n            </div>\n          )}\n        </div>\n\n        {/* Address Bar */}\n        <div\n          className=\"flex items-center justify-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-medium tracking-tight min-w-0 max-w-[300px] w-full\"\n          style={{\n            backgroundColor: surfaceMuted,\n            border: `1px solid ${borderSubtle}`,\n          }}\n        >\n          <Lock className=\"h-2.5 w-2.5 shrink-0\" style={{ color: textMuted }} />\n          <span className=\"truncate font-mono\">\n            <span style={{ color: effectiveText }}>{host}</span>\n            <span style={{ color: textMuted }}>{path}</span>\n            {typing && typedChars < fullUrl.length && (\n              <span\n                className=\"inline-block w-[1.5px] h-3 ml-0.5 align-middle animate-pulse\"\n                style={{ backgroundColor: accent }}\n              />\n            )}\n          </span>\n        </div>\n\n        <div className=\"flex items-center justify-end gap-1.5 min-w-[44px]\">\n          {controls && (\n            <button\n              type=\"button\"\n              onClick={handleReload}\n              aria-label=\"Reload page\"\n              className=\"p-1 rounded hover:bg-white/10 transition-colors\"\n              style={{ color: textMuted }}\n            >\n              <RotateCw\n                className={cn(\"h-3.5 w-3.5 transition-transform duration-500\", loading && \"rotate-180\")}\n              />\n            </button>\n          )}\n        </div>\n\n        {/* Loader Sweep */}\n        {loader && (\n          <div className=\"pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden\">\n            <motion.div\n              key={`${index}-${reloadTick}`}\n              initial={{ scaleX: 0, opacity: 1 }}\n              animate={{ scaleX: loading ? 0.85 : 1, opacity: loading ? 1 : 0 }}\n              transition={{ duration: loading ? 0.45 : 0.25, ease: \"easeOut\" }}\n              className=\"h-full w-full origin-left\"\n              style={{ backgroundColor: accent }}\n            />\n          </div>\n        )}\n      </div>\n\n      {/* Viewport */}\n      <div className={outerPad}>\n        <div\n          className=\"relative w-full overflow-hidden bg-black/40\"\n          style={{\n            aspectRatio: String(aspect),\n            borderRadius: `${innerRadius}px`,\n            border: frame !== \"flush\" ? `1px solid ${borderSubtle}` : undefined,\n          }}\n        >\n          <AnimatePresence mode=\"wait\" custom={direction}>\n            <motion.div\n              key={`${activePage.url}-${reloadTick}`}\n              custom={direction}\n              variants={variants}\n              initial=\"initial\"\n              animate=\"animate\"\n              exit=\"exit\"\n              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}\n              className=\"absolute inset-0\"\n            >\n              <motion.img\n                src={activePage.image}\n                alt={activePage.title}\n                draggable={false}\n                animate={\n                  scroll\n                    ? { y: [\"0%\", \"-12%\", \"0%\"] }\n                    : { y: \"0%\" }\n                }\n                transition={\n                  scroll\n                    ? {\n                        duration: Math.max(4, interval / 1000),\n                        repeat: Infinity,\n                        ease: \"easeInOut\",\n                      }\n                    : { duration: 0.3 }\n                }\n                className={cn(\n                  \"w-full object-cover select-none\",\n                  scroll ? \"h-[116%]\" : \"h-full\"\n                )}\n              />\n            </motion.div>\n          </AnimatePresence>\n\n          {/* Subtle bottom page dots indicator when multiple pages */}\n          {safePages.length > 1 && controls && (\n            <div className=\"absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10\">\n              {safePages.map((p, i) => (\n                <button\n                  key={p.url}\n                  type=\"button\"\n                  onClick={() => goTo(i)}\n                  aria-label={`Go to ${p.title}`}\n                  className=\"h-1.5 rounded-full transition-all duration-300\"\n                  style={{\n                    width: i === index ? 16 : 6,\n                    backgroundColor: i === index ? accent : \"rgba(255,255,255,0.35)\",\n                  }}\n                />\n              ))}\n            </div>\n          )}\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default BrowserWindow;\n"
+      }
+    ]
+  },
+  "ghost-type": {
+    "name": "ghost-type",
+    "category": "Data Display",
+    "title": "Ghost Type",
+    "description": "A headline that writes itself with AI-style ghost completions, inline Tab hint, caret styles, and select/backspace/fade clearing.",
+    "variants": [
+      "editor",
+      "terminal",
+      "minimal",
+      "typewriter"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { GhostType } from \"@/components/ui/ghost-type\";\n\nexport function GhostTypeDemo() {\n  return (\n    <GhostType\n      preset=\"editor\"\n      text=\"Build anything\"\n      completions=\"with a single prompt. | for your whole team.\"\n      hint={true}\n      sweep={true}\n      loop={true}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "preset",
+        "type": "\"editor\" | \"terminal\" | \"minimal\" | \"typewriter\"",
+        "defaultValue": "\"editor\"",
+        "description": "Visual and timing preset"
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "defaultValue": "\"Build anything\"",
+        "description": "Primary typed headline prefix"
+      },
+      {
+        "name": "completions",
+        "type": "string | string[]",
+        "defaultValue": "\"with a single prompt. | for your whole team.\"",
+        "description": "Pipe-separated string or array of ghost completions"
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "\"#FAFAFA\"",
+        "description": "Headline text color"
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "defaultValue": "\"#8B5CF6\"",
+        "description": "Caret, selection, and glow accent color"
+      },
+      {
+        "name": "font",
+        "type": "\"inherit\" | \"mono\" | \"serif\" | \"sans\"",
+        "defaultValue": "\"inherit\"",
+        "description": "Font family"
+      },
+      {
+        "name": "align",
+        "type": "\"left\" | \"center\" | \"right\"",
+        "defaultValue": "\"center\"",
+        "description": "Text alignment"
+      },
+      {
+        "name": "caret",
+        "type": "\"bar\" | \"block\" | \"underline\" | \"none\"",
+        "defaultValue": "\"bar\"",
+        "description": "Caret style"
+      },
+      {
+        "name": "streamBy",
+        "type": "\"word\" | \"char\"",
+        "defaultValue": "\"word\"",
+        "description": "Stream ghost completions by word or character"
+      },
+      {
+        "name": "clearStyle",
+        "type": "\"select\" | \"backspace\" | \"fade\"",
+        "defaultValue": "\"select\"",
+        "description": "How completed suggestions clear before cycling"
+      },
+      {
+        "name": "hintLabel",
+        "type": "string",
+        "defaultValue": "\"Tab\"",
+        "description": "Inline accept key badge label"
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "58",
+        "description": "Max font size in px"
+      },
+      {
+        "name": "ghostOpacity",
+        "type": "number",
+        "defaultValue": "0.38",
+        "description": "Opacity of unaccepted ghost text"
+      },
+      {
+        "name": "hint",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show inline Tab hint badge"
+      },
+      {
+        "name": "sweep",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Glow sweep when completion is accepted"
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Cycle through completions continuously"
+      },
+      {
+        "name": "clickToAccept",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Click ghost text or press Tab to accept early"
+      }
+    ],
+    "files": [
+      {
+        "name": "ghost-type.tsx",
+        "type": "components:ui",
+        "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type GhostTypePreset = \"editor\" | \"terminal\" | \"minimal\" | \"typewriter\";\nexport type GhostTypeFont = \"inherit\" | \"mono\" | \"serif\" | \"sans\";\nexport type GhostTypeAlign = \"left\" | \"center\" | \"right\";\nexport type GhostTypeCaret = \"bar\" | \"block\" | \"underline\" | \"none\";\nexport type GhostTypeStreamBy = \"word\" | \"char\";\nexport type GhostTypeClearStyle = \"select\" | \"backspace\" | \"fade\";\n\nexport interface GhostTypeProps {\n  preset?: GhostTypePreset;\n  text?: string;\n  completions?: string | string[];\n  textColor?: string;\n  accent?: string;\n  font?: GhostTypeFont;\n  align?: GhostTypeAlign;\n  caret?: GhostTypeCaret;\n  streamBy?: GhostTypeStreamBy;\n  clearStyle?: GhostTypeClearStyle;\n  hintLabel?: string;\n  fontSize?: number;\n  fontWeight?: number;\n  lineHeight?: number;\n  letterSpacing?: number;\n  ghostOpacity?: number;\n  typeSpeed?: number;\n  streamSpeed?: number;\n  thinkDelay?: number;\n  acceptDelay?: number;\n  holdDelay?: number;\n  hint?: boolean;\n  sweep?: boolean;\n  caretBlink?: boolean;\n  loop?: boolean;\n  pauseOnHover?: boolean;\n  clickToAccept?: boolean;\n  paused?: boolean;\n  className?: string;\n}\n\ntype Phase =\n  | \"typing\"\n  | \"thinking\"\n  | \"streaming\"\n  | \"awaiting-accept\"\n  | \"accepted\"\n  | \"clearing\";\n\nfunction parseCompletions(input?: string | string[]): string[] {\n  if (Array.isArray(input)) {\n    const clean = input.map((s) => s.trim()).filter(Boolean);\n    return clean.length > 0 ? clean : [\"with a single prompt.\", \"for your whole team.\"];\n  }\n  if (typeof input === \"string\") {\n    const clean = input\n      .split(\"|\")\n      .map((s) => s.trim())\n      .filter(Boolean);\n    return clean.length > 0 ? clean : [\"with a single prompt.\", \"for your whole team.\"];\n  }\n  return [\"with a single prompt.\", \"for your whole team.\"];\n}\n\nexport function GhostType({\n  preset = \"editor\",\n  text = \"Build anything\",\n  completions = \"with a single prompt. | for your whole team.\",\n  textColor = \"#FAFAFA\",\n  accent = \"#8B5CF6\",\n  font = \"inherit\",\n  align = \"center\",\n  caret = \"bar\",\n  streamBy = \"word\",\n  clearStyle = \"select\",\n  hintLabel = \"Tab\",\n  fontSize = 58,\n  fontWeight = 600,\n  lineHeight = 1.08,\n  letterSpacing = -0.03,\n  ghostOpacity = 0.38,\n  typeSpeed = 45,\n  streamSpeed = 70,\n  thinkDelay = 600,\n  acceptDelay = 1200,\n  holdDelay = 1800,\n  hint = true,\n  sweep = true,\n  caretBlink = true,\n  loop = true,\n  pauseOnHover = true,\n  clickToAccept = true,\n  paused = false,\n  className,\n}: GhostTypeProps) {\n  const completionList = React.useMemo(\n    () => parseCompletions(completions),\n    [completions]\n  );\n\n  const [hovered, setHovered] = React.useState(false);\n  const [compIndex, setCompIndex] = React.useState(0);\n  const [phase, setPhase] = React.useState<Phase>(\"typing\");\n  const [typedLen, setTypedLen] = React.useState(0);\n  const [streamLen, setStreamLen] = React.useState(0);\n  const [selectedClear, setSelectedClear] = React.useState(false);\n  const [fadeOut, setFadeOut] = React.useState(false);\n  const [sweepActive, setSweepActive] = React.useState(false);\n\n  const isPaused = paused || (pauseOnHover && hovered);\n  const currentCompletion = completionList[compIndex % completionList.length] ?? \"\";\n\n  // Reset cycle cleanly when primary text changes\n  React.useEffect(() => {\n    setPhase(\"typing\");\n    setTypedLen(0);\n    setStreamLen(0);\n    setSelectedClear(false);\n    setFadeOut(false);\n    setSweepActive(false);\n  }, [text]);\n\n  const acceptNow = React.useCallback(() => {\n    setStreamLen(currentCompletion.length);\n    setPhase(\"accepted\");\n    if (sweep) {\n      setSweepActive(true);\n    }\n  }, [currentCompletion.length, sweep]);\n\n  React.useEffect(() => {\n    if (!sweepActive) return;\n    const t = window.setTimeout(() => setSweepActive(false), 550);\n    return () => window.clearTimeout(t);\n  }, [sweepActive]);\n\n  // State machine timer\n  React.useEffect(() => {\n    if (isPaused) return;\n\n    if (phase === \"typing\") {\n      if (typedLen < text.length) {\n        const t = window.setTimeout(() => {\n          setTypedLen((n) => Math.min(text.length, n + 1));\n        }, Math.max(10, typeSpeed));\n        return () => window.clearTimeout(t);\n      }\n      const t = window.setTimeout(() => {\n        setPhase(\"thinking\");\n      }, 60);\n      return () => window.clearTimeout(t);\n    }\n\n    if (phase === \"thinking\") {\n      const t = window.setTimeout(() => {\n        setStreamLen(0);\n        setPhase(\"streaming\");\n      }, Math.max(50, thinkDelay));\n      return () => window.clearTimeout(t);\n    }\n\n    if (phase === \"streaming\") {\n      if (streamLen < currentCompletion.length) {\n        const t = window.setTimeout(() => {\n          if (streamBy === \"word\") {\n            const rest = currentCompletion.slice(streamLen);\n            const match = rest.match(/^\\s*\\S+/);\n            const step = match ? match[0].length : 1;\n            setStreamLen((n) => Math.min(currentCompletion.length, n + step));\n          } else {\n            setStreamLen((n) => Math.min(currentCompletion.length, n + 1));\n          }\n        }, Math.max(15, streamSpeed));\n        return () => window.clearTimeout(t);\n      }\n      setPhase(\"awaiting-accept\");\n      return;\n    }\n\n    if (phase === \"awaiting-accept\") {\n      const t = window.setTimeout(() => {\n        acceptNow();\n      }, Math.max(150, acceptDelay));\n      return () => window.clearTimeout(t);\n    }\n\n    if (phase === \"accepted\") {\n      if (!loop && compIndex >= completionList.length - 1) return;\n      const t = window.setTimeout(() => {\n        setPhase(\"clearing\");\n      }, Math.max(300, holdDelay));\n      return () => window.clearTimeout(t);\n    }\n\n    if (phase === \"clearing\") {\n      if (clearStyle === \"select\") {\n        if (!selectedClear) {\n          setSelectedClear(true);\n          const t = window.setTimeout(() => {\n            setSelectedClear(false);\n            setStreamLen(0);\n            setCompIndex((i) => (i + 1) % completionList.length);\n            setPhase(\"thinking\");\n          }, 340);\n          return () => window.clearTimeout(t);\n        }\n      } else if (clearStyle === \"fade\") {\n        if (!fadeOut) {\n          setFadeOut(true);\n          const t = window.setTimeout(() => {\n            setFadeOut(false);\n            setStreamLen(0);\n            setCompIndex((i) => (i + 1) % completionList.length);\n            setPhase(\"thinking\");\n          }, 320);\n          return () => window.clearTimeout(t);\n        }\n      } else {\n        // backspace\n        if (streamLen > 0) {\n          const t = window.setTimeout(() => {\n            setStreamLen((n) => Math.max(0, n - 2));\n          }, Math.max(12, Math.round(typeSpeed * 0.6)));\n          return () => window.clearTimeout(t);\n        }\n        setCompIndex((i) => (i + 1) % completionList.length);\n        setPhase(\"thinking\");\n      }\n    }\n  }, [\n    isPaused,\n    phase,\n    typedLen,\n    streamLen,\n    text.length,\n    currentCompletion,\n    typeSpeed,\n    thinkDelay,\n    streamSpeed,\n    streamBy,\n    acceptDelay,\n    holdDelay,\n    loop,\n    compIndex,\n    completionList.length,\n    clearStyle,\n    selectedClear,\n    fadeOut,\n    acceptNow,\n  ]);\n\n  const fontClass =\n    font === \"mono\"\n      ? \"font-mono\"\n      : font === \"serif\"\n        ? \"font-serif\"\n        : font === \"sans\"\n          ? \"font-sans\"\n          : \"\";\n\n  const alignClass =\n    align === \"left\"\n      ? \"text-left\"\n      : align === \"right\"\n        ? \"text-right\"\n        : \"text-center\";\n\n  const typedText = text.slice(0, typedLen);\n  const ghostText = currentCompletion.slice(0, streamLen);\n  const isAccepted = phase === \"accepted\" || phase === \"clearing\";\n  const showGhost =\n    (phase === \"streaming\" || phase === \"awaiting-accept\" || isAccepted) &&\n    ghostText.length > 0;\n  const showHint =\n    hint &&\n    hintLabel.trim().length > 0 &&\n    (phase === \"streaming\" || phase === \"awaiting-accept\") &&\n    ghostText.length > 0;\n\n  const renderCaret = () => {\n    if (caret === \"none\") return null;\n    if (caret === \"block\") {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={cn(\n            \"inline-block align-baseline ml-0.5 rounded-[2px]\",\n            caretBlink && \"animate-pulse\"\n          )}\n          style={{\n            width: \"0.48em\",\n            height: \"0.9em\",\n            transform: \"translateY(0.08em)\",\n            backgroundColor: accent,\n            opacity: 0.85,\n          }}\n        />\n      );\n    }\n    if (caret === \"underline\") {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={cn(\n            \"inline-block align-baseline ml-0.5 rounded-full\",\n            caretBlink && \"animate-pulse\"\n          )}\n          style={{\n            width: \"0.52em\",\n            height: \"0.08em\",\n            backgroundColor: accent,\n          }}\n        />\n      );\n    }\n    // bar\n    return (\n      <span\n        aria-hidden=\"true\"\n        className={cn(\n          \"inline-block align-baseline mx-[1px] rounded-full\",\n          caretBlink && \"animate-pulse\"\n        )}\n        style={{\n          width: \"0.06em\",\n          height: \"0.92em\",\n          transform: \"translateY(0.1em)\",\n          backgroundColor: accent,\n        }}\n      />\n    );\n  };\n\n  return (\n    <div\n      data-preset={preset}\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}\n      onKeyDown={(e) => {\n        if (\n          clickToAccept &&\n          e.key === \"Tab\" &&\n          (phase === \"streaming\" || phase === \"awaiting-accept\")\n        ) {\n          e.preventDefault();\n          acceptNow();\n        }\n      }}\n      tabIndex={clickToAccept ? 0 : undefined}\n      className={cn(\n        \"relative w-full focus:outline-none select-none\",\n        fontClass,\n        alignClass,\n        className\n      )}\n    >\n      <div\n        className=\"inline-block max-w-full break-words\"\n        style={{\n          fontSize: `clamp(24px, 5vw, ${fontSize}px)`,\n          fontWeight,\n          lineHeight,\n          letterSpacing: `${letterSpacing}em`,\n          color: textColor,\n        }}\n      >\n        <span>{typedText}</span>\n\n        {/* Caret sits between typed text and ghost suggestion (or at end once accepted) */}\n        {!isAccepted && renderCaret()}\n\n        {showGhost && (\n          <span\n            onClick={() => {\n              if (clickToAccept && (phase === \"streaming\" || phase === \"awaiting-accept\")) {\n                acceptNow();\n              }\n            }}\n            className={cn(\n              \"relative inline transition-all duration-300\",\n              clickToAccept &&\n                (phase === \"streaming\" || phase === \"awaiting-accept\") &&\n                \"cursor-pointer\"\n            )}\n            style={{\n              opacity: fadeOut ? 0 : isAccepted ? 1 : ghostOpacity,\n              backgroundColor: selectedClear ? `${accent}38` : undefined,\n              borderRadius: selectedClear ? \"0.1em\" : undefined,\n              textShadow: sweepActive ? `0 0 22px ${accent}66` : undefined,\n            }}\n          >\n            {\" \"}\n            {ghostText}\n          </span>\n        )}\n\n        {isAccepted && renderCaret()}\n\n        {showHint && (\n          <button\n            type=\"button\"\n            onClick={() => {\n              if (clickToAccept) acceptNow();\n            }}\n            className=\"inline-flex items-center justify-center align-middle ml-2.5 px-2 py-0.5 rounded-md border text-[11px] font-mono font-medium tracking-normal transition-opacity hover:opacity-100\"\n            style={{\n              borderColor: \"rgba(255,255,255,0.16)\",\n              backgroundColor: \"rgba(255,255,255,0.06)\",\n              color: textColor,\n              opacity: 0.58,\n              transform: \"translateY(-0.18em)\",\n            }}\n          >\n            {hintLabel}\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default GhostType;\n"
       }
     ]
   }

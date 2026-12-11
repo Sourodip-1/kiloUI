@@ -322,6 +322,41 @@ code, pre {
   background: var(--border-hover);
 }
 
+/* Signature tactile main viewport scrollbar (easy to spot & grab) */
+.kilo-main-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent-green) 55%, var(--border-hover)) transparent;
+}
+.kilo-main-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+.kilo-main-scrollbar::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--surface-secondary) 28%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+.kilo-main-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-green) 70%, var(--border-hover)) 0%,
+    color-mix(in srgb, var(--accent-green) 38%, var(--border-hover)) 100%
+  );
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  min-height: 44px;
+  transition: background 180ms ease, border-width 180ms ease;
+}
+.kilo-main-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-green);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+.kilo-main-scrollbar::-webkit-scrollbar-thumb:active {
+  background: var(--accent-green);
+  background-clip: padding-box;
+  border: 1.5px solid transparent;
+}
+
 /* Prevent browser autofill from washing out dark inputs with glaring light blue */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 

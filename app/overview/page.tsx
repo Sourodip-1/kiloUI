@@ -16,7 +16,7 @@ import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
 import { VectorKiloLogo, VectorCategoryIcon } from "@/components/vector-icons";
 import { ComponentCarousel } from "@/components/component-carousel";
 import { useAppShell } from "@/components/app-shell";
-import { LiquidMetalBackground } from "@/components/liquid-metal-background";
+import { OrbitalHorizon } from "@/registry/ui/orbital-horizon";
 
 export default function OverviewPage() {
   const { showToast, theme } = useAppShell();
@@ -25,8 +25,17 @@ export default function OverviewPage() {
   const allItems = Object.values(REGISTRY_DATA);
   const categories = Array.from(new Set(allItems.map((item) => item.category)));
 
-  // Latest components for the horizontal carousel
+  // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_DATA["ghost-type"],
+    REGISTRY_DATA["browser-window"],
+    REGISTRY_DATA["bloom-reveal-hero"],
+    REGISTRY_DATA["dot-matrix-loader"],
+    REGISTRY_DATA["grain-dissolve"],
+    REGISTRY_DATA["tuck-pile-footer"],
+    REGISTRY_DATA["arc-list"],
+    REGISTRY_DATA["not-found-screen"],
+    REGISTRY_DATA["circular-gallery"],
     REGISTRY_DATA["pendulum-wipe-hero"],
     REGISTRY_DATA["grow-reveal-hero"],
     REGISTRY_DATA["curtain-split-hero"],
@@ -35,18 +44,6 @@ export default function OverviewPage() {
     REGISTRY_DATA["notched-corner-card"],
     REGISTRY_DATA["ghost-accordion"],
     REGISTRY_DATA["collapsible-cards"],
-    REGISTRY_DATA["grainient"],
-    REGISTRY_DATA["craft-buttons"],
-    REGISTRY_DATA["gradient-ascii"],
-    REGISTRY_DATA["mandapa-plinth-card"],
-    REGISTRY_DATA["hero-lotus-dome"],
-    REGISTRY_DATA["floating-navbar"],
-    REGISTRY_DATA["architecture-diagrams"],
-    REGISTRY_DATA["dynamic-bento-grid"],
-    REGISTRY_DATA["liquid-metal-background"],
-    REGISTRY_DATA["sidebar"],
-    REGISTRY_DATA["stat-card"],
-    REGISTRY_DATA["dialog"],
   ].filter(Boolean) as RegistryItem[];
 
   const handleCopyCli = async (cmd: string) => {
@@ -62,15 +59,14 @@ export default function OverviewPage() {
 
   return (
     <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
-      {/* 1. Animated Liquid Metal Hero Section */}
-      <section className="relative rounded-2xl border border-[var(--border)] overflow-hidden bg-[var(--surface-primary)] p-6 sm:p-10 shadow-sm transition-colors duration-300">
-        {/* Real-time 3D Raymarched Liquid Chrome Canvas (Background layer) */}
-        <LiquidMetalBackground
+      {/* 1. Animated Orbital Horizon Hero Section */}
+      <section className="relative rounded-2xl border border-[var(--border)] overflow-hidden bg-[#050507] p-6 sm:p-10 shadow-sm transition-colors duration-300">
+        {/* Real-time WebGL Orbital Horizon Shader (Background layer) */}
+        <OrbitalHorizon
+          preset="Dawn"
           className="absolute inset-0 z-0 pointer-events-none"
-          intensity="balanced"
-          colorTone="cobalt-chrome"
-          speed={1.0}
           interactive={true}
+          autoAurora={true}
         />
 
         {/* Full-Area Organic Frosted Glass Overlay — gives crystal-clear text on left while keeping 3D chrome razor-sharp on right */}
@@ -117,7 +113,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.39.0 • Component Library &amp; Interactive Playground
+                  v1.40.0 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>
@@ -168,6 +164,7 @@ export default function OverviewPage() {
           items={latestComponents}
           seeAllHref="/components"
           seeAllLabel="See all components"
+          itemBadge="New"
         />
       </section>
 

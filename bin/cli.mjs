@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.39.0";
+const VERSION = "1.40.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -162,6 +162,20 @@ const COMPONENT_ALIASES = {
   "not-found-screen": "not-found-screen",
   "404-screen": "not-found-screen",
   "not-found": "not-found-screen",
+  "arc-list": "arc-list",
+  "arc-carousel": "arc-list",
+  "tuck-pile-footer": "tuck-pile-footer",
+  "pile-footer": "tuck-pile-footer",
+  "grain-dissolve": "grain-dissolve",
+  "dust-image": "grain-dissolve",
+  "dot-matrix-loader": "dot-matrix-loader",
+  "matrix-loader": "dot-matrix-loader",
+  "bloom-reveal-hero": "bloom-reveal-hero",
+  "moss-hero": "bloom-reveal-hero",
+  "browser-window": "browser-window",
+  "browser-showcase": "browser-window",
+  "ghost-type": "ghost-type",
+  "ghost-headline": "ghost-type",
   "glass-cursor": "glass-cursor",
   "refraction-cursor": "glass-cursor",
   "animated-code-block": "animated-code-block",

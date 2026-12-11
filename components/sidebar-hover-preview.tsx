@@ -150,7 +150,26 @@ export function SidebarHoverPreview({
       </div>
 
       {/* 2. Interactive Live Physics Preview Canvas */}
-      <div className="p-3 bg-[var(--canvas-bg)] flex items-center justify-center h-[150px] max-h-[150px] relative border-b border-[var(--border)] overflow-hidden shrink-0">
+      <div
+        className={cn(
+          "bg-[var(--canvas-bg)] flex items-center justify-center w-full aspect-[16/10] relative border-b border-[var(--border)] overflow-hidden shrink-0",
+          !(
+            item.category === "Cursors" ||
+            item.category === "Heroes" ||
+            item.category === "Backgrounds & Shaders" ||
+            item.name === "circular-gallery" ||
+            item.name === "not-found-screen" ||
+            item.name === "arc-list" ||
+            item.name === "tuck-pile-footer" ||
+            item.name === "grain-dissolve" ||
+            item.name === "dot-matrix-loader" ||
+            item.name === "blurred-carousel" ||
+            item.name === "scroll-marquee" ||
+            item.name === "directional-marquee" ||
+            item.name === "dashboard-shell"
+          ) && "p-2.5"
+        )}
+      >
         {/* Subtle grid pattern background */}
         <div
           className="absolute inset-0 pointer-events-none opacity-40"
@@ -167,7 +186,7 @@ export function SidebarHoverPreview({
             interactive={false}
             showKnobs={false}
             activeVariant={current.variant}
-            className="border-none bg-transparent p-0 shadow-none w-full h-full"
+            className="border-none bg-transparent p-0 shadow-none space-y-0 w-full h-full"
           />
         </div>
       </div>

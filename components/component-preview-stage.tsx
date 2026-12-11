@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcw, Check, Copy, ChevronDown, ChevronLeft, ChevronRight, Sparkles, Mic, SlidersHorizontal, Search, Pin, Trash2, Home, Compass, Bell, Plus, ShoppingBag, Heart, Smartphone, RefreshCw, Layers, ArrowUpDown, Archive, CheckCircle2, User, Settings, Share2, Bookmark, Volume2, Edit3, Filter, Calendar, ArrowLeft, MoreVertical, Download, AlertCircle, CheckCheck, Star, Folder, X, Shield, Lock, Send, Info } from "lucide-react";
+import { RotateCcw, Check, Copy, ChevronDown, ChevronLeft, ChevronRight, Sparkles, Mic, SlidersHorizontal, Search, Pin, Trash2, Home, Compass, Bell, Plus, ShoppingBag, Heart, Smartphone, RefreshCw, Layers, ArrowUpDown, Archive, CheckCircle2, User, Settings, Share2, Bookmark, Volume2, Edit3, Filter, Calendar, ArrowLeft, MoreVertical, Download, AlertCircle, CheckCheck, Star, Folder, X, Shield, Lock, Unlock, Send, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MobileBottomSheet } from "@/registry/ui/mobile-bottom-sheet";
 import { SwipeActionCard } from "@/registry/ui/swipe-action-card";
@@ -82,7 +82,6 @@ import { GrainyHorizonShader } from "@/registry/ui/grainy-horizon-shader";
 import { FireflyCursor } from "@/registry/ui/firefly-cursor";
 import { TargetCursor, MagneticCursor, TargetCursorVariant } from "@/registry/ui/magnetic-cursor";
 import { NeonRibbonCursor, NeonRibbonVariant } from "@/registry/ui/neon-ribbon-cursor";
-import { QuantumParticlesCursor, QuantumVariant } from "@/registry/ui/quantum-particles-cursor";
 import { SpotlightCursor, SpotlightVariant } from "@/registry/ui/spotlight-cursor";
 import { ElasticBlobCursor, ElasticBlobVariant } from "@/registry/ui/elastic-blob-cursor";
 import { GlassCursor } from "@/registry/ui/glass-cursor";
@@ -215,6 +214,29 @@ import { CurtainSplitHero, CurtainHeroPalette } from "@/registry/ui/curtain-spli
 import { SpotlightIrisHero, SpotlightHeroPalette, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
 import { CircularGallery } from "@/registry/ui/circular-gallery";
 import { NotFoundScreen } from "@/registry/ui/not-found-screen";
+import { ArcList, ArcListPreset, ArcListOrientation, ArcListImageSide, ArcListTransition } from "@/registry/ui/arc-list";
+import { TuckPileFooter } from "@/registry/ui/tuck-pile-footer";
+import { GrainDissolve, GrainDissolveMode, DEFAULT_GRAIN_DISSOLVE_IMAGE } from "@/registry/ui/grain-dissolve";
+import { DotMatrixLoader } from "@/registry/ui/dot-matrix-loader";
+import { BloomRevealHero, BloomHeroPalette } from "@/registry/ui/bloom-reveal-hero";
+import {
+  BrowserWindow,
+  BrowserWindowPreset,
+  BrowserWindowChrome,
+  BrowserWindowFrame,
+  BrowserWindowDots,
+  BrowserWindowTransition,
+  BrowserWindowTheme,
+} from "@/registry/ui/browser-window";
+import {
+  GhostType,
+  GhostTypePreset,
+  GhostTypeFont,
+  GhostTypeAlign,
+  GhostTypeCaret,
+  GhostTypeStreamBy,
+  GhostTypeClearStyle,
+} from "@/registry/ui/ghost-type";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -225,6 +247,17 @@ import {
   VectorApiIcon,
   VectorCategoryIcon,
 } from "@/components/vector-icons";
+
+const SCROLL_INTERACTIVE_COMPONENTS = new Set([
+  "arc-list",
+  "option-wheel",
+  "directional-marquee",
+  "concave-carousel",
+  "prism-carousel",
+  "vinyl-sleeve-carousel",
+  "scroll-marquee",
+  "grow-reveal-hero",
+]);
 
 export interface ComponentPreviewStageProps {
   item: RegistryItem;
@@ -1778,16 +1811,6 @@ export function ComponentPreviewStage({
   const [ribbonWaveSpeed, setRibbonWaveSpeed] = React.useState<number>(2.5);
   const [ribbonBurst, setRibbonBurst] = React.useState<boolean>(true);
 
-  // 31. Quantum Particles Cursor State
-  const [quantumVariant, setQuantumVariant] = React.useState<QuantumVariant>("cyber-constellation");
-  const [quantumColor, setQuantumColor] = React.useState<string>("#38bdf8");
-  const [quantumSecondary, setQuantumSecondary] = React.useState<string>("#6366f1");
-  const [quantumParticleCount, setQuantumParticleCount] = React.useState<number>(65);
-  const [quantumConnectDist, setQuantumConnectDist] = React.useState<number>(90);
-  const [quantumForce, setQuantumForce] = React.useState<"attract" | "repel" | "orbit">("attract");
-  const [quantumGravity, setQuantumGravity] = React.useState<number>(0.8);
-  const [quantumRadius, setQuantumRadius] = React.useState<number>(130);
-  const [quantumShockwave, setQuantumShockwave] = React.useState<boolean>(true);
 
   // 32. Spotlight Cursor State
   const [spotlightVariant, setSpotlightVariant] = React.useState<SpotlightVariant>("studio-spotlight");
@@ -1979,6 +2002,169 @@ export function ComponentPreviewStage({
   const [nfsErrorCode, setNfsErrorCode] = React.useState<string>("Error 404");
   const [nfsCtaLabel, setNfsCtaLabel] = React.useState<string>("Go to homepage");
   const [nfsShowCounts, setNfsShowCounts] = React.useState<boolean>(true);
+  // Arc List state
+  const [arcPreset, setArcPreset] = React.useState<ArcListPreset>("arc");
+  const [arcOrientation, setArcOrientation] = React.useState<ArcListOrientation>("auto");
+  const [arcImageSide, setArcImageSide] = React.useState<ArcListImageSide>("left");
+  const [arcTransition, setArcTransition] = React.useState<ArcListTransition>("blur");
+  const [arcTextColor, setArcTextColor] = React.useState<string>("#737373");
+  const [arcActiveColor, setArcActiveColor] = React.useState<string>("#B19EEF");
+  const [arcBgColor, setArcBgColor] = React.useState<string>("#0A0A0A");
+  const [arcCurve, setArcCurve] = React.useState<number>(0.5);
+  const [arcSpacing, setArcSpacing] = React.useState<number>(76);
+  const [arcVisible, setArcVisible] = React.useState<number>(3);
+  const [arcFade, setArcFade] = React.useState<number>(0.35);
+  const [arcShrink, setArcShrink] = React.useState<number>(0.1);
+  const [arcBlur, setArcBlur] = React.useState<number>(0);
+  const [arcFontSize, setArcFontSize] = React.useState<number>(30);
+  const [arcFontWeight, setArcFontWeight] = React.useState<number>(600);
+  const [arcInterval, setArcInterval] = React.useState<number>(3.5);
+  const [arcSmoothing, setArcSmoothing] = React.useState<number>(0.45);
+  const [arcInertia, setArcInertia] = React.useState<number>(0.6);
+  const [arcImageWidth, setArcImageWidth] = React.useState<number>(340);
+  const [arcImageAspect, setArcImageAspect] = React.useState<number>(0.78);
+  const [arcImageRadius, setArcImageRadius] = React.useState<number>(14);
+  const [arcGap, setArcGap] = React.useState<number>(64);
+  const [arcImageBlur, setArcImageBlur] = React.useState<number>(18);
+  const [arcIndicator, setArcIndicator] = React.useState<boolean>(true);
+  const [arcSubtitles, setArcSubtitles] = React.useState<boolean>(true);
+  const [arcAutoplay, setArcAutoplay] = React.useState<boolean>(true);
+  const [arcPauseOnHover, setArcPauseOnHover] = React.useState<boolean>(true);
+  const [arcLoop, setArcLoop] = React.useState<boolean>(true);
+  const [arcWheel, setArcWheel] = React.useState<boolean>(true);
+  const [arcDraggable, setArcDraggable] = React.useState<boolean>(true);
+  // Tuck Pile Footer state
+  const [tpfHeadline1, setTpfHeadline1] = React.useState<string>("Built in the open.");
+  const [tpfHeadline2, setTpfHeadline2] = React.useState<string>("Shipped to your stack.");
+  const [tpfHeight, setTpfHeight] = React.useState<string>("640px");
+  // Grain Dissolve state
+  const [gdMode, setGdMode] = React.useState<GrainDissolveMode>("photo");
+  const [gdSrc, setGdSrc] = React.useState<string>(DEFAULT_GRAIN_DISSOLVE_IMAGE);
+  const [gdColor, setGdColor] = React.useState<string>("#f3efe8");
+  const [gdDensity, setGdDensity] = React.useState<number>(1);
+  const [gdForce, setGdForce] = React.useState<number>(1);
+  // Dot Matrix Loader state
+  const [dmlVariant, setDmlVariant] = React.useState<"default" | "emerald" | "amber">("default");
+  const [dmlMark, setDmlMark] = React.useState<string>("Ready");
+  const [dmlColor, setDmlColor] = React.useState<string>("#F3EFE6");
+  const [dmlDuration, setDmlDuration] = React.useState<number>(4.6);
+  const [dmlSize, setDmlSize] = React.useState<number>(320);
+  const [dmlLoop, setDmlLoop] = React.useState<boolean>(true);
+  // Bloom Reveal Hero state
+  const [brhPalette, setBrhPalette] = React.useState<BloomHeroPalette>("charred-orchard");
+  const [brhHeadline, setBrhHeadline] = React.useState<string>("From dark bark.\nNew life blooms.");
+  const [brhDescription, setBrhDescription] = React.useState<string>(
+    "Move your pointer across the charred timber to wake dormant moss and wildflowers—or pass any two aligned images to reveal one layer through the other."
+  );
+  const [brhBaseImage, setBrhBaseImage] = React.useState<string>("");
+  const [brhRevealImage, setBrhRevealImage] = React.useState<string>("");
+  const [brhSpotlightSize, setBrhSpotlightSize] = React.useState<number>(1);
+  const [brhSpeed, setBrhSpeed] = React.useState<number>(1);
+  // Browser Window state
+  const [bwPreset, setBwPreset] = React.useState<BrowserWindowPreset>("studio");
+  const [bwChrome, setBwChrome] = React.useState<BrowserWindowChrome>("compact");
+  const [bwFrame, setBwFrame] = React.useState<BrowserWindowFrame>("inset");
+  const [bwDots, setBwDots] = React.useState<BrowserWindowDots>("mono");
+  const [bwTransition, setBwTransition] = React.useState<BrowserWindowTransition>("blur");
+  const [bwTheme, setBwTheme] = React.useState<BrowserWindowTheme>("auto");
+  const [bwAccent, setBwAccent] = React.useState<string>("#A99BFF");
+  const [bwWindowBg, setBwWindowBg] = React.useState<string>("#111113");
+  const [bwTextColor, setBwTextColor] = React.useState<string>("#E7E7EA");
+  const [bwRadius, setBwRadius] = React.useState<number>(16);
+  const [bwAspect, setBwAspect] = React.useState<number>(1.6);
+  const [bwInterval, setBwInterval] = React.useState<number>(4600);
+  const [bwTyping, setBwTyping] = React.useState<boolean>(true);
+  const [bwLoader, setBwLoader] = React.useState<boolean>(true);
+  const [bwScroll, setBwScroll] = React.useState<boolean>(false);
+  const [bwControls, setBwControls] = React.useState<boolean>(true);
+  const [bwAutoplay, setBwAutoplay] = React.useState<boolean>(true);
+  const [bwLoop, setBwLoop] = React.useState<boolean>(true);
+  const [bwPauseOnHover, setBwPauseOnHover] = React.useState<boolean>(true);
+  // Ghost Type state
+  const [gtPreset, setGtPreset] = React.useState<GhostTypePreset>("editor");
+  const [gtText, setGtText] = React.useState<string>("Build anything");
+  const [gtCompletions, setGtCompletions] = React.useState<string>("with a single prompt. | for your whole team.");
+  const [gtTextColor, setGtTextColor] = React.useState<string>("#FAFAFA");
+  const [gtAccent, setGtAccent] = React.useState<string>("#8B5CF6");
+  const [gtFont, setGtFont] = React.useState<GhostTypeFont>("inherit");
+  const [gtAlign, setGtAlign] = React.useState<GhostTypeAlign>("center");
+  const [gtCaret, setGtCaret] = React.useState<GhostTypeCaret>("bar");
+  const [gtStreamBy, setGtStreamBy] = React.useState<GhostTypeStreamBy>("word");
+  const [gtClearStyle, setGtClearStyle] = React.useState<GhostTypeClearStyle>("select");
+  const [gtHintLabel, setGtHintLabel] = React.useState<string>("Tab");
+  const [gtFontSize, setGtFontSize] = React.useState<number>(58);
+  const [gtFontWeight, setGtFontWeight] = React.useState<number>(600);
+  const [gtLineHeight, setGtLineHeight] = React.useState<number>(1.08);
+  const [gtLetterSpacing, setGtLetterSpacing] = React.useState<number>(-0.03);
+  const [gtGhostOpacity, setGtGhostOpacity] = React.useState<number>(0.38);
+  const [gtTypeSpeed, setGtTypeSpeed] = React.useState<number>(45);
+  const [gtStreamSpeed, setGtStreamSpeed] = React.useState<number>(70);
+  const [gtThinkDelay, setGtThinkDelay] = React.useState<number>(600);
+  const [gtAcceptDelay, setGtAcceptDelay] = React.useState<number>(1200);
+  const [gtHoldDelay, setGtHoldDelay] = React.useState<number>(1800);
+  const [gtHint, setGtHint] = React.useState<boolean>(true);
+  const [gtSweep, setGtSweep] = React.useState<boolean>(true);
+  const [gtCaretBlink, setGtCaretBlink] = React.useState<boolean>(true);
+  const [gtLoop, setGtLoop] = React.useState<boolean>(true);
+  const [gtPauseOnHover, setGtPauseOnHover] = React.useState<boolean>(true);
+  const [gtClickToAccept, setGtClickToAccept] = React.useState<boolean>(true);
+  const [gtPaused, setGtPaused] = React.useState<boolean>(false);
+  const handleGtPresetChange = React.useCallback((p: GhostTypePreset) => {
+    setGtPreset(p);
+    if (p === "editor") {
+      setGtFont("inherit");
+      setGtCaret("bar");
+      setGtStreamBy("word");
+      setGtClearStyle("select");
+      setGtHint(true);
+    } else if (p === "terminal") {
+      setGtFont("mono");
+      setGtCaret("block");
+      setGtStreamBy("char");
+      setGtClearStyle("backspace");
+      setGtHint(true);
+    } else if (p === "minimal") {
+      setGtFont("sans");
+      setGtCaret("none");
+      setGtStreamBy("word");
+      setGtClearStyle("fade");
+      setGtHint(false);
+    } else if (p === "typewriter") {
+      setGtFont("serif");
+      setGtCaret("underline");
+      setGtStreamBy("char");
+      setGtClearStyle("backspace");
+      setGtHint(false);
+    }
+  }, []);
+  const handleBwPresetChange = React.useCallback((p: BrowserWindowPreset) => {
+    setBwPreset(p);
+    if (p === "studio") {
+      setBwChrome("compact");
+      setBwFrame("inset");
+      setBwDots("mono");
+      setBwTransition("blur");
+      setBwRadius(16);
+    } else if (p === "minimal") {
+      setBwChrome("compact");
+      setBwFrame("flush");
+      setBwDots("none");
+      setBwTransition("fade");
+      setBwRadius(12);
+    } else if (p === "showcase") {
+      setBwChrome("tabs");
+      setBwFrame("inset");
+      setBwDots("traffic");
+      setBwTransition("slide");
+      setBwRadius(20);
+    } else if (p === "editorial") {
+      setBwChrome("tall");
+      setBwFrame("bordered");
+      setBwDots("mono");
+      setBwTransition("scale");
+      setBwRadius(14);
+    }
+  }, []);
   // Glass Cursor state
   const [gcImageUrl, setGcImageUrl] = React.useState<string>("https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1400&q=80");
   const [gcDampening, setGcDampening] = React.useState<number>(0.4);
@@ -2219,8 +2405,6 @@ export function ComponentPreviewStage({
       return ["brackets-reticle", "cyber-lock", "matrix-target", "minimal-cross", "amber-tracker"];
     if (item.name === "neon-ribbon-cursor")
       return ["cyber-neon", "prismatic-rainbow", "solar-flare", "emerald-matrix", "spectral-silk"];
-    if (item.name === "quantum-particles-cursor")
-      return ["cyber-constellation", "synaptic-neural", "cosmic-supernova", "bioluminescent", "matrix-grid"];
     if (item.name === "spotlight-cursor")
       return ["studio-spotlight", "thermal-scanner", "cyber-radar", "ultraviolet-lens", "golden-sunbeam"];
     if (item.name === "elastic-blob-cursor")
@@ -2647,14 +2831,6 @@ export function ComponentPreviewStage({
         else if (v === "spectral-silk") { setRibbonHeadColor("#a855f7"); setRibbonTailColor("#3b82f6"); }
         else { setRibbonHeadColor("#00f0ff"); setRibbonTailColor("#ff0077"); }
       }
-      else if (item.name === "quantum-particles-cursor") {
-        setQuantumVariant(v as QuantumVariant);
-        if (v === "synaptic-neural") { setQuantumColor("#a855f7"); setQuantumSecondary("#ec4899"); }
-        else if (v === "cosmic-supernova") { setQuantumColor("#f59e0b"); setQuantumSecondary("#ef4444"); }
-        else if (v === "bioluminescent") { setQuantumColor("#10b981"); setQuantumSecondary("#06b6d4"); }
-        else if (v === "matrix-grid") { setQuantumColor("#22c55e"); setQuantumSecondary("#86efac"); }
-        else { setQuantumColor("#38bdf8"); setQuantumSecondary("#6366f1"); }
-      }
       else if (item.name === "spotlight-cursor") {
         setSpotlightVariant(v as SpotlightVariant);
         if (v === "thermal-scanner") { setSpotlightColor("#f97316"); }
@@ -2748,6 +2924,22 @@ export function ComponentPreviewStage({
           setNfsShowCounts(true);
           setNfsErrorCode("Error 404");
         }
+      } else if (item.name === "arc-list") {
+        setArcPreset(v as ArcListPreset);
+      } else if (item.name === "grain-dissolve") {
+        setGdMode(v === "mono" ? "mono" : "photo");
+      } else if (item.name === "dot-matrix-loader") {
+        const nextV = v === "emerald" || v === "amber" ? v : "default";
+        setDmlVariant(nextV);
+        if (nextV === "emerald") setDmlColor("#5CA904");
+        else if (nextV === "amber") setDmlColor("#F59E0B");
+        else setDmlColor("#F3EFE6");
+      } else if (item.name === "bloom-reveal-hero") {
+        setBrhPalette(v as BloomHeroPalette);
+      } else if (item.name === "browser-window") {
+        handleBwPresetChange(v as BrowserWindowPreset);
+      } else if (item.name === "ghost-type") {
+        handleGtPresetChange(v as GhostTypePreset);
       }
     },
     [
@@ -2758,6 +2950,8 @@ export function ComponentPreviewStage({
       handleHorizonVariantChange,
       handleCursorPresetChange,
       handleSmokePresetChange,
+      handleBwPresetChange,
+      handleGtPresetChange,
     ]
   );
 
@@ -2824,9 +3018,7 @@ export function ComponentPreviewStage({
                                                           ? magVariant
                                                           : item.name === "neon-ribbon-cursor"
                                                             ? ribbonVariant
-                                                            : item.name === "quantum-particles-cursor"
-                                                              ? quantumVariant
-                                                              : item.name === "spotlight-cursor"
+                                                            : item.name === "spotlight-cursor"
                                                                 ? spotlightVariant
                                                                 : item.name === "elastic-blob-cursor"
                                                                   ? blobVariant
@@ -3746,24 +3938,6 @@ export function ComponentPreviewStage({
     <p className="text-sm text-neutral-400 mt-1">Move your cursor swiftly across the stage</p>
   </div>
 </NeonRibbonCursor>`;
-    } else if (item.name === "quantum-particles-cursor") {
-      code = `<QuantumParticlesCursor
-  variant="${quantumVariant}"
-  color="${quantumColor}"
-  secondaryColor="${quantumSecondary}"
-  particleCount={${quantumParticleCount}}
-  connectDistance={${quantumConnectDist}}
-  forceMode="${quantumForce}"
-  gravity={${quantumGravity}}
-  cursorRadius={${quantumRadius}}
-  shockwave={${quantumShockwave}}
-  className="w-full h-80 rounded-2xl"
->
-  <div className="flex flex-col items-center justify-center h-full text-center p-8">
-    <p className="text-xl font-bold tracking-tight text-white">Quantum Filament Matrix</p>
-    <p className="text-sm text-neutral-400 mt-1">Click to trigger energy shockwave ripple</p>
-  </div>
-</QuantumParticlesCursor>`;
     } else if (item.name === "spotlight-cursor") {
       code = `<SpotlightCursor
   variant="${spotlightVariant}"
@@ -4200,6 +4374,126 @@ export function ComponentPreviewStage({
   ctaHref="/"
   showCounts={${nfsShowCounts}}
 />`;
+    } else if (item.name === "arc-list") {
+      code = `<ArcList
+  preset="${arcPreset}"
+  orientation="${arcOrientation}"
+  imageSide="${arcImageSide}"
+  transition="${arcTransition}"
+  textColor="${arcTextColor}"
+  activeColor="${arcActiveColor}"
+  backgroundColor="${arcBgColor}"
+  curve={${arcCurve}}
+  spacing={${arcSpacing}}
+  visible={${arcVisible}}
+  fade={${arcFade}}
+  shrink={${arcShrink}}
+  blur={${arcBlur}}
+  fontSize={${arcFontSize}}
+  fontWeight={${arcFontWeight}}
+  interval={${arcInterval}}
+  smoothing={${arcSmoothing}}
+  inertia={${arcInertia}}
+  imageWidth={${arcImageWidth}}
+  imageAspect={${arcImageAspect}}
+  imageRadius={${arcImageRadius}}
+  gap={${arcGap}}
+  imageBlur={${arcImageBlur}}
+  showIndicator={${arcIndicator}}
+  showSubtitles={${arcSubtitles}}
+  autoplay={${arcAutoplay}}
+  pauseOnHover={${arcPauseOnHover}}
+  loop={${arcLoop}}
+  wheel={${arcWheel}}
+  draggable={${arcDraggable}}
+/>`;
+    } else if (item.name === "tuck-pile-footer") {
+      code = `<TuckPileFooter
+  headline={["${tpfHeadline1}", "${tpfHeadline2}"]}
+  height="${tpfHeight}"
+/>`;
+    } else if (item.name === "grain-dissolve") {
+      code = `<GrainDissolve
+  src="${gdSrc}"
+  alt="Interactive grain dissolve image"
+  mode="${gdMode}"
+  color="${gdColor}"
+  density={${gdDensity}}
+  force={${gdForce}}
+/>`;
+    } else if (item.name === "dot-matrix-loader") {
+      code = `<DotMatrixLoader
+  mark="${dmlMark}"
+  color="${dmlColor}"
+  duration={${dmlDuration}}
+  size={${dmlSize}}
+  loop={${dmlLoop}}
+/>`;
+    } else if (item.name === "bloom-reveal-hero") {
+      const customImgs = [
+        brhBaseImage.trim() ? `\n  baseImage={${JSON.stringify(brhBaseImage.trim())}}` : "",
+        brhRevealImage.trim() ? `\n  revealImage={${JSON.stringify(brhRevealImage.trim())}}` : "",
+      ].join("");
+      code = `<BloomRevealHero
+  palette="${brhPalette}"
+  headline={${JSON.stringify(brhHeadline)}}
+  description={${JSON.stringify(brhDescription)}}${customImgs}
+  spotlightSize={${brhSpotlightSize}}
+  speed={${brhSpeed}}
+/>`;
+    } else if (item.name === "browser-window") {
+      code = `<BrowserWindow
+  preset="${bwPreset}"
+  chrome="${bwChrome}"
+  frame="${bwFrame}"
+  dots="${bwDots}"
+  transition="${bwTransition}"
+  theme="${bwTheme}"
+  accent="${bwAccent}"
+  windowBg="${bwWindowBg}"
+  textColor="${bwTextColor}"
+  radius={${bwRadius}}
+  aspect={${bwAspect}}
+  interval={${bwInterval}}
+  typing={${bwTyping}}
+  loader={${bwLoader}}
+  scroll={${bwScroll}}
+  controls={${bwControls}}
+  autoplay={${bwAutoplay}}
+  loop={${bwLoop}}
+  pauseOnHover={${bwPauseOnHover}}
+/>`;
+    } else if (item.name === "ghost-type") {
+      code = `<GhostType
+  preset="${gtPreset}"
+  text={${JSON.stringify(gtText)}}
+  completions={${JSON.stringify(gtCompletions)}}
+  textColor="${gtTextColor}"
+  accent="${gtAccent}"
+  font="${gtFont}"
+  align="${gtAlign}"
+  caret="${gtCaret}"
+  streamBy="${gtStreamBy}"
+  clearStyle="${gtClearStyle}"
+  hintLabel={${JSON.stringify(gtHintLabel)}}
+  fontSize={${gtFontSize}}
+  fontWeight={${gtFontWeight}}
+  lineHeight={${gtLineHeight}}
+  letterSpacing={${gtLetterSpacing}}
+  ghostOpacity={${gtGhostOpacity}}
+  typeSpeed={${gtTypeSpeed}}
+  streamSpeed={${gtStreamSpeed}}
+  thinkDelay={${gtThinkDelay}}
+  acceptDelay={${gtAcceptDelay}}
+  holdDelay={${gtHoldDelay}}
+  hint={${gtHint}}
+  sweep={${gtSweep}}
+  caretBlink={${gtCaretBlink}}
+  loop={${gtLoop}}
+  pauseOnHover={${gtPauseOnHover}}
+  clickToAccept={${gtClickToAccept}}
+  paused={${gtPaused}}
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -4415,15 +4709,6 @@ export function ComponentPreviewStage({
     ribbonGlow,
     ribbonWaveSpeed,
     ribbonBurst,
-    quantumVariant,
-    quantumColor,
-    quantumSecondary,
-    quantumParticleCount,
-    quantumConnectDist,
-    quantumForce,
-    quantumGravity,
-    quantumRadius,
-    quantumShockwave,
     spotlightVariant,
     spotlightColor,
     spotlightRadius,
@@ -4462,8 +4747,189 @@ export function ComponentPreviewStage({
     nfsErrorCode,
     nfsCtaLabel,
     nfsShowCounts,
+    arcPreset,
+    arcOrientation,
+    arcImageSide,
+    arcTransition,
+    arcTextColor,
+    arcActiveColor,
+    arcBgColor,
+    arcCurve,
+    arcSpacing,
+    arcVisible,
+    arcFade,
+    arcShrink,
+    arcBlur,
+    arcFontSize,
+    arcFontWeight,
+    arcInterval,
+    arcSmoothing,
+    arcInertia,
+    arcImageWidth,
+    arcImageAspect,
+    arcImageRadius,
+    arcGap,
+    arcImageBlur,
+    arcIndicator,
+    arcSubtitles,
+    arcAutoplay,
+    arcPauseOnHover,
+    arcLoop,
+    arcWheel,
+    arcDraggable,
+    tpfHeadline1,
+    tpfHeadline2,
+    tpfHeight,
+    gdMode,
+    gdSrc,
+    gdColor,
+    gdDensity,
+    gdForce,
+    dmlMark,
+    dmlColor,
+    dmlDuration,
+    dmlSize,
+    dmlLoop,
+    brhPalette,
+    brhHeadline,
+    brhDescription,
+    brhBaseImage,
+    brhRevealImage,
+    brhSpotlightSize,
+    brhSpeed,
+    bwPreset,
+    bwChrome,
+    bwFrame,
+    bwDots,
+    bwTransition,
+    bwTheme,
+    bwAccent,
+    bwWindowBg,
+    bwTextColor,
+    bwRadius,
+    bwAspect,
+    bwInterval,
+    bwTyping,
+    bwLoader,
+    bwScroll,
+    bwControls,
+    bwAutoplay,
+    bwLoop,
+    bwPauseOnHover,
+    gtPreset,
+    gtText,
+    gtCompletions,
+    gtTextColor,
+    gtAccent,
+    gtFont,
+    gtAlign,
+    gtCaret,
+    gtStreamBy,
+    gtClearStyle,
+    gtHintLabel,
+    gtFontSize,
+    gtFontWeight,
+    gtLineHeight,
+    gtLetterSpacing,
+    gtGhostOpacity,
+    gtTypeSpeed,
+    gtStreamSpeed,
+    gtThinkDelay,
+    gtAcceptDelay,
+    gtHoldDelay,
+    gtHint,
+    gtSweep,
+    gtCaretBlink,
+    gtLoop,
+    gtPauseOnHover,
+    gtClickToAccept,
+    gtPaused,
     onConfiguredCodeChange,
   ]);
+
+  const canvasViewportRef = React.useRef<HTMLDivElement>(null);
+  const autoAlignCooldownRef = React.useRef<number>(0);
+  const supportsPreviewScrollLock = SCROLL_INTERACTIVE_COMPONENTS.has(item.name);
+  const [previewScrollLocked, setPreviewScrollLocked] = React.useState<boolean>(() =>
+    SCROLL_INTERACTIVE_COMPONENTS.has(item.name)
+  );
+
+  React.useEffect(() => {
+    setPreviewScrollLocked(SCROLL_INTERACTIVE_COMPONENTS.has(item.name));
+  }, [item.name]);
+
+  // Lock page scroll while hovering/scrolling inside scroll-interactive components,
+  // smoothly auto-frame the component if partially off-screen, and allow Shift+Scroll or Unlock toggle to pass through.
+  React.useEffect(() => {
+    if (!interactive || !showKnobs || !supportsPreviewScrollLock) return;
+    const canvasEl = canvasViewportRef.current;
+    if (!canvasEl) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey || e.deltaY === 0) return;
+
+      // Allow Shift+Wheel or Alt+Wheel or unlocked mode to scroll the main page directly
+      if (!previewScrollLocked || e.shiftKey || e.altKey) {
+        if (e.shiftKey || e.altKey) {
+          const scrollContainer = document.getElementById("main-scroll-container");
+          if (scrollContainer) {
+            e.preventDefault();
+            scrollContainer.scrollBy({ top: e.deltaY, behavior: "auto" });
+          }
+        }
+        return;
+      }
+
+      // Allow genuine inner scrollables (e.g., modal/drawer/code list inside preview) to scroll themselves
+      let cur = e.target as HTMLElement | null;
+      while (cur && cur !== canvasEl) {
+        if (cur.tagName === "TEXTAREA") return;
+        const st = window.getComputedStyle(cur);
+        if ((st.overflowY === "auto" || st.overflowY === "scroll") && cur.scrollHeight > cur.clientHeight + 2) {
+          const canScrollDown = e.deltaY > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1;
+          const canScrollUp = e.deltaY < 0 && cur.scrollTop > 1;
+          if (canScrollDown || canScrollUp) return;
+        }
+        cur = cur.parentElement;
+      }
+
+      // Stop the main page from scrolling while interacting inside the component canvas
+      e.preventDefault();
+
+      const scrollContainer = document.getElementById("main-scroll-container");
+      if (!scrollContainer) return;
+
+      const now = performance.now();
+      if (now < autoAlignCooldownRef.current) return;
+
+      const cRect = scrollContainer.getBoundingClientRect();
+      const vRect = canvasEl.getBoundingClientRect();
+      const headerOffset = 64;
+      const availH = cRect.height - headerOffset;
+
+      const needsAlign =
+        vRect.top < cRect.top + headerOffset ||
+        vRect.top > cRect.top + headerOffset + 48 ||
+        vRect.bottom > cRect.bottom - 8;
+
+      if (needsAlign) {
+        autoAlignCooldownRef.current = now + 450;
+        const targetOffset =
+          vRect.height <= availH - 24
+            ? vRect.top + vRect.height / 2 - (cRect.top + headerOffset + availH / 2)
+            : vRect.top - (cRect.top + headerOffset + 12);
+
+        if (Math.abs(targetOffset) > 6) {
+          const maxScroll = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight);
+          const nextTop = Math.max(0, Math.min(maxScroll, scrollContainer.scrollTop + targetOffset));
+          scrollContainer.scrollTo({ top: nextTop, behavior: "smooth" });
+        }
+      }
+    };
+
+    canvasEl.addEventListener("wheel", onWheel, { passive: false });
+    return () => canvasEl.removeEventListener("wheel", onWheel);
+  }, [interactive, showKnobs, supportsPreviewScrollLock, previewScrollLocked]);
 
   const viewportWidth =
     viewport === "mobile"
@@ -4476,10 +4942,15 @@ export function ComponentPreviewStage({
     <div className={cn(showKnobs ? "space-y-4" : "h-full w-full flex items-center justify-center", className)}>
       {/* 1. Canvas Viewport */}
       <div
+        ref={canvasViewportRef}
+        data-lenis-prevent={interactive && showKnobs && supportsPreviewScrollLock && previewScrollLocked ? "" : undefined}
         className={cn(
           "relative mx-auto transition-all duration-300 ease-out",
           showKnobs
-            ? "p-6 sm:p-10 flex flex-col items-center justify-center min-h-[260px] rounded-xl border border-[var(--canvas-border)] bg-[var(--canvas-bg)] text-[var(--text-primary)] overflow-visible shadow-xs"
+            ? cn(
+                "p-6 sm:p-10 flex flex-col items-center justify-center min-h-[260px] rounded-xl border border-[var(--canvas-border)] bg-[var(--canvas-bg)] text-[var(--text-primary)] overflow-visible shadow-xs",
+                supportsPreviewScrollLock && previewScrollLocked && "overscroll-contain"
+              )
             : "p-0 flex items-center justify-center h-full w-full border-none bg-transparent shadow-none",
           viewportWidth,
           showGrid && "bg-[radial-gradient(var(--canvas-grid-dot)_1px,transparent_1px)] [background-size:16px_16px]",
@@ -4493,17 +4964,43 @@ export function ComponentPreviewStage({
             {viewport === "mobile" ? "375px • Mobile" : "768px • Tablet"}
           </div>
         )}
-        {/* Reset Action (Top right) */}
+        {/* Top-Right Canvas Actions: Scroll Lock Toggle (for scroll-interactive components) & Reset */}
         {interactive && showKnobs && (
-          <button
-            type="button"
-            onClick={handleResetAll}
-            className="absolute top-3 right-3 p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer"
-            title="Reset component to default properties"
-            aria-label="Reset to default"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+          <div className="absolute top-3 right-3 z-20 flex items-center gap-1">
+            {supportsPreviewScrollLock && (
+              <button
+                type="button"
+                onClick={() => setPreviewScrollLocked((prev) => !prev)}
+                className={cn(
+                  "p-1.5 rounded transition-colors cursor-pointer",
+                  previewScrollLocked
+                    ? "text-[var(--accent-green)] bg-[var(--accent-green)]/10 hover:bg-[var(--accent-green)]/20"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
+                )}
+                title={
+                  previewScrollLocked
+                    ? "Preview scroll locked (click to allow page scroll)"
+                    : "Page scroll unlocked (click to lock scroll inside preview)"
+                }
+                aria-label={previewScrollLocked ? "Unlock page scroll" : "Lock scroll to preview"}
+              >
+                {previewScrollLocked ? (
+                  <Lock className="h-3.5 w-3.5" />
+                ) : (
+                  <Unlock className="h-3.5 w-3.5" />
+                )}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleResetAll}
+              className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer"
+              title="Reset component to default properties"
+              aria-label="Reset to default"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          </div>
         )}
 
         {/* Unified Floating Variant Navigation Dock (Canvas Bottom) */}
@@ -6452,46 +6949,6 @@ export function ComponentPreviewStage({
             </div>
           )}
 
-          {/* Quantum Particles Cursor Live Interactive Preview */}
-          {item.name === "quantum-particles-cursor" && (
-            <div
-              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#060710] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#060710] relative select-none"}
-              style={{ height: showKnobs ? 520 : "100%", minHeight: showKnobs ? 520 : 340 }}
-            >
-              <QuantumParticlesCursor
-                variant={quantumVariant}
-                color={quantumColor}
-                secondaryColor={quantumSecondary}
-                particleCount={quantumParticleCount}
-                connectDistance={quantumConnectDist}
-                forceMode={quantumForce}
-                gravity={quantumGravity}
-                cursorRadius={quantumRadius}
-                shockwave={quantumShockwave}
-                className="w-full h-full"
-              >
-                <div className="flex flex-col items-center justify-center h-full gap-4 p-6 text-center select-none pointer-events-none">
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-sky-400 font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-                    Constellation Laser Filaments
-                  </span>
-                  <div className="space-y-1 max-w-md">
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                      Quantum Particles Cursor
-                    </h3>
-                    <p className="text-xs sm:text-sm text-neutral-400">
-                      Particle network with gravitational laser filaments. Click to unleash an expanding quantum shockwave.
-                    </p>
-                  </div>
-                  <div className="flex gap-2 text-[11px] font-mono text-neutral-500 mt-2">
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Gravity Well</span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Synaptic Mesh</span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Shockwave Pulse</span>
-                  </div>
-                </div>
-              </QuantumParticlesCursor>
-            </div>
-          )}
-
           {/* Spotlight Cursor Live Interactive Preview */}
           {item.name === "spotlight-cursor" && (
             <div
@@ -8269,8 +8726,8 @@ export function ComponentPreviewStage({
 
           {/* Shaped Image Card */}
           {item.name === "shaped-image-card" && (
-            <div className="w-full flex flex-col items-center justify-center py-6 px-4 space-y-8 max-w-4xl mx-auto">
-              {viewport === "mobile" ? (
+            <div className={cn("w-full flex flex-col items-center justify-center mx-auto", showKnobs ? "py-6 px-4 space-y-8 max-w-4xl" : "py-1 max-w-md")}>
+              {showKnobs && viewport === "mobile" ? (
                 <MobilePreviewChassis isLightMode={isLightMode} title="Gallery" subtitle="SHAPED CARDS">
                   <div className="flex-1 flex flex-col p-4 space-y-4 overflow-y-auto">
                     <ShapedImageCard
@@ -8343,8 +8800,9 @@ export function ComponentPreviewStage({
                     />
                   </div>
 
-                  {/* Multi-Shape Comparison Gallery */}
-                  <div className="w-full space-y-3 pt-4 border-t border-[var(--border)]">
+                  {/* Multi-Shape Comparison Gallery (only in full playground mode) */}
+                  {showKnobs && (
+                    <div className="w-full space-y-3 pt-4 border-t border-[var(--border)]">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] font-bold">
                         Shape Preset Archetypes
@@ -8409,7 +8867,8 @@ export function ComponentPreviewStage({
                         </button>
                       ))}
                     </div>
-                  </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -9629,6 +10088,185 @@ export function ComponentPreviewStage({
                 showCounts={nfsShowCounts}
                 onCtaClick={(e) => e.preventDefault()}
                 onCardClick={(_card, _idx, e) => e.preventDefault()}
+              />
+            </div>
+          )}
+
+          {/* Arc List */}
+          {item.name === "arc-list" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+                  : "w-full h-full rounded-2xl overflow-hidden"
+              }
+            >
+              <ArcList
+                preset={arcPreset}
+                orientation={arcOrientation}
+                imageSide={arcImageSide}
+                transition={arcTransition}
+                textColor={arcTextColor}
+                activeColor={arcActiveColor}
+                backgroundColor={arcBgColor}
+                curve={arcCurve}
+                spacing={arcSpacing}
+                visible={arcVisible}
+                fade={arcFade}
+                shrink={arcShrink}
+                blur={arcBlur}
+                fontSize={arcFontSize}
+                fontWeight={arcFontWeight}
+                interval={arcInterval}
+                smoothing={arcSmoothing}
+                inertia={arcInertia}
+                imageWidth={arcImageWidth}
+                imageAspect={arcImageAspect}
+                imageRadius={arcImageRadius}
+                gap={arcGap}
+                imageBlur={arcImageBlur}
+                showIndicator={arcIndicator}
+                showSubtitles={arcSubtitles}
+                autoplay={arcAutoplay}
+                pauseOnHover={arcPauseOnHover}
+                loop={arcLoop}
+                wheel={arcWheel}
+                draggable={arcDraggable}
+                className={showKnobs ? "min-h-[500px]" : "h-full min-h-[540px]"}
+              />
+            </div>
+          )}
+
+          {/* Tuck Pile Footer */}
+          {item.name === "tuck-pile-footer" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+                  : "w-full h-full rounded-2xl overflow-hidden"
+              }
+            >
+              <TuckPileFooter
+                headline={[tpfHeadline1, tpfHeadline2]}
+                height={showKnobs ? tpfHeight : "600px"}
+              />
+            </div>
+          )}
+
+          {/* Grain Dissolve */}
+          {item.name === "grain-dissolve" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden border border-[var(--border)] bg-[#070707] shadow-2xl"
+                  : "w-full h-full rounded-2xl overflow-hidden bg-[#070707]"
+              }
+            >
+              <GrainDissolve
+                src={gdSrc}
+                alt="Interactive grain dissolve image"
+                mode={gdMode}
+                color={gdColor}
+                density={gdDensity}
+                force={gdForce}
+              />
+            </div>
+          )}
+
+          {/* Dot Matrix Loader */}
+          {item.name === "dot-matrix-loader" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0a0a0c] shadow-2xl flex items-center justify-center py-8"
+                  : "w-full h-full rounded-2xl overflow-hidden bg-[#0a0a0c] flex items-center justify-center"
+              }
+            >
+              <DotMatrixLoader
+                mark={dmlMark}
+                color={dmlColor}
+                duration={dmlDuration}
+                size={showKnobs ? dmlSize : 300}
+                loop={dmlLoop}
+              />
+            </div>
+          )}
+
+          {/* Bloom Reveal Hero */}
+          {item.name === "bloom-reveal-hero" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <BloomRevealHero
+                height={520}
+                palette={brhPalette}
+                headline={brhHeadline}
+                description={brhDescription}
+                baseImage={brhBaseImage.trim() || undefined}
+                revealImage={brhRevealImage.trim() || undefined}
+                spotlightSize={brhSpotlightSize}
+                speed={brhSpeed}
+              />
+            </div>
+          )}
+
+          {/* Browser Window */}
+          {item.name === "browser-window" && (
+            <div className="w-full max-w-[660px] mx-auto">
+              <BrowserWindow
+                preset={bwPreset}
+                chrome={bwChrome}
+                frame={bwFrame}
+                dots={bwDots}
+                transition={bwTransition}
+                theme={bwTheme}
+                accent={bwAccent}
+                windowBg={bwWindowBg}
+                textColor={bwTextColor}
+                radius={bwRadius}
+                aspect={bwAspect}
+                interval={bwInterval}
+                typing={bwTyping}
+                loader={bwLoader}
+                scroll={bwScroll}
+                controls={bwControls}
+                autoplay={bwAutoplay}
+                loop={bwLoop}
+                pauseOnHover={bwPauseOnHover}
+              />
+            </div>
+          )}
+
+          {/* Ghost Type */}
+          {item.name === "ghost-type" && (
+            <div className="w-full max-w-[820px] mx-auto px-6 py-20 flex items-center justify-center">
+              <GhostType
+                preset={gtPreset}
+                text={gtText}
+                completions={gtCompletions}
+                textColor={gtTextColor}
+                accent={gtAccent}
+                font={gtFont}
+                align={gtAlign}
+                caret={gtCaret}
+                streamBy={gtStreamBy}
+                clearStyle={gtClearStyle}
+                hintLabel={gtHintLabel}
+                fontSize={gtFontSize}
+                fontWeight={gtFontWeight}
+                lineHeight={gtLineHeight}
+                letterSpacing={gtLetterSpacing}
+                ghostOpacity={gtGhostOpacity}
+                typeSpeed={gtTypeSpeed}
+                streamSpeed={gtStreamSpeed}
+                thinkDelay={gtThinkDelay}
+                acceptDelay={gtAcceptDelay}
+                holdDelay={gtHoldDelay}
+                hint={gtHint}
+                sweep={gtSweep}
+                caretBlink={gtCaretBlink}
+                loop={gtLoop}
+                pauseOnHover={gtPauseOnHover}
+                clickToAccept={gtClickToAccept}
+                paused={gtPaused}
               />
             </div>
           )}
@@ -14183,111 +14821,6 @@ export function ComponentPreviewStage({
               </>
             )}
 
-            {/* 31. Quantum Particles Cursor Controls */}
-            {item.name === "quantum-particles-cursor" && (
-              <>
-                <CustomizeTile label="Preset">
-                  <CustomizeSelect
-                    value={quantumVariant}
-                    onChange={(val) => applyVariant(val)}
-                    options={["cyber-constellation", "synaptic-neural", "cosmic-supernova", "bioluminescent", "matrix-grid"]}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Primary Color">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={quantumColor}
-                      onChange={(e) => setQuantumColor(e.target.value)}
-                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
-                    />
-                    <CustomizeInput
-                      value={quantumColor}
-                      onChange={setQuantumColor}
-                      placeholder="#38bdf8"
-                    />
-                  </div>
-                </CustomizeTile>
-
-                <CustomizeTile label="Secondary Color">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={quantumSecondary}
-                      onChange={(e) => setQuantumSecondary(e.target.value)}
-                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
-                    />
-                    <CustomizeInput
-                      value={quantumSecondary}
-                      onChange={setQuantumSecondary}
-                      placeholder="#6366f1"
-                    />
-                  </div>
-                </CustomizeTile>
-
-                <CustomizeTile label="Force Mode">
-                  <CustomizeSelect
-                    value={quantumForce}
-                    onChange={(val) => setQuantumForce(val as any)}
-                    options={["attract", "repel", "orbit"]}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Particle Count">
-                  <CustomizeSlider
-                    value={quantumParticleCount}
-                    onChange={setQuantumParticleCount}
-                    min={20}
-                    max={120}
-                    step={5}
-                    formatValue={(v) => `${v}`}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Connect Distance">
-                  <CustomizeSlider
-                    value={quantumConnectDist}
-                    onChange={setQuantumConnectDist}
-                    min={40}
-                    max={150}
-                    step={5}
-                    formatValue={(v) => `${v}px`}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Gravity Strength">
-                  <CustomizeSlider
-                    value={quantumGravity}
-                    onChange={setQuantumGravity}
-                    min={0.1}
-                    max={2.0}
-                    step={0.1}
-                    formatValue={(v) => v.toFixed(1)}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Radius of Influence">
-                  <CustomizeSlider
-                    value={quantumRadius}
-                    onChange={setQuantumRadius}
-                    min={60}
-                    max={240}
-                    step={10}
-                    formatValue={(v) => `${v}px`}
-                  />
-                </CustomizeTile>
-
-                <CustomizeTile label="Shockwave Pulse">
-                  <CustomizeSwitch
-                    checked={quantumShockwave}
-                    onChange={setQuantumShockwave}
-                    label="Ripple Shockwave on Click"
-                  />
-                </CustomizeTile>
-              </>
-            )}
-
             {/* 32. Spotlight Cursor Controls */}
             {item.name === "spotlight-cursor" && (
               <>
@@ -14841,6 +15374,177 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Error Code"><CustomizeInput value={nfsErrorCode} onChange={setNfsErrorCode} placeholder="Error 404" /></CustomizeTile>
                 <CustomizeTile label="CTA Label"><CustomizeInput value={nfsCtaLabel} onChange={setNfsCtaLabel} placeholder="Go to homepage" /></CustomizeTile>
                 <CustomizeTile label="Show Card Counts"><CustomizeSwitch checked={nfsShowCounts} onChange={setNfsShowCounts} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "arc-list" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={arcPreset} onChange={(v) => setArcPreset(v as ArcListPreset)} options={["arc", "editorial", "minimal", "tight", "wide"]} /></CustomizeTile>
+                <CustomizeTile label="Orientation"><CustomizeSelect value={arcOrientation} onChange={(v) => setArcOrientation(v as ArcListOrientation)} options={["auto", "vertical", "horizontal"]} /></CustomizeTile>
+                <CustomizeTile label="Image Side"><CustomizeSelect value={arcImageSide} onChange={(v) => setArcImageSide(v as ArcListImageSide)} options={["left", "right"]} /></CustomizeTile>
+                <CustomizeTile label="Transition"><CustomizeSelect value={arcTransition} onChange={(v) => setArcTransition(v as ArcListTransition)} options={["blur", "fade", "slide", "scale"]} /></CustomizeTile>
+                <CustomizeTile label="Text">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={arcTextColor} onChange={setArcTextColor} placeholder="#737373" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(arcTextColor) ? arcTextColor : "#737373"} onChange={(e) => setArcTextColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Active">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={arcActiveColor} onChange={setArcActiveColor} placeholder="#B19EEF" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(arcActiveColor) ? arcActiveColor : "#B19EEF"} onChange={(e) => setArcActiveColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={arcBgColor} onChange={setArcBgColor} placeholder="#0A0A0A" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(arcBgColor) ? arcBgColor : "#0A0A0A"} onChange={(e) => setArcBgColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Curve"><CustomizeSlider value={arcCurve} onChange={setArcCurve} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Spacing"><CustomizeSlider value={arcSpacing} onChange={setArcSpacing} min={40} max={120} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Visible"><CustomizeSlider value={arcVisible} onChange={setArcVisible} min={1} max={5} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Fade"><CustomizeSlider value={arcFade} onChange={setArcFade} min={0} max={0.6} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Shrink"><CustomizeSlider value={arcShrink} onChange={setArcShrink} min={0} max={0.3} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Blur"><CustomizeSlider value={arcBlur} onChange={setArcBlur} min={0} max={8} step={0.5} formatValue={(v) => `${v.toFixed(1)}px`} /></CustomizeTile>
+                <CustomizeTile label="Font Size"><CustomizeSlider value={arcFontSize} onChange={setArcFontSize} min={18} max={48} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Font Weight"><CustomizeSlider value={arcFontWeight} onChange={setArcFontWeight} min={300} max={800} step={100} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={arcInterval} onChange={setArcInterval} min={1} max={8} step={0.5} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+                <CustomizeTile label="Smoothing"><CustomizeSlider value={arcSmoothing} onChange={setArcSmoothing} min={0.1} max={1.2} step={0.05} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+                <CustomizeTile label="Inertia"><CustomizeSlider value={arcInertia} onChange={setArcInertia} min={0} max={0.95} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Image Width"><CustomizeSlider value={arcImageWidth} onChange={setArcImageWidth} min={180} max={440} step={10} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Image Aspect"><CustomizeSlider value={arcImageAspect} onChange={setArcImageAspect} min={0.5} max={1.5} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Image Radius"><CustomizeSlider value={arcImageRadius} onChange={setArcImageRadius} min={0} max={32} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Gap"><CustomizeSlider value={arcGap} onChange={setArcGap} min={16} max={120} step={4} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Image Blur"><CustomizeSlider value={arcImageBlur} onChange={setArcImageBlur} min={0} max={36} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Indicator"><CustomizeSwitch checked={arcIndicator} onChange={setArcIndicator} /></CustomizeTile>
+                <CustomizeTile label="Subtitles"><CustomizeSwitch checked={arcSubtitles} onChange={setArcSubtitles} /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={arcAutoplay} onChange={setArcAutoplay} /></CustomizeTile>
+                <CustomizeTile label="Pause On Hover"><CustomizeSwitch checked={arcPauseOnHover} onChange={setArcPauseOnHover} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={arcLoop} onChange={setArcLoop} /></CustomizeTile>
+                <CustomizeTile label="Wheel"><CustomizeSwitch checked={arcWheel} onChange={setArcWheel} /></CustomizeTile>
+                <CustomizeTile label="Draggable"><CustomizeSwitch checked={arcDraggable} onChange={setArcDraggable} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "tuck-pile-footer" && (
+              <>
+                <CustomizeTile label="Headline Line 1"><CustomizeInput value={tpfHeadline1} onChange={setTpfHeadline1} placeholder="Built in the open." /></CustomizeTile>
+                <CustomizeTile label="Headline Line 2"><CustomizeInput value={tpfHeadline2} onChange={setTpfHeadline2} placeholder="Shipped to your stack." /></CustomizeTile>
+                <CustomizeTile label="Min Height"><CustomizeSelect value={tpfHeight} onChange={setTpfHeight} options={["560px", "640px", "720px", "100svh"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "grain-dissolve" && (
+              <>
+                <CustomizeTile label="Mode"><CustomizeSelect value={gdMode} onChange={(v) => setGdMode(v as GrainDissolveMode)} options={["photo", "mono"]} /></CustomizeTile>
+                <CustomizeTile label="Sample Image">
+                  <CustomizeSelect
+                    value={gdSrc}
+                    onChange={setGdSrc}
+                    options={[
+                      { label: "Colored Portrait", value: DEFAULT_GRAIN_DISSOLVE_IMAGE },
+                      { label: "Neon Architecture", value: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1000&auto=format&fit=crop&q=80" },
+                      { label: "Vibrant Abstract", value: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1000&auto=format&fit=crop&q=80" },
+                      { label: "Chrome Ribbons", value: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1000&auto=format&fit=crop&q=80" },
+                    ]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Image URL"><CustomizeInput value={gdSrc} onChange={setGdSrc} placeholder="https://images.unsplash.com/..." /></CustomizeTile>
+                {gdMode === "mono" && (
+                  <CustomizeTile label="Mono Color">
+                    <div className="flex items-center gap-2">
+                      <CustomizeInput value={gdColor} onChange={setGdColor} placeholder="#f3efe8" />
+                      <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(gdColor) ? gdColor : "#f3efe8"} onChange={(e) => setGdColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                    </div>
+                  </CustomizeTile>
+                )}
+                <CustomizeTile label="Density"><CustomizeSlider value={gdDensity} onChange={setGdDensity} min={0.5} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Force"><CustomizeSlider value={gdForce} onChange={setGdForce} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "dot-matrix-loader" && (
+              <>
+                <CustomizeTile label="Mark"><CustomizeInput value={dmlMark} onChange={setDmlMark} placeholder="Ready" /></CustomizeTile>
+                <CustomizeTile label="Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={dmlColor} onChange={setDmlColor} placeholder="#F3EFE6" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(dmlColor) ? dmlColor : "#F3EFE6"} onChange={(e) => setDmlColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={dmlDuration} onChange={setDmlDuration} min={1} max={10} step={0.2} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+                <CustomizeTile label="Size"><CustomizeSlider value={dmlSize} onChange={setDmlSize} min={200} max={440} step={20} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={dmlLoop} onChange={setDmlLoop} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "bloom-reveal-hero" && (
+              <>
+                <CustomizeTile label="Palette"><CustomizeSelect value={brhPalette} onChange={(v) => setBrhPalette(v as BloomHeroPalette)} options={["charred-orchard", "obsidian-meadow", "twilight-fern"]} /></CustomizeTile>
+                <CustomizeTile label="Headline"><CustomizeInput value={brhHeadline} onChange={setBrhHeadline} placeholder="From dark bark.\nNew life blooms." /></CustomizeTile>
+                <CustomizeTile label="Description"><CustomizeInput value={brhDescription} onChange={setBrhDescription} placeholder="Move your pointer across the charred timber..." /></CustomizeTile>
+                <CustomizeTile label="Base Image URL"><CustomizeInput value={brhBaseImage} onChange={setBrhBaseImage} placeholder="Default charred branch (or paste URL)" /></CustomizeTile>
+                <CustomizeTile label="Reveal Image URL"><CustomizeInput value={brhRevealImage} onChange={setBrhRevealImage} placeholder="Default blooming branch (or paste URL)" /></CustomizeTile>
+                <CustomizeTile label="Spotlight Size"><CustomizeSlider value={brhSpotlightSize} onChange={setBrhSpotlightSize} min={0.4} max={1.8} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Drift Speed"><CustomizeSlider value={brhSpeed} onChange={setBrhSpeed} min={0} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "browser-window" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={bwPreset} onChange={(v) => handleBwPresetChange(v as BrowserWindowPreset)} options={["studio", "minimal", "showcase", "editorial"]} /></CustomizeTile>
+                <CustomizeTile label="Chrome"><CustomizeSelect value={bwChrome} onChange={(v) => setBwChrome(v as BrowserWindowChrome)} options={["compact", "tall", "tabs"]} /></CustomizeTile>
+                <CustomizeTile label="Frame"><CustomizeSelect value={bwFrame} onChange={(v) => setBwFrame(v as BrowserWindowFrame)} options={["inset", "flush", "bordered"]} /></CustomizeTile>
+                <CustomizeTile label="Dots"><CustomizeSelect value={bwDots} onChange={(v) => setBwDots(v as BrowserWindowDots)} options={["mono", "traffic", "none"]} /></CustomizeTile>
+                <CustomizeTile label="Transition"><CustomizeSelect value={bwTransition} onChange={(v) => setBwTransition(v as BrowserWindowTransition)} options={["blur", "slide", "fade", "scale"]} /></CustomizeTile>
+                <CustomizeTile label="Theme"><CustomizeSelect value={bwTheme} onChange={(v) => setBwTheme(v as BrowserWindowTheme)} options={["auto", "dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Accent"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)] uppercase">{bwAccent}</span><input type="color" value={bwAccent} onChange={(e) => setBwAccent(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Window"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)] uppercase">{bwWindowBg}</span><input type="color" value={bwWindowBg} onChange={(e) => setBwWindowBg(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Text"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)] uppercase">{bwTextColor}</span><input type="color" value={bwTextColor} onChange={(e) => setBwTextColor(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Radius"><CustomizeSlider value={bwRadius} onChange={setBwRadius} min={0} max={32} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Aspect"><CustomizeSlider value={bwAspect} onChange={setBwAspect} min={1.0} max={2.2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={bwInterval} onChange={setBwInterval} min={1500} max={8000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Typing"><CustomizeSwitch checked={bwTyping} onChange={setBwTyping} /></CustomizeTile>
+                <CustomizeTile label="Loader"><CustomizeSwitch checked={bwLoader} onChange={setBwLoader} /></CustomizeTile>
+                <CustomizeTile label="Scroll"><CustomizeSwitch checked={bwScroll} onChange={setBwScroll} /></CustomizeTile>
+                <CustomizeTile label="Controls"><CustomizeSwitch checked={bwControls} onChange={setBwControls} /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={bwAutoplay} onChange={setBwAutoplay} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={bwLoop} onChange={setBwLoop} /></CustomizeTile>
+                <CustomizeTile label="Pause On Hover"><CustomizeSwitch checked={bwPauseOnHover} onChange={setBwPauseOnHover} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "ghost-type" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={gtPreset} onChange={(v) => handleGtPresetChange(v as GhostTypePreset)} options={["editor", "terminal", "minimal", "typewriter"]} /></CustomizeTile>
+                <CustomizeTile label="Text"><CustomizeInput value={gtText} onChange={setGtText} placeholder="Build anything" /></CustomizeTile>
+                <CustomizeTile label="Completions"><CustomizeInput value={gtCompletions} onChange={setGtCompletions} placeholder="with a single prompt. | for your whole team." /></CustomizeTile>
+                <CustomizeTile label="Text Colour"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)] uppercase">{gtTextColor}</span><input type="color" value={gtTextColor} onChange={(e) => setGtTextColor(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Accent"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)] uppercase">{gtAccent}</span><input type="color" value={gtAccent} onChange={(e) => setGtAccent(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Font"><CustomizeSelect value={gtFont} onChange={(v) => setGtFont(v as GhostTypeFont)} options={["inherit", "mono", "serif", "sans"]} /></CustomizeTile>
+                <CustomizeTile label="Align"><CustomizeSelect value={gtAlign} onChange={(v) => setGtAlign(v as GhostTypeAlign)} options={["left", "center", "right"]} /></CustomizeTile>
+                <CustomizeTile label="Caret"><CustomizeSelect value={gtCaret} onChange={(v) => setGtCaret(v as GhostTypeCaret)} options={["bar", "block", "underline", "none"]} /></CustomizeTile>
+                <CustomizeTile label="Stream By"><CustomizeSelect value={gtStreamBy} onChange={(v) => setGtStreamBy(v as GhostTypeStreamBy)} options={["word", "char"]} /></CustomizeTile>
+                <CustomizeTile label="Clear Style"><CustomizeSelect value={gtClearStyle} onChange={(v) => setGtClearStyle(v as GhostTypeClearStyle)} options={["select", "backspace", "fade"]} /></CustomizeTile>
+                <CustomizeTile label="Hint Label"><CustomizeInput value={gtHintLabel} onChange={setGtHintLabel} placeholder="Tab" /></CustomizeTile>
+                <CustomizeTile label="Font Size"><CustomizeSlider value={gtFontSize} onChange={setGtFontSize} min={24} max={84} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Font Weight"><CustomizeSlider value={gtFontWeight} onChange={setGtFontWeight} min={400} max={800} step={100} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Line Height"><CustomizeSlider value={gtLineHeight} onChange={setGtLineHeight} min={0.9} max={1.5} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Letter Spacing"><CustomizeSlider value={gtLetterSpacing} onChange={setGtLetterSpacing} min={-0.06} max={0.04} step={0.005} formatValue={(v) => `${v.toFixed(3)}em`} /></CustomizeTile>
+                <CustomizeTile label="Ghost Opacity"><CustomizeSlider value={gtGhostOpacity} onChange={setGtGhostOpacity} min={0.15} max={0.7} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Type Speed"><CustomizeSlider value={gtTypeSpeed} onChange={setGtTypeSpeed} min={15} max={120} step={5} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Stream Speed"><CustomizeSlider value={gtStreamSpeed} onChange={setGtStreamSpeed} min={20} max={180} step={5} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Think Delay"><CustomizeSlider value={gtThinkDelay} onChange={setGtThinkDelay} min={100} max={1500} step={50} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Accept Delay"><CustomizeSlider value={gtAcceptDelay} onChange={setGtAcceptDelay} min={300} max={3000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Hold Delay"><CustomizeSlider value={gtHoldDelay} onChange={setGtHoldDelay} min={500} max={4000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Hint"><CustomizeSwitch checked={gtHint} onChange={setGtHint} /></CustomizeTile>
+                <CustomizeTile label="Sweep"><CustomizeSwitch checked={gtSweep} onChange={setGtSweep} /></CustomizeTile>
+                <CustomizeTile label="Caret Blink"><CustomizeSwitch checked={gtCaretBlink} onChange={setGtCaretBlink} /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={gtLoop} onChange={setGtLoop} /></CustomizeTile>
+                <CustomizeTile label="Pause On Hover"><CustomizeSwitch checked={gtPauseOnHover} onChange={setGtPauseOnHover} /></CustomizeTile>
+                <CustomizeTile label="Click To Accept"><CustomizeSwitch checked={gtClickToAccept} onChange={setGtClickToAccept} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={gtPaused} onChange={setGtPaused} /></CustomizeTile>
               </>
             )}
 

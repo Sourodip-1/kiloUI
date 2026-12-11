@@ -17,13 +17,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ContourTide, ContourTidePreset } from "@/registry/ui/contour-tide";
-import TargetCursor from "@/registry/ui/target-cursor";
-import { KineticText } from "@/registry/ui/kinetic-text";
-import { ExpandingCard } from "@/registry/ui/expanding-card";
-import { LiquidMetalBackground } from "@/registry/ui/liquid-metal-background";
+import { ContourTide } from "@/registry/ui/contour-tide";
+import { OrbitalHorizon, OrbitalHorizonPreset } from "@/registry/ui/orbital-horizon";
+import { ArcList, ArcListTransition } from "@/registry/ui/arc-list";
+import { CircularGallery } from "@/registry/ui/circular-gallery";
+import { SpotlightIrisHero, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
+import { ReadingMorphCard } from "@/registry/ui/reading-morph-card";
 import { OptionWheel } from "@/registry/ui/option-wheel";
-import { Footer } from "@/components/footer";
+import { KiloTuckFooter } from "@/components/kilo-tuck-footer";
 import { VectorKiloLogo } from "@/components/vector-icons";
 import { useAppShell } from "@/components/app-shell";
 import { McpLandingSection } from "@/components/mcp-landing-section";
@@ -126,11 +127,11 @@ function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 const WHEEL_ITEMS = [
-  "Contour Tide",
-  "Target Cursor",
-  "Kinetic Text",
-  "Liquid Metal",
-  "Expanding Card",
+  "Orbital Horizon",
+  "Arc List",
+  "Circular Gallery",
+  "Spotlight Iris",
+  "Reading Morph",
 ];
 
 export default function LandingPage() {
@@ -158,16 +159,10 @@ export default function LandingPage() {
   const [scrollProgress, setScrollProgress] = React.useState(0);
 
   // Stage component states
-  const [shaderPreset, setShaderPreset] = React.useState<ContourTidePreset>("silver");
-  const [metalTone, setMetalTone] = React.useState<
-    "pure-silver" | "cobalt-chrome" | "liquid-gold" | "titanium"
-  >("pure-silver");
-  const [kineticVariant, setKineticVariant] = React.useState<
-    "scramble-decode" | "wave-ripple" | "rubber-band" | "magnetic-tilt"
-  >("scramble-decode");
-
-  // Ref for scoped TargetCursor container
-  const cursorSandboxRef = React.useRef<HTMLDivElement>(null);
+  const [orbitalPreset, setOrbitalPreset] = React.useState<OrbitalHorizonPreset>("Dawn");
+  const [arcTransition, setArcTransition] = React.useState<ArcListTransition>("blur");
+  const [galleryMode, setGalleryMode] = React.useState<"compact" | "wide" | "static">("compact");
+  const [irisLensShape, setIrisLensShape] = React.useState<SpotlightLensShape>("circle");
 
   // Track scroll position to compact navbar and compute sticky scroll progress
   React.useEffect(() => {
@@ -238,53 +233,53 @@ export default function LandingPage() {
     switch (activeIndex) {
       case 0:
         return {
-          title: "Contour Tide",
+          title: "Orbital Horizon",
           category: "Backgrounds & Shaders",
-          slug: "contour-tide",
-          tag: "WebGL2 • Raymarching",
-          command: "npx @kilo-ui/cli add contour-tide",
-          desc: "Ocean of particles rolling in mathematical Gerstner waves with interactive swells.",
+          slug: "orbital-horizon",
+          tag: "WebGL2 • Atmospheric Shader",
+          command: "npx @kilo-ui/cli add orbital-horizon",
+          desc: "Orbital planetary horizon shader with volumetric atmosphere, aurora, and starfield.",
           icon: Waves,
         };
       case 1:
         return {
-          title: "Target Cursor",
-          category: "Precision Cursors",
-          slug: "target-cursor",
-          tag: "Physics • Magnetic Lock",
-          command: "npx @kilo-ui/cli add target-cursor",
-          desc: "Hardware reticle cursor that snaps corner brackets onto interactive UI targets.",
-          icon: Crosshair,
+          title: "Arc List",
+          category: "Media & Layout",
+          slug: "arc-list",
+          tag: "Curved Inertia • Image Sync",
+          command: "npx @kilo-ui/cli add arc-list",
+          desc: "Curved arc list of titles with sweeping highlight, wheel/drag inertia, and blurred image preview.",
+          icon: Type,
         };
       case 2:
         return {
-          title: "Kinetic Text",
-          category: "Motion Primitives",
-          slug: "kinetic-text",
-          tag: "Zero-Bundle • CSS / SVG",
-          command: "npx @kilo-ui/cli add kinetic-text",
-          desc: "Physics-driven typography supporting scramble decodes and rubber-band spring releases.",
-          icon: Type,
+          title: "Circular Gallery",
+          category: "Media & Layout",
+          slug: "circular-gallery",
+          tag: "Radial Physics • Lightbox",
+          command: "npx @kilo-ui/cli add circular-gallery",
+          desc: "Interactive circular ring image gallery with drag-to-spin inertia and modal lightbox.",
+          icon: Droplets,
         };
       case 3:
         return {
-          title: "Liquid Metal",
-          category: "Backgrounds & Shaders",
-          slug: "liquid-metal-background",
-          tag: "Raymarched SDF • Mercury Physics",
-          command: "npx @kilo-ui/cli add liquid-metal-background",
-          desc: "Viscous liquid chrome fluid simulation on GPU fragment shaders with cursor stretching.",
-          icon: Droplets,
+          title: "Spotlight Iris Hero",
+          category: "Heroes",
+          slug: "spotlight-iris-hero",
+          tag: "240Hz Loupe • X-Ray Reveal",
+          command: "npx @kilo-ui/cli add spotlight-iris-hero",
+          desc: "Magnetic X-ray optical loupe hero with hold-to-flood reveal and spring tracking.",
+          icon: Crosshair,
         };
       case 4:
       default:
         return {
-          title: "Expanding Card",
-          category: "Media & Layout",
-          slug: "expanding-card",
-          tag: "Fluid Grid • Layout Spring",
-          command: "npx @kilo-ui/cli add expanding-card",
-          desc: "Adaptive multi-card layout that smoothly expands on hover while fading adjacent items.",
+          title: "Reading Morph Card",
+          category: "Data Display",
+          slug: "reading-morph-card",
+          tag: "Dual-Face • Spring Morph",
+          command: "npx @kilo-ui/cli add reading-morph-card",
+          desc: "Dual-face book card that morphs between a dark full-bleed cover and a light scene carousel.",
           icon: LayoutGrid,
         };
     }
@@ -313,7 +308,7 @@ export default function LandingPage() {
               <span>ui</span>
             </div>
             <span className="inline-flex items-center ml-2 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-white/10 text-white/90 border border-white/15 backdrop-blur-md shadow-xs">
-              v1.39.0
+              v1.40.0
             </span>
           </Link>
 
@@ -516,17 +511,17 @@ export default function LandingPage() {
           {/* Hero Foreground Content */}
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-7 pointer-events-none">
             <div className="space-y-4 flex flex-col items-center">
-              {/* Version 1.39.0 Release Pill */}
+              {/* Version 1.40.0 Release Pill */}
               <Link
-                href="/components?category=Heroes"
+                href="/components"
                 className="group inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 backdrop-blur-md shadow-2xs pointer-events-auto transition-all duration-200"
               >
                 <span className="font-mono text-[11px] font-semibold text-[var(--accent-green)]">
-                  v1.39.0
+                  v1.40.0
                 </span>
                 <span className="h-3 w-[1px] bg-white/20" />
                 <span className="text-xs text-zinc-300 font-sans tracking-tight group-hover:text-white transition-colors">
-                  Interactive Wipe Heroes &amp; Morph Cards
+                  Arc List, Circular Gallery &amp; Lenis Smooth Scroll
                 </span>
                 <ArrowRight className="h-3 w-3 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-150" />
               </Link>
@@ -687,40 +682,34 @@ export default function LandingPage() {
 
             {/* RIGHT: Live Component Display (No enclosing outer card box) */}
             <div className="lg:col-span-7 flex flex-col justify-center relative">
-              {/* Option 0: Contour Tide WebGL Shader */}
+              {/* Option 0: Orbital Horizon WebGL Shader */}
               {activeIndex === 0 && (
                 <div className="w-full space-y-4 animate-in fade-in duration-300">
-                  <div className="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden border border-zinc-800/90 shadow-2xl bg-black">
-                    <ContourTide
-                      preset={shaderPreset}
-                      density={0.95}
-                      waveHeight={0.85}
-                      choppiness={0.65}
-                      speed={0.85}
-                      swell={1.25}
-                      clickRipples={true}
+                  <div className="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden border border-zinc-800/90 shadow-2xl bg-[#050507]">
+                    <OrbitalHorizon
+                      preset={orbitalPreset}
                       interactive={true}
+                      autoAurora={true}
                       className="w-full h-full"
-                    >
-                      <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center text-center p-4">
-                        <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 bg-black/60 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
-                          Click To Spawn Ripples • Move Mouse To Lift Waves
-                        </span>
-                      </div>
-                    </ContourTide>
+                    />
+                    <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-end text-center p-4">
+                      <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-300 bg-black/60 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+                        Atmospheric WebGL2 Horizon • Move Mouse To Orbit
+                      </span>
+                    </div>
                   </div>
 
                   {/* Preset Pills Bar */}
                   <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <div className="flex items-center gap-2">
-                      <span className="text-zinc-500">PRESET:</span>
-                      {(["silver", "ocean", "emerald", "cyberpunk"] as ContourTidePreset[]).map(
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-zinc-500 mr-1">PRESET:</span>
+                      {(["Dawn", "Eclipse", "Solaris", "Nebula", "Cryo"] as OrbitalHorizonPreset[]).map(
                         (p) => (
                           <button
                             key={p}
                             type="button"
-                            onClick={() => setShaderPreset(p)}
-                            className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${shaderPreset === p
+                            onClick={() => setOrbitalPreset(p)}
+                            className={`px-2.5 py-1 rounded text-xs transition-all cursor-pointer ${orbitalPreset === p
                                 ? "bg-white text-black font-semibold"
                                 : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                               }`}
@@ -731,8 +720,8 @@ export default function LandingPage() {
                       )}
                     </div>
                     <Link
-                      href="/components/contour-tide"
-                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors"
+                      href="/components/orbital-horizon"
+                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
                       <span>Inspect Primitive</span>
                       <ArrowRight className="h-3 w-3" />
@@ -741,75 +730,45 @@ export default function LandingPage() {
                 </div>
               )}
 
-              {/* Option 1: Target Cursor (Directly matching 2nd pic) */}
+              {/* Option 1: Arc List */}
               {activeIndex === 1 && (
                 <div className="w-full space-y-4 animate-in fade-in duration-300">
-                  <div
-                    ref={cursorSandboxRef}
-                    className="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden border border-zinc-800/90 bg-black/80 p-8 flex flex-col justify-between select-none shadow-2xl"
-                  >
-                    <TargetCursor
-                      container={cursorSandboxRef}
-                      targetSelector=".stage-target"
-                      variant="cyber-lock"
-                      cursorColor="#ffffff"
-                      cursorColorOnTarget="var(--accent-green)"
-                      padding={8}
-                      showLabel={true}
+                  <div className="relative w-full h-[280px] sm:h-[340px] rounded-2xl overflow-hidden border border-zinc-800/90 bg-[#0A0A0A] shadow-2xl flex items-center justify-center">
+                    <ArcList
+                      preset="arc"
+                      transition={arcTransition}
+                      imageWidth={210}
+                      spacing={54}
+                      fontSize={22}
+                      gap={36}
+                      visible={2}
+                      wheel={false}
+                      autoplay={true}
+                      className="h-full py-4 px-6"
                     />
-
-                    {/* Subtle CAD Grid overlay */}
-                    <div
-                      className="absolute inset-0 pointer-events-none opacity-20"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(to right, #27272a 1px, transparent 1px), linear-gradient(to bottom, #27272a 1px, transparent 1px)",
-                        backgroundSize: "32px 32px",
-                      }}
-                    />
-
-                    {/* Telemetry Header */}
-                    <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-zinc-500">
-                      <span>HOVER_ZONE // ACTIVE</span>
-                      <span className="text-[var(--accent-green)] font-semibold">MOVE MOUSE INSIDE</span>
-                    </div>
-
-                    {/* Interactive Reticle Target Buttons */}
-                    <div className="relative z-10 flex flex-wrap items-center justify-around gap-4 my-auto">
-                      <button
-                        type="button"
-                        data-cursor-label="LOCK_ALPHA"
-                        className="stage-target px-5 py-3 rounded-lg border border-zinc-700 bg-zinc-900/80 text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer"
-                      >
-                        [LOCK_ALPHA]
-                      </button>
-                      <button
-                        type="button"
-                        data-cursor-label="DEPLOY_SHIELD"
-                        className="stage-target px-5 py-3 rounded-lg border border-zinc-700 bg-zinc-900/80 text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer"
-                      >
-                        [DEPLOY_SHIELD]
-                      </button>
-                      <button
-                        type="button"
-                        data-cursor-label="ORBIT_STATION"
-                        className="stage-target px-5 py-3 rounded-lg border border-zinc-700 bg-zinc-900/80 text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer"
-                      >
-                        [ORBIT_STATION]
-                      </button>
-                    </div>
-
-                    <div className="relative z-10 text-center text-[11px] font-mono text-zinc-500">
-                      Brackets dynamically match radius and snap with spring physics.
-                    </div>
                   </div>
 
-                  {/* Actions Bar */}
+                  {/* Transition Pills Bar */}
                   <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <span className="text-zinc-500">PRECISION RETICLE CURSOR</span>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-zinc-500 mr-1">TRANSITION:</span>
+                      {(["blur", "fade", "slide", "scale"] as ArcListTransition[]).map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setArcTransition(t)}
+                          className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${arcTransition === t
+                              ? "bg-white text-black font-semibold"
+                              : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
+                            }`}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
                     <Link
-                      href="/components/target-cursor"
-                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors"
+                      href="/components/arc-list"
+                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
                       <span>Inspect Primitive</span>
                       <ArrowRight className="h-3 w-3" />
@@ -818,48 +777,42 @@ export default function LandingPage() {
                 </div>
               )}
 
-              {/* Option 2: Kinetic Text Interactive Playground */}
+              {/* Option 2: Circular Gallery */}
               {activeIndex === 2 && (
                 <div className="w-full space-y-4 animate-in fade-in duration-300">
-                  <div className="p-8 sm:p-12 rounded-2xl border border-zinc-800/90 bg-black/80 w-full text-center flex flex-col items-center justify-center min-h-[260px] sm:min-h-[320px] shadow-2xl">
-                    <KineticText
-                      text="KILO / MOTION"
-                      variant={kineticVariant}
-                      className="text-4xl sm:text-5xl md:text-6xl font-black font-mono tracking-tight text-white cursor-pointer select-none"
+                  <div className="relative w-full h-[280px] sm:h-[340px] rounded-2xl overflow-hidden border border-zinc-800/90 bg-[#0d0e11] shadow-2xl">
+                    <CircularGallery
+                      radiusPercent={galleryMode === "wide" ? 36 : 22}
+                      itemWidth={galleryMode === "wide" ? 130 : 115}
+                      itemHeight={galleryMode === "wide" ? 170 : 150}
+                      autoSpin={galleryMode === "static" ? 0 : galleryMode === "wide" ? 12 : 6}
+                      enableDrag={true}
+                      enableLightbox={false}
+                      className="h-full min-h-0"
                     />
-                    <p className="text-[11px] font-mono text-zinc-500 mt-6">
-                      Hover individual characters or click to trigger animation.
-                    </p>
                   </div>
 
-                  {/* Variant Switcher */}
+                  {/* Mode Switcher */}
                   <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <div className="flex items-center gap-2">
-                      <span className="text-zinc-500">EFFECT:</span>
-                      {(
-                        [
-                          "scramble-decode",
-                          "wave-ripple",
-                          "rubber-band",
-                          "magnetic-tilt",
-                        ] as const
-                      ).map((v) => (
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-zinc-500 mr-1">MODE:</span>
+                      {(["compact", "wide", "static"] as const).map((m) => (
                         <button
-                          key={v}
+                          key={m}
                           type="button"
-                          onClick={() => setKineticVariant(v)}
-                          className={`px-2.5 py-1 rounded text-xs transition-all cursor-pointer ${kineticVariant === v
+                          onClick={() => setGalleryMode(m)}
+                          className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${galleryMode === m
                               ? "bg-white text-black font-semibold"
                               : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                             }`}
                         >
-                          {v}
+                          {m}
                         </button>
                       ))}
                     </div>
                     <Link
-                      href="/components/kinetic-text"
-                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors"
+                      href="/components/circular-gallery"
+                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
                       <span>Inspect Primitive</span>
                       <ArrowRight className="h-3 w-3" />
@@ -868,53 +821,40 @@ export default function LandingPage() {
                 </div>
               )}
 
-              {/* Option 3: Liquid Metal Raymarched SDF Shader */}
+              {/* Option 3: Spotlight Iris Hero */}
               {activeIndex === 3 && (
                 <div className="w-full space-y-4 animate-in fade-in duration-300">
-                  <div className="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden border border-zinc-800/90 shadow-2xl bg-black">
-                    <LiquidMetalBackground
-                      colorTone={metalTone}
-                      intensity="balanced"
-                      speed={1.0}
-                      interactive={true}
-                      className="w-full h-full"
-                    >
-                      <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center text-center p-4">
-                        <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 bg-black/60 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
-                          Raymarched Viscous Fluid • Hover To Displace
-                        </span>
-                      </div>
-                    </LiquidMetalBackground>
+                  <div className="relative w-full h-[280px] sm:h-[340px] rounded-2xl overflow-hidden border border-zinc-800/90 shadow-2xl">
+                    <SpotlightIrisHero
+                      height={340}
+                      lensShape={irisLensShape}
+                      lensRadius={105}
+                      palette="monochrome-xray"
+                      showNav={false}
+                    />
                   </div>
 
-                  {/* Metal Tone Selector */}
+                  {/* Lens Shape Selector */}
                   <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <div className="flex items-center gap-2">
-                      <span className="text-zinc-500">COLOR TONE:</span>
-                      {(
-                        [
-                          "pure-silver",
-                          "cobalt-chrome",
-                          "liquid-gold",
-                          "titanium",
-                        ] as const
-                      ).map((tone) => (
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-zinc-500 mr-1">LENS:</span>
+                      {(["circle", "squircle", "pill"] as SpotlightLensShape[]).map((shape) => (
                         <button
-                          key={tone}
+                          key={shape}
                           type="button"
-                          onClick={() => setMetalTone(tone)}
-                          className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${metalTone === tone
+                          onClick={() => setIrisLensShape(shape)}
+                          className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${irisLensShape === shape
                               ? "bg-white text-black font-semibold"
                               : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                             }`}
                         >
-                          {tone.replace("-", " ")}
+                          {shape}
                         </button>
                       ))}
                     </div>
                     <Link
-                      href="/components/liquid-metal-background"
-                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors"
+                      href="/components/spotlight-iris-hero"
+                      className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
                       <span>Inspect Primitive</span>
                       <ArrowRight className="h-3 w-3" />
@@ -923,22 +863,20 @@ export default function LandingPage() {
                 </div>
               )}
 
-              {/* Option 4: Expanding Card Multi-Panel Spring Preview */}
+              {/* Option 4: Reading Morph Card */}
               {activeIndex === 4 && (
                 <div className="w-full space-y-4 animate-in fade-in duration-300">
-                  <div className="w-full flex items-center justify-center py-2">
-                    <ExpandingCard
-                      title="Component Showcase"
-                      subtitle="Hover to expand cards fluidly"
-                      className="w-full max-w-md shadow-2xl border-zinc-800"
-                    />
+                  <div className="w-full h-[280px] sm:h-[340px] rounded-2xl border border-zinc-800/90 bg-[#0d0e11] flex items-center justify-center overflow-hidden shadow-2xl">
+                    <div className="scale-[0.55] sm:scale-[0.58] origin-center">
+                      <ReadingMorphCard />
+                    </div>
                   </div>
 
                   {/* Actions Bar */}
                   <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <span className="text-zinc-500">FLUID LAYOUT SPRINGS</span>
+                    <span className="text-zinc-500">HOVER OR TAP CARD TO MORPH</span>
                     <Link
-                      href="/components/expanding-card"
+                      href="/components/reading-morph-card"
                       className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors"
                     >
                       <span>Inspect Primitive</span>
@@ -1242,7 +1180,7 @@ export default function LandingPage() {
       </section>
 
       {/* 7. Footer: Clean Dark Theme (Zero Whitish Glow) */}
-      <Footer theme="dark" />
+      <KiloTuckFooter />
     </div>
   );
 }
