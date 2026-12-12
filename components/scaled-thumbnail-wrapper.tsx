@@ -120,12 +120,16 @@ export function ScaledThumbnailWrapper({
       name === "grow-reveal-hero" ||
       name === "curtain-split-hero" ||
       name === "spotlight-iris-hero" ||
-      name === "bloom-reveal-hero"
+      name === "bloom-reveal-hero" ||
+      name === "editorial-column-showcase" ||
+      name === "circular-reveal-scroll" ||
+      name === "window-grid" ||
+      name === "kinetic-project-grid"
     ) {
       targetBaseWidth = 860;
       targetBaseHeight = 520;
       defaultInitialScale = 0.36;
-    } else if (name === "circular-gallery" || name === "browser-window" || name === "ghost-type") {
+    } else if (name === "circular-gallery" || name === "browser-window" || name === "ghost-type" || name === "diagonal-band-marquee" || name === "chromatic-ridges") {
       targetBaseWidth = 680;
       targetBaseHeight = 425;
       defaultInitialScale = 0.45;

@@ -4,343 +4,198 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export type NeonRibbonVariant =
-  | "cyber-neon"
-  | "prismatic-rainbow"
-  | "solar-flare"
-  | "emerald-matrix"
-  | "spectral-silk";
+  | "obsidian-ink"
+  | "cobalt-silk"
+  | "amber-chalk"
+  | "emerald-wash"
+  | string;
 
-export interface NeonRibbonCursorProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Color & visual preset */
+export interface NeonRibbonCursorProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   variant?: NeonRibbonVariant;
-  /** Primary neon glow color at cursor head */
   primaryColor?: string;
-  /** Secondary fading color at trail tail */
   secondaryColor?: string;
-  /** Maximum width of the ribbon in px (4 to 40, default: 18) */
   ribbonWidth?: number;
-  /** Length of the trailing path in points (15 to 100, default: 45) */
   trailLength?: number;
-  /** Elastic lag / tension of ribbon follow (0.05 to 0.5, default: 0.22) */
   tension?: number;
-  /** Glow intensity and bloom radius (0 to 30, default: 16) */
   glow?: number;
-  /** Wave oscillation frequency (0 to 10, default: 2.5) */
   waveSpeed?: number;
-  /** Mix blend mode ("screen", "lighter", "normal") */
-  blendMode?: "screen" | "lighter" | "normal";
-  /** Emits sparkling embers on click */
   clickBurst?: boolean;
-  /** Overlay children */
-  children?: React.ReactNode;
 }
 
-interface RibbonPoint {
+const PRESETS: Record<string, { primary: string; secondary: string }> = {
+  "obsidian-ink": { primary: "#F4F4F5", secondary: "#71717A" },
+  "cobalt-silk": { primary: "#93C5FD", secondary: "#3B82F6" },
+  "amber-chalk": { primary: "#FDE68A", secondary: "#D97706" },
+  "emerald-wash": { primary: "#A7F3D0", secondary: "#10B981" },
+};
+
+interface RibbonNode {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  age: number;
-  width: number;
-}
-
-interface Sparkle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  alpha: number;
-  color: string;
-  size: number;
+  life: number;
 }
 
 export function NeonRibbonCursor({
-  variant = "cyber-neon",
+  className,
+  variant = "obsidian-ink",
   primaryColor,
   secondaryColor,
-  ribbonWidth = 18,
-  trailLength = 45,
-  tension = 0.22,
-  glow = 16,
-  waveSpeed = 2.5,
-  blendMode = "lighter",
+  ribbonWidth = 14,
+  trailLength = 26,
+  tension = 0.28,
+  glow = 0.35,
+  waveSpeed = 1,
   clickBurst = true,
   children,
-  className,
-  style,
   ...props
 }: NeonRibbonCursorProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const preset = PRESETS[variant] ?? PRESETS["obsidian-ink"];
+  const headColor = primaryColor || preset.primary;
+  const tailColor = secondaryColor || preset.secondary;
 
-  // Variant palette resolution
-  const palette = React.useMemo(() => {
-    if (primaryColor && secondaryColor) {
-      return { head: primaryColor, tail: secondaryColor };
-    }
-    switch (variant) {
-      case "prismatic-rainbow":
-        return { head: "#f43f5e", tail: "#06b6d4" };
-      case "solar-flare":
-        return { head: "#f59e0b", tail: "#ef4444" };
-      case "emerald-matrix":
-        return { head: "#10b981", tail: "#059669" };
-      case "spectral-silk":
-        return { head: "#a855f7", tail: "#3b82f6" };
-      case "cyber-neon":
-      default:
-        return { head: primaryColor || "#00f0ff", tail: secondaryColor || "#ff0077" };
-    }
-  }, [variant, primaryColor, secondaryColor]);
+  const pointerRef = React.useRef({
+    x: 0,
+    y: 0,
+    hasMoved: false,
+    pulse: 0,
+  });
 
   React.useEffect(() => {
-    const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!canvas || !container) return;
-    const ctx = canvas.getContext("2d", { alpha: true });
+    const canvas = canvasRef.current;
+    if (!container || !canvas) return;
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let points: RibbonPoint[] = [];
-    let sparkles: Sparkle[] = [];
-    let targetX = -100;
-    let targetY = -100;
-    let currentX = -100;
-    let currentY = -100;
-    let prevX = -100;
-    let prevY = -100;
-    let isInside = false;
-    let time = 0;
-    let rafId: number;
-
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
     const resize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
+      w = Math.max(1, rect.width);
+      h = Math.max(1, rect.height);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
     };
-
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      targetX = e.clientX - rect.left;
-      targetY = e.clientY - rect.top;
-      isInside =
-        targetX >= 0 && targetX <= rect.width && targetY >= 0 && targetY <= rect.height;
-
-      if (currentX === -100) {
-        currentX = targetX;
-        currentY = targetY;
-        prevX = targetX;
-        prevY = targetY;
-      }
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      if (!clickBurst) return;
-      const rect = container.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      for (let i = 0; i < 22; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 2;
-        sparkles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1.0,
-          color: Math.random() > 0.5 ? palette.head : palette.tail,
-          size: Math.random() * 3 + 1.5,
-        });
-      }
-    };
-
-    const onPointerLeave = () => {
-      isInside = false;
-    };
-
-    const render = () => {
-      time += 0.05 * waveSpeed;
-      const dpr = window.devicePixelRatio || 1;
-      const width = canvas.width / dpr;
-      const height = canvas.height / dpr;
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, width, height);
-
-      // Smooth lag towards target
-      if (isInside) {
-        currentX += (targetX - currentX) * tension;
-        currentY += (targetY - currentY) * tension;
-
-        const vx = currentX - prevX;
-        const vy = currentY - prevY;
-        const speed = Math.hypot(vx, vy);
-
-        prevX = currentX;
-        prevY = currentY;
-
-        // Dynamic width flare with speed
-        const dynamicW = Math.min(ribbonWidth * 1.8, Math.max(ribbonWidth * 0.6, speed * 0.8));
-
-        points.unshift({
-          x: currentX,
-          y: currentY,
-          vx,
-          vy,
-          age: 0,
-          width: dynamicW,
-        });
-      }
-
-      // Age points and remove old ones
-      points = points.filter((p) => {
-        p.age += 1;
-        return p.age < trailLength;
-      });
-
-      // Render 3D-like ribbon strip if we have enough points
-      if (points.length >= 3) {
-        ctx.globalCompositeOperation = blendMode === "screen" ? "screen" : blendMode === "normal" ? "source-over" : "lighter";
-
-        // Create gradient along ribbon path
-        const headPoint = points[0];
-        const tailPoint = points[points.length - 1];
-        const gradient = ctx.createLinearGradient(
-          headPoint.x,
-          headPoint.y,
-          tailPoint.x,
-          tailPoint.y
-        );
-        gradient.addColorStop(0.0, palette.head);
-        gradient.addColorStop(0.5, palette.tail);
-        gradient.addColorStop(1.0, `${palette.tail}00`);
-
-        // Compute normal offsets for quad strip
-        const leftSide: { x: number; y: number }[] = [];
-        const rightSide: { x: number; y: number }[] = [];
-
-        for (let i = 0; i < points.length; i++) {
-          const p = points[i];
-          const next = points[Math.min(i + 1, points.length - 1)];
-          const prev = points[Math.max(0, i - 1)];
-
-          const dx = next.x - prev.x;
-          const dy = next.y - prev.y;
-          const len = Math.hypot(dx, dy) || 1;
-          const nx = -dy / len;
-          const ny = dx / len;
-
-          const progress = i / points.length;
-          // Taper formula: wide at head, sleek at tail
-          const taper = Math.pow(1 - progress, 1.4);
-          const wave = Math.sin(time + progress * 8) * (progress * 4);
-          const halfW = (p.width * 0.5 * taper) + wave;
-
-          leftSide.push({ x: p.x + nx * halfW, y: p.y + ny * halfW });
-          rightSide.push({ x: p.x - nx * halfW, y: p.y - ny * halfW });
-        }
-
-        // Draw ribbon body
-        ctx.beginPath();
-        ctx.moveTo(leftSide[0].x, leftSide[0].y);
-        for (let i = 1; i < leftSide.length; i++) {
-          ctx.lineTo(leftSide[i].x, leftSide[i].y);
-        }
-        for (let i = rightSide.length - 1; i >= 0; i--) {
-          ctx.lineTo(rightSide[i].x, rightSide[i].y);
-        }
-        ctx.closePath();
-
-        // Neon Glow Pass
-        if (glow > 0) {
-          ctx.shadowColor = palette.head;
-          ctx.shadowBlur = glow;
-        }
-
-        ctx.fillStyle = gradient;
-        ctx.fill();
-
-        // Subtle core specular filament
-        ctx.beginPath();
-        ctx.moveTo(points[0].x, points[0].y);
-        for (let i = 1; i < points.length; i++) {
-          ctx.lineTo(points[i].x, points[i].y);
-        }
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = Math.max(1, points[0].width * 0.15);
-        ctx.shadowBlur = glow * 0.5;
-        ctx.shadowColor = "#ffffff";
-        ctx.stroke();
-      }
-
-      // Render sparkles
-      for (let i = sparkles.length - 1; i >= 0; i--) {
-        const s = sparkles[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vx *= 0.94;
-        s.vy *= 0.94;
-        s.alpha -= 0.025;
-
-        if (s.alpha <= 0) {
-          sparkles.splice(i, 1);
-          continue;
-        }
-
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * s.alpha, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.globalAlpha = s.alpha;
-        ctx.shadowColor = s.color;
-        ctx.shadowBlur = 8;
-        ctx.fill();
-        ctx.globalAlpha = 1.0;
-      }
-
-      ctx.restore();
-      rafId = requestAnimationFrame(render);
-    };
-
+    resize();
     const ro = new ResizeObserver(resize);
     ro.observe(container);
 
-    container.addEventListener("pointermove", onPointerMove, { passive: true });
-    container.addEventListener("pointerdown", onPointerDown, { passive: true });
-    container.addEventListener("pointerleave", onPointerLeave);
+    const maxNodes = Math.max(10, Math.min(60, trailLength));
+    const nodes: RibbonNode[] = Array.from({ length: maxNodes }, () => ({
+      x: w * 0.5,
+      y: h * 0.5,
+      vx: 0,
+      vy: 0,
+      life: 1,
+    }));
 
-    resize();
-    rafId = requestAnimationFrame(render);
+    let rafId = 0;
+    const t0 = performance.now();
 
+    const tick = (now: number) => {
+      rafId = requestAnimationFrame(tick);
+      const t = ((now - t0) / 1000) * waveSpeed;
+
+      let tx = pointerRef.current.x;
+      let ty = pointerRef.current.y;
+      if (!pointerRef.current.hasMoved) {
+        tx = w * (0.5 + 0.24 * Math.sin(t * 1.1));
+        ty = h * (0.5 + 0.16 * Math.sin(t * 2.2));
+      }
+
+      pointerRef.current.pulse *= 0.92;
+
+      // Spring-follow head node
+      const k = Math.max(0.08, Math.min(0.65, tension));
+      nodes[0].x += (tx - nodes[0].x) * k;
+      nodes[0].y += (ty - nodes[0].y) * k;
+
+      for (let i = 1; i < nodes.length; i++) {
+        const prev = nodes[i - 1];
+        const curr = nodes[i];
+        curr.x += (prev.x - curr.x) * (k * 1.35);
+        curr.y += (prev.y - curr.y) * (k * 1.35);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      if (glow > 0.02) {
+        ctx.shadowColor = headColor;
+        ctx.shadowBlur = Math.min(24, glow * 26);
+      } else {
+        ctx.shadowBlur = 0;
+      }
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      for (let i = 0; i < nodes.length - 1; i++) {
+        const p0 = nodes[i];
+        const p1 = nodes[i + 1];
+        const progress = 1 - i / (nodes.length - 1);
+        const speed = Math.hypot(p0.x - p1.x, p0.y - p1.y);
+        const width =
+          Math.max(1, ribbonWidth * progress * (0.55 + Math.min(0.85, speed * 0.025))) *
+          (1 + pointerRef.current.pulse * 0.6);
+
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = i < nodes.length * 0.35 ? headColor : tailColor;
+        ctx.globalAlpha = Math.pow(progress, 1.35) * 0.88;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+
+      // Subtle nib dot at the head
+      ctx.beginPath();
+      ctx.arc(nodes[0].x, nodes[0].y, Math.max(2, ribbonWidth * 0.22), 0, Math.PI * 2);
+      ctx.fillStyle = headColor;
+      ctx.globalAlpha = 0.95;
+      ctx.fill();
+
+      ctx.restore();
+    };
+
+    rafId = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
-      container.removeEventListener("pointermove", onPointerMove);
-      container.removeEventListener("pointerdown", onPointerDown);
-      container.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [palette, ribbonWidth, trailLength, tension, glow, waveSpeed, blendMode, clickBurst]);
+  }, [headColor, tailColor, ribbonWidth, trailLength, tension, glow, waveSpeed]);
 
   return (
     <div
       ref={containerRef}
-      className={cn("relative w-full h-full overflow-hidden select-none cursor-crosshair", className)}
-      style={style}
+      onPointerMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        pointerRef.current.x = e.clientX - rect.left;
+        pointerRef.current.y = e.clientY - rect.top;
+        pointerRef.current.hasMoved = true;
+      }}
+      onPointerDown={() => {
+        if (clickBurst) {
+          pointerRef.current.pulse = 1;
+        }
+      }}
+      className={cn("relative w-full h-full overflow-hidden", className)}
       {...props}
     >
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 block w-full h-full pointer-events-none z-10"
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
       />
-      {children && (
-        <div className="relative z-20 w-full h-full pointer-events-auto">
-          {children}
-        </div>
-      )}
+      <div className="relative z-10 h-full w-full">{children}</div>
     </div>
   );
 }

@@ -80,7 +80,8 @@ import { ConcaveCarousel } from "@/registry/ui/concave-carousel";
 import { GrainyGridShader } from "@/registry/ui/grainy-grid-shader";
 import { GrainyHorizonShader } from "@/registry/ui/grainy-horizon-shader";
 import { FireflyCursor } from "@/registry/ui/firefly-cursor";
-import { TargetCursor, MagneticCursor, TargetCursorVariant } from "@/registry/ui/magnetic-cursor";
+import { TargetCursor, TargetCursorVariant } from "@/registry/ui/target-cursor";
+import { MagneticCursor } from "@/registry/ui/magnetic-cursor";
 import { NeonRibbonCursor, NeonRibbonVariant } from "@/registry/ui/neon-ribbon-cursor";
 import { SpotlightCursor, SpotlightVariant } from "@/registry/ui/spotlight-cursor";
 import { ElasticBlobCursor, ElasticBlobVariant } from "@/registry/ui/elastic-blob-cursor";
@@ -237,6 +238,12 @@ import {
   GhostTypeStreamBy,
   GhostTypeClearStyle,
 } from "@/registry/ui/ghost-type";
+import { EditorialColumnShowcase } from "@/registry/ui/editorial-column-showcase";
+import { CircularRevealScroll, CircularRevealTheme } from "@/registry/ui/circular-reveal-scroll";
+import { WindowGrid } from "@/registry/ui/window-grid";
+import { DiagonalBandMarquee } from "@/registry/ui/diagonal-band-marquee";
+import { ChromaticRidges, ChromaticRidgesBlend } from "@/registry/ui/chromatic-ridges";
+import { KineticProjectGrid, KineticDistortionMode } from "@/registry/ui/kinetic-project-grid";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -257,6 +264,9 @@ const SCROLL_INTERACTIVE_COMPONENTS = new Set([
   "vinyl-sleeve-carousel",
   "scroll-marquee",
   "grow-reveal-hero",
+  "circular-reveal-scroll",
+  "window-grid",
+  "kinetic-project-grid",
 ]);
 
 export interface ComponentPreviewStageProps {
@@ -1133,58 +1143,58 @@ export function ComponentPreviewStage({
 
   // Magnetic Button state
   const [magneticVariant, setMagneticVariant] = React.useState<any>(
-    item.name === "magnetic-button" && activeVariant ? activeVariant : "neon-glow"
+    item.name === "magnetic-button" && activeVariant ? activeVariant : "ink"
   );
   const [magneticSize, setMagneticSize] = React.useState<any>("default");
-  const [magneticLabel, setMagneticLabel] = React.useState("Explore Grid");
-  const [magneticStrength, setMagneticStrength] = React.useState(0.35);
+  const [magneticLabel, setMagneticLabel] = React.useState("Explore Work");
+  const [magneticStrength, setMagneticStrength] = React.useState(0.28);
   const [magneticSpotlight, setMagneticSpotlight] = React.useState(true);
   const [magneticLoading, setMagneticLoading] = React.useState(false);
   const [magneticDisabled, setMagneticDisabled] = React.useState(false);
 
   // Border Beam Button state
   const [borderBeamVariant, setBorderBeamVariant] = React.useState<any>(
-    item.name === "border-beam-button" && activeVariant ? activeVariant : "cyan-cyber"
+    item.name === "border-beam-button" && activeVariant ? activeVariant : "graphite"
   );
   const [borderBeamSize, setBorderBeamSize] = React.useState<any>("default");
-  const [borderBeamLabel, setBorderBeamLabel] = React.useState("Initialize Core");
-  const [borderBeamDuration, setBorderBeamDuration] = React.useState(4);
-  const [borderBeamPulseSize, setBorderBeamPulseSize] = React.useState(28);
+  const [borderBeamLabel, setBorderBeamLabel] = React.useState("View Index");
+  const [borderBeamDuration, setBorderBeamDuration] = React.useState(5);
+  const [borderBeamPulseSize, setBorderBeamPulseSize] = React.useState(24);
   const [borderBeamSpeedup, setBorderBeamSpeedup] = React.useState(true);
   const [borderBeamLoading, setBorderBeamLoading] = React.useState(false);
   const [borderBeamDisabled, setBorderBeamDisabled] = React.useState(false);
 
   // Cyber Glitch Button state
   const [cyberGlitchVariant, setCyberGlitchVariant] = React.useState<any>(
-    item.name === "cyber-glitch-button" && activeVariant ? activeVariant : "tokyo-cyan"
+    item.name === "cyber-glitch-button" && activeVariant ? activeVariant : "monochrome"
   );
   const [cyberGlitchSize, setCyberGlitchSize] = React.useState<any>("default");
-  const [cyberGlitchLabel, setCyberGlitchLabel] = React.useState("BREACH PROTOCOL");
-  const [cyberGlitchHud, setCyberGlitchHud] = React.useState("SYS_ID // 0x8F");
+  const [cyberGlitchLabel, setCyberGlitchLabel] = React.useState("Open Archive");
+  const [cyberGlitchHud, setCyberGlitchHud] = React.useState("01");
   const [cyberGlitchBrackets, setCyberGlitchBrackets] = React.useState(true);
-  const [cyberGlitchScanlines, setCyberGlitchScanlines] = React.useState(true);
+  const [cyberGlitchScanlines, setCyberGlitchScanlines] = React.useState(false);
   const [cyberGlitchLoading, setCyberGlitchLoading] = React.useState(false);
   const [cyberGlitchDisabled, setCyberGlitchDisabled] = React.useState(false);
 
   // Liquid Wave Button state
   const [liquidWaveVariant, setLiquidWaveVariant] = React.useState<any>(
-    item.name === "liquid-wave-button" && activeVariant ? activeVariant : "ocean-deep"
+    item.name === "liquid-wave-button" && activeVariant ? activeVariant : "obsidian"
   );
   const [liquidWaveSize, setLiquidWaveSize] = React.useState<any>("default");
-  const [liquidWaveLabel, setLiquidWaveLabel] = React.useState("Deep Dive");
+  const [liquidWaveLabel, setLiquidWaveLabel] = React.useState("Read Case Study");
   const [liquidWaveSpeed, setLiquidWaveSpeed] = React.useState(1);
-  const [liquidWaveBubbles, setLiquidWaveBubbles] = React.useState(true);
+  const [liquidWaveBubbles, setLiquidWaveBubbles] = React.useState(false);
   const [liquidWaveLoading, setLiquidWaveLoading] = React.useState(false);
   const [liquidWaveDisabled, setLiquidWaveDisabled] = React.useState(false);
 
   // Particle Burst Button state
   const [particleBurstVariant, setParticleBurstVariant] = React.useState<any>(
-    item.name === "particle-burst-button" && activeVariant ? activeVariant : "supernova-gold"
+    item.name === "particle-burst-button" && activeVariant ? activeVariant : "solid"
   );
   const [particleBurstSize, setParticleBurstSize] = React.useState<any>("default");
-  const [particleBurstLabel, setParticleBurstLabel] = React.useState("Ignite Sparks");
-  const [particleBurstCount, setParticleBurstCount] = React.useState(32);
-  const [particleBurstAmbient, setParticleBurstAmbient] = React.useState(true);
+  const [particleBurstLabel, setParticleBurstLabel] = React.useState("Save Draft");
+  const [particleBurstCount, setParticleBurstCount] = React.useState(24);
+  const [particleBurstAmbient, setParticleBurstAmbient] = React.useState(false);
   const [particleBurstLoading, setParticleBurstLoading] = React.useState(false);
   const [particleBurstDisabled, setParticleBurstDisabled] = React.useState(false);
 
@@ -1801,9 +1811,9 @@ export function ComponentPreviewStage({
   const targetCursorStageRef = React.useRef<HTMLDivElement>(null);
 
   // 30. Neon Ribbon Cursor State
-  const [ribbonVariant, setRibbonVariant] = React.useState<NeonRibbonVariant>("cyber-neon");
-  const [ribbonHeadColor, setRibbonHeadColor] = React.useState<string>("#00f0ff");
-  const [ribbonTailColor, setRibbonTailColor] = React.useState<string>("#ff0077");
+  const [ribbonVariant, setRibbonVariant] = React.useState<NeonRibbonVariant>("obsidian-ink");
+  const [ribbonHeadColor, setRibbonHeadColor] = React.useState<string>("#F4F4F5");
+  const [ribbonTailColor, setRibbonTailColor] = React.useState<string>("#71717A");
   const [ribbonWidth, setRibbonWidth] = React.useState<number>(18);
   const [ribbonTrailLength, setRibbonTrailLength] = React.useState<number>(45);
   const [ribbonTension, setRibbonTension] = React.useState<number>(0.22);
@@ -1813,8 +1823,8 @@ export function ComponentPreviewStage({
 
 
   // 32. Spotlight Cursor State
-  const [spotlightVariant, setSpotlightVariant] = React.useState<SpotlightVariant>("studio-spotlight");
-  const [spotlightColor, setSpotlightColor] = React.useState<string>("#ffffff");
+  const [spotlightVariant, setSpotlightVariant] = React.useState<SpotlightVariant>("warm-aperture");
+  const [spotlightColor, setSpotlightColor] = React.useState<string>("#F4F1EA");
   const [spotlightRadius, setSpotlightRadius] = React.useState<number>(220);
   const [spotlightFalloff, setSpotlightFalloff] = React.useState<number>(0.75);
   const [spotlightDarkness, setSpotlightDarkness] = React.useState<number>(0.88);
@@ -2109,6 +2119,66 @@ export function ComponentPreviewStage({
   const [gtPauseOnHover, setGtPauseOnHover] = React.useState<boolean>(true);
   const [gtClickToAccept, setGtClickToAccept] = React.useState<boolean>(true);
   const [gtPaused, setGtPaused] = React.useState<boolean>(false);
+  // Editorial Column Showcase state
+  const [ecsBrandName, setEcsBrandName] = React.useState<string>("kilo/studio");
+  const [ecsTaglineTop, setEcsTaglineTop] = React.useState<string>("Where Form");
+  const [ecsTaglineBottom, setEcsTaglineBottom] = React.useState<string>("Meets Quiet Craft");
+  const [ecsHeadlineTop, setEcsHeadlineTop] = React.useState<string>("SCULPTING COMFORT");
+  const [ecsHeadlineBottom, setEcsHeadlineBottom] = React.useState<string>("WITH EVERY CURVE");
+  const [ecsCtaLabel, setEcsCtaLabel] = React.useState<string>("EXPLORE COLLECTION");
+  const [ecsScrollHint, setEcsScrollHint] = React.useState<string>("Next chapter");
+  const [ecsCursor, setEcsCursor] = React.useState<boolean>(true);
+  const [ecsTheme, setEcsTheme] = React.useState<"auto" | "light" | "dark">("auto");
+  // Circular Reveal Scroll state
+  const crsScrollRef = React.useRef<HTMLDivElement>(null);
+  const [crsTheme, setCrsTheme] = React.useState<CircularRevealTheme>("ember");
+  const [crsHeadlineTop, setCrsHeadlineTop] = React.useState<string>("Every big picture starts");
+  const [crsHeadlineLeft, setCrsHeadlineLeft] = React.useState<string>("as one");
+  const [crsHeadlineRight, setCrsHeadlineRight] = React.useState<string>("small point.");
+  const [crsRevealTitle, setCrsRevealTitle] = React.useState<string>("The Full Canvas.");
+  const [crsRevealSubtitle, setCrsRevealSubtitle] = React.useState<string>("Everything expands from a single point of focus.");
+  const [crsInitialRadius, setCrsInitialRadius] = React.useState<number>(22);
+  // Window Grid state
+  const wgScrollRef = React.useRef<HTMLDivElement>(null);
+  const [wgStart, setWgStart] = React.useState<number>(0.26);
+  const [wgDuration, setWgDuration] = React.useState<number>(1.4);
+  // Diagonal Band Marquee state
+  const [dbmGap, setDbmGap] = React.useState<number>(0);
+  const [dbmBand, setDbmBand] = React.useState<number>(14);
+  const [dbmLean, setDbmLean] = React.useState<number>(8);
+  const [dbmAngle, setDbmAngle] = React.useState<number>(9);
+  const [dbmDrift, setDbmDrift] = React.useState<number>(24);
+  const [dbmSpeed, setDbmSpeed] = React.useState<number>(0.7);
+  // Chromatic Ridges state
+  const [crLayers, setCrLayers] = React.useState<number>(12);
+  const [crDetail, setCrDetail] = React.useState<number>(5);
+  const [crTurbulence, setCrTurbulence] = React.useState<number>(0.6);
+  const [crZoom, setCrZoom] = React.useState<number>(1.1);
+  const [crShiftX, setCrShiftX] = React.useState<number>(0.45);
+  const [crShiftY, setCrShiftY] = React.useState<number>(0.5);
+  const [crRidgeFreq, setCrRidgeFreq] = React.useState<number>(1.0);
+  const [crRidgePhase, setCrRidgePhase] = React.useState<number>(2.0);
+  const [crDensity, setCrDensity] = React.useState<number>(11.0);
+  const [crFlowSpeed, setCrFlowSpeed] = React.useState<number>(0.1);
+  const [crChurnSpeed, setCrChurnSpeed] = React.useState<number>(1.0);
+  const [crSwirl, setCrSwirl] = React.useState<number>(16.0);
+  const [crExposure, setCrExposure] = React.useState<number>(0.25);
+  const [crGain, setCrGain] = React.useState<number>(2.0);
+  const [crColorCycle, setCrColorCycle] = React.useState<number>(0.4);
+  const [crRotation, setCrRotation] = React.useState<number>(0);
+  const [crGrain, setCrGrain] = React.useState<number>(0.25);
+  const [crOpacity, setCrOpacity] = React.useState<number>(0.75);
+  const [crColorA, setCrColorA] = React.useState<string>("#ff6a2a");
+  const [crColorB, setCrColorB] = React.useState<string>("#22d3ee");
+  const [crColorC, setCrColorC] = React.useState<string>("#c026d3");
+  const [crBg, setCrBg] = React.useState<string>("#000000");
+  const [crBlend, setCrBlend] = React.useState<ChromaticRidgesBlend>("add");
+  const [crPaused, setCrPaused] = React.useState<boolean>(false);
+  // Kinetic Project Grid state
+  const kpgScrollRef = React.useRef<HTMLDivElement>(null);
+  const [kpgMaxSkew, setKpgMaxSkew] = React.useState<number>(4);
+  const [kpgDistortion, setKpgDistortion] = React.useState<KineticDistortionMode>("ribbon");
+  const [kpgScramble, setKpgScramble] = React.useState<boolean>(true);
   const handleGtPresetChange = React.useCallback((p: GhostTypePreset) => {
     setGtPreset(p);
     if (p === "editor") {
@@ -2404,9 +2474,9 @@ export function ComponentPreviewStage({
     if (item.name === "magnetic-cursor")
       return ["brackets-reticle", "cyber-lock", "matrix-target", "minimal-cross", "amber-tracker"];
     if (item.name === "neon-ribbon-cursor")
-      return ["cyber-neon", "prismatic-rainbow", "solar-flare", "emerald-matrix", "spectral-silk"];
+      return ["obsidian-ink", "cobalt-silk", "amber-chalk", "emerald-wash"];
     if (item.name === "spotlight-cursor")
-      return ["studio-spotlight", "thermal-scanner", "cyber-radar", "ultraviolet-lens", "golden-sunbeam"];
+      return ["warm-aperture", "cool-quartz", "amber-loupe", "emerald-lens"];
     if (item.name === "elastic-blob-cursor")
       return ["mercury-silver", "neon-slime", "liquid-lava", "deep-ink", "aurora-metasphere"];
     if (item.name === "ethereal-smoke-shader")
@@ -2825,19 +2895,17 @@ export function ComponentPreviewStage({
       }
       else if (item.name === "neon-ribbon-cursor") {
         setRibbonVariant(v as NeonRibbonVariant);
-        if (v === "prismatic-rainbow") { setRibbonHeadColor("#f43f5e"); setRibbonTailColor("#06b6d4"); }
-        else if (v === "solar-flare") { setRibbonHeadColor("#f59e0b"); setRibbonTailColor("#ef4444"); }
-        else if (v === "emerald-matrix") { setRibbonHeadColor("#10b981"); setRibbonTailColor("#059669"); }
-        else if (v === "spectral-silk") { setRibbonHeadColor("#a855f7"); setRibbonTailColor("#3b82f6"); }
-        else { setRibbonHeadColor("#00f0ff"); setRibbonTailColor("#ff0077"); }
+        if (v === "cobalt-silk") { setRibbonHeadColor("#93C5FD"); setRibbonTailColor("#3B82F6"); }
+        else if (v === "amber-chalk") { setRibbonHeadColor("#FDE68A"); setRibbonTailColor("#D97706"); }
+        else if (v === "emerald-wash") { setRibbonHeadColor("#A7F3D0"); setRibbonTailColor("#10B981"); }
+        else { setRibbonHeadColor("#F4F4F5"); setRibbonTailColor("#71717A"); }
       }
       else if (item.name === "spotlight-cursor") {
         setSpotlightVariant(v as SpotlightVariant);
-        if (v === "thermal-scanner") { setSpotlightColor("#f97316"); }
-        else if (v === "cyber-radar") { setSpotlightColor("#10b981"); }
-        else if (v === "ultraviolet-lens") { setSpotlightColor("#a855f7"); }
-        else if (v === "golden-sunbeam") { setSpotlightColor("#f59e0b"); }
-        else { setSpotlightColor("#ffffff"); }
+        if (v === "cool-quartz") { setSpotlightColor("#E2E8F0"); }
+        else if (v === "amber-loupe") { setSpotlightColor("#FDE68A"); }
+        else if (v === "emerald-lens") { setSpotlightColor("#A7F3D0"); }
+        else { setSpotlightColor("#F4F1EA"); }
       }
       else if (item.name === "elastic-blob-cursor") {
         setBlobVariant(v as ElasticBlobVariant);
@@ -2940,6 +3008,12 @@ export function ComponentPreviewStage({
         handleBwPresetChange(v as BrowserWindowPreset);
       } else if (item.name === "ghost-type") {
         handleGtPresetChange(v as GhostTypePreset);
+      } else if (item.name === "editorial-column-showcase") {
+        setEcsTheme(v === "light" || v === "dark" ? v : "auto");
+      } else if (item.name === "circular-reveal-scroll") {
+        setCrsTheme(
+          v === "crimson" || v === "cobalt" || v === "image" ? v : "ember"
+        );
       }
     },
     [
@@ -4494,6 +4568,75 @@ export function ComponentPreviewStage({
   clickToAccept={${gtClickToAccept}}
   paused={${gtPaused}}
 />`;
+    } else if (item.name === "editorial-column-showcase") {
+      code = `<EditorialColumnShowcase
+  brandName={${JSON.stringify(ecsBrandName)}}
+  taglineTop={${JSON.stringify(ecsTaglineTop)}}
+  taglineBottom={${JSON.stringify(ecsTaglineBottom)}}
+  headlineTop={${JSON.stringify(ecsHeadlineTop)}}
+  headlineBottom={${JSON.stringify(ecsHeadlineBottom)}}
+  ctaLabel={${JSON.stringify(ecsCtaLabel)}}
+  scrollHintLabel={${JSON.stringify(ecsScrollHint)}}
+  showCustomCursor={${ecsCursor}}
+  theme="${ecsTheme}"
+/>`;
+    } else if (item.name === "circular-reveal-scroll") {
+      code = `<CircularRevealScroll
+  revealTheme="${crsTheme}"
+  headlineTop={${JSON.stringify(crsHeadlineTop)}}
+  headlineLeft={${JSON.stringify(crsHeadlineLeft)}}
+  headlineRight={${JSON.stringify(crsHeadlineRight)}}
+  revealTitle={${JSON.stringify(crsRevealTitle)}}
+  revealSubtitle={${JSON.stringify(crsRevealSubtitle)}}
+  initialRadius={${crsInitialRadius}}
+/>`;
+    } else if (item.name === "window-grid") {
+      code = `<WindowGrid
+  start={${wgStart}}
+  duration={${wgDuration}}
+/>`;
+    } else if (item.name === "diagonal-band-marquee") {
+      code = `<DiagonalBandMarquee
+  gap={${dbmGap}}
+  band={${dbmBand}}
+  lean={${dbmLean}}
+  angle={${dbmAngle}}
+  drift={${dbmDrift}}
+  speed={${dbmSpeed}}
+/>`;
+    } else if (item.name === "chromatic-ridges") {
+      code = `<ChromaticRidges
+  layers={${crLayers}}
+  detail={${crDetail}}
+  turbulence={${crTurbulence}}
+  zoom={${crZoom}}
+  shiftX={${crShiftX}}
+  shiftY={${crShiftY}}
+  ridgeFrequency={${crRidgeFreq}}
+  ridgePhase={${crRidgePhase}}
+  density={${crDensity}}
+  flowSpeed={${crFlowSpeed}}
+  churnSpeed={${crChurnSpeed}}
+  swirl={${crSwirl}}
+  exposure={${crExposure}}
+  gain={${crGain}}
+  colorCycle={${crColorCycle}}
+  rotation={${crRotation}}
+  grain={${crGrain}}
+  opacity={${crOpacity}}
+  colorA="${crColorA}"
+  colorB="${crColorB}"
+  colorC="${crColorC}"
+  background="${crBg}"
+  blend="${crBlend}"
+  paused={${crPaused}}
+/>`;
+    } else if (item.name === "kinetic-project-grid") {
+      code = `<KineticProjectGrid
+  maxSkew={${kpgMaxSkew}}
+  distortion="${kpgDistortion}"
+  scrambleOnView={${kpgScramble}}
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -4844,6 +4987,57 @@ export function ComponentPreviewStage({
     gtPauseOnHover,
     gtClickToAccept,
     gtPaused,
+    ecsBrandName,
+    ecsTaglineTop,
+    ecsTaglineBottom,
+    ecsHeadlineTop,
+    ecsHeadlineBottom,
+    ecsCtaLabel,
+    ecsScrollHint,
+    ecsCursor,
+    ecsTheme,
+    crsTheme,
+    crsHeadlineTop,
+    crsHeadlineLeft,
+    crsHeadlineRight,
+    crsRevealTitle,
+    crsRevealSubtitle,
+    crsInitialRadius,
+    wgStart,
+    wgDuration,
+    dbmGap,
+    dbmBand,
+    dbmLean,
+    dbmAngle,
+    dbmDrift,
+    dbmSpeed,
+    crLayers,
+    crDetail,
+    crTurbulence,
+    crZoom,
+    crShiftX,
+    crShiftY,
+    crRidgeFreq,
+    crRidgePhase,
+    crDensity,
+    crFlowSpeed,
+    crChurnSpeed,
+    crSwirl,
+    crExposure,
+    crGain,
+    crColorCycle,
+    crRotation,
+    crGrain,
+    crOpacity,
+    crColorA,
+    crColorB,
+    crColorC,
+    crBg,
+    crBlend,
+    crPaused,
+    kpgMaxSkew,
+    kpgDistortion,
+    kpgScramble,
     onConfiguredCodeChange,
   ]);
 
@@ -6668,18 +6862,10 @@ export function ComponentPreviewStage({
                 enabled={cursorEnabled}
                 className="w-full h-full"
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none z-10">
-                <span className="font-mono text-[10px] tracking-widest uppercase text-amber-400 font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-                  Fluid Dynamics Simulation
+              <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center z-10">
+                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/35">
+                  Move &amp; click
                 </span>
-                <div className="space-y-1 max-w-md mt-2">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                    Firefly Cursor
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-400">
-                    Move swiftly across the canvas to generate advection eddies. Click to release cooling ember sparks.
-                  </p>
-                </div>
               </div>
             </div>
           )}
@@ -6844,8 +7030,45 @@ export function ComponentPreviewStage({
             </div>
           )}
 
-          {/* Target Cursor / Magnetic Cursor Live Interactive Preview (React Bits) */}
+          {/* Magnetic Ring Cursor */}
           {item.name === "magnetic-cursor" && (
+            <div
+              ref={targetCursorStageRef}
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#090b10] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#090b10] relative select-none"}
+              style={{ height: showKnobs ? 520 : "100%", minHeight: showKnobs ? 520 : 340 }}
+            >
+              <MagneticCursor
+                container={targetCursorStageRef}
+                cursorColor={magColor}
+                size={magSize}
+                dotSize={magDotSize}
+                hideDefaultCursor={magHideDefaultCursor}
+              >
+                <div className="flex flex-col items-center justify-center h-full gap-4 p-6 text-center select-none pointer-events-auto">
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      className="cursor-target px-5 py-2.5 rounded-xl text-xs font-medium bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white/90 transition-colors cursor-pointer"
+                    >
+                      Ring Target 01
+                    </button>
+                    <button
+                      type="button"
+                      className="cursor-target px-5 py-2.5 rounded-full text-xs font-medium bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white/90 transition-colors cursor-pointer"
+                    >
+                      Ring Target 02
+                    </button>
+                  </div>
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/35">
+                    Hover targets
+                  </span>
+                </div>
+              </MagneticCursor>
+            </div>
+          )}
+
+          {/* Target Cursor Live Interactive Preview */}
+          {item.name === "target-cursor" && (
             <div
               ref={targetCursorStageRef}
               className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#090b10] relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] bg-[#090b10] relative select-none"}
@@ -6870,41 +7093,26 @@ export function ComponentPreviewStage({
                 showLabel={magShowLabel}
                 clickEffect={magClickEffect}
               />
-              <div className="flex flex-col items-center justify-center h-full gap-5 p-6 text-center select-none pointer-events-auto">
-                <span className="font-mono text-[10px] tracking-widest uppercase text-lime-400 font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-                  Reticle Brackets &amp; Target Lock
+              <div className="flex flex-col items-center justify-center h-full gap-4 p-6 text-center select-none pointer-events-auto">
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    className="cursor-target px-5 py-2.5 rounded-xl text-xs font-medium bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white/90 transition-colors cursor-pointer"
+                    data-cursor-label="INSPECT"
+                  >
+                    Target 01
+                  </button>
+                  <button
+                    type="button"
+                    className="cursor-target px-5 py-2.5 rounded-full text-xs font-medium bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white/90 transition-colors cursor-pointer"
+                    data-cursor-label="SELECT"
+                  >
+                    Target 02
+                  </button>
+                </div>
+                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/35">
+                  Hover targets
                 </span>
-                <div className="space-y-1 max-w-md">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                    Target Cursor
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-400">
-                    Spinning reticle brackets that magnetically snap to interactive targets, match corner radiuses, and show floating labels.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
-                  <button
-                    type="button"
-                    className="cursor-target px-5 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/20 text-white transition-colors cursor-pointer"
-                    data-cursor-label="EXPLORE"
-                  >
-                    Explore Target
-                  </button>
-                  <button
-                    type="button"
-                    className="cursor-target px-5 py-2.5 rounded-full text-xs font-semibold bg-lime-500/20 hover:bg-lime-500/30 border border-lime-500/40 text-lime-300 transition-colors cursor-pointer"
-                    data-cursor-label="LAUNCH"
-                  >
-                    Launch System
-                  </button>
-                  <button
-                    type="button"
-                    className="cursor-target px-5 py-2.5 rounded-md text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 transition-colors cursor-pointer"
-                    data-cursor-label="PLAY REEL"
-                  >
-                    Play Reel
-                  </button>
-                </div>
               </div>
             </div>
           )}
@@ -6927,23 +7135,10 @@ export function ComponentPreviewStage({
                 clickBurst={ribbonBurst}
                 className="w-full h-full"
               >
-                <div className="flex flex-col items-center justify-center h-full gap-4 p-6 text-center select-none pointer-events-none">
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-cyan-400 font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-                    Quad-Strip Ribbon Spline
+                <div className="pointer-events-none flex flex-col items-center justify-end h-full pb-4 select-none">
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/35">
+                    Glide pointer
                   </span>
-                  <div className="space-y-1 max-w-md">
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                      Neon Ribbon Cursor
-                    </h3>
-                    <p className="text-xs sm:text-sm text-neutral-400">
-                      Move rapidly to create flowing ribbon sweeps. Click anywhere to trigger neon spark bursts.
-                    </p>
-                  </div>
-                  <div className="flex gap-2 text-[11px] font-mono text-neutral-500 mt-2">
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">3D Spline</span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Speed Flares</span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Click Embers</span>
-                  </div>
                 </div>
               </NeonRibbonCursor>
             </div>
@@ -6967,22 +7162,14 @@ export function ComponentPreviewStage({
                 pulseOnClick={spotlightPulse}
                 className="w-full h-full"
               >
-                <div className="flex flex-col items-center justify-center h-full p-6 text-center select-none pointer-events-none">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg w-full text-left">
-                    <div className="p-4 rounded-xl border border-white/15 bg-white/5 backdrop-blur-xs">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-neutral-400">Sector 01</span>
-                      <h4 className="text-sm font-semibold text-white mt-1">Optical Focus</h4>
-                      <p className="text-xs text-neutral-400 mt-1">Feathered inverse-square theatrical falloff cone.</p>
-                    </div>
-                    <div className="p-4 rounded-xl border border-white/15 bg-white/5 backdrop-blur-xs">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-neutral-400">Sector 02</span>
-                      <h4 className="text-sm font-semibold text-white mt-1">Grid Telemetry</h4>
-                      <p className="text-xs text-neutral-400 mt-1">Cybernetic grid revealed under the light beam.</p>
-                    </div>
+                <div className="pointer-events-none flex flex-col items-center justify-between h-full p-5 select-none">
+                  <div className="w-full flex justify-between font-mono text-[10px] text-white/25 tracking-widest">
+                    <span>48.85° N</span>
+                    <span>2.35° E</span>
                   </div>
-                  <p className="text-xs text-neutral-500 mt-4 font-mono">
-                    Sweep your cursor across the dark stage • Click to flash specular lens
-                  </p>
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/35">
+                    Move light
+                  </span>
                 </div>
               </SpotlightCursor>
             </div>
@@ -7007,23 +7194,10 @@ export function ComponentPreviewStage({
                 specular={blobSpecular}
                 className="w-full h-full"
               >
-                <div className="flex flex-col items-center justify-center h-full gap-4 p-6 text-center select-none pointer-events-none">
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-violet-400 font-semibold px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-                    SVG Gooey Metasphere
+                <div className="pointer-events-none flex flex-col items-center justify-end h-full pb-4 select-none">
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/35">
+                    Move cursor
                   </span>
-                  <div className="space-y-1 max-w-md">
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                      Elastic Blob Cursor
-                    </h3>
-                    <p className="text-xs sm:text-sm text-neutral-400">
-                      Organic liquid metasphere with feColorMatrix filter fusion, jelly wobble, and satellite droplets.
-                    </p>
-                  </div>
-                  <div className="flex gap-2 text-[11px] font-mono text-neutral-500 mt-2">
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Liquid Gooey</span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Satellite Droplets</span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Specular Glint</span>
-                  </div>
                 </div>
               </ElasticBlobCursor>
             </div>
@@ -10270,6 +10444,133 @@ export function ComponentPreviewStage({
               />
             </div>
           )}
+
+          {/* Editorial Column Showcase */}
+          {item.name === "editorial-column-showcase" && (
+            <div className="w-full rounded-xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <EditorialColumnShowcase
+                brandName={ecsBrandName}
+                taglineTop={ecsTaglineTop}
+                taglineBottom={ecsTaglineBottom}
+                headlineTop={ecsHeadlineTop}
+                headlineBottom={ecsHeadlineBottom}
+                ctaLabel={ecsCtaLabel}
+                scrollHintLabel={ecsScrollHint}
+                showCustomCursor={ecsCursor}
+                theme={ecsTheme}
+              />
+            </div>
+          )}
+
+          {/* Circular Reveal Scroll */}
+          {item.name === "circular-reveal-scroll" && (
+            <div
+              ref={crsScrollRef}
+              className="w-full h-[520px] overflow-y-auto rounded-2xl border border-[var(--border)] shadow-xl bg-[#141414]"
+            >
+              <CircularRevealScroll
+                scrollHeight="1350px"
+                scrollContainerRef={crsScrollRef}
+                revealTheme={crsTheme}
+                headlineTop={crsHeadlineTop}
+                headlineLeft={crsHeadlineLeft}
+                headlineRight={crsHeadlineRight}
+                revealTitle={crsRevealTitle}
+                revealSubtitle={crsRevealSubtitle}
+                initialRadius={crsInitialRadius}
+              />
+            </div>
+          )}
+
+          {/* Window Grid */}
+          {item.name === "window-grid" && (
+            <div
+              ref={wgScrollRef}
+              className={
+                showKnobs
+                  ? "w-full h-[540px] overflow-y-auto rounded-2xl border border-[var(--border)] shadow-xl bg-white text-[#0a0a0b] p-5 sm:p-8"
+                  : "w-full h-full overflow-hidden bg-white text-[#0a0a0b] p-5"
+              }
+            >
+              <div className="mb-8 pt-4">
+                <h3 className="text-2xl sm:text-3xl font-medium tracking-tight">
+                  Selected Work. <span className="text-[#6e6e73]">Nine Recent Projects.</span>
+                </h3>
+              </div>
+              <WindowGrid
+                start={wgStart}
+                duration={wgDuration}
+                scroller={showKnobs ? wgScrollRef : undefined}
+              />
+            </div>
+          )}
+
+          {/* Diagonal Band Marquee */}
+          {item.name === "diagonal-band-marquee" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <DiagonalBandMarquee
+                height={showKnobs ? 460 : 380}
+                gap={dbmGap}
+                band={dbmBand}
+                lean={dbmLean}
+                angle={dbmAngle}
+                drift={dbmDrift}
+                speed={dbmSpeed}
+              />
+            </div>
+          )}
+
+          {/* Chromatic Ridges */}
+          {item.name === "chromatic-ridges" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <ChromaticRidges
+                height={showKnobs ? 480 : 380}
+                layers={crLayers}
+                detail={crDetail}
+                turbulence={crTurbulence}
+                zoom={crZoom}
+                shiftX={crShiftX}
+                shiftY={crShiftY}
+                ridgeFrequency={crRidgeFreq}
+                ridgePhase={crRidgePhase}
+                density={crDensity}
+                flowSpeed={crFlowSpeed}
+                churnSpeed={crChurnSpeed}
+                swirl={crSwirl}
+                exposure={crExposure}
+                gain={crGain}
+                colorCycle={crColorCycle}
+                rotation={crRotation}
+                grain={crGrain}
+                opacity={crOpacity}
+                colorA={crColorA}
+                colorB={crColorB}
+                colorC={crColorC}
+                background={crBg}
+                blend={crBlend}
+                paused={crPaused}
+              />
+            </div>
+          )}
+
+          {/* Kinetic Project Grid */}
+          {item.name === "kinetic-project-grid" && (
+            <div
+              ref={kpgScrollRef}
+              className={
+                showKnobs
+                  ? "w-full h-[540px] overflow-y-auto rounded-2xl border border-[var(--border)] shadow-xl bg-[#f0f2f7]"
+                  : "w-full h-full overflow-hidden bg-[#f0f2f7]"
+              }
+            >
+              <KineticProjectGrid
+                maxSkew={kpgMaxSkew}
+                distortion={kpgDistortion}
+                scrambleOnView={kpgScramble}
+                scrollContainerRef={showKnobs ? kpgScrollRef : undefined}
+              />
+            </div>
+          )}
         </ScaledThumbnailWrapper>
       </div>
 
@@ -10403,7 +10704,7 @@ export function ComponentPreviewStage({
                       setMagneticVariant(val);
                       onVariantChange?.(val);
                     }}
-                    options={item.variants || ["neon-glow", "ghost-specular", "accent-lime", "violet-aurora", "minimal-monochrome"]}
+                    options={item.variants || ["ink", "stone", "ghost", "outline"]}
                   />
                 </CustomizeTile>
 
@@ -10411,7 +10712,7 @@ export function ComponentPreviewStage({
                   <CustomizeSelect
                     value={magneticSize}
                     onChange={setMagneticSize}
-                    options={["sm", "default", "lg", "icon"]}
+                    options={["sm", "default", "lg"]}
                   />
                 </CustomizeTile>
 
@@ -10419,7 +10720,7 @@ export function ComponentPreviewStage({
                   <CustomizeInput
                     value={magneticLabel}
                     onChange={setMagneticLabel}
-                    placeholder="Button label"
+                    placeholder="Explore Work"
                   />
                 </CustomizeTile>
 
@@ -10433,11 +10734,11 @@ export function ComponentPreviewStage({
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Spotlight Glare">
+                <CustomizeTile label="Arrow Indicator">
                   <CustomizeSwitch
                     checked={magneticSpotlight}
                     onChange={setMagneticSpotlight}
-                    label="Cursor spotlight"
+                    label="Show diagonal arrow"
                   />
                 </CustomizeTile>
 
@@ -10469,7 +10770,7 @@ export function ComponentPreviewStage({
                       setBorderBeamVariant(val);
                       onVariantChange?.(val);
                     }}
-                    options={item.variants || ["cyan-cyber", "emerald-matrix", "violet-plasma", "amber-solar", "rainbow-spectrum"]}
+                    options={item.variants || ["graphite", "alabaster", "hairline", "slate"]}
                   />
                 </CustomizeTile>
 
@@ -10477,7 +10778,7 @@ export function ComponentPreviewStage({
                   <CustomizeSelect
                     value={borderBeamSize}
                     onChange={setBorderBeamSize}
-                    options={["sm", "default", "lg", "icon"]}
+                    options={["sm", "default", "lg"]}
                   />
                 </CustomizeTile>
 
@@ -10485,21 +10786,21 @@ export function ComponentPreviewStage({
                   <CustomizeInput
                     value={borderBeamLabel}
                     onChange={setBorderBeamLabel}
-                    placeholder="Button label"
+                    placeholder="View Index"
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Beam Duration (s)">
+                <CustomizeTile label="Trace Duration (s)">
                   <CustomizeSlider
                     value={borderBeamDuration}
                     onChange={setBorderBeamDuration}
-                    min={1}
+                    min={1.5}
                     max={10}
                     step={0.5}
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Beam Length">
+                <CustomizeTile label="Trace Arc">
                   <CustomizeSlider
                     value={borderBeamPulseSize}
                     onChange={setBorderBeamPulseSize}
@@ -10509,11 +10810,11 @@ export function ComponentPreviewStage({
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Hover Hyperdrive">
+                <CustomizeTile label="Hover Accelerate">
                   <CustomizeSwitch
                     checked={borderBeamSpeedup}
                     onChange={setBorderBeamSpeedup}
-                    label="Accelerate on hover"
+                    label="Speed up on hover"
                   />
                 </CustomizeTile>
 
@@ -10545,7 +10846,7 @@ export function ComponentPreviewStage({
                       setCyberGlitchVariant(val);
                       onVariantChange?.(val);
                     }}
-                    options={item.variants || ["matrix-neon", "tokyo-cyan", "crimson-danger", "stealth-obsidian", "synth-sunset"]}
+                    options={item.variants || ["monochrome", "paper", "carbon", "muted"]}
                   />
                 </CustomizeTile>
 
@@ -10553,7 +10854,7 @@ export function ComponentPreviewStage({
                   <CustomizeSelect
                     value={cyberGlitchSize}
                     onChange={setCyberGlitchSize}
-                    options={["sm", "default", "lg", "icon"]}
+                    options={["sm", "default", "lg"]}
                   />
                 </CustomizeTile>
 
@@ -10561,23 +10862,23 @@ export function ComponentPreviewStage({
                   <CustomizeInput
                     value={cyberGlitchLabel}
                     onChange={setCyberGlitchLabel}
-                    placeholder="Button label"
+                    placeholder="Open Archive"
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="HUD Tech Code">
+                <CustomizeTile label="Index Prefix">
                   <CustomizeInput
                     value={cyberGlitchHud}
                     onChange={setCyberGlitchHud}
-                    placeholder="e.g. SYS_ID // 0x8F"
+                    placeholder="01"
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Target Brackets">
+                <CustomizeTile label="Corner Ticks">
                   <CustomizeSwitch
                     checked={cyberGlitchBrackets}
                     onChange={setCyberGlitchBrackets}
-                    label="Show HUD brackets"
+                    label="Show hairline corners"
                   />
                 </CustomizeTile>
 
@@ -10617,7 +10918,7 @@ export function ComponentPreviewStage({
                       setLiquidWaveVariant(val);
                       onVariantChange?.(val);
                     }}
-                    options={item.variants || ["ocean-deep", "toxic-acid", "magma-flame", "mercury-chrome", "violet-nebula"]}
+                    options={item.variants || ["obsidian", "linen", "sage", "sand"]}
                   />
                 </CustomizeTile>
 
@@ -10625,7 +10926,7 @@ export function ComponentPreviewStage({
                   <CustomizeSelect
                     value={liquidWaveSize}
                     onChange={setLiquidWaveSize}
-                    options={["sm", "default", "lg", "icon"]}
+                    options={["sm", "default", "lg"]}
                   />
                 </CustomizeTile>
 
@@ -10633,11 +10934,11 @@ export function ComponentPreviewStage({
                   <CustomizeInput
                     value={liquidWaveLabel}
                     onChange={setLiquidWaveLabel}
-                    placeholder="Button label"
+                    placeholder="Read Case Study"
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Wave Speed">
+                <CustomizeTile label="Curtain Speed">
                   <CustomizeSlider
                     value={liquidWaveSpeed}
                     onChange={setLiquidWaveSpeed}
@@ -10647,11 +10948,11 @@ export function ComponentPreviewStage({
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Rising Bubbles">
+                <CustomizeTile label="Accent Dot">
                   <CustomizeSwitch
                     checked={liquidWaveBubbles}
                     onChange={setLiquidWaveBubbles}
-                    label="Floating bubbles"
+                    label="Show minimal dot"
                   />
                 </CustomizeTile>
 
@@ -10683,7 +10984,7 @@ export function ComponentPreviewStage({
                       setParticleBurstVariant(val);
                       onVariantChange?.(val);
                     }}
-                    options={item.variants || ["supernova-gold", "cosmic-starfield", "electric-emerald", "fuchsia-confetti", "monochrome-firefly"]}
+                    options={item.variants || ["solid", "subtle", "outline", "ivory"]}
                   />
                 </CustomizeTile>
 
@@ -10691,7 +10992,7 @@ export function ComponentPreviewStage({
                   <CustomizeSelect
                     value={particleBurstSize}
                     onChange={setParticleBurstSize}
-                    options={["sm", "default", "lg", "icon"]}
+                    options={["sm", "default", "lg"]}
                   />
                 </CustomizeTile>
 
@@ -10699,25 +11000,25 @@ export function ComponentPreviewStage({
                   <CustomizeInput
                     value={particleBurstLabel}
                     onChange={setParticleBurstLabel}
-                    placeholder="Button label"
+                    placeholder="Save Draft"
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Sparks Count">
+                <CustomizeTile label="Detent Dots">
                   <CustomizeSlider
                     value={particleBurstCount}
                     onChange={setParticleBurstCount}
-                    min={16}
-                    max={64}
+                    min={12}
+                    max={36}
                     step={4}
                   />
                 </CustomizeTile>
 
-                <CustomizeTile label="Ambient Stardust">
+                <CustomizeTile label="Status Dot">
                   <CustomizeSwitch
                     checked={particleBurstAmbient}
                     onChange={setParticleBurstAmbient}
-                    label="Idle twinkling motes"
+                    label="Show idle indicator dot"
                   />
                 </CustomizeTile>
 
@@ -14544,7 +14845,7 @@ export function ComponentPreviewStage({
             )}
 
             {/* 29. Target Cursor / Magnetic Cursor Controls (React Bits) */}
-            {item.name === "magnetic-cursor" && (
+            {(item.name === "magnetic-cursor" || item.name === "target-cursor") && (
               <>
                 <CustomizeTile label="Preset">
                   <CustomizeSelect
@@ -15545,6 +15846,87 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Pause On Hover"><CustomizeSwitch checked={gtPauseOnHover} onChange={setGtPauseOnHover} /></CustomizeTile>
                 <CustomizeTile label="Click To Accept"><CustomizeSwitch checked={gtClickToAccept} onChange={setGtClickToAccept} /></CustomizeTile>
                 <CustomizeTile label="Paused"><CustomizeSwitch checked={gtPaused} onChange={setGtPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "editorial-column-showcase" && (
+              <>
+                <CustomizeTile label="Brand Name"><CustomizeInput value={ecsBrandName} onChange={setEcsBrandName} placeholder="kilo/studio" /></CustomizeTile>
+                <CustomizeTile label="Tagline Top"><CustomizeInput value={ecsTaglineTop} onChange={setEcsTaglineTop} placeholder="Where Form" /></CustomizeTile>
+                <CustomizeTile label="Tagline Bottom"><CustomizeInput value={ecsTaglineBottom} onChange={setEcsTaglineBottom} placeholder="Meets Quiet Craft" /></CustomizeTile>
+                <CustomizeTile label="Headline Top"><CustomizeInput value={ecsHeadlineTop} onChange={setEcsHeadlineTop} placeholder="SCULPTING COMFORT" /></CustomizeTile>
+                <CustomizeTile label="Headline Bottom"><CustomizeInput value={ecsHeadlineBottom} onChange={setEcsHeadlineBottom} placeholder="WITH EVERY CURVE" /></CustomizeTile>
+                <CustomizeTile label="CTA Label"><CustomizeInput value={ecsCtaLabel} onChange={setEcsCtaLabel} placeholder="EXPLORE COLLECTION" /></CustomizeTile>
+                <CustomizeTile label="Scroll Hint"><CustomizeInput value={ecsScrollHint} onChange={setEcsScrollHint} placeholder="Next chapter" /></CustomizeTile>
+                <CustomizeTile label="Theme"><CustomizeSelect value={ecsTheme} onChange={(v) => setEcsTheme(v as "auto" | "light" | "dark")} options={["auto", "light", "dark"]} /></CustomizeTile>
+                <CustomizeTile label="Custom Cursor"><CustomizeSwitch checked={ecsCursor} onChange={setEcsCursor} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "circular-reveal-scroll" && (
+              <>
+                <CustomizeTile label="Reveal Theme"><CustomizeSelect value={crsTheme} onChange={(v) => setCrsTheme(v as CircularRevealTheme)} options={["ember", "crimson", "cobalt", "image"]} /></CustomizeTile>
+                <CustomizeTile label="Headline Top"><CustomizeInput value={crsHeadlineTop} onChange={setCrsHeadlineTop} placeholder="Every big picture starts" /></CustomizeTile>
+                <CustomizeTile label="Headline Left"><CustomizeInput value={crsHeadlineLeft} onChange={setCrsHeadlineLeft} placeholder="as one" /></CustomizeTile>
+                <CustomizeTile label="Headline Right"><CustomizeInput value={crsHeadlineRight} onChange={setCrsHeadlineRight} placeholder="small point." /></CustomizeTile>
+                <CustomizeTile label="Reveal Title"><CustomizeInput value={crsRevealTitle} onChange={setCrsRevealTitle} placeholder="The Full Canvas." /></CustomizeTile>
+                <CustomizeTile label="Reveal Subtitle"><CustomizeInput value={crsRevealSubtitle} onChange={setCrsRevealSubtitle} placeholder="Everything expands from a single point of focus." /></CustomizeTile>
+                <CustomizeTile label="Initial Radius"><CustomizeSlider value={crsInitialRadius} onChange={setCrsInitialRadius} min={12} max={48} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "window-grid" && (
+              <>
+                <CustomizeTile label="Initial Scale"><CustomizeSlider value={wgStart} onChange={setWgStart} min={0.1} max={0.8} step={0.02} formatValue={(v) => `${Math.round(v * 100)}%`} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={wgDuration} onChange={setWgDuration} min={0.4} max={2.4} step={0.1} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "diagonal-band-marquee" && (
+              <>
+                <CustomizeTile label="Gap"><CustomizeSlider value={dbmGap} onChange={setDbmGap} min={0} max={24} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Band"><CustomizeSlider value={dbmBand} onChange={setDbmBand} min={0} max={36} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Lean"><CustomizeSlider value={dbmLean} onChange={setDbmLean} min={-20} max={20} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Angle"><CustomizeSlider value={dbmAngle} onChange={setDbmAngle} min={-25} max={25} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Drift"><CustomizeSlider value={dbmDrift} onChange={setDbmDrift} min={0} max={60} step={2} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={dbmSpeed} onChange={setDbmSpeed} min={0.1} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "chromatic-ridges" && (
+              <>
+                <CustomizeTile label="Layers"><CustomizeSlider value={crLayers} onChange={setCrLayers} min={1} max={20} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Detail"><CustomizeSlider value={crDetail} onChange={setCrDetail} min={1} max={8} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Turbulence"><CustomizeSlider value={crTurbulence} onChange={setCrTurbulence} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Zoom"><CustomizeSlider value={crZoom} onChange={setCrZoom} min={0.3} max={3} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Shift X"><CustomizeSlider value={crShiftX} onChange={setCrShiftX} min={0} max={1} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Shift Y"><CustomizeSlider value={crShiftY} onChange={setCrShiftY} min={0} max={1} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Ridge Frequency"><CustomizeSlider value={crRidgeFreq} onChange={setCrRidgeFreq} min={0.2} max={3} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Ridge Phase"><CustomizeSlider value={crRidgePhase} onChange={setCrRidgePhase} min={0} max={6.28} step={0.1} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Density"><CustomizeSlider value={crDensity} onChange={setCrDensity} min={1} max={24} step={0.5} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Flow Speed"><CustomizeSlider value={crFlowSpeed} onChange={setCrFlowSpeed} min={0} max={1} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Churn Speed"><CustomizeSlider value={crChurnSpeed} onChange={setCrChurnSpeed} min={0} max={3} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Swirl"><CustomizeSlider value={crSwirl} onChange={setCrSwirl} min={0} max={30} step={0.5} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Exposure"><CustomizeSlider value={crExposure} onChange={setCrExposure} min={0.05} max={1} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Gain"><CustomizeSlider value={crGain} onChange={setCrGain} min={0.2} max={5} step={0.1} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Color Cycle"><CustomizeSlider value={crColorCycle} onChange={setCrColorCycle} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Rotation"><CustomizeSlider value={crRotation} onChange={setCrRotation} min={-180} max={180} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={crGrain} onChange={setCrGrain} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Opacity"><CustomizeSlider value={crOpacity} onChange={setCrOpacity} min={0.1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Color A"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)]">{crColorA}</span><input type="color" value={crColorA} onChange={(e) => setCrColorA(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Color B"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)]">{crColorB}</span><input type="color" value={crColorB} onChange={(e) => setCrColorB(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Color C"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)]">{crColorC}</span><input type="color" value={crColorC} onChange={(e) => setCrColorC(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Background"><div className="flex items-center gap-2"><span className="text-[11px] font-mono text-[var(--text-secondary)]">{crBg}</span><input type="color" value={crBg} onChange={(e) => setCrBg(e.target.value)} className="w-5 h-5 rounded border border-[var(--border)] bg-transparent cursor-pointer" /></div></CustomizeTile>
+                <CustomizeTile label="Blend"><CustomizeSelect value={crBlend} onChange={(v) => setCrBlend(v as ChromaticRidgesBlend)} options={["add", "screen", "normal"]} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={crPaused} onChange={setCrPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "kinetic-project-grid" && (
+              <>
+                <CustomizeTile label="Distortion"><CustomizeSelect value={kpgDistortion} onChange={(v) => setKpgDistortion(v as KineticDistortionMode)} options={["convex", "concave", "ribbon", "fisheye", "trapezoid", "parallax"]} /></CustomizeTile>
+                <CustomizeTile label="Max Curve"><CustomizeSlider value={kpgMaxSkew} onChange={setKpgMaxSkew} min={0} max={10} step={0.5} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Scramble On View"><CustomizeSwitch checked={kpgScramble} onChange={setKpgScramble} /></CustomizeTile>
               </>
             )}
 

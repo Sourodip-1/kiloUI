@@ -27,6 +27,12 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_DATA["kinetic-project-grid"],
+    REGISTRY_DATA["chromatic-ridges"],
+    REGISTRY_DATA["diagonal-band-marquee"],
+    REGISTRY_DATA["window-grid"],
+    REGISTRY_DATA["circular-reveal-scroll"],
+    REGISTRY_DATA["editorial-column-showcase"],
     REGISTRY_DATA["ghost-type"],
     REGISTRY_DATA["browser-window"],
     REGISTRY_DATA["bloom-reveal-hero"],

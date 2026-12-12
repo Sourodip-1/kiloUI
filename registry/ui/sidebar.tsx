@@ -21,6 +21,12 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "kinetic-project-grid",
+  "chromatic-ridges",
+  "diagonal-band-marquee",
+  "window-grid",
+  "circular-reveal-scroll",
+  "editorial-column-showcase",
   "ghost-type",
   "browser-window",
   "bloom-reveal-hero",
@@ -28,19 +34,14 @@ const NEW_COMPONENTS = new Set<string>([
   "grain-dissolve",
   "tuck-pile-footer",
   "arc-list",
-  "not-found-screen",
-  "circular-gallery",
-  "pendulum-wipe-hero",
-  "grow-reveal-hero",
-  "curtain-split-hero",
-  "spotlight-iris-hero",
-  "reading-morph-card",
-  "notched-corner-card",
-  "ghost-accordion",
-  "collapsible-cards",
-  "orbital-horizon",
-  "glass-cursor",
-  "animated-code-block",
+  "magnetic-cursor",
+  "neon-ribbon-cursor",
+  "spotlight-cursor",
+  "magnetic-button",
+  "border-beam-button",
+  "cyber-glitch-button",
+  "liquid-wave-button",
+  "particle-burst-button",
 ]);
 
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
