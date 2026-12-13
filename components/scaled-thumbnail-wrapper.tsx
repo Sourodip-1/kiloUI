@@ -55,7 +55,7 @@ export function ScaledThumbnailWrapper({
   let defaultInitialScale = 1.0;
 
   if (!customBaseWidth || !customBaseHeight) {
-    if (name === "minimalist-login" || name === "horizon-login" || name === "blueprint-login") {
+    if (name === "minimalist-login" || name === "horizon-login" || name === "blueprint-login" || name === "dot-matrix-signin") {
       targetBaseWidth = 780;
       targetBaseHeight = 460;
       defaultInitialScale = 0.44;
@@ -111,6 +111,18 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 500;
       targetBaseHeight = 580;
       defaultInitialScale = 0.35;
+    } else if (name === "lattice-loader") {
+      targetBaseWidth = 360;
+      targetBaseHeight = 140;
+      defaultInitialScale = 0.9;
+    } else if (name === "prompt-bar") {
+      targetBaseWidth = 540;
+      targetBaseHeight = 200;
+      defaultInitialScale = 0.64;
+    } else if (name === "agent-reasoning-trace" || name === "ai-response-stream") {
+      targetBaseWidth = 520;
+      targetBaseHeight = 280;
+      defaultInitialScale = 0.6;
     } else if (name === "not-found-screen" || name === "arc-list" || name === "tuck-pile-footer") {
       targetBaseWidth = 960;
       targetBaseHeight = 600;
@@ -166,6 +178,9 @@ export function ScaledThumbnailWrapper({
       name === "tessera-trail" ||
       name === "notification-feed" ||
       name === "ascii-ripple" ||
+      name === "asteroid-belt-planet" ||
+      name === "lanyard" ||
+      name === "liquid-orbit" ||
       name === "orbital-horizon" ||
       name === "prism-carousel" ||
       name === "particle-morph" ||

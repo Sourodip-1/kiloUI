@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.40.0";
+const VERSION = "1.41.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -188,6 +188,28 @@ const COMPONENT_ALIASES = {
   "iridescent-ridges": "chromatic-ridges",
   "kinetic-project-grid": "kinetic-project-grid",
   "project-grid": "kinetic-project-grid",
+  "dot-matrix-signin": "dot-matrix-signin",
+  "dot-matrix-login": "dot-matrix-signin",
+  "matrix-signin": "dot-matrix-signin",
+  "matrix-login": "dot-matrix-signin",
+  "lattice-loader": "lattice-loader",
+  "prompt-bar": "prompt-bar",
+  "ai-prompt-bar": "prompt-bar",
+  "chat-composer": "prompt-bar",
+  "agent-reasoning-trace": "agent-reasoning-trace",
+  "reasoning-trace": "agent-reasoning-trace",
+  "thought-trace": "agent-reasoning-trace",
+  "ai-response-stream": "ai-response-stream",
+  "response-stream": "ai-response-stream",
+  "asteroid-belt-planet": "asteroid-belt-planet",
+  "asteroid-belt": "asteroid-belt-planet",
+  "belt-planet": "asteroid-belt-planet",
+  "lanyard": "lanyard",
+  "id-lanyard": "lanyard",
+  "kilo-lanyard": "lanyard",
+  "liquid-orbit": "liquid-orbit",
+  "orbital-liquid": "liquid-orbit",
+  "prism-orbit": "liquid-orbit",
   "glass-cursor": "glass-cursor",
   "refraction-cursor": "glass-cursor",
   "animated-code-block": "animated-code-block",
@@ -225,23 +247,25 @@ const COMPANION_FILES = {
 
 // Peer dependencies by component keywords or names
 const COMPONENT_DEPS = {
-  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg"],
+  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit"],
   "lucide-react": [
     "button", "search-bar", "liquid-glass-search-bar", "footer", "blueprint-login",
-    "horizon-login", "minimalist-login", "dialog", "tabs", "sidebar", "notched-navbar",
+    "horizon-login", "minimalist-login", "dot-matrix-signin", "dialog", "tabs", "sidebar", "notched-navbar",
     "elastic-slot-button", "popover-dialog", "command-palette", "drawer-dialog",
     "spotlight-modal", "announcement-bar", "toast-stack", "ticker-notification",
     "dynamic-island-banner", "stack-cards", "biometric-scanner", "m3-otp-input",
     "mobile-haptic-stepper", "pull-to-refresh", "swipe-action-card", "floating-action-dock",
     "mobile-bottom-sheet", "thumb-segment-controller", "m3-top-app-bar", "m3-navigation-bar",
     "mobile-action-sheet", "mobile-numeric-keypad", "shaped-image-card", "3d-depth-carousel",
+    "prompt-bar", "agent-reasoning-trace", "ai-response-stream",
     "specs-grid-card", "host-trust-card", "booking-action-bar", "curated-filter-bar",
     "phone-mockup", "mobile-rating-sheet", "craft-buttons", "theme-toggle", "themed-select",
     "font-preset-switcher", "region-language-switcher", "floating-navbar", "dashboard-shell",
     "marketplace-tabs", "jali-splash-screen", "cookie-consent", "animated-env-guide",
     "wizard-onboarding-modal", "searchable-picker-modal", "inspector-detail-drawer",
     "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards",
-    "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero"
+    "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero",
+    "lattice-loader", "prompt-bar", "agent-reasoning-trace", "ai-response-stream"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",
@@ -249,6 +273,7 @@ const COMPONENT_DEPS = {
     "blurred-carousel", "concave-carousel", "content-slider", "bento-cluster",
     "motion-engine", "drawer-dialog", "popover-dialog", "toast-stack",
     "mobile-action-sheet", "mobile-numeric-keypad", "shaped-image-card", "3d-depth-carousel",
+    "prompt-bar", "agent-reasoning-trace", "ai-response-stream",
     "specs-grid-card", "host-trust-card", "booking-action-bar", "curated-filter-bar",
     "phone-mockup", "mobile-rating-sheet", "craft-buttons", "floating-navbar",
     "marketplace-tabs", "searchable-picker-modal", "inspector-detail-drawer",

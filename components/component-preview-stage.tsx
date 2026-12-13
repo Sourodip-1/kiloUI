@@ -244,6 +244,34 @@ import { WindowGrid } from "@/registry/ui/window-grid";
 import { DiagonalBandMarquee } from "@/registry/ui/diagonal-band-marquee";
 import { ChromaticRidges, ChromaticRidgesBlend } from "@/registry/ui/chromatic-ridges";
 import { KineticProjectGrid, KineticDistortionMode } from "@/registry/ui/kinetic-project-grid";
+import { DotMatrixSignIn } from "@/registry/ui/dot-matrix-signin";
+import {
+  LatticeLoader,
+  LatticeStatus,
+  LatticePattern,
+  LatticeVariant,
+} from "@/registry/ui/lattice-loader";
+import { PromptBar, PromptBarVariant } from "@/registry/ui/prompt-bar";
+import {
+  AgentReasoningTrace,
+  ReasoningTraceVariant,
+} from "@/registry/ui/agent-reasoning-trace";
+import {
+  AiResponseStream,
+  ResponseStreamVariant,
+} from "@/registry/ui/ai-response-stream";
+import AsteroidBeltPlanet, {
+  StippleMode,
+  BeltPlanetPreset,
+  BELT_PLANET_PRESETS,
+} from "@/registry/ui/asteroid-belt-planet";
+import { Lanyard, LanyardTheme } from "@/registry/ui/lanyard";
+import {
+  LiquidOrbit,
+  LiquidOrbitPreset,
+  LiquidOrbitEdges,
+  LIQUID_ORBIT_PRESETS,
+} from "@/registry/ui/liquid-orbit";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -2179,6 +2207,139 @@ export function ComponentPreviewStage({
   const [kpgMaxSkew, setKpgMaxSkew] = React.useState<number>(4);
   const [kpgDistortion, setKpgDistortion] = React.useState<KineticDistortionMode>("ribbon");
   const [kpgScramble, setKpgScramble] = React.useState<boolean>(true);
+  // Dot Matrix Sign In state
+  const [dmSignInStyle, setDmSignInStyle] = React.useState<"column" | "floating">("column");
+  const [dmSignInDotColor, setDmSignInDotColor] = React.useState<string>("#ffffff");
+  const [dmSignInDotSize, setDmSignInDotSize] = React.useState<number>(2.5);
+  const [dmSignInDotGap, setDmSignInDotGap] = React.useState<number>(11);
+  const [dmSignInSpeed, setDmSignInSpeed] = React.useState<number>(1);
+  const [dmSignInInteractive, setDmSignInInteractive] = React.useState<boolean>(true);
+  // Lattice Loader state
+  const [llStatus, setLlStatus] = React.useState<LatticeStatus>("loading");
+  const [llVariant, setLlVariant] = React.useState<LatticeVariant>("pill");
+  const [llPattern, setLlPattern] = React.useState<LatticePattern>("diagonal");
+  const [llSize, setLlSize] = React.useState<3 | 4 | 5>(3);
+  const [llShape, setLlShape] = React.useState<"square" | "round">("square");
+  const [llStepMs, setLlStepMs] = React.useState<number>(95);
+  const [llInkColor, setLlInkColor] = React.useState<string>("#f4f4f5");
+  const [llGlow, setLlGlow] = React.useState<boolean>(true);
+  const [llShowTimer, setLlShowTimer] = React.useState<boolean>(true);
+  // Prompt Bar state
+  const [pbVariant, setPbVariant] = React.useState<PromptBarVariant>("default");
+  const [pbAccentColor, setPbAccentColor] = React.useState<string>("#f4f4f5");
+  const [pbShowAttachments, setPbShowAttachments] = React.useState<boolean>(true);
+  const [pbShowDictation, setPbShowDictation] = React.useState<boolean>(true);
+  const [pbShowModelPicker, setPbShowModelPicker] = React.useState<boolean>(true);
+  // Agent Reasoning Trace state
+  const [artVariant, setArtVariant] = React.useState<ReasoningTraceVariant>("timeline");
+  const [artAutoPlay, setArtAutoPlay] = React.useState<boolean>(true);
+  const [artStepInterval, setArtStepInterval] = React.useState<number>(900);
+  const [artAccentColor, setArtAccentColor] = React.useState<string>("#22c55e");
+  // AI Response Stream state
+  const [arsVariant, setArsVariant] = React.useState<ResponseStreamVariant>("card");
+  const [arsSpeedMs, setArsSpeedMs] = React.useState<number>(28);
+  const [arsShowCitations, setArsShowCitations] = React.useState<boolean>(true);
+  const [arsShowMetrics, setArsShowMetrics] = React.useState<boolean>(true);
+  const [arsAccentColor, setArsAccentColor] = React.useState<string>("#38bdf8");
+  // Asteroid Belt Planet state
+  const [abpPreset, setAbpPreset] = React.useState<BeltPlanetPreset>("luna");
+  const [abpMoons, setAbpMoons] = React.useState<number>(1);
+  const [abpStipple, setAbpStipple] = React.useState<StippleMode>("dither");
+  const [abpInk, setAbpInk] = React.useState<string>("#f2f0ea");
+  const [abpBg, setAbpBg] = React.useState<string>("#000000");
+  const [abpTilt, setAbpTilt] = React.useState<number>(22);
+  const [abpRoll, setAbpRoll] = React.useState<number>(30);
+  const [abpRocks, setAbpRocks] = React.useState<number>(5200);
+  const [abpSpeed, setAbpSpeed] = React.useState<number>(1);
+  const [abpCraters, setAbpCraters] = React.useState<number>(1);
+  const [abpLightAngle, setAbpLightAngle] = React.useState<number>(140);
+  const [abpStippleSize, setAbpStippleSize] = React.useState<number>(1);
+  const [abpInteractive, setAbpInteractive] = React.useState<boolean>(true);
+  const [abpShatter, setAbpShatter] = React.useState<boolean>(true);
+  const abpParams = React.useMemo(
+    () => ({
+      stipple: abpStipple,
+      ink: abpInk,
+      background: abpBg,
+      tilt: abpTilt,
+      roll: abpRoll,
+      rocks: abpRocks,
+      speed: abpSpeed,
+      craters: abpCraters,
+      lightAngle: abpLightAngle,
+      stippleSize: abpStippleSize,
+      moons: abpMoons,
+    }),
+    [abpStipple, abpInk, abpBg, abpTilt, abpRoll, abpRocks, abpSpeed, abpCraters, abpLightAngle, abpStippleSize, abpMoons]
+  );
+  const handleAbpPresetChange = React.useCallback((next: BeltPlanetPreset) => {
+    setAbpPreset(next);
+    const p = BELT_PLANET_PRESETS[next];
+    if (p.ink) setAbpInk(p.ink);
+    if (p.background) setAbpBg(p.background);
+    if (p.stipple) setAbpStipple(p.stipple);
+    if (p.craters !== undefined) setAbpCraters(p.craters);
+    if (p.tilt !== undefined) setAbpTilt(p.tilt);
+    if (p.roll !== undefined) setAbpRoll(p.roll);
+    if (p.moons !== undefined) setAbpMoons(p.moons);
+  }, []);
+  // Lanyard state
+  const [lanTheme, setLanTheme] = React.useState<LanyardTheme>("obsidian");
+  const [lanName, setLanName] = React.useState<string>("Sourodip");
+  const [lanRole, setLanRole] = React.useState<string>("Design Engineer");
+  const [lanAvatarUrl, setLanAvatarUrl] = React.useState<string>("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=85");
+  const [lanStrapColor, setLanStrapColor] = React.useState<string>("#111214");
+  const [lanAccentColor, setLanAccentColor] = React.useState<string>("#22c55e");
+  const [lanGravity, setLanGravity] = React.useState<number>(28);
+  const [lanInteractive, setLanInteractive] = React.useState<boolean>(true);
+  // Liquid Orbit state
+  const [loPreset, setLoPreset] = React.useState<LiquidOrbitPreset>("liquid");
+  const [loBg, setLoBg] = React.useState<string>("#0A0A0A");
+  const [loCircles, setLoCircles] = React.useState<number>(20);
+  const [loRings, setLoRings] = React.useState<number>(2);
+  const [loSize, setLoSize] = React.useState<number>(0.24);
+  const [loSizeVar, setLoSizeVar] = React.useState<number>(0);
+  const [loRadius, setLoRadius] = React.useState<number>(0.52);
+  const [loReach, setLoReach] = React.useState<number>(0.86);
+  const [loSpread, setLoSpread] = React.useState<number>(0.32);
+  const [loDepth, setLoDepth] = React.useState<number>(0);
+  const [loTilt, setLoTilt] = React.useState<number>(46);
+  const [loAngle, setLoAngle] = React.useState<number>(10);
+  const [loPerspective, setLoPerspective] = React.useState<number>(20);
+  const [loSpeed, setLoSpeed] = React.useState<number>(7);
+  const [loRefraction, setLoRefraction] = React.useState<number>(0.65);
+  const [loEdges, setLoEdges] = React.useState<LiquidOrbitEdges>("all");
+  const [loEdge, setLoEdge] = React.useState<number>(0.18);
+  const [loDispersion, setLoDispersion] = React.useState<number>(0.22);
+  const [loBlur, setLoBlur] = React.useState<number>(0.45);
+  const [loFlow, setLoFlow] = React.useState<number>(0.8);
+  const [loInteractive, setLoInteractive] = React.useState<boolean>(true);
+  const [loWheel, setLoWheel] = React.useState<boolean>(false);
+  const [loFocus, setLoFocus] = React.useState<boolean>(true);
+  const [loIntro, setLoIntro] = React.useState<boolean>(true);
+  const handleLoPresetChange = React.useCallback((next: LiquidOrbitPreset) => {
+    setLoPreset(next);
+    const p = LIQUID_ORBIT_PRESETS[next];
+    if (p.background) setLoBg(p.background);
+    if (p.circles !== undefined) setLoCircles(p.circles);
+    if (p.rings !== undefined) setLoRings(p.rings);
+    if (p.size !== undefined) setLoSize(p.size);
+    if (p.sizeVariance !== undefined) setLoSizeVar(p.sizeVariance);
+    if (p.radius !== undefined) setLoRadius(p.radius);
+    if (p.reach !== undefined) setLoReach(p.reach);
+    if (p.spread !== undefined) setLoSpread(p.spread);
+    if (p.depth !== undefined) setLoDepth(p.depth);
+    if (p.tilt !== undefined) setLoTilt(p.tilt);
+    if (p.angle !== undefined) setLoAngle(p.angle);
+    if (p.perspective !== undefined) setLoPerspective(p.perspective);
+    if (p.speed !== undefined) setLoSpeed(p.speed);
+    if (p.refraction !== undefined) setLoRefraction(p.refraction);
+    if (p.edges) setLoEdges(p.edges);
+    if (p.edge !== undefined) setLoEdge(p.edge);
+    if (p.dispersion !== undefined) setLoDispersion(p.dispersion);
+    if (p.blur !== undefined) setLoBlur(p.blur);
+    if (p.flow !== undefined) setLoFlow(p.flow);
+  }, []);
   const handleGtPresetChange = React.useCallback((p: GhostTypePreset) => {
     setGtPreset(p);
     if (p === "editor") {
@@ -2464,6 +2625,14 @@ export function ComponentPreviewStage({
     if (item.name === "scroll-marquee") return ["scroll-left", "scroll-right", "dual-scroll", "velocity-skew"];
     if (item.name === "kinetic-text") return ["rubber-band", "wave-ripple", "scramble-decode", "magnetic-tilt"];
     if (item.name === "minimalist-login") return ["sharp-edges", "rounded-corners"];
+    if (item.name === "dot-matrix-signin") return ["column", "floating"];
+    if (item.name === "lattice-loader") return ["pill", "inline", "card"];
+    if (item.name === "prompt-bar") return ["default", "floating", "minimal"];
+    if (item.name === "agent-reasoning-trace") return ["timeline", "compact", "terminal"];
+    if (item.name === "ai-response-stream") return ["card", "editorial", "minimal"];
+    if (item.name === "asteroid-belt-planet") return ["luna", "saturn", "mars", "europa", "obsidian", "trappist"];
+    if (item.name === "lanyard") return ["obsidian", "frosted", "emerald"];
+    if (item.name === "liquid-orbit") return ["liquid", "prism", "tunnel", "halo", "vortex"];
     if (item.name === "concave-carousel") return ["Rotunda", "Tunnel", "Flat", "Panoramic", "Convex"];
     if (item.name === "prismatic-slats-bg") return ["Violet", "Cyan", "Sunset", "Emerald"];
     if (item.name === "grainy-grid-shader") return ["rough-matte", "tactile-kraft", "cyber-mesh"];
@@ -2663,6 +2832,14 @@ export function ComponentPreviewStage({
       else if (item.name === "scroll-marquee") setMarqueeVariant((v as any) || "scroll-left");
       else if (item.name === "kinetic-text") setKineticVariant((v as any) || "rubber-band");
       else if (item.name === "minimalist-login") setLoginVariant(v as any);
+      else if (item.name === "dot-matrix-signin") setDmSignInStyle(v as "column" | "floating");
+      else if (item.name === "lattice-loader") setLlVariant(v as LatticeVariant);
+      else if (item.name === "prompt-bar") setPbVariant(v as PromptBarVariant);
+      else if (item.name === "agent-reasoning-trace") setArtVariant(v as ReasoningTraceVariant);
+      else if (item.name === "ai-response-stream") setArsVariant(v as ResponseStreamVariant);
+      else if (item.name === "asteroid-belt-planet") handleAbpPresetChange(v as BeltPlanetPreset);
+      else if (item.name === "lanyard") setLanTheme(v as LanyardTheme);
+      else if (item.name === "liquid-orbit") handleLoPresetChange(v as LiquidOrbitPreset);
       else if (item.name === "expanding-card") setExpandingForced(v === "expanded");
       else if (item.name === "blurred-carousel") setCarouselAutoplay(v === "autoplay");
       else if (item.name === "notched-navbar") {
@@ -4637,6 +4814,112 @@ export function ComponentPreviewStage({
   distortion="${kpgDistortion}"
   scrambleOnView={${kpgScramble}}
 />`;
+    } else if (item.name === "dot-matrix-signin") {
+      code = `<DotMatrixSignIn
+  cardStyle="${dmSignInStyle}"
+  dotColor="${dmSignInDotColor}"
+  dotSize={${dmSignInDotSize}}
+  dotGap={${dmSignInDotGap}}
+  animationSpeed={${dmSignInSpeed}}
+  interactive={${dmSignInInteractive}}
+/>`;
+    } else if (item.name === "lattice-loader") {
+      code = `<LatticeLoader
+  status="${llStatus}"
+  variant="${llVariant}"
+  pattern="${llPattern}"
+  size={${llSize}}
+  shape="${llShape}"
+  stepMs={${llStepMs}}
+  inkColor="${llInkColor}"
+  glow={${llGlow}}
+  showTimer={${llShowTimer}}
+/>`;
+    } else if (item.name === "prompt-bar") {
+      code = `<PromptBar
+  variant="${pbVariant}"
+  accentColor="${pbAccentColor}"
+  showAttachments={${pbShowAttachments}}
+  showDictation={${pbShowDictation}}
+  showModelPicker={${pbShowModelPicker}}
+/>`;
+    } else if (item.name === "agent-reasoning-trace") {
+      code = `<AgentReasoningTrace
+  variant="${artVariant}"
+  autoPlay={${artAutoPlay}}
+  stepIntervalMs={${artStepInterval}}
+  accentColor="${artAccentColor}"
+/>`;
+    } else if (item.name === "ai-response-stream") {
+      code = `<AiResponseStream
+  variant="${arsVariant}"
+  speedMs={${arsSpeedMs}}
+  showCitations={${arsShowCitations}}
+  showMetrics={${arsShowMetrics}}
+  accentColor="${arsAccentColor}"
+/>`;
+    } else if (item.name === "asteroid-belt-planet") {
+      code = `<AsteroidBeltPlanet
+  preset="${abpPreset}"
+  height="min(100svh, 900px)"
+  interactive={${abpInteractive}}
+  shatter={${abpShatter}}
+  params={{
+    stipple: "${abpStipple}",
+    ink: "${abpInk}",
+    background: "${abpBg}",
+    tilt: ${abpTilt},
+    roll: ${abpRoll},
+    rocks: ${abpRocks},
+    speed: ${abpSpeed},
+    craters: ${abpCraters},
+    moons: ${abpMoons},
+    lightAngle: ${abpLightAngle},
+    stippleSize: ${abpStippleSize},
+  }}
+>
+  <h1 data-shatter className="font-mono text-4xl font-light">Interfaces with their own gravity.</h1>
+</AsteroidBeltPlanet>`;
+    } else if (item.name === "lanyard") {
+      code = `<Lanyard
+  name="${lanName}"
+  role="${lanRole}"
+  avatarUrl="${lanAvatarUrl}"
+  theme="${lanTheme}"
+  strapColor="${lanStrapColor}"
+  accentColor="${lanAccentColor}"
+  gravity={${lanGravity}}
+  interactive={${lanInteractive}}
+  height={520}
+/>`;
+    } else if (item.name === "liquid-orbit") {
+      code = `<LiquidOrbit
+  preset="${loPreset}"
+  background="${loBg}"
+  circles={${loCircles}}
+  rings={${loRings}}
+  size={${loSize}}
+  sizeVariance={${loSizeVar}}
+  radius={${loRadius}}
+  reach={${loReach}}
+  spread={${loSpread}}
+  depth={${loDepth}}
+  tilt={${loTilt}}
+  angle={${loAngle}}
+  perspective={${loPerspective}}
+  speed={${loSpeed}}
+  refraction={${loRefraction}}
+  edges="${loEdges}"
+  edge={${loEdge}}
+  dispersion={${loDispersion}}
+  blur={${loBlur}}
+  flow={${loFlow}}
+  interactive={${loInteractive}}
+  wheel={${loWheel}}
+  focus={${loFocus}}
+  intro={${loIntro}}
+  height={520}
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -5038,6 +5321,81 @@ export function ComponentPreviewStage({
     kpgMaxSkew,
     kpgDistortion,
     kpgScramble,
+    dmSignInStyle,
+    dmSignInDotColor,
+    dmSignInDotSize,
+    dmSignInDotGap,
+    dmSignInSpeed,
+    dmSignInInteractive,
+    llStatus,
+    llVariant,
+    llPattern,
+    llSize,
+    llShape,
+    llStepMs,
+    llInkColor,
+    llGlow,
+    llShowTimer,
+    pbVariant,
+    pbAccentColor,
+    pbShowAttachments,
+    pbShowDictation,
+    pbShowModelPicker,
+    artVariant,
+    artAutoPlay,
+    artStepInterval,
+    artAccentColor,
+    arsVariant,
+    arsSpeedMs,
+    arsShowCitations,
+    arsShowMetrics,
+    arsAccentColor,
+    abpPreset,
+    abpMoons,
+    abpStipple,
+    abpInk,
+    abpBg,
+    abpTilt,
+    abpRoll,
+    abpRocks,
+    abpSpeed,
+    abpCraters,
+    abpLightAngle,
+    abpStippleSize,
+    abpInteractive,
+    abpShatter,
+    lanTheme,
+    lanName,
+    lanRole,
+    lanAvatarUrl,
+    lanStrapColor,
+    lanAccentColor,
+    lanGravity,
+    lanInteractive,
+    loPreset,
+    loBg,
+    loCircles,
+    loRings,
+    loSize,
+    loSizeVar,
+    loRadius,
+    loReach,
+    loSpread,
+    loDepth,
+    loTilt,
+    loAngle,
+    loPerspective,
+    loSpeed,
+    loRefraction,
+    loEdges,
+    loEdge,
+    loDispersion,
+    loBlur,
+    loFlow,
+    loInteractive,
+    loWheel,
+    loFocus,
+    loIntro,
     onConfiguredCodeChange,
   ]);
 
@@ -6730,6 +7088,156 @@ export function ComponentPreviewStage({
                 neighborWave={bpNeighborWave}
                 rotationY={bpRotationY}
                 rotationX={bpRotationX}
+              />
+            </div>
+          )}
+
+          {/* Dot Matrix Sign In Live Preview */}
+          {item.name === "dot-matrix-signin" && (
+            <div className="w-full rounded-xl overflow-hidden border border-white/10">
+              <DotMatrixSignIn
+                cardStyle={dmSignInStyle}
+                dotColor={dmSignInDotColor}
+                dotSize={dmSignInDotSize}
+                dotGap={dmSignInDotGap}
+                animationSpeed={dmSignInSpeed}
+                interactive={dmSignInInteractive}
+              />
+            </div>
+          )}
+
+          {/* Lattice Loader Live Preview */}
+          {item.name === "lattice-loader" && (
+            <div className="w-full flex items-center justify-center py-12">
+              <LatticeLoader
+                status={llStatus}
+                variant={llVariant}
+                pattern={llPattern}
+                size={llSize}
+                shape={llShape}
+                stepMs={llStepMs}
+                inkColor={llInkColor}
+                glow={llGlow}
+                showTimer={llShowTimer}
+              />
+            </div>
+          )}
+
+          {/* Prompt Bar Live Preview */}
+          {item.name === "prompt-bar" && (
+            <div className="w-full flex items-center justify-center py-14 px-4">
+              <PromptBar
+                variant={pbVariant}
+                accentColor={pbAccentColor}
+                showAttachments={pbShowAttachments}
+                showDictation={pbShowDictation}
+                showModelPicker={pbShowModelPicker}
+              />
+            </div>
+          )}
+
+          {/* Agent Reasoning Trace Live Preview */}
+          {item.name === "agent-reasoning-trace" && (
+            <div className="w-full flex items-center justify-center py-8 px-4">
+              <AgentReasoningTrace
+                variant={artVariant}
+                autoPlay={artAutoPlay}
+                stepIntervalMs={artStepInterval}
+                accentColor={artAccentColor}
+              />
+            </div>
+          )}
+
+          {/* AI Response Stream Live Preview */}
+          {item.name === "ai-response-stream" && (
+            <div className="w-full flex items-center justify-center py-8 px-4">
+              <AiResponseStream
+                variant={arsVariant}
+                speedMs={arsSpeedMs}
+                showCitations={arsShowCitations}
+                showMetrics={arsShowMetrics}
+                accentColor={arsAccentColor}
+              />
+            </div>
+          )}
+
+          {/* Asteroid Belt Planet Live Preview */}
+          {item.name === "asteroid-belt-planet" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-black relative" : "w-full h-full min-h-[340px] bg-black relative"}
+              style={{ height: showKnobs ? 520 : "100%", minHeight: showKnobs ? 520 : 340 }}
+            >
+              <AsteroidBeltPlanet
+                height="100%"
+                preset={abpPreset}
+                params={abpParams}
+                interactive={abpInteractive}
+                shatter={abpShatter}
+              >
+                <div className="pointer-events-none absolute bottom-0 left-0 p-6 sm:p-10">
+                  <p data-shatter className="w-fit font-mono text-[11px] uppercase tracking-[0.3em] opacity-55">
+                    Kilo UI
+                  </p>
+                  <h1 data-shatter className="mt-3 w-fit max-w-[15ch] font-mono text-3xl font-light leading-[1.08] tracking-tight sm:text-4xl">
+                    Interfaces with their own gravity.
+                  </h1>
+                </div>
+              </AsteroidBeltPlanet>
+            </div>
+          )}
+
+          {/* 3D KiloUI Lanyard Live Preview */}
+          {item.name === "lanyard" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#09090b] relative" : "w-full h-full min-h-[340px] bg-[#09090b] relative"}
+              style={{ height: showKnobs ? 520 : 380 }}
+            >
+              <Lanyard
+                name={lanName}
+                role={lanRole}
+                avatarUrl={lanAvatarUrl}
+                theme={lanTheme}
+                strapColor={lanStrapColor}
+                accentColor={lanAccentColor}
+                gravity={lanGravity}
+                interactive={lanInteractive}
+                height="100%"
+              />
+            </div>
+          )}
+
+          {/* Liquid Orbit Live Preview */}
+          {item.name === "liquid-orbit" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-[#0A0A0A] relative" : "w-full h-full min-h-[340px] bg-[#0A0A0A] relative"}
+              style={{ height: showKnobs ? 520 : 380 }}
+            >
+              <LiquidOrbit
+                preset={loPreset}
+                background={loBg}
+                circles={loCircles}
+                rings={loRings}
+                size={loSize}
+                sizeVariance={loSizeVar}
+                radius={loRadius}
+                reach={loReach}
+                spread={loSpread}
+                depth={loDepth}
+                tilt={loTilt}
+                angle={loAngle}
+                perspective={loPerspective}
+                speed={loSpeed}
+                refraction={loRefraction}
+                edges={loEdges}
+                edge={loEdge}
+                dispersion={loDispersion}
+                blur={loBlur}
+                flow={loFlow}
+                interactive={loInteractive}
+                wheel={loWheel}
+                focus={loFocus}
+                intro={loIntro}
+                height="100%"
               />
             </div>
           )}
@@ -15927,6 +16435,176 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Distortion"><CustomizeSelect value={kpgDistortion} onChange={(v) => setKpgDistortion(v as KineticDistortionMode)} options={["convex", "concave", "ribbon", "fisheye", "trapezoid", "parallax"]} /></CustomizeTile>
                 <CustomizeTile label="Max Curve"><CustomizeSlider value={kpgMaxSkew} onChange={setKpgMaxSkew} min={0} max={10} step={0.5} formatValue={(v) => `${v}°`} /></CustomizeTile>
                 <CustomizeTile label="Scramble On View"><CustomizeSwitch checked={kpgScramble} onChange={setKpgScramble} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "dot-matrix-signin" && (
+              <>
+                <CustomizeTile label="Card Style"><CustomizeSelect value={dmSignInStyle} onChange={(v) => setDmSignInStyle(v as "column" | "floating")} options={["column", "floating"]} /></CustomizeTile>
+                <CustomizeTile label="Dot Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={dmSignInDotColor} onChange={setDmSignInDotColor} placeholder="#ffffff" />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(dmSignInDotColor) ? dmSignInDotColor : "#ffffff"}
+                      onChange={(e) => setDmSignInDotColor(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Dot Size"><CustomizeSlider value={dmSignInDotSize} onChange={setDmSignInDotSize} min={1} max={6} step={0.5} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Dot Gap"><CustomizeSlider value={dmSignInDotGap} onChange={setDmSignInDotGap} min={6} max={24} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Animation Speed"><CustomizeSlider value={dmSignInSpeed} onChange={setDmSignInSpeed} min={0.2} max={3} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Interactive Hover"><CustomizeSwitch checked={dmSignInInteractive} onChange={setDmSignInInteractive} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "lattice-loader" && (
+              <>
+                <CustomizeTile label="Status"><CustomizeSelect value={llStatus} onChange={(v) => setLlStatus(v as LatticeStatus)} options={["loading", "done", "error", "idle"]} /></CustomizeTile>
+                <CustomizeTile label="Variant"><CustomizeSelect value={llVariant} onChange={(v) => setLlVariant(v as LatticeVariant)} options={["pill", "inline", "card"]} /></CustomizeTile>
+                <CustomizeTile label="Pattern"><CustomizeSelect value={llPattern} onChange={(v) => setLlPattern(v as LatticePattern)} options={["diagonal", "spiral", "ripple", "scanline", "random"]} /></CustomizeTile>
+                <CustomizeTile label="Grid Size"><CustomizeSelect value={String(llSize)} onChange={(v) => setLlSize(Number(v) as 3 | 4 | 5)} options={["3", "4", "5"]} /></CustomizeTile>
+                <CustomizeTile label="Cell Shape"><CustomizeSelect value={llShape} onChange={(v) => setLlShape(v as "square" | "round")} options={["square", "round"]} /></CustomizeTile>
+                <CustomizeTile label="Step Speed"><CustomizeSlider value={llStepMs} onChange={setLlStepMs} min={40} max={220} step={5} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Ink Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={llInkColor} onChange={setLlInkColor} placeholder="#f4f4f5" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(llInkColor) ? llInkColor : "#f4f4f5"} onChange={(e) => setLlInkColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Glow"><CustomizeSwitch checked={llGlow} onChange={setLlGlow} /></CustomizeTile>
+                <CustomizeTile label="Show Timer"><CustomizeSwitch checked={llShowTimer} onChange={setLlShowTimer} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "prompt-bar" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={pbVariant} onChange={(v) => setPbVariant(v as PromptBarVariant)} options={["default", "floating", "minimal"]} /></CustomizeTile>
+                <CustomizeTile label="Ink Accent">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={pbAccentColor} onChange={setPbAccentColor} placeholder="#f4f4f5" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(pbAccentColor) ? pbAccentColor : "#f4f4f5"} onChange={(e) => setPbAccentColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Attachments"><CustomizeSwitch checked={pbShowAttachments} onChange={setPbShowAttachments} /></CustomizeTile>
+                <CustomizeTile label="Dictation"><CustomizeSwitch checked={pbShowDictation} onChange={setPbShowDictation} /></CustomizeTile>
+                <CustomizeTile label="Model Picker"><CustomizeSwitch checked={pbShowModelPicker} onChange={setPbShowModelPicker} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "agent-reasoning-trace" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={artVariant} onChange={(v) => setArtVariant(v as ReasoningTraceVariant)} options={["timeline", "compact", "terminal"]} /></CustomizeTile>
+                <CustomizeTile label="Step Interval"><CustomizeSlider value={artStepInterval} onChange={setArtStepInterval} min={350} max={2000} step={50} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Accent Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={artAccentColor} onChange={setArtAccentColor} placeholder="#22c55e" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(artAccentColor) ? artAccentColor : "#22c55e"} onChange={(e) => setArtAccentColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Auto Play"><CustomizeSwitch checked={artAutoPlay} onChange={setArtAutoPlay} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "ai-response-stream" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={arsVariant} onChange={(v) => setArsVariant(v as ResponseStreamVariant)} options={["card", "editorial", "minimal"]} /></CustomizeTile>
+                <CustomizeTile label="Stream Speed"><CustomizeSlider value={arsSpeedMs} onChange={setArsSpeedMs} min={12} max={80} step={2} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Accent Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={arsAccentColor} onChange={setArsAccentColor} placeholder="#38bdf8" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(arsAccentColor) ? arsAccentColor : "#38bdf8"} onChange={(e) => setArsAccentColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Show Citations"><CustomizeSwitch checked={arsShowCitations} onChange={setArsShowCitations} /></CustomizeTile>
+                <CustomizeTile label="Show Metrics"><CustomizeSwitch checked={arsShowMetrics} onChange={setArsShowMetrics} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "asteroid-belt-planet" && (
+              <>
+                <CustomizeTile label="Planet Preset"><CustomizeSelect value={abpPreset} onChange={(v) => handleAbpPresetChange(v as BeltPlanetPreset)} options={["luna", "saturn", "mars", "europa", "obsidian", "trappist"]} /></CustomizeTile>
+                <CustomizeTile label="Companion Moons"><CustomizeSlider value={abpMoons} onChange={setAbpMoons} min={0} max={3} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Stipple"><CustomizeSelect value={abpStipple} onChange={(v) => setAbpStipple(v as StippleMode)} options={["dither", "halftone", "none"]} /></CustomizeTile>
+                <CustomizeTile label="Stipple Size"><CustomizeSlider value={abpStippleSize} onChange={setAbpStippleSize} min={1} max={6} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Ink Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={abpInk} onChange={setAbpInk} placeholder="#f2f0ea" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(abpInk) ? abpInk : "#f2f0ea"} onChange={(e) => setAbpInk(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={abpBg} onChange={setAbpBg} placeholder="#000000" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(abpBg) ? abpBg : "#000000"} onChange={(e) => setAbpBg(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Tilt"><CustomizeSlider value={abpTilt} onChange={setAbpTilt} min={2} max={80} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Roll"><CustomizeSlider value={abpRoll} onChange={setAbpRoll} min={-180} max={180} step={5} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Rocks"><CustomizeSlider value={abpRocks} onChange={setAbpRocks} min={500} max={12000} step={100} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Orbit Speed"><CustomizeSlider value={abpSpeed} onChange={setAbpSpeed} min={0} max={5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Craters"><CustomizeSlider value={abpCraters} onChange={setAbpCraters} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Light Angle"><CustomizeSlider value={abpLightAngle} onChange={setAbpLightAngle} min={-180} max={360} step={5} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={abpInteractive} onChange={setAbpInteractive} /></CustomizeTile>
+                <CustomizeTile label="Shatter Text"><CustomizeSwitch checked={abpShatter} onChange={setAbpShatter} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "lanyard" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={lanTheme} onChange={(v) => setLanTheme(v as LanyardTheme)} options={["obsidian", "frosted", "emerald"]} /></CustomizeTile>
+                <CustomizeTile label="Holder Name"><CustomizeInput value={lanName} onChange={setLanName} placeholder="Sourodip" /></CustomizeTile>
+                <CustomizeTile label="Role"><CustomizeInput value={lanRole} onChange={setLanRole} placeholder="Design Engineer" /></CustomizeTile>
+                <CustomizeTile label="Photo URL"><CustomizeInput value={lanAvatarUrl} onChange={setLanAvatarUrl} placeholder="https://images.unsplash.com/..." /></CustomizeTile>
+                <CustomizeTile label="Strap Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={lanStrapColor} onChange={setLanStrapColor} placeholder="#111214" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(lanStrapColor) ? lanStrapColor : "#111214"} onChange={(e) => setLanStrapColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Accent Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={lanAccentColor} onChange={setLanAccentColor} placeholder="#22c55e" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(lanAccentColor) ? lanAccentColor : "#22c55e"} onChange={(e) => setLanAccentColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Gravity"><CustomizeSlider value={lanGravity} onChange={setLanGravity} min={10} max={60} step={2} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={lanInteractive} onChange={setLanInteractive} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "liquid-orbit" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={loPreset} onChange={(v) => handleLoPresetChange(v as LiquidOrbitPreset)} options={["liquid", "prism", "tunnel", "halo", "vortex"]} /></CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={loBg} onChange={setLoBg} placeholder="#0A0A0A" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(loBg) ? loBg : "#0A0A0A"} onChange={(e) => setLoBg(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Circles"><CustomizeSlider value={loCircles} onChange={setLoCircles} min={4} max={48} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Rings"><CustomizeSlider value={loRings} onChange={setLoRings} min={1} max={6} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Size"><CustomizeSlider value={loSize} onChange={setLoSize} min={0.08} max={0.45} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Size Variance"><CustomizeSlider value={loSizeVar} onChange={setLoSizeVar} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Radius"><CustomizeSlider value={loRadius} onChange={setLoRadius} min={0.15} max={1.0} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Reach"><CustomizeSlider value={loReach} onChange={setLoReach} min={0.3} max={1.2} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Spread"><CustomizeSlider value={loSpread} onChange={setLoSpread} min={0} max={1.0} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Depth"><CustomizeSlider value={loDepth} onChange={setLoDepth} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Tilt"><CustomizeSlider value={loTilt} onChange={setLoTilt} min={0} max={80} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Angle"><CustomizeSlider value={loAngle} onChange={setLoAngle} min={-45} max={45} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Perspective"><CustomizeSlider value={loPerspective} onChange={setLoPerspective} min={10} max={70} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={loSpeed} onChange={setLoSpeed} min={0} max={30} step={0.5} formatValue={(v) => `${v.toFixed(1)}°/s`} /></CustomizeTile>
+                <CustomizeTile label="Refraction"><CustomizeSlider value={loRefraction} onChange={setLoRefraction} min={0} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Edges"><CustomizeSelect value={loEdges} onChange={(v) => setLoEdges(v as LiquidOrbitEdges)} options={["all", "horizontal", "vertical", "none"]} /></CustomizeTile>
+                <CustomizeTile label="Edge"><CustomizeSlider value={loEdge} onChange={setLoEdge} min={0.02} max={0.45} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Dispersion"><CustomizeSlider value={loDispersion} onChange={setLoDispersion} min={0} max={1.5} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Blur"><CustomizeSlider value={loBlur} onChange={setLoBlur} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Flow"><CustomizeSlider value={loFlow} onChange={setLoFlow} min={0} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={loInteractive} onChange={setLoInteractive} /></CustomizeTile>
+                <CustomizeTile label="Wheel"><CustomizeSwitch checked={loWheel} onChange={setLoWheel} /></CustomizeTile>
+                <CustomizeTile label="Focus"><CustomizeSwitch checked={loFocus} onChange={setLoFocus} /></CustomizeTile>
+                <CustomizeTile label="Intro"><CustomizeSwitch checked={loIntro} onChange={setLoIntro} /></CustomizeTile>
               </>
             )}
 
