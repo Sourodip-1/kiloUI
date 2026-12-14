@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.41.0";
+const VERSION = "1.42.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -210,6 +210,20 @@ const COMPONENT_ALIASES = {
   "liquid-orbit": "liquid-orbit",
   "orbital-liquid": "liquid-orbit",
   "prism-orbit": "liquid-orbit",
+  "split-flap-board": "split-flap-board",
+  "split-flap": "split-flap-board",
+  "departure-board": "split-flap-board",
+  "harmonic-string": "harmonic-string",
+  "plucked-string": "harmonic-string",
+  "caustics-pool": "caustics-pool",
+  "water-caustics": "caustics-pool",
+  "lenticular-card": "lenticular-card",
+  "lenticular": "lenticular-card",
+  "edge-blur-marquee-hero": "edge-blur-marquee-hero",
+  "edge-blur-marquee": "edge-blur-marquee-hero",
+  "blur-marquee-hero": "edge-blur-marquee-hero",
+  "scatter-list": "scatter-list",
+  "elastic-scatter-list": "scatter-list",
   "glass-cursor": "glass-cursor",
   "refraction-cursor": "glass-cursor",
   "animated-code-block": "animated-code-block",
@@ -248,6 +262,8 @@ const COMPANION_FILES = {
 // Peer dependencies by component keywords or names
 const COMPONENT_DEPS = {
   three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit"],
+  gsap: ["window-grid", "scatter-list"],
+  "@gsap/react": ["window-grid", "scatter-list"],
   "lucide-react": [
     "button", "search-bar", "liquid-glass-search-bar", "footer", "blueprint-login",
     "horizon-login", "minimalist-login", "dot-matrix-signin", "dialog", "tabs", "sidebar", "notched-navbar",

@@ -272,6 +272,12 @@ import {
   LiquidOrbitEdges,
   LIQUID_ORBIT_PRESETS,
 } from "@/registry/ui/liquid-orbit";
+import { SplitFlapBoard } from "@/registry/ui/split-flap-board";
+import { HarmonicString } from "@/registry/ui/harmonic-string";
+import { CausticsPool } from "@/registry/ui/caustics-pool";
+import { LenticularCard } from "@/registry/ui/lenticular-card";
+import { EdgeBlurMarqueeHero } from "@/registry/ui/edge-blur-marquee-hero";
+import { ScatterList } from "@/registry/ui/scatter-list";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -2294,6 +2300,49 @@ export function ComponentPreviewStage({
   const [lanInteractive, setLanInteractive] = React.useState<boolean>(true);
   // Liquid Orbit state
   const [loPreset, setLoPreset] = React.useState<LiquidOrbitPreset>("liquid");
+  // Split-Flap Board state
+  const [sfbVariant, setSfbVariant] = React.useState<"departure" | "amber" | "minimal">("departure");
+  const [sfbCols, setSfbCols] = React.useState<number>(17);
+  const [sfbStepMs, setSfbStepMs] = React.useState<number>(55);
+  const [sfbStaggerMs, setSfbStaggerMs] = React.useState<number>(18);
+  const [sfbShowStatus, setSfbShowStatus] = React.useState<boolean>(true);
+  // Harmonic String state
+  const [hsVariant, setHsVariant] = React.useState<"chord" | "single" | "neon">("chord");
+  const [hsStrings, setHsStrings] = React.useState<number>(3);
+  const [hsTension, setHsTension] = React.useState<number>(180);
+  const [hsDamping, setHsDamping] = React.useState<number>(4.2);
+  const [hsGlow, setHsGlow] = React.useState<number>(0.65);
+  const [hsSound, setHsSound] = React.useState<boolean>(false);
+  // Caustics Pool state
+  const [cpVariant, setCpVariant] = React.useState<"abyss" | "emerald" | "solar">("abyss");
+  const [cpSpeed, setCpSpeed] = React.useState<number>(1);
+  const [cpScale, setCpScale] = React.useState<number>(3.2);
+  const [cpIntensity, setCpIntensity] = React.useState<number>(0.85);
+  const [cpRipple, setCpRipple] = React.useState<number>(1);
+  const [cpChromatic, setCpChromatic] = React.useState<number>(0.7);
+  // Lenticular Card state
+  const [lcVariant, setLcVariant] = React.useState<"prism" | "mono" | "editorial">("prism");
+  const [lcRibDensity, setLcRibDensity] = React.useState<number>(6);
+  const [lcTiltMax, setLcTiltMax] = React.useState<number>(14);
+  const [lcGlare, setLcGlare] = React.useState<number>(0.55);
+  const [lcAutoSweep, setLcAutoSweep] = React.useState<boolean>(true);
+  // Edge Blur Marquee Hero state
+  const [ebmVariant, setEbmVariant] = React.useState<"light" | "dark" | "prism">("light");
+  const [ebmRows, setEbmRows] = React.useState<number>(3);
+  const [ebmSpeed, setEbmSpeed] = React.useState<number>(36);
+  const [ebmCurve, setEbmCurve] = React.useState<number>(90);
+  const [ebmBlur, setEbmBlur] = React.useState<number>(18);
+  const [ebmRainbow, setEbmRainbow] = React.useState<number>(75);
+  const [ebmSmear, setEbmSmear] = React.useState<number>(55);
+  const [ebmWobble, setEbmWobble] = React.useState<number>(20);
+  const [ebmDraggable, setEbmDraggable] = React.useState<boolean>(true);
+  // Scatter List state
+  const [slVariant, setSlVariant] = React.useState<"elastic" | "plain">("elastic");
+  const [slDuration, setSlDuration] = React.useState<number>(1);
+  const [slStretch, setSlStretch] = React.useState<number>(1);
+  const [slBlur, setSlBlur] = React.useState<number>(1);
+  const [slAberration, setSlAberration] = React.useState<number>(1);
+  const [slToggle, setSlToggle] = React.useState<boolean>(true);
   const [loBg, setLoBg] = React.useState<string>("#0A0A0A");
   const [loCircles, setLoCircles] = React.useState<number>(20);
   const [loRings, setLoRings] = React.useState<number>(2);
@@ -2633,6 +2682,12 @@ export function ComponentPreviewStage({
     if (item.name === "asteroid-belt-planet") return ["luna", "saturn", "mars", "europa", "obsidian", "trappist"];
     if (item.name === "lanyard") return ["obsidian", "frosted", "emerald"];
     if (item.name === "liquid-orbit") return ["liquid", "prism", "tunnel", "halo", "vortex"];
+    if (item.name === "split-flap-board") return ["departure", "amber", "minimal"];
+    if (item.name === "harmonic-string") return ["chord", "single", "neon"];
+    if (item.name === "caustics-pool") return ["abyss", "emerald", "solar"];
+    if (item.name === "lenticular-card") return ["prism", "mono", "editorial"];
+    if (item.name === "edge-blur-marquee-hero") return ["light", "dark", "prism"];
+    if (item.name === "scatter-list") return ["elastic", "plain"];
     if (item.name === "concave-carousel") return ["Rotunda", "Tunnel", "Flat", "Panoramic", "Convex"];
     if (item.name === "prismatic-slats-bg") return ["Violet", "Cyan", "Sunset", "Emerald"];
     if (item.name === "grainy-grid-shader") return ["rough-matte", "tactile-kraft", "cyber-mesh"];
@@ -2840,6 +2895,25 @@ export function ComponentPreviewStage({
       else if (item.name === "asteroid-belt-planet") handleAbpPresetChange(v as BeltPlanetPreset);
       else if (item.name === "lanyard") setLanTheme(v as LanyardTheme);
       else if (item.name === "liquid-orbit") handleLoPresetChange(v as LiquidOrbitPreset);
+      else if (item.name === "split-flap-board") setSfbVariant(v as "departure" | "amber" | "minimal");
+      else if (item.name === "harmonic-string") setHsVariant(v as "chord" | "single" | "neon");
+      else if (item.name === "caustics-pool") setCpVariant(v as "abyss" | "emerald" | "solar");
+      else if (item.name === "lenticular-card") setLcVariant(v as "prism" | "mono" | "editorial");
+      else if (item.name === "edge-blur-marquee-hero") {
+        const next = v as "light" | "dark" | "prism";
+        setEbmVariant(next);
+        if (next === "prism") {
+          setEbmRainbow(100);
+          setEbmSmear(85);
+          setEbmBlur(24);
+        } else {
+          setEbmRainbow(75);
+          setEbmSmear(55);
+          setEbmBlur(18);
+        }
+      } else if (item.name === "scatter-list") {
+        setSlVariant(v as "elastic" | "plain");
+      }
       else if (item.name === "expanding-card") setExpandingForced(v === "expanded");
       else if (item.name === "blurred-carousel") setCarouselAutoplay(v === "autoplay");
       else if (item.name === "notched-navbar") {
@@ -4920,6 +4994,74 @@ export function ComponentPreviewStage({
   intro={${loIntro}}
   height={520}
 />`;
+    } else if (item.name === "split-flap-board") {
+      code = `<SplitFlapBoard
+  variant="${sfbVariant}"
+  cols={${sfbCols}}
+  stepMs={${sfbStepMs}}
+  staggerMs={${sfbStaggerMs}}
+  showStatus={${sfbShowStatus}}
+/>`;
+    } else if (item.name === "harmonic-string") {
+      code = `<HarmonicString
+  variant="${hsVariant}"
+  strings={${hsStrings}}
+  tension={${hsTension}}
+  damping={${hsDamping}}
+  glow={${hsGlow}}
+  sound={${hsSound}}
+/>`;
+    } else if (item.name === "caustics-pool") {
+      code = `<CausticsPool
+  variant="${cpVariant}"
+  speed={${cpSpeed}}
+  scale={${cpScale}}
+  intensity={${cpIntensity}}
+  rippleStrength={${cpRipple}}
+  chromatic={${cpChromatic}}
+  className="h-[420px]"
+/>`;
+    } else if (item.name === "lenticular-card") {
+      code = `<LenticularCard
+  variant="${lcVariant}"
+  ribDensity={${lcRibDensity}}
+  tiltMax={${lcTiltMax}}
+  glare={${lcGlare}}
+  autoSweep={${lcAutoSweep}}
+/>`;
+    } else if (item.name === "edge-blur-marquee-hero") {
+      const isDark = ebmVariant !== "light";
+      code = `<div className="h-[620px] w-full">
+  <EdgeBlurMarqueeHero
+    rows={${ebmRows}}
+    speed={${ebmSpeed}}
+    curve={${ebmCurve}}
+    blur={${ebmBlur}}
+    rainbow={${ebmRainbow}}
+    smear={${ebmSmear}}
+    wobble={${ebmWobble}}
+    draggable={${ebmDraggable}}
+    background="${isDark ? "#0A0A0D" : "#FFFFFF"}"
+    headlineColor="${isDark ? "#F5F5F7" : "#0E0F12"}"
+    subheadlineColor="${isDark ? "#A1A1AA" : "#4A4D55"}"
+    buttonColor="${isDark ? "#FFFFFF" : "#0E0F12"}"
+    buttonTextColor="${isDark ? "#0A0A0D" : "#FFFFFF"}"
+  />
+</div>`;
+    } else if (item.name === "scatter-list") {
+      code = `<ScatterList
+  elastic={${slVariant === "elastic"}}
+  duration={${slDuration}}
+  stretch={${slStretch}}
+  blur={${slBlur}}
+  aberration={${slAberration}}
+  toggle={${slToggle}}
+  className="h-[540px] bg-black text-white rounded-2xl"
+>
+  <h2 className="pointer-events-none absolute top-[3.5vh] left-[2vw] z-10 text-[15px] leading-5 font-medium">
+    Awards. <span className="text-white/55">Scroll to Shuffle.</span>
+  </h2>
+</ScatterList>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -7239,6 +7381,111 @@ export function ComponentPreviewStage({
                 intro={loIntro}
                 height="100%"
               />
+            </div>
+          )}
+
+          {/* Split-Flap Board Live Preview */}
+          {item.name === "split-flap-board" && (
+            <div className="w-full flex items-center justify-center p-4">
+              <SplitFlapBoard
+                variant={sfbVariant}
+                cols={sfbCols}
+                stepMs={sfbStepMs}
+                staggerMs={sfbStaggerMs}
+                showStatus={sfbShowStatus}
+              />
+            </div>
+          )}
+
+          {/* Harmonic String Live Preview */}
+          {item.name === "harmonic-string" && (
+            <div className="w-full max-w-2xl mx-auto p-4">
+              <HarmonicString
+                variant={hsVariant}
+                strings={hsStrings}
+                tension={hsTension}
+                damping={hsDamping}
+                glow={hsGlow}
+                sound={hsSound}
+                className={showKnobs ? "h-56" : "h-44"}
+              />
+            </div>
+          )}
+
+          {/* Caustics Pool Live Preview */}
+          {item.name === "caustics-pool" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 460 : 320 }}
+            >
+              <CausticsPool
+                variant={cpVariant}
+                speed={cpSpeed}
+                scale={cpScale}
+                intensity={cpIntensity}
+                rippleStrength={cpRipple}
+                chromatic={cpChromatic}
+                className="h-full"
+              />
+            </div>
+          )}
+
+          {/* Lenticular Card Live Preview */}
+          {item.name === "lenticular-card" && (
+            <div className="w-full flex items-center justify-center p-4">
+              <LenticularCard
+                variant={lcVariant}
+                ribDensity={lcRibDensity}
+                tiltMax={lcTiltMax}
+                glare={lcGlare}
+                autoSweep={lcAutoSweep}
+              />
+            </div>
+          )}
+
+          {/* Edge Blur Marquee Hero Live Preview */}
+          {item.name === "edge-blur-marquee-hero" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 540 : 380 }}
+            >
+              <EdgeBlurMarqueeHero
+                rows={ebmRows}
+                speed={ebmSpeed}
+                curve={ebmCurve}
+                blur={ebmBlur}
+                rainbow={ebmRainbow}
+                smear={ebmSmear}
+                wobble={ebmWobble}
+                draggable={ebmDraggable}
+                background={ebmVariant === "light" ? "#FFFFFF" : "#0A0A0D"}
+                headlineColor={ebmVariant === "light" ? "#0E0F12" : "#F5F5F7"}
+                subheadlineColor={ebmVariant === "light" ? "#4A4D55" : "#A1A1AA"}
+                buttonColor={ebmVariant === "light" ? "#0E0F12" : "#FFFFFF"}
+                buttonTextColor={ebmVariant === "light" ? "#FFFFFF" : "#0A0A0D"}
+              />
+            </div>
+          )}
+
+          {/* Scatter List Live Preview */}
+          {item.name === "scatter-list" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl bg-black text-white"
+              style={{ height: showKnobs ? 520 : 380 }}
+            >
+              <ScatterList
+                elastic={slVariant === "elastic"}
+                duration={slDuration}
+                stretch={slStretch}
+                blur={slBlur}
+                aberration={slAberration}
+                toggle={slToggle}
+                className="h-full w-full bg-[radial-gradient(130%_75%_at_50%_118%,#2b2b2e_0%,#141415_40%,transparent_72%),linear-gradient(180deg,#000_0%,#070707_100%)] text-white"
+              >
+                <h3 className="pointer-events-none absolute top-5 left-6 z-10 text-[14px] leading-5 font-medium">
+                  Awards. <span className="text-white/55">Scroll or click to shuffle.</span>
+                </h3>
+              </ScatterList>
             </div>
           )}
 
@@ -16605,6 +16852,73 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Wheel"><CustomizeSwitch checked={loWheel} onChange={setLoWheel} /></CustomizeTile>
                 <CustomizeTile label="Focus"><CustomizeSwitch checked={loFocus} onChange={setLoFocus} /></CustomizeTile>
                 <CustomizeTile label="Intro"><CustomizeSwitch checked={loIntro} onChange={setLoIntro} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "split-flap-board" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={sfbVariant} onChange={(v) => setSfbVariant(v as "departure" | "amber" | "minimal")} options={["departure", "amber", "minimal"]} /></CustomizeTile>
+                <CustomizeTile label="Columns"><CustomizeSlider value={sfbCols} onChange={setSfbCols} min={10} max={22} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Step Speed"><CustomizeSlider value={sfbStepMs} onChange={setSfbStepMs} min={25} max={120} step={5} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Stagger"><CustomizeSlider value={sfbStaggerMs} onChange={setSfbStaggerMs} min={0} max={45} step={2} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Status Dot"><CustomizeSwitch checked={sfbShowStatus} onChange={setSfbShowStatus} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "harmonic-string" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={hsVariant} onChange={(v) => setHsVariant(v as "chord" | "single" | "neon")} options={["chord", "single", "neon"]} /></CustomizeTile>
+                <CustomizeTile label="Strings"><CustomizeSlider value={hsStrings} onChange={setHsStrings} min={1} max={6} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Tension"><CustomizeSlider value={hsTension} onChange={setHsTension} min={80} max={320} step={10} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Damping"><CustomizeSlider value={hsDamping} onChange={setHsDamping} min={1} max={10} step={0.2} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Glow"><CustomizeSlider value={hsGlow} onChange={setHsGlow} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Audio Pluck"><CustomizeSwitch checked={hsSound} onChange={setHsSound} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "caustics-pool" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={cpVariant} onChange={(v) => setCpVariant(v as "abyss" | "emerald" | "solar")} options={["abyss", "emerald", "solar"]} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={cpSpeed} onChange={setCpSpeed} min={0.2} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Scale"><CustomizeSlider value={cpScale} onChange={setCpScale} min={1.5} max={6} step={0.2} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Intensity"><CustomizeSlider value={cpIntensity} onChange={setCpIntensity} min={0.2} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Ripple"><CustomizeSlider value={cpRipple} onChange={setCpRipple} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Chromatic"><CustomizeSlider value={cpChromatic} onChange={setCpChromatic} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "lenticular-card" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={lcVariant} onChange={(v) => setLcVariant(v as "prism" | "mono" | "editorial")} options={["prism", "mono", "editorial"]} /></CustomizeTile>
+                <CustomizeTile label="Rib Pitch"><CustomizeSlider value={lcRibDensity} onChange={setLcRibDensity} min={3} max={14} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Max Tilt"><CustomizeSlider value={lcTiltMax} onChange={setLcTiltMax} min={0} max={24} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Glare"><CustomizeSlider value={lcGlare} onChange={setLcGlare} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Auto Sweep"><CustomizeSwitch checked={lcAutoSweep} onChange={setLcAutoSweep} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "edge-blur-marquee-hero" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={ebmVariant} onChange={(v) => setEbmVariant(v as "light" | "dark" | "prism")} options={["light", "dark", "prism"]} /></CustomizeTile>
+                <CustomizeTile label="Rows"><CustomizeSlider value={ebmRows} onChange={setEbmRows} min={1} max={3} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={ebmSpeed} onChange={setEbmSpeed} min={0} max={90} step={2} formatValue={(v) => `${v}px/s`} /></CustomizeTile>
+                <CustomizeTile label="Curve"><CustomizeSlider value={ebmCurve} onChange={setEbmCurve} min={0} max={140} step={5} formatValue={(v) => `${v}%`} /></CustomizeTile>
+                <CustomizeTile label="Edge Blur"><CustomizeSlider value={ebmBlur} onChange={setEbmBlur} min={0} max={36} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Smear"><CustomizeSlider value={ebmSmear} onChange={setEbmSmear} min={0} max={100} step={5} formatValue={(v) => `${v}%`} /></CustomizeTile>
+                <CustomizeTile label="Rainbow"><CustomizeSlider value={ebmRainbow} onChange={setEbmRainbow} min={0} max={100} step={5} formatValue={(v) => `${v}%`} /></CustomizeTile>
+                <CustomizeTile label="Wobble"><CustomizeSlider value={ebmWobble} onChange={setEbmWobble} min={0} max={60} step={2} formatValue={(v) => `${v}%`} /></CustomizeTile>
+                <CustomizeTile label="Draggable"><CustomizeSwitch checked={ebmDraggable} onChange={setEbmDraggable} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "scatter-list" && (
+              <>
+                <CustomizeTile label="Layer"><CustomizeSelect value={slVariant} onChange={(v) => setSlVariant(v as "elastic" | "plain")} options={["elastic", "plain"]} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={slDuration} onChange={setSlDuration} min={0.4} max={2.0} step={0.1} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+                <CustomizeTile label="Stretch"><CustomizeSlider value={slStretch} onChange={setSlStretch} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Blur"><CustomizeSlider value={slBlur} onChange={setSlBlur} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Aberration"><CustomizeSlider value={slAberration} onChange={setSlAberration} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Mode Switch"><CustomizeSwitch checked={slToggle} onChange={setSlToggle} /></CustomizeTile>
               </>
             )}
 

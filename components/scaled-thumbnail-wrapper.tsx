@@ -181,6 +181,12 @@ export function ScaledThumbnailWrapper({
       name === "asteroid-belt-planet" ||
       name === "lanyard" ||
       name === "liquid-orbit" ||
+      name === "split-flap-board" ||
+      name === "harmonic-string" ||
+      name === "caustics-pool" ||
+      name === "lenticular-card" ||
+      name === "edge-blur-marquee-hero" ||
+      name === "scatter-list" ||
       name === "orbital-horizon" ||
       name === "prism-carousel" ||
       name === "particle-morph" ||

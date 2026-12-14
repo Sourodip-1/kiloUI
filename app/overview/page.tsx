@@ -27,6 +27,12 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_DATA["scatter-list"],
+    REGISTRY_DATA["edge-blur-marquee-hero"],
+    REGISTRY_DATA["split-flap-board"],
+    REGISTRY_DATA["harmonic-string"],
+    REGISTRY_DATA["caustics-pool"],
+    REGISTRY_DATA["lenticular-card"],
     REGISTRY_DATA["liquid-orbit"],
     REGISTRY_DATA["lanyard"],
     REGISTRY_DATA["asteroid-belt-planet"],
@@ -127,7 +133,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.41.0 • Component Library &amp; Interactive Playground
+                  v1.42.0 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>
