@@ -264,7 +264,7 @@ export function TuckPileFooter({
   intro = "Copy-pasteable React primitives, WebGL2 shaders, and kinetic motion systems engineered for Next.js & Tailwind CSS. Pick up any card in the pile or inspect the full registry.",
   photos = DEFAULT_PHOTOS,
   renderPhoto,
-  note = ["kilo/ui", "v1.42.0 • Open Source", "184+ UI Primitives", "MIT Licensed"],
+  note = ["kilo/ui", "v1.43.0 • Open Source", "198+ UI Primitives", "MIT Licensed"],
   columns = DEFAULT_COLUMNS,
   tagline = ["Sketch it. Build it.", "Ship it with CLI.", "Then the next one."],
   wordmark = "KILO/UI",

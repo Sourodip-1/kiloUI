@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.42.0";
+const VERSION = "1.43.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -213,8 +213,26 @@ const COMPONENT_ALIASES = {
   "split-flap-board": "split-flap-board",
   "split-flap": "split-flap-board",
   "departure-board": "split-flap-board",
-  "harmonic-string": "harmonic-string",
-  "plucked-string": "harmonic-string",
+  "cosmic-phenomenon": "cosmic-phenomenon",
+  "blackhole": "cosmic-phenomenon",
+  "supernova": "cosmic-phenomenon",
+  "gas-giant": "cosmic-phenomenon",
+  "liquid-ribbon": "liquid-ribbon",
+  "magnetic-veil": "magnetic-veil",
+  "kinetic-deck": "kinetic-deck",
+  "fluid-ink": "fluid-ink",
+  "dither-music-player": "dither-music-player",
+  "music-player": "dither-music-player",
+  "citation-stack": "citation-stack",
+  "revision-lens": "revision-lens",
+  "entity-deck": "entity-deck",
+  "phantom-input": "phantom-input",
+  "token-gauge": "token-gauge",
+  "approval-gate": "approval-gate",
+  "section-rail": "section-rail",
+  "agentic-swarm": "agentic-swarm",
+  "agentic-swarm-app": "agentic-swarm",
+  "cursor-swarm": "agentic-swarm",
   "caustics-pool": "caustics-pool",
   "water-caustics": "caustics-pool",
   "lenticular-card": "lenticular-card",
@@ -224,6 +242,9 @@ const COMPONENT_ALIASES = {
   "blur-marquee-hero": "edge-blur-marquee-hero",
   "scatter-list": "scatter-list",
   "elastic-scatter-list": "scatter-list",
+  "3d-ai-mascot": "3d-ai-mascot",
+  "ai-mascot": "3d-ai-mascot",
+  "desktop-mascot": "3d-ai-mascot",
   "glass-cursor": "glass-cursor",
   "refraction-cursor": "glass-cursor",
   "animated-code-block": "animated-code-block",
@@ -261,7 +282,7 @@ const COMPANION_FILES = {
 
 // Peer dependencies by component keywords or names
 const COMPONENT_DEPS = {
-  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit"],
+  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon"],
   gsap: ["window-grid", "scatter-list"],
   "@gsap/react": ["window-grid", "scatter-list"],
   "lucide-react": [
@@ -281,7 +302,8 @@ const COMPONENT_DEPS = {
     "wizard-onboarding-modal", "searchable-picker-modal", "inspector-detail-drawer",
     "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards",
     "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero",
-    "lattice-loader", "prompt-bar", "agent-reasoning-trace", "ai-response-stream"
+    "lattice-loader", "prompt-bar", "agent-reasoning-trace", "ai-response-stream", "magnetic-veil", "kinetic-deck",
+    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "agentic-swarm"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",
@@ -294,7 +316,8 @@ const COMPONENT_DEPS = {
     "phone-mockup", "mobile-rating-sheet", "craft-buttons", "floating-navbar",
     "marketplace-tabs", "searchable-picker-modal", "inspector-detail-drawer",
     "orchid-dusk-arch-card", "protocol-runtime-cards", "token-comparison-card",
-    "dynamic-bento-grid", "smooth-scroll-provider", "ghost-accordion", "collapsible-cards"
+    "dynamic-bento-grid", "smooth-scroll-provider", "ghost-accordion", "collapsible-cards", "dither-music-player",
+    "citation-stack", "revision-lens", "entity-deck", "token-gauge", "approval-gate", "section-rail"
   ]
 };
 

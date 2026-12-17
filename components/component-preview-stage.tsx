@@ -273,11 +273,36 @@ import {
   LIQUID_ORBIT_PRESETS,
 } from "@/registry/ui/liquid-orbit";
 import { SplitFlapBoard } from "@/registry/ui/split-flap-board";
-import { HarmonicString } from "@/registry/ui/harmonic-string";
+import {
+  CosmicPhenomenon,
+  CosmicPhenomenonType,
+  CosmicStippleMode,
+  COSMIC_PHENOMENA,
+  PRINT_PALETTES,
+} from "@/registry/ui/cosmic-phenomenon";
 import { CausticsPool } from "@/registry/ui/caustics-pool";
 import { LenticularCard } from "@/registry/ui/lenticular-card";
 import { EdgeBlurMarqueeHero } from "@/registry/ui/edge-blur-marquee-hero";
 import { ScatterList } from "@/registry/ui/scatter-list";
+import {
+  DesktopMascot,
+  MascotCharacter,
+  MascotState,
+  DESKTOP_MASCOT_STATES,
+} from "@/registry/ui/3d-ai-mascot";
+import { LiquidRibbon } from "@/registry/ui/liquid-ribbon";
+import { MagneticVeil } from "@/registry/ui/magnetic-veil";
+import { KineticDeck } from "@/registry/ui/kinetic-deck";
+import { FluidInk } from "@/registry/ui/fluid-ink";
+import { MusicPlayer } from "@/registry/ui/dither-music-player";
+import { CitationStack, CitationStackVariant } from "@/registry/ui/citation-stack";
+import { RevisionLens, RevisionMode } from "@/registry/ui/revision-lens";
+import { EntityDeck, EntityDeckVariant } from "@/registry/ui/entity-deck";
+import { PhantomInput, PhantomInputVariant } from "@/registry/ui/phantom-input";
+import { TokenGauge, TokenGaugeVariant } from "@/registry/ui/token-gauge";
+import { ApprovalGate, ApprovalGateVariant, ApprovalRisk } from "@/registry/ui/approval-gate";
+import { SectionRail, SectionRailVariant } from "@/registry/ui/section-rail";
+import { AgenticSwarmStudio, SwarmPresetId } from "@/registry/ui/agentic-swarm";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -2306,13 +2331,15 @@ export function ComponentPreviewStage({
   const [sfbStepMs, setSfbStepMs] = React.useState<number>(55);
   const [sfbStaggerMs, setSfbStaggerMs] = React.useState<number>(18);
   const [sfbShowStatus, setSfbShowStatus] = React.useState<boolean>(true);
-  // Harmonic String state
-  const [hsVariant, setHsVariant] = React.useState<"chord" | "single" | "neon">("chord");
-  const [hsStrings, setHsStrings] = React.useState<number>(3);
-  const [hsTension, setHsTension] = React.useState<number>(180);
-  const [hsDamping, setHsDamping] = React.useState<number>(4.2);
-  const [hsGlow, setHsGlow] = React.useState<number>(0.65);
-  const [hsSound, setHsSound] = React.useState<boolean>(false);
+  // Cosmic Phenomenon state
+  const [cosmicPhenom, setCosmicPhenom] = React.useState<CosmicPhenomenonType>("blackhole");
+  const [cosmicStipple, setCosmicStipple] = React.useState<CosmicStippleMode>("dither");
+  const [cosmicStippleSize, setCosmicStippleSize] = React.useState<number>(2);
+  const [cosmicLevels, setCosmicLevels] = React.useState<number>(4);
+  const [cosmicExposure, setCosmicExposure] = React.useState<number>(1.1);
+  const [cosmicSpeed, setCosmicSpeed] = React.useState<number>(1.0);
+  const [cosmicInk, setCosmicInk] = React.useState<string>("#f5d79c");
+  const [cosmicBg, setCosmicBg] = React.useState<string>("#090604");
   // Caustics Pool state
   const [cpVariant, setCpVariant] = React.useState<"abyss" | "emerald" | "solar">("abyss");
   const [cpSpeed, setCpSpeed] = React.useState<number>(1);
@@ -2343,6 +2370,68 @@ export function ComponentPreviewStage({
   const [slBlur, setSlBlur] = React.useState<number>(1);
   const [slAberration, setSlAberration] = React.useState<number>(1);
   const [slToggle, setSlToggle] = React.useState<boolean>(true);
+  // 3D AI Mascot state
+  const [mascotChar, setMascotChar] = React.useState<MascotCharacter>("kibo");
+  const [mascotState, setMascotState] = React.useState<MascotState>("idle");
+  const [mascotSize, setMascotSize] = React.useState<number>(260);
+  const [mascotShowTag, setMascotShowTag] = React.useState<boolean>(true);
+  const [mascotFollowPointer, setMascotFollowPointer] = React.useState<boolean>(true);
+  const [mascotAnimate, setMascotAnimate] = React.useState<boolean>(true);
+  // Liquid Ribbon state
+  const [lrTheme, setLrTheme] = React.useState<"dark" | "light">("dark");
+  const [lrStretch, setLrStretch] = React.useState<number>(1.0);
+  const [lrAberration, setLrAberration] = React.useState<number>(1.0);
+  const [lrViscosity, setLrViscosity] = React.useState<number>(0.65);
+  const [lrFlowSpeed, setLrFlowSpeed] = React.useState<number>(0.75);
+  // Magnetic Veil state
+  const [mvTheme, setMvTheme] = React.useState<"dark" | "light">("dark");
+  const [mvStretch, setMvStretch] = React.useState<number>(1.0);
+  const [mvAberration, setMvAberration] = React.useState<number>(1.0);
+  const [mvViscosity, setMvViscosity] = React.useState<number>(0.65);
+  const [mvFlowSpeed, setMvFlowSpeed] = React.useState<number>(0.75);
+  // Kinetic Deck state
+  const [kdTheme, setKdTheme] = React.useState<"dark" | "light">("dark");
+  const [kdStretch, setKdStretch] = React.useState<number>(1.0);
+  const [kdViscosity, setKdViscosity] = React.useState<number>(0.65);
+  // Fluid Ink state
+  const [fiTheme, setFiTheme] = React.useState<"dark" | "light">("dark");
+  const [fiStretch, setFiStretch] = React.useState<number>(1.0);
+  const [fiAberration, setFiAberration] = React.useState<number>(1.0);
+  const [fiViscosity, setFiViscosity] = React.useState<number>(0.65);
+  const [fiFlowSpeed, setFiFlowSpeed] = React.useState<number>(0.75);
+  const [fiShowPresets, setFiShowPresets] = React.useState<boolean>(true);
+  // Dither Music Player state
+  const [dmpVariant, setDmpVariant] = React.useState<"obsidian" | "amber" | "emerald" | "rose">("obsidian");
+  const [dmpColor, setDmpColor] = React.useState<string>("#ffffff");
+  const [dmpGrain, setDmpGrain] = React.useState<number>(2.5);
+  const [dmpVolume, setDmpVolume] = React.useState<number>(0.85);
+  const [dmpMuted, setDmpMuted] = React.useState<boolean>(false);
+  // Citation Stack state
+  const [csVariant, setCsVariant] = React.useState<CitationStackVariant>("stack");
+  const [csShowScores, setCsShowScores] = React.useState<boolean>(true);
+  // Revision Lens state
+  const [rlVariant, setRlVariant] = React.useState<RevisionMode>("inline");
+  const [rlShowStats, setRlShowStats] = React.useState<boolean>(true);
+  // Entity Deck state
+  const [edVariant, setEdVariant] = React.useState<EntityDeckVariant>("floating");
+  const [edShowTokens, setEdShowTokens] = React.useState<boolean>(true);
+  // Phantom Input state
+  const [piVariant, setPiVariant] = React.useState<PhantomInputVariant>("editor");
+  const [piShowHints, setPiShowHints] = React.useState<boolean>(true);
+  // Token Gauge state
+  const [tgVariant, setTgVariant] = React.useState<TokenGaugeVariant>("bar");
+  const [tgMaxTokens, setTgMaxTokens] = React.useState<number>(128000);
+  // Approval Gate state
+  const [agVariant, setAgVariant] = React.useState<ApprovalGateVariant>("card");
+  const [agRisk, setAgRisk] = React.useState<ApprovalRisk>("elevated");
+  // Section Rail state
+  const [srVariant, setSrVariant] = React.useState<SectionRailVariant>("vertical");
+  const [srShowReadTime, setSrShowReadTime] = React.useState<boolean>(true);
+  // Agentic Swarm state
+  const [asPreset, setAsPreset] = React.useState<SwarmPresetId>("hero");
+  const [asSpeed, setAsSpeed] = React.useState<number>(1);
+  const [asGuides, setAsGuides] = React.useState<boolean>(true);
+  const [asDark, setAsDark] = React.useState<boolean>(true);
   const [loBg, setLoBg] = React.useState<string>("#0A0A0A");
   const [loCircles, setLoCircles] = React.useState<number>(20);
   const [loRings, setLoRings] = React.useState<number>(2);
@@ -2683,11 +2772,31 @@ export function ComponentPreviewStage({
     if (item.name === "lanyard") return ["obsidian", "frosted", "emerald"];
     if (item.name === "liquid-orbit") return ["liquid", "prism", "tunnel", "halo", "vortex"];
     if (item.name === "split-flap-board") return ["departure", "amber", "minimal"];
-    if (item.name === "harmonic-string") return ["chord", "single", "neon"];
+    if (item.name === "cosmic-phenomenon") return ["blackhole", "supernova", "gasgiant"];
     if (item.name === "caustics-pool") return ["abyss", "emerald", "solar"];
     if (item.name === "lenticular-card") return ["prism", "mono", "editorial"];
     if (item.name === "edge-blur-marquee-hero") return ["light", "dark", "prism"];
     if (item.name === "scatter-list") return ["elastic", "plain"];
+    if (item.name === "3d-ai-mascot") return ["kibo", "pico", "vex", "luma"];
+    if (
+      item.name === "liquid-ribbon" ||
+      item.name === "magnetic-veil" ||
+      item.name === "kinetic-deck" ||
+      item.name === "fluid-ink"
+    ) {
+      return ["dark", "light"];
+    }
+    if (item.name === "dither-music-player") {
+      return ["obsidian", "amber", "emerald", "rose"];
+    }
+    if (item.name === "citation-stack") return ["stack", "rail", "compact"];
+    if (item.name === "revision-lens") return ["inline", "split", "clean"];
+    if (item.name === "entity-deck") return ["floating", "docked", "compact"];
+    if (item.name === "phantom-input") return ["editor", "minimal", "terminal"];
+    if (item.name === "token-gauge") return ["bar", "arc", "compact"];
+    if (item.name === "approval-gate") return ["card", "compact", "strict"];
+    if (item.name === "section-rail") return ["vertical", "floating", "minimal"];
+    if (item.name === "agentic-swarm") return ["hero", "pricing", "analytics"];
     if (item.name === "concave-carousel") return ["Rotunda", "Tunnel", "Flat", "Panoramic", "Convex"];
     if (item.name === "prismatic-slats-bg") return ["Violet", "Cyan", "Sunset", "Emerald"];
     if (item.name === "grainy-grid-shader") return ["rough-matte", "tactile-kraft", "cyber-mesh"];
@@ -2896,7 +3005,16 @@ export function ComponentPreviewStage({
       else if (item.name === "lanyard") setLanTheme(v as LanyardTheme);
       else if (item.name === "liquid-orbit") handleLoPresetChange(v as LiquidOrbitPreset);
       else if (item.name === "split-flap-board") setSfbVariant(v as "departure" | "amber" | "minimal");
-      else if (item.name === "harmonic-string") setHsVariant(v as "chord" | "single" | "neon");
+      else if (item.name === "cosmic-phenomenon") {
+        const next = v as CosmicPhenomenonType;
+        setCosmicPhenom(next);
+        const meta = COSMIC_PHENOMENA.find((p) => p.id === next);
+        const pal = PRINT_PALETTES.find((p) => p.id === meta?.defaultPalette);
+        if (pal) {
+          setCosmicInk(pal.ink);
+          setCosmicBg(pal.background);
+        }
+      }
       else if (item.name === "caustics-pool") setCpVariant(v as "abyss" | "emerald" | "solar");
       else if (item.name === "lenticular-card") setLcVariant(v as "prism" | "mono" | "editorial");
       else if (item.name === "edge-blur-marquee-hero") {
@@ -2913,6 +3031,42 @@ export function ComponentPreviewStage({
         }
       } else if (item.name === "scatter-list") {
         setSlVariant(v as "elastic" | "plain");
+      } else if (item.name === "3d-ai-mascot") {
+        setMascotChar(v as MascotCharacter);
+      } else if (item.name === "liquid-ribbon") {
+        setLrTheme(v as "dark" | "light");
+      } else if (item.name === "magnetic-veil") {
+        setMvTheme(v as "dark" | "light");
+      } else if (item.name === "kinetic-deck") {
+        setKdTheme(v as "dark" | "light");
+      } else if (item.name === "fluid-ink") {
+        setFiTheme(v as "dark" | "light");
+      } else if (item.name === "dither-music-player") {
+        const next = v as "obsidian" | "amber" | "emerald" | "rose";
+        setDmpVariant(next);
+        const palette: Record<typeof next, string> = {
+          obsidian: "#ffffff",
+          amber: "#fbbf24",
+          emerald: "#34d399",
+          rose: "#fb7185",
+        };
+        setDmpColor(palette[next]);
+      } else if (item.name === "citation-stack") {
+        setCsVariant(v as CitationStackVariant);
+      } else if (item.name === "revision-lens") {
+        setRlVariant(v as RevisionMode);
+      } else if (item.name === "entity-deck") {
+        setEdVariant(v as EntityDeckVariant);
+      } else if (item.name === "phantom-input") {
+        setPiVariant(v as PhantomInputVariant);
+      } else if (item.name === "token-gauge") {
+        setTgVariant(v as TokenGaugeVariant);
+      } else if (item.name === "approval-gate") {
+        setAgVariant(v as ApprovalGateVariant);
+      } else if (item.name === "section-rail") {
+        setSrVariant(v as SectionRailVariant);
+      } else if (item.name === "agentic-swarm") {
+        setAsPreset(v as SwarmPresetId);
       }
       else if (item.name === "expanding-card") setExpandingForced(v === "expanded");
       else if (item.name === "blurred-carousel") setCarouselAutoplay(v === "autoplay");
@@ -5002,14 +5156,17 @@ export function ComponentPreviewStage({
   staggerMs={${sfbStaggerMs}}
   showStatus={${sfbShowStatus}}
 />`;
-    } else if (item.name === "harmonic-string") {
-      code = `<HarmonicString
-  variant="${hsVariant}"
-  strings={${hsStrings}}
-  tension={${hsTension}}
-  damping={${hsDamping}}
-  glow={${hsGlow}}
-  sound={${hsSound}}
+    } else if (item.name === "cosmic-phenomenon") {
+      code = `<CosmicPhenomenon
+  phenomenon="${cosmicPhenom}"
+  stipple="${cosmicStipple}"
+  stippleSize={${cosmicStippleSize}}
+  levels={${cosmicLevels}}
+  exposure={${cosmicExposure}}
+  speed={${cosmicSpeed}}
+  ink="${cosmicInk}"
+  background="${cosmicBg}"
+  className="h-[460px] rounded-2xl"
 />`;
     } else if (item.name === "caustics-pool") {
       code = `<CausticsPool
@@ -5062,6 +5219,99 @@ export function ComponentPreviewStage({
     Awards. <span className="text-white/55">Scroll to Shuffle.</span>
   </h2>
 </ScatterList>`;
+    } else if (item.name === "3d-ai-mascot") {
+      code = `<DesktopMascot
+  character="${mascotChar}"
+  state="${mascotState}"
+  size={${mascotSize}}
+  showTag={${mascotShowTag}}
+  followPointer={${mascotFollowPointer}}
+  animate={${mascotAnimate}}
+/>`;
+    } else if (item.name === "liquid-ribbon") {
+      code = `<LiquidRibbon
+  theme="${lrTheme}"
+  stretch={${lrStretch}}
+  aberration={${lrAberration}}
+  viscosity={${lrViscosity}}
+  flowSpeed={${lrFlowSpeed}}
+  className="h-[440px] rounded-2xl"
+/>`;
+    } else if (item.name === "magnetic-veil") {
+      code = `<MagneticVeil
+  theme="${mvTheme}"
+  stretch={${mvStretch}}
+  aberration={${mvAberration}}
+  viscosity={${mvViscosity}}
+  flowSpeed={${mvFlowSpeed}}
+  className="min-h-[520px] rounded-2xl"
+/>`;
+    } else if (item.name === "kinetic-deck") {
+      code = `<KineticDeck
+  theme="${kdTheme}"
+  stretch={${kdStretch}}
+  viscosity={${kdViscosity}}
+  className="h-[520px] rounded-2xl"
+/>`;
+    } else if (item.name === "fluid-ink") {
+      code = `<FluidInk
+  theme="${fiTheme}"
+  stretch={${fiStretch}}
+  aberration={${fiAberration}}
+  viscosity={${fiViscosity}}
+  flowSpeed={${fiFlowSpeed}}
+  showPresets={${fiShowPresets}}
+  className="h-[440px] rounded-2xl"
+/>`;
+    } else if (item.name === "dither-music-player") {
+      code = `<MusicPlayer
+  color="${dmpColor}"
+  grain={${dmpGrain}}
+  volume={${dmpVolume}}
+  muted={${dmpMuted}}
+/>`;
+    } else if (item.name === "citation-stack") {
+      code = `<CitationStack
+  variant="${csVariant}"
+  showScores={${csShowScores}}
+/>`;
+    } else if (item.name === "revision-lens") {
+      code = `<RevisionLens
+  mode="${rlVariant}"
+  showStats={${rlShowStats}}
+/>`;
+    } else if (item.name === "entity-deck") {
+      code = `<EntityDeck
+  variant="${edVariant}"
+  showTokens={${edShowTokens}}
+/>`;
+    } else if (item.name === "phantom-input") {
+      code = `<PhantomInput
+  variant="${piVariant}"
+  showHints={${piShowHints}}
+/>`;
+    } else if (item.name === "token-gauge") {
+      code = `<TokenGauge
+  variant="${tgVariant}"
+  maxTokens={${tgMaxTokens}}
+/>`;
+    } else if (item.name === "approval-gate") {
+      code = `<ApprovalGate
+  variant="${agVariant}"
+  risk="${agRisk}"
+/>`;
+    } else if (item.name === "section-rail") {
+      code = `<SectionRail
+  variant="${srVariant}"
+  showReadTime={${srShowReadTime}}
+/>`;
+    } else if (item.name === "agentic-swarm") {
+      code = `<AgenticSwarmStudio
+  preset="${asPreset}"
+  speed={${asSpeed}}
+  guides={${asGuides}}
+  dark={${asDark}}
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -5538,6 +5788,62 @@ export function ComponentPreviewStage({
     loWheel,
     loFocus,
     loIntro,
+    mascotChar,
+    mascotState,
+    mascotSize,
+    mascotShowTag,
+    mascotFollowPointer,
+    mascotAnimate,
+    cosmicPhenom,
+    cosmicStipple,
+    cosmicStippleSize,
+    cosmicLevels,
+    cosmicExposure,
+    cosmicSpeed,
+    cosmicInk,
+    cosmicBg,
+    lrTheme,
+    lrStretch,
+    lrAberration,
+    lrViscosity,
+    lrFlowSpeed,
+    mvTheme,
+    mvStretch,
+    mvAberration,
+    mvViscosity,
+    mvFlowSpeed,
+    kdTheme,
+    kdStretch,
+    kdViscosity,
+    fiTheme,
+    fiStretch,
+    fiAberration,
+    fiViscosity,
+    fiFlowSpeed,
+    fiShowPresets,
+    dmpVariant,
+    dmpColor,
+    dmpGrain,
+    dmpVolume,
+    dmpMuted,
+    csVariant,
+    csShowScores,
+    rlVariant,
+    rlShowStats,
+    edVariant,
+    edShowTokens,
+    piVariant,
+    piShowHints,
+    tgVariant,
+    tgMaxTokens,
+    agVariant,
+    agRisk,
+    srVariant,
+    srShowReadTime,
+    asPreset,
+    asSpeed,
+    asGuides,
+    asDark,
     onConfiguredCodeChange,
   ]);
 
@@ -7397,17 +7703,21 @@ export function ComponentPreviewStage({
             </div>
           )}
 
-          {/* Harmonic String Live Preview */}
-          {item.name === "harmonic-string" && (
-            <div className="w-full max-w-2xl mx-auto p-4">
-              <HarmonicString
-                variant={hsVariant}
-                strings={hsStrings}
-                tension={hsTension}
-                damping={hsDamping}
-                glow={hsGlow}
-                sound={hsSound}
-                className={showKnobs ? "h-56" : "h-44"}
+          {/* Cosmic Phenomenon Live Preview */}
+          {item.name === "cosmic-phenomenon" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 480 : 320 }}
+            >
+              <CosmicPhenomenon
+                phenomenon={cosmicPhenom}
+                stipple={cosmicStipple}
+                stippleSize={cosmicStippleSize}
+                levels={cosmicLevels}
+                exposure={cosmicExposure}
+                speed={cosmicSpeed}
+                ink={cosmicInk}
+                background={cosmicBg}
               />
             </div>
           )}
@@ -7486,6 +7796,184 @@ export function ComponentPreviewStage({
                   Awards. <span className="text-white/55">Scroll or click to shuffle.</span>
                 </h3>
               </ScatterList>
+            </div>
+          )}
+
+          {/* 3D AI Mascot Live Preview */}
+          {item.name === "3d-ai-mascot" && (
+            <div className="w-full rounded-2xl border border-[var(--border)] bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center gap-5 p-6 shadow-2xl">
+              <DesktopMascot
+                character={mascotChar}
+                state={mascotState}
+                size={showKnobs ? mascotSize : 210}
+                showTag={mascotShowTag}
+                followPointer={mascotFollowPointer}
+                animate={mascotAnimate}
+              />
+              {showKnobs && (
+                <div
+                  role="radiogroup"
+                  aria-label="Select mascot state"
+                  className="flex flex-wrap justify-center gap-1 rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]"
+                >
+                  {DESKTOP_MASCOT_STATES.map((opt) => {
+                    const active = mascotState === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setMascotState(opt.id)}
+                        className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
+                          active
+                            ? "bg-zinc-900 text-white shadow-sm dark:bg-white dark:text-zinc-950"
+                            : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Liquid Ribbon Live Preview */}
+          {item.name === "liquid-ribbon" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 460 : 320 }}
+            >
+              <LiquidRibbon
+                theme={lrTheme}
+                stretch={lrStretch}
+                aberration={lrAberration}
+                viscosity={lrViscosity}
+                flowSpeed={lrFlowSpeed}
+              />
+            </div>
+          )}
+
+          {/* Magnetic Veil Live Preview */}
+          {item.name === "magnetic-veil" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ minHeight: showKnobs ? 520 : 360 }}
+            >
+              <MagneticVeil
+                theme={mvTheme}
+                stretch={mvStretch}
+                aberration={mvAberration}
+                viscosity={mvViscosity}
+                flowSpeed={mvFlowSpeed}
+                className={showKnobs ? "min-h-[520px]" : "min-h-[360px]"}
+              />
+            </div>
+          )}
+
+          {/* Kinetic Deck Live Preview */}
+          {item.name === "kinetic-deck" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 520 : 360 }}
+            >
+              <KineticDeck
+                theme={kdTheme}
+                stretch={kdStretch}
+                viscosity={kdViscosity}
+              />
+            </div>
+          )}
+
+          {/* Fluid Ink Live Preview */}
+          {item.name === "fluid-ink" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 460 : 320 }}
+            >
+              <FluidInk
+                theme={fiTheme}
+                stretch={fiStretch}
+                aberration={fiAberration}
+                viscosity={fiViscosity}
+                flowSpeed={fiFlowSpeed}
+                showPresets={fiShowPresets}
+              />
+            </div>
+          )}
+
+          {/* Dither Music Player Live Preview */}
+          {item.name === "dither-music-player" && (
+            <div className="w-full rounded-2xl border border-[var(--border)] bg-[#060607] flex items-center justify-center p-6 sm:p-10 shadow-2xl">
+              <MusicPlayer
+                color={dmpColor}
+                grain={dmpGrain}
+                volume={dmpVolume}
+                muted={dmpMuted}
+              />
+            </div>
+          )}
+
+          {/* Citation Stack Live Preview */}
+          {item.name === "citation-stack" && (
+            <div className="w-full flex items-center justify-center p-4 sm:p-8">
+              <CitationStack variant={csVariant} showScores={csShowScores} />
+            </div>
+          )}
+
+          {/* Revision Lens Live Preview */}
+          {item.name === "revision-lens" && (
+            <div className="w-full flex items-center justify-center p-4 sm:p-8">
+              <RevisionLens mode={rlVariant} showStats={rlShowStats} />
+            </div>
+          )}
+
+          {/* Entity Deck Live Preview */}
+          {item.name === "entity-deck" && (
+            <div className="w-full flex items-center justify-center p-4 sm:p-8">
+              <EntityDeck variant={edVariant} showTokens={edShowTokens} />
+            </div>
+          )}
+
+          {/* Phantom Input Live Preview */}
+          {item.name === "phantom-input" && (
+            <div className="w-full flex items-center justify-center p-4 sm:p-8">
+              <PhantomInput variant={piVariant} showHints={piShowHints} />
+            </div>
+          )}
+
+          {/* Token Gauge Live Preview */}
+          {item.name === "token-gauge" && (
+            <div className="w-full flex items-center justify-center p-4 sm:p-8">
+              <TokenGauge variant={tgVariant} maxTokens={tgMaxTokens} />
+            </div>
+          )}
+
+          {/* Approval Gate Live Preview */}
+          {item.name === "approval-gate" && (
+            <div className="w-full flex items-center justify-center p-4 sm:p-8">
+              <ApprovalGate variant={agVariant} risk={agRisk} />
+            </div>
+          )}
+
+          {/* Section Rail Live Preview */}
+          {item.name === "section-rail" && (
+            <div className="w-full flex items-center justify-center p-4 sm:p-8">
+              <SectionRail variant={srVariant} showReadTime={srShowReadTime} />
+            </div>
+          )}
+
+          {/* Agentic Swarm Live Preview */}
+          {item.name === "agentic-swarm" && (
+            <div className="w-full p-2 sm:p-4">
+              <AgenticSwarmStudio
+                preset={asPreset}
+                speed={asSpeed}
+                guides={asGuides}
+                dark={asDark}
+              />
             </div>
           )}
 
@@ -16865,14 +17353,51 @@ export function ComponentPreviewStage({
               </>
             )}
 
-            {item.name === "harmonic-string" && (
+            {item.name === "cosmic-phenomenon" && (
               <>
-                <CustomizeTile label="Variant"><CustomizeSelect value={hsVariant} onChange={(v) => setHsVariant(v as "chord" | "single" | "neon")} options={["chord", "single", "neon"]} /></CustomizeTile>
-                <CustomizeTile label="Strings"><CustomizeSlider value={hsStrings} onChange={setHsStrings} min={1} max={6} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
-                <CustomizeTile label="Tension"><CustomizeSlider value={hsTension} onChange={setHsTension} min={80} max={320} step={10} formatValue={(v) => `${v}`} /></CustomizeTile>
-                <CustomizeTile label="Damping"><CustomizeSlider value={hsDamping} onChange={setHsDamping} min={1} max={10} step={0.2} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
-                <CustomizeTile label="Glow"><CustomizeSlider value={hsGlow} onChange={setHsGlow} min={0} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
-                <CustomizeTile label="Audio Pluck"><CustomizeSwitch checked={hsSound} onChange={setHsSound} /></CustomizeTile>
+                <CustomizeTile label="Phenomenon">
+                  <CustomizeSelect
+                    value={cosmicPhenom}
+                    onChange={(v) => {
+                      const next = v as CosmicPhenomenonType;
+                      setCosmicPhenom(next);
+                      const meta = COSMIC_PHENOMENA.find((p) => p.id === next);
+                      const pal = PRINT_PALETTES.find((p) => p.id === meta?.defaultPalette);
+                      if (pal) {
+                        setCosmicInk(pal.ink);
+                        setCosmicBg(pal.background);
+                      }
+                    }}
+                    options={["blackhole", "supernova", "gasgiant"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Print Mode"><CustomizeSelect value={cosmicStipple} onChange={(v) => setCosmicStipple(v as CosmicStippleMode)} options={["dither", "halftone", "none"]} /></CustomizeTile>
+                <CustomizeTile label="Stipple Size"><CustomizeSlider value={cosmicStippleSize} onChange={setCosmicStippleSize} min={1} max={6} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Tone Levels"><CustomizeSlider value={cosmicLevels} onChange={setCosmicLevels} min={2} max={8} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Exposure"><CustomizeSlider value={cosmicExposure} onChange={setCosmicExposure} min={0.4} max={2.2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={cosmicSpeed} onChange={setCosmicSpeed} min={0} max={3} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Ink Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={cosmicInk} onChange={setCosmicInk} placeholder="#f5d79c" />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(cosmicInk) ? cosmicInk : "#f5d79c"}
+                      onChange={(e) => setCosmicInk(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={cosmicBg} onChange={setCosmicBg} placeholder="#090604" />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(cosmicBg) ? cosmicBg : "#090604"}
+                      onChange={(e) => setCosmicBg(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
               </>
             )}
 
@@ -16919,6 +17444,150 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Blur"><CustomizeSlider value={slBlur} onChange={setSlBlur} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
                 <CustomizeTile label="Aberration"><CustomizeSlider value={slAberration} onChange={setSlAberration} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
                 <CustomizeTile label="Mode Switch"><CustomizeSwitch checked={slToggle} onChange={setSlToggle} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "3d-ai-mascot" && (
+              <>
+                <CustomizeTile label="Character"><CustomizeSelect value={mascotChar} onChange={(v) => setMascotChar(v as MascotCharacter)} options={["kibo", "pico", "vex", "luma"]} /></CustomizeTile>
+                <CustomizeTile label="State"><CustomizeSelect value={mascotState} onChange={(v) => setMascotState(v as MascotState)} options={["idle", "thinking", "working", "done", "error", "limit"]} /></CustomizeTile>
+                <CustomizeTile label="Size"><CustomizeSlider value={mascotSize} onChange={setMascotSize} min={140} max={360} step={10} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Show Tag"><CustomizeSwitch checked={mascotShowTag} onChange={setMascotShowTag} /></CustomizeTile>
+                <CustomizeTile label="Follow Pointer"><CustomizeSwitch checked={mascotFollowPointer} onChange={setMascotFollowPointer} /></CustomizeTile>
+                <CustomizeTile label="Animate"><CustomizeSwitch checked={mascotAnimate} onChange={setMascotAnimate} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "liquid-ribbon" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={lrTheme} onChange={(v) => setLrTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Stretch"><CustomizeSlider value={lrStretch} onChange={setLrStretch} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Aberration"><CustomizeSlider value={lrAberration} onChange={setLrAberration} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Viscosity"><CustomizeSlider value={lrViscosity} onChange={setLrViscosity} min={0.1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Flow Speed"><CustomizeSlider value={lrFlowSpeed} onChange={setLrFlowSpeed} min={0} max={2} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "magnetic-veil" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={mvTheme} onChange={(v) => setMvTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Warp"><CustomizeSlider value={mvStretch} onChange={setMvStretch} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Aberration"><CustomizeSlider value={mvAberration} onChange={setMvAberration} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Viscosity"><CustomizeSlider value={mvViscosity} onChange={setMvViscosity} min={0.1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Flow Speed"><CustomizeSlider value={mvFlowSpeed} onChange={setMvFlowSpeed} min={0} max={2} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "kinetic-deck" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={kdTheme} onChange={(v) => setKdTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Arc Stretch"><CustomizeSlider value={kdStretch} onChange={setKdStretch} min={0.3} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Viscosity"><CustomizeSlider value={kdViscosity} onChange={setKdViscosity} min={0.1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "fluid-ink" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={fiTheme} onChange={(v) => setFiTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Stretch"><CustomizeSlider value={fiStretch} onChange={setFiStretch} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Aberration"><CustomizeSlider value={fiAberration} onChange={setFiAberration} min={0} max={2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Viscosity"><CustomizeSlider value={fiViscosity} onChange={setFiViscosity} min={0.1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Flow Speed"><CustomizeSlider value={fiFlowSpeed} onChange={setFiFlowSpeed} min={0} max={2} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+                <CustomizeTile label="Preset Pills"><CustomizeSwitch checked={fiShowPresets} onChange={setFiShowPresets} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "dither-music-player" && (
+              <>
+                <CustomizeTile label="Accent Preset">
+                  <CustomizeSelect
+                    value={dmpVariant}
+                    onChange={(v) => {
+                      const next = v as "obsidian" | "amber" | "emerald" | "rose";
+                      setDmpVariant(next);
+                      const palette: Record<typeof next, string> = {
+                        obsidian: "#ffffff",
+                        amber: "#fbbf24",
+                        emerald: "#34d399",
+                        rose: "#fb7185",
+                      };
+                      setDmpColor(palette[next]);
+                    }}
+                    options={["obsidian", "amber", "emerald", "rose"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Dot Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={dmpColor} onChange={setDmpColor} placeholder="#ffffff" />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(dmpColor) ? dmpColor : "#ffffff"}
+                      onChange={(e) => setDmpColor(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Dither Grain"><CustomizeSlider value={dmpGrain} onChange={setDmpGrain} min={1.5} max={6} step={0.5} formatValue={(v) => `${v.toFixed(1)}px`} /></CustomizeTile>
+                <CustomizeTile label="Volume"><CustomizeSlider value={dmpVolume} onChange={setDmpVolume} min={0} max={1} step={0.05} formatValue={(v) => `${Math.round(v * 100)}%`} /></CustomizeTile>
+                <CustomizeTile label="Muted"><CustomizeSwitch checked={dmpMuted} onChange={setDmpMuted} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "citation-stack" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={csVariant} onChange={(v) => setCsVariant(v as CitationStackVariant)} options={["stack", "rail", "compact"]} /></CustomizeTile>
+                <CustomizeTile label="Relevance Scores"><CustomizeSwitch checked={csShowScores} onChange={setCsShowScores} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "revision-lens" && (
+              <>
+                <CustomizeTile label="Diff Mode"><CustomizeSelect value={rlVariant} onChange={(v) => setRlVariant(v as RevisionMode)} options={["inline", "split", "clean"]} /></CustomizeTile>
+                <CustomizeTile label="Word Stats"><CustomizeSwitch checked={rlShowStats} onChange={setRlShowStats} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "entity-deck" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={edVariant} onChange={(v) => setEdVariant(v as EntityDeckVariant)} options={["floating", "docked", "compact"]} /></CustomizeTile>
+                <CustomizeTile label="Token Counts"><CustomizeSwitch checked={edShowTokens} onChange={setEdShowTokens} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "phantom-input" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={piVariant} onChange={(v) => setPiVariant(v as PhantomInputVariant)} options={["editor", "minimal", "terminal"]} /></CustomizeTile>
+                <CustomizeTile label="Shortcut Hints"><CustomizeSwitch checked={piShowHints} onChange={setPiShowHints} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "token-gauge" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={tgVariant} onChange={(v) => setTgVariant(v as TokenGaugeVariant)} options={["bar", "arc", "compact"]} /></CustomizeTile>
+                <CustomizeTile label="Max Tokens"><CustomizeSlider value={tgMaxTokens} onChange={setTgMaxTokens} min={96000} max={256000} step={8000} formatValue={(v) => `${Math.round(v / 1000)}k`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "approval-gate" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={agVariant} onChange={(v) => setAgVariant(v as ApprovalGateVariant)} options={["card", "compact", "strict"]} /></CustomizeTile>
+                <CustomizeTile label="Risk Level"><CustomizeSelect value={agRisk} onChange={(v) => setAgRisk(v as ApprovalRisk)} options={["low", "elevated", "critical"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "section-rail" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={srVariant} onChange={(v) => setSrVariant(v as SectionRailVariant)} options={["vertical", "floating", "minimal"]} /></CustomizeTile>
+                <CustomizeTile label="Read Time"><CustomizeSwitch checked={srShowReadTime} onChange={setSrShowReadTime} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "agentic-swarm" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={asPreset} onChange={(v) => setAsPreset(v as SwarmPresetId)} options={["hero", "pricing", "analytics"]} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={asSpeed} onChange={setAsSpeed} min={0.5} max={2} step={0.25} formatValue={(v) => `${v}×`} /></CustomizeTile>
+                <CustomizeTile label="Guides"><CustomizeSwitch checked={asGuides} onChange={setAsGuides} /></CustomizeTile>
+                <CustomizeTile label="Dark Mode"><CustomizeSwitch checked={asDark} onChange={setAsDark} /></CustomizeTile>
               </>
             )}
 

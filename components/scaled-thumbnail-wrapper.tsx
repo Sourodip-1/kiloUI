@@ -182,11 +182,25 @@ export function ScaledThumbnailWrapper({
       name === "lanyard" ||
       name === "liquid-orbit" ||
       name === "split-flap-board" ||
-      name === "harmonic-string" ||
+      name === "cosmic-phenomenon" ||
       name === "caustics-pool" ||
       name === "lenticular-card" ||
       name === "edge-blur-marquee-hero" ||
       name === "scatter-list" ||
+      name === "3d-ai-mascot" ||
+      name === "liquid-ribbon" ||
+      name === "magnetic-veil" ||
+      name === "kinetic-deck" ||
+      name === "fluid-ink" ||
+      name === "dither-music-player" ||
+      name === "citation-stack" ||
+      name === "revision-lens" ||
+      name === "entity-deck" ||
+      name === "phantom-input" ||
+      name === "token-gauge" ||
+      name === "approval-gate" ||
+      name === "section-rail" ||
+      name === "agentic-swarm" ||
       name === "orbital-horizon" ||
       name === "prism-carousel" ||
       name === "particle-morph" ||

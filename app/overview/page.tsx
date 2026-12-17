@@ -27,10 +27,24 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_DATA["agentic-swarm"],
+    REGISTRY_DATA["citation-stack"],
+    REGISTRY_DATA["revision-lens"],
+    REGISTRY_DATA["entity-deck"],
+    REGISTRY_DATA["phantom-input"],
+    REGISTRY_DATA["token-gauge"],
+    REGISTRY_DATA["approval-gate"],
+    REGISTRY_DATA["section-rail"],
+    REGISTRY_DATA["dither-music-player"],
+    REGISTRY_DATA["liquid-ribbon"],
+    REGISTRY_DATA["magnetic-veil"],
+    REGISTRY_DATA["kinetic-deck"],
+    REGISTRY_DATA["fluid-ink"],
+    REGISTRY_DATA["cosmic-phenomenon"],
+    REGISTRY_DATA["3d-ai-mascot"],
     REGISTRY_DATA["scatter-list"],
     REGISTRY_DATA["edge-blur-marquee-hero"],
     REGISTRY_DATA["split-flap-board"],
-    REGISTRY_DATA["harmonic-string"],
     REGISTRY_DATA["caustics-pool"],
     REGISTRY_DATA["lenticular-card"],
     REGISTRY_DATA["liquid-orbit"],
@@ -133,7 +147,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.42.0 • Component Library &amp; Interactive Playground
+                  v1.43.0 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>
