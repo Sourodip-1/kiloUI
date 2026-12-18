@@ -21,6 +21,31 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "sticker-text-reveal",
+  "morphing-dock",
+  "fan-hover",
+  "tear-ticket",
+  "folio-spread",
+  "shutter-blinds",
+  "contact-sheet-loupe",
+  "polaroid-arc",
+  "string-field",
+  "edge-matrix",
+  "build-waterfall",
+  "structural-diff",
+  "kinetic-keycaps",
+  "telemetry-brush",
+  "command-tree",
+  "vernier-dial",
+  "elastic-thread-tabs",
+  "ink-curtain-index",
+  "paper-stack-deck",
+  "horizon-split-scrub",
+  "magnetic-glyph-field",
+  "origami-fold-note",
+  "tactile-command-deck",
+  "tactile-spec-rail",
+  "conveyor-marquee",
   "agentic-swarm",
   "citation-stack",
   "revision-lens",
@@ -1424,7 +1449,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.43.0
+            v1.44.0
           </span>
         </a>
       </div>

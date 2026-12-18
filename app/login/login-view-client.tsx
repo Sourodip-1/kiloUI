@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { AiryBreadcrumbs } from "@/components/airy-breadcrumbs";
 import { BlueprintLogin } from "@/registry/ui/blueprint-login";
 import { HorizonLogin } from "@/registry/ui/horizon-login";
 import { cn } from "@/lib/utils";
@@ -13,19 +14,14 @@ export function LoginViewClient() {
     <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-8 sm:py-12 select-none">
       {/* Top Breadcrumb Navigation & Mode Toggle */}
       <div className="w-full max-w-[1020px] mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)]">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="hover:text-[var(--text-primary)] transition-colors">
-            kilo/ui
-          </Link>
-          <span>/</span>
-          <Link href="/components" className="hover:text-[var(--text-primary)] transition-colors">
-            Components
-          </Link>
-          <span>/</span>
-          <span className="text-[var(--text-primary)] font-semibold">
-            {styleMode === "blueprint" ? "Blueprint Login" : "Horizon Login"}
-          </span>
-        </div>
+        <AiryBreadcrumbs
+          variant="open"
+          items={[
+            { label: "kilo/ui", href: "/overview", isBrand: true },
+            { label: "Components", href: "/components" },
+            { label: styleMode === "blueprint" ? "Blueprint Login" : "Horizon Login" },
+          ]}
+        />
 
         {/* Style Variant Switcher */}
         <div className="flex items-center gap-3">

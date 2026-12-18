@@ -303,6 +303,35 @@ import { TokenGauge, TokenGaugeVariant } from "@/registry/ui/token-gauge";
 import { ApprovalGate, ApprovalGateVariant, ApprovalRisk } from "@/registry/ui/approval-gate";
 import { SectionRail, SectionRailVariant } from "@/registry/ui/section-rail";
 import { AgenticSwarmStudio, SwarmPresetId } from "@/registry/ui/agentic-swarm";
+import { ConveyorMarquee, ConveyorTheme } from "@/registry/ui/conveyor-marquee";
+import { TactileSpecRail, SpecRailTheme } from "@/registry/ui/tactile-spec-rail";
+import { TactileCommandDeck, CommandDeckTheme } from "@/registry/ui/tactile-command-deck";
+import { VernierDial, VernierTheme } from "@/registry/ui/vernier-dial";
+import { ElasticThreadTabs, ElasticThreadTheme } from "@/registry/ui/elastic-thread-tabs";
+import { InkCurtainIndex, InkCurtainTheme } from "@/registry/ui/ink-curtain-index";
+import { PaperStackDeck, PaperStackTheme } from "@/registry/ui/paper-stack-deck";
+import { HorizonSplitScrub, HorizonSplitTheme } from "@/registry/ui/horizon-split-scrub";
+import { MagneticGlyphField, MagneticGlyphTheme, GlyphFieldMode } from "@/registry/ui/magnetic-glyph-field";
+import { OrigamiFoldNote, OrigamiFoldTheme } from "@/registry/ui/origami-fold-note";
+import { EdgeRoutingMatrix } from "@/registry/ui/edge-matrix";
+import { BuildWaterfallScrubber } from "@/registry/ui/build-waterfall";
+import { StructuralDiffInspector } from "@/registry/ui/structural-diff";
+import { KineticKeycapSurface } from "@/registry/ui/kinetic-keycaps";
+import { SteppedTelemetryBrush } from "@/registry/ui/telemetry-brush";
+import { InlineCommandTree } from "@/registry/ui/command-tree";
+import { StringField } from "@/registry/ui/string-field";
+import { PolaroidArc, DEFAULT_POLAROID_SLIDES, MOTION_POLAROID_SLIDES } from "@/registry/ui/polaroid-arc";
+import { FolioSpread, DEFAULT_FOLIO_PLATES, MOTION_FOLIO_PLATES } from "@/registry/ui/folio-spread";
+import { ShutterBlinds, DEFAULT_SHUTTER_PLATES, MOTION_SHUTTER_PLATES } from "@/registry/ui/shutter-blinds";
+import { ContactSheetLoupe, DEFAULT_CONTACT_PLATES, MOTION_CONTACT_PLATES } from "@/registry/ui/contact-sheet-loupe";
+import { TearTicket, TearTicketTheme } from "@/registry/ui/tear-ticket";
+import { MorphingDock, MorphingDockTheme } from "@/registry/ui/morphing-dock";
+import { FanHover, FanHoverPreset } from "@/registry/ui/fan-hover";
+import {
+  StickerTextReveal,
+  StickerTextTheme,
+  StickerHighlightStyle,
+} from "@/registry/ui/sticker-text-reveal";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -2432,6 +2461,80 @@ export function ComponentPreviewStage({
   const [asSpeed, setAsSpeed] = React.useState<number>(1);
   const [asGuides, setAsGuides] = React.useState<boolean>(true);
   const [asDark, setAsDark] = React.useState<boolean>(true);
+  // Conveyor Marquee state
+  const [cmTheme, setCmTheme] = React.useState<ConveyorTheme>("kilo");
+  const [cmSpeed, setCmSpeed] = React.useState<number>(2.0);
+  const [cmStrikeForce, setCmStrikeForce] = React.useState<number>(1.2);
+  const [cmShowControls, setCmShowControls] = React.useState<boolean>(true);
+  // Tactile Spec Rail state
+  const [tsrTheme, setTsrTheme] = React.useState<SpecRailTheme>("obsidian");
+  const [tsrStrikeForce, setTsrStrikeForce] = React.useState<number>(1.2);
+  const [tsrShowControls, setTsrShowControls] = React.useState<boolean>(true);
+  // Tactile Command Deck state
+  const [tcdTheme, setTcdTheme] = React.useState<CommandDeckTheme>("obsidian");
+  const [tcdShowControls, setTcdShowControls] = React.useState<boolean>(true);
+  // Airy Minimal 2D Specimens state
+  const [vdTheme, setVdTheme] = React.useState<VernierTheme>("nocturne");
+  const [ettTheme, setEttTheme] = React.useState<ElasticThreadTheme>("nocturne");
+  const [iciTheme, setIciTheme] = React.useState<InkCurtainTheme>("nocturne");
+  const [psdTheme, setPsdTheme] = React.useState<PaperStackTheme>("nocturne");
+  const [hssTheme, setHssTheme] = React.useState<HorizonSplitTheme>("nocturne");
+  const [mgfTheme, setMgfTheme] = React.useState<MagneticGlyphTheme>("nocturne");
+  const [mgfMode, setMgfMode] = React.useState<GlyphFieldMode>("compass");
+  const [ofnTheme, setOfnTheme] = React.useState<OrigamiFoldTheme>("nocturne");
+  const [ofnDefaultOpen, setOfnDefaultOpen] = React.useState<boolean>(false);
+  // Geist Monochrome Architectural Specimens state
+  const [emTheme, setEmTheme] = React.useState<"dark" | "light">("dark");
+  const [bwfTheme, setBwfTheme] = React.useState<"dark" | "light">("dark");
+  const [sdTheme, setSdTheme] = React.useState<"dark" | "light">("dark");
+  const [kkTheme, setKkTheme] = React.useState<"dark" | "light">("dark");
+  const [tbTheme, setTbTheme] = React.useState<"dark" | "light">("dark");
+  const [ctTheme, setCtTheme] = React.useState<"dark" | "light">("dark");
+  // String Field state
+  const [sfVariant, setSfVariant] = React.useState<"lime" | "cyan" | "amber" | "rose">("lime");
+  const [sfGap, setSfGap] = React.useState<number>(22);
+  const [sfReach, setSfReach] = React.useState<number>(70);
+  const [sfPush, setSfPush] = React.useState<number>(12);
+  const [sfGlow, setSfGlow] = React.useState<number>(1);
+  const [sfParticles, setSfParticles] = React.useState<number>(10);
+  const [sfSpeed, setSfSpeed] = React.useState<number>(1);
+  const [sfAmbient, setSfAmbient] = React.useState<boolean>(true);
+  // Polaroid Arc state
+  const [paVariant, setPaVariant] = React.useState<"editorial" | "motion">("editorial");
+  const [paDuration, setPaDuration] = React.useState<number>(1.1);
+  // Folio Spread / Shutter Blinds / Contact Sheet Loupe state
+  const [fsVariant, setFsVariant] = React.useState<"editorial" | "motion">("editorial");
+  const [fsDuration, setFsDuration] = React.useState<number>(0.95);
+  const [sbVariant, setSbVariant] = React.useState<"editorial" | "motion">("editorial");
+  const [sbSlats, setSbSlats] = React.useState<number>(7);
+  const [sbDuration, setSbDuration] = React.useState<number>(0.95);
+  const [cslVariant, setCslVariant] = React.useState<"editorial" | "motion">("editorial");
+  const [cslDuration, setCslDuration] = React.useState<number>(0.85);
+  // Paper Tear Ticket state
+  const [ttTheme, setTtTheme] = React.useState<TearTicketTheme>("archival");
+  const [ttTitle, setTtTitle] = React.useState<string>("Tactile Systems 04");
+  const [ttSeat, setTtSeat] = React.useState<string>("04 / 12A");
+  // Morphing Dock state
+  const [mdTheme, setMdTheme] = React.useState<MorphingDockTheme>("dark");
+  const [mdAccent, setMdAccent] = React.useState<string>("#3478F6");
+  const [mdRadius, setMdRadius] = React.useState<number>(30);
+  const [mdStiffness, setMdStiffness] = React.useState<number>(380);
+  const [mdDamping, setMdDamping] = React.useState<number>(34);
+  const [mdBlur, setMdBlur] = React.useState<number>(7);
+  // Fan Hover state
+  const [fhPreset, setFhPreset] = React.useState<FanHoverPreset>("library");
+  const [fhSpread, setFhSpread] = React.useState<number>(27);
+  const [fhLift, setFhLift] = React.useState<number>(10);
+  const [fhLayers, setFhLayers] = React.useState<number>(6);
+  const [fhDimOpacity, setFhDimOpacity] = React.useState<number>(0.4);
+  const [fhBlur, setFhBlur] = React.useState<number>(3);
+  const [fhShowCounts, setFhShowCounts] = React.useState<boolean>(true);
+  // Sticker Text Reveal state
+  const [strTheme, setStrTheme] = React.useState<StickerTextTheme>("dark");
+  const [strHighlightStyle, setStrHighlightStyle] = React.useState<StickerHighlightStyle>("pill");
+  const [strStickerSize, setStrStickerSize] = React.useState<number>(72);
+  const [strStrokeWidth, setStrStrokeWidth] = React.useState<number>(4);
+  const [strFollowPointer, setStrFollowPointer] = React.useState<boolean>(true);
   const [loBg, setLoBg] = React.useState<string>("#0A0A0A");
   const [loCircles, setLoCircles] = React.useState<number>(20);
   const [loRings, setLoRings] = React.useState<number>(2);
@@ -2797,6 +2900,55 @@ export function ComponentPreviewStage({
     if (item.name === "approval-gate") return ["card", "compact", "strict"];
     if (item.name === "section-rail") return ["vertical", "floating", "minimal"];
     if (item.name === "agentic-swarm") return ["hero", "pricing", "analytics"];
+    if (item.name === "conveyor-marquee") return ["kilo", "obsidian", "archival", "neon"];
+    if (item.name === "tactile-spec-rail") return ["obsidian", "archival", "kraft", "blueprint"];
+    if (item.name === "tactile-command-deck") return ["obsidian", "archival", "kraft", "blueprint"];
+    if (
+      item.name === "vernier-dial" ||
+      item.name === "elastic-thread-tabs" ||
+      item.name === "ink-curtain-index" ||
+      item.name === "paper-stack-deck" ||
+      item.name === "horizon-split-scrub" ||
+      item.name === "magnetic-glyph-field" ||
+      item.name === "origami-fold-note"
+    ) {
+      return ["nocturne", "alabaster", "mist", "parchment"];
+    }
+    if (
+      item.name === "edge-matrix" ||
+      item.name === "build-waterfall" ||
+      item.name === "structural-diff" ||
+      item.name === "kinetic-keycaps" ||
+      item.name === "telemetry-brush" ||
+      item.name === "command-tree"
+    ) {
+      return ["dark", "light"];
+    }
+    if (item.name === "string-field") {
+      return ["lime", "cyan", "amber", "rose"];
+    }
+    if (item.name === "polaroid-arc") {
+      return ["editorial", "motion"];
+    }
+    if (
+      item.name === "folio-spread" ||
+      item.name === "shutter-blinds" ||
+      item.name === "contact-sheet-loupe"
+    ) {
+      return ["editorial", "motion"];
+    }
+    if (item.name === "tear-ticket") {
+      return ["archival", "kraft", "vellum", "obsidian"];
+    }
+    if (item.name === "morphing-dock") {
+      return ["dark", "light"];
+    }
+    if (item.name === "fan-hover") {
+      return ["library", "gallery"];
+    }
+    if (item.name === "sticker-text-reveal") {
+      return ["dark", "light"];
+    }
     if (item.name === "concave-carousel") return ["Rotunda", "Tunnel", "Flat", "Panoramic", "Convex"];
     if (item.name === "prismatic-slats-bg") return ["Violet", "Cyan", "Sunset", "Emerald"];
     if (item.name === "grainy-grid-shader") return ["rough-matte", "tactile-kraft", "cyber-mesh"];
@@ -3067,6 +3219,56 @@ export function ComponentPreviewStage({
         setSrVariant(v as SectionRailVariant);
       } else if (item.name === "agentic-swarm") {
         setAsPreset(v as SwarmPresetId);
+      } else if (item.name === "conveyor-marquee") {
+        setCmTheme(v as ConveyorTheme);
+      } else if (item.name === "tactile-spec-rail") {
+        setTsrTheme(v as SpecRailTheme);
+      } else if (item.name === "tactile-command-deck") {
+        setTcdTheme(v as CommandDeckTheme);
+      } else if (item.name === "vernier-dial") {
+        setVdTheme(v as VernierTheme);
+      } else if (item.name === "elastic-thread-tabs") {
+        setEttTheme(v as ElasticThreadTheme);
+      } else if (item.name === "ink-curtain-index") {
+        setIciTheme(v as InkCurtainTheme);
+      } else if (item.name === "paper-stack-deck") {
+        setPsdTheme(v as PaperStackTheme);
+      } else if (item.name === "horizon-split-scrub") {
+        setHssTheme(v as HorizonSplitTheme);
+      } else if (item.name === "magnetic-glyph-field") {
+        setMgfTheme(v as MagneticGlyphTheme);
+      } else if (item.name === "origami-fold-note") {
+        setOfnTheme(v as OrigamiFoldTheme);
+      } else if (item.name === "edge-matrix") {
+        setEmTheme(v as "dark" | "light");
+      } else if (item.name === "build-waterfall") {
+        setBwfTheme(v as "dark" | "light");
+      } else if (item.name === "structural-diff") {
+        setSdTheme(v as "dark" | "light");
+      } else if (item.name === "kinetic-keycaps") {
+        setKkTheme(v as "dark" | "light");
+      } else if (item.name === "telemetry-brush") {
+        setTbTheme(v as "dark" | "light");
+      } else if (item.name === "command-tree") {
+        setCtTheme(v as "dark" | "light");
+      } else if (item.name === "string-field") {
+        setSfVariant(v as "lime" | "cyan" | "amber" | "rose");
+      } else if (item.name === "polaroid-arc") {
+        setPaVariant(v as "editorial" | "motion");
+      } else if (item.name === "folio-spread") {
+        setFsVariant(v as "editorial" | "motion");
+      } else if (item.name === "shutter-blinds") {
+        setSbVariant(v as "editorial" | "motion");
+      } else if (item.name === "contact-sheet-loupe") {
+        setCslVariant(v as "editorial" | "motion");
+      } else if (item.name === "tear-ticket") {
+        setTtTheme(v as TearTicketTheme);
+      } else if (item.name === "morphing-dock") {
+        setMdTheme(v as MorphingDockTheme);
+      } else if (item.name === "fan-hover") {
+        setFhPreset(v as FanHoverPreset);
+      } else if (item.name === "sticker-text-reveal") {
+        setStrTheme(v as StickerTextTheme);
       }
       else if (item.name === "expanding-card") setExpandingForced(v === "expanded");
       else if (item.name === "blurred-carousel") setCarouselAutoplay(v === "autoplay");
@@ -5312,6 +5514,118 @@ export function ComponentPreviewStage({
   guides={${asGuides}}
   dark={${asDark}}
 />`;
+    } else if (item.name === "conveyor-marquee") {
+      code = `<ConveyorMarquee
+  theme="${cmTheme}"
+  speed={${cmSpeed}}
+  strikeForce={${cmStrikeForce}}
+  showControls={${cmShowControls}}
+/>`;
+    } else if (item.name === "tactile-spec-rail") {
+      code = `<TactileSpecRail
+  theme="${tsrTheme}"
+  strikeForce={${tsrStrikeForce}}
+  showControls={${tsrShowControls}}
+/>`;
+    } else if (item.name === "tactile-command-deck") {
+      code = `<TactileCommandDeck
+  theme="${tcdTheme}"
+  showControls={${tcdShowControls}}
+/>`;
+    } else if (item.name === "vernier-dial") {
+      code = `<VernierDial theme="${vdTheme}" defaultValue={60} unit="HZ" />`;
+    } else if (item.name === "elastic-thread-tabs") {
+      code = `<ElasticThreadTabs theme="${ettTheme}" />`;
+    } else if (item.name === "ink-curtain-index") {
+      code = `<InkCurtainIndex theme="${iciTheme}" />`;
+    } else if (item.name === "paper-stack-deck") {
+      code = `<PaperStackDeck theme="${psdTheme}" />`;
+    } else if (item.name === "horizon-split-scrub") {
+      code = `<HorizonSplitScrub theme="${hssTheme}" defaultPosition={50} />`;
+    } else if (item.name === "magnetic-glyph-field") {
+      code = `<MagneticGlyphField theme="${mgfTheme}" defaultMode="${mgfMode}" />`;
+    } else if (item.name === "origami-fold-note") {
+      code = `<OrigamiFoldNote theme="${ofnTheme}" defaultOpen={${ofnDefaultOpen}} />`;
+    } else if (item.name === "edge-matrix") {
+      code = `<EdgeRoutingMatrix theme="${emTheme}" defaultMode="Anycast" />`;
+    } else if (item.name === "build-waterfall") {
+      code = `<BuildWaterfallScrubber theme="${bwfTheme}" />`;
+    } else if (item.name === "structural-diff") {
+      code = `<StructuralDiffInspector theme="${sdTheme}" />`;
+    } else if (item.name === "kinetic-keycaps") {
+      code = `<KineticKeycapSurface theme="${kkTheme}" />`;
+    } else if (item.name === "telemetry-brush") {
+      code = `<SteppedTelemetryBrush theme="${tbTheme}" />`;
+    } else if (item.name === "command-tree") {
+      code = `<InlineCommandTree theme="${ctTheme}" />`;
+    } else if (item.name === "string-field") {
+      const colorMap = { lime: "#a3e635", cyan: "#38bdf8", amber: "#f59e0b", rose: "#fb7185" };
+      code = `<StringField
+  color="${colorMap[sfVariant]}"
+  gap={${sfGap}}
+  reach={${sfReach}}
+  push={${sfPush}}
+  glow={${sfGlow}}
+  particles={${sfParticles}}
+  speed={${sfSpeed}}
+  ambient={${sfAmbient}}
+  className="min-h-[420px] flex items-center bg-[#09090b] text-white"
+/>`;
+    } else if (item.name === "polaroid-arc") {
+      code = `<PolaroidArc
+  slides={${paVariant === "motion" ? "MOTION_POLAROID_SLIDES" : "DEFAULT_POLAROID_SLIDES"}}
+  duration={${paDuration}}
+  height={600}
+/>`;
+    } else if (item.name === "folio-spread") {
+      code = `<FolioSpread
+  plates={${fsVariant === "motion" ? "MOTION_FOLIO_PLATES" : "DEFAULT_FOLIO_PLATES"}}
+  duration={${fsDuration}}
+/>`;
+    } else if (item.name === "shutter-blinds") {
+      code = `<ShutterBlinds
+  plates={${sbVariant === "motion" ? "MOTION_SHUTTER_PLATES" : "DEFAULT_SHUTTER_PLATES"}}
+  slats={${sbSlats}}
+  duration={${sbDuration}}
+/>`;
+    } else if (item.name === "contact-sheet-loupe") {
+      code = `<ContactSheetLoupe
+  plates={${cslVariant === "motion" ? "MOTION_CONTACT_PLATES" : "DEFAULT_CONTACT_PLATES"}}
+  duration={${cslDuration}}
+/>`;
+    } else if (item.name === "tear-ticket") {
+      code = `<TearTicket
+  theme="${ttTheme}"
+  title="${ttTitle}"
+  seat="${ttSeat}"
+/>`;
+    } else if (item.name === "morphing-dock") {
+      code = `<MorphingDock
+  theme="${mdTheme}"
+  accent="${mdAccent}"
+  radius={${mdRadius}}
+  stiffness={${mdStiffness}}
+  damping={${mdDamping}}
+  blur={${mdBlur}}
+/>`;
+    } else if (item.name === "fan-hover") {
+      code = `<FanHover
+  preset="${fhPreset}"
+  spread={${fhSpread}}
+  lift={${fhLift}}
+  layers={${fhLayers}}
+  dimOpacity={${fhDimOpacity}}
+  blur={${fhBlur}}
+  showCounts={${fhShowCounts}}
+/>`;
+    } else if (item.name === "sticker-text-reveal") {
+      code = `<StickerTextReveal
+  theme="${strTheme}"
+  highlightStyle="${strHighlightStyle}"
+  stickerSize={${strStickerSize}}
+  strokeWidth={${strStrokeWidth}}
+  followPointer={${strFollowPointer}}
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -5844,6 +6158,68 @@ export function ComponentPreviewStage({
     asSpeed,
     asGuides,
     asDark,
+    cmTheme,
+    cmSpeed,
+    cmStrikeForce,
+    cmShowControls,
+    tsrTheme,
+    tsrStrikeForce,
+    tsrShowControls,
+    tcdTheme,
+    tcdShowControls,
+    vdTheme,
+    ettTheme,
+    iciTheme,
+    psdTheme,
+    hssTheme,
+    mgfTheme,
+    mgfMode,
+    ofnTheme,
+    ofnDefaultOpen,
+    emTheme,
+    bwfTheme,
+    sdTheme,
+    kkTheme,
+    tbTheme,
+    ctTheme,
+    sfVariant,
+    sfGap,
+    sfReach,
+    sfPush,
+    sfGlow,
+    sfParticles,
+    sfSpeed,
+    sfAmbient,
+    paVariant,
+    paDuration,
+    fsVariant,
+    fsDuration,
+    sbVariant,
+    sbSlats,
+    sbDuration,
+    cslVariant,
+    cslDuration,
+    ttTheme,
+    ttTitle,
+    ttSeat,
+    mdTheme,
+    mdAccent,
+    mdRadius,
+    mdStiffness,
+    mdDamping,
+    mdBlur,
+    fhPreset,
+    fhSpread,
+    fhLift,
+    fhLayers,
+    fhDimOpacity,
+    fhBlur,
+    fhShowCounts,
+    strTheme,
+    strHighlightStyle,
+    strStickerSize,
+    strStrokeWidth,
+    strFollowPointer,
     onConfiguredCodeChange,
   ]);
 
@@ -7973,6 +8349,262 @@ export function ComponentPreviewStage({
                 speed={asSpeed}
                 guides={asGuides}
                 dark={asDark}
+              />
+            </div>
+          )}
+
+          {/* Conveyor Marquee Live Preview */}
+          {item.name === "conveyor-marquee" && (
+            <div className="w-full p-2 sm:p-4">
+              <ConveyorMarquee
+                theme={cmTheme}
+                speed={cmSpeed}
+                strikeForce={cmStrikeForce}
+                showControls={cmShowControls}
+                height={540}
+              />
+            </div>
+          )}
+
+          {/* Tactile Spec Rail Live Preview */}
+          {item.name === "tactile-spec-rail" && (
+            <div className="w-full p-2 sm:p-4">
+              <TactileSpecRail
+                theme={tsrTheme}
+                strikeForce={tsrStrikeForce}
+                showControls={tsrShowControls}
+                height={600}
+              />
+            </div>
+          )}
+
+          {/* Tactile Command Deck Live Preview */}
+          {item.name === "tactile-command-deck" && (
+            <div className="w-full p-2 sm:p-4">
+              <TactileCommandDeck
+                theme={tcdTheme}
+                showControls={tcdShowControls}
+                height={580}
+              />
+            </div>
+          )}
+
+          {/* Airy Minimal 2D Specimens */}
+          {item.name === "vernier-dial" && (
+            <div className="w-full max-w-2xl p-2 sm:p-4">
+              <VernierDial theme={vdTheme} />
+            </div>
+          )}
+          {item.name === "elastic-thread-tabs" && (
+            <div className="w-full max-w-xl p-2 sm:p-4">
+              <ElasticThreadTabs theme={ettTheme} />
+            </div>
+          )}
+          {item.name === "ink-curtain-index" && (
+            <div className="w-full max-w-3xl p-2 sm:p-4">
+              <InkCurtainIndex theme={iciTheme} />
+            </div>
+          )}
+          {item.name === "paper-stack-deck" && (
+            <div className="w-full max-w-lg p-2 sm:p-4">
+              <PaperStackDeck theme={psdTheme} />
+            </div>
+          )}
+          {item.name === "horizon-split-scrub" && (
+            <div className="w-full max-w-xl p-2 sm:p-4">
+              <HorizonSplitScrub theme={hssTheme} />
+            </div>
+          )}
+          {item.name === "magnetic-glyph-field" && (
+            <div className="w-full max-w-2xl p-2 sm:p-4">
+              <MagneticGlyphField theme={mgfTheme} defaultMode={mgfMode} />
+            </div>
+          )}
+          {item.name === "origami-fold-note" && (
+            <div className="w-full max-w-xl p-2 sm:p-4">
+              <OrigamiFoldNote theme={ofnTheme} defaultOpen={ofnDefaultOpen} />
+            </div>
+          )}
+
+          {/* Geist Monochrome Architectural Specimens */}
+          {item.name === "edge-matrix" && (
+            <div className="w-full max-w-2xl p-2 sm:p-4">
+              <EdgeRoutingMatrix theme={emTheme} />
+            </div>
+          )}
+          {item.name === "build-waterfall" && (
+            <div className="w-full max-w-2xl p-2 sm:p-4">
+              <BuildWaterfallScrubber theme={bwfTheme} />
+            </div>
+          )}
+          {item.name === "structural-diff" && (
+            <div className="w-full max-w-3xl p-2 sm:p-4">
+              <StructuralDiffInspector theme={sdTheme} />
+            </div>
+          )}
+          {item.name === "kinetic-keycaps" && (
+            <div className="w-full max-w-lg p-2 sm:p-4">
+              <KineticKeycapSurface
+                theme={kkTheme}
+                onKeyTrigger={(k) => {
+                  if (k.code === "KeyT") setKkTheme((t) => (t === "dark" ? "light" : "dark"));
+                }}
+              />
+            </div>
+          )}
+          {item.name === "telemetry-brush" && (
+            <div className="w-full max-w-2xl p-2 sm:p-4">
+              <SteppedTelemetryBrush theme={tbTheme} />
+            </div>
+          )}
+          {item.name === "command-tree" && (
+            <div className="w-full max-w-2xl p-2 sm:p-4">
+              <InlineCommandTree theme={ctTheme} />
+            </div>
+          )}
+
+          {/* String Field Live Preview */}
+          {item.name === "string-field" && (() => {
+            const colorMap = {
+              lime: "#a3e635",
+              cyan: "#38bdf8",
+              amber: "#f59e0b",
+              rose: "#fb7185",
+            };
+            const accent = colorMap[sfVariant];
+            return (
+              <StringField
+                color={accent}
+                gap={sfGap}
+                reach={sfReach}
+                push={sfPush}
+                glow={sfGlow}
+                particles={sfParticles}
+                speed={sfSpeed}
+                ambient={sfAmbient}
+                className="flex min-h-[440px] w-full items-center rounded-xl border border-white/10 bg-[#09090b] text-white"
+              >
+                <div className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-10">
+                  <h2 className="text-4xl font-medium tracking-tight sm:text-6xl">
+                    Pull a string.
+                    <br />
+                    <span style={{ color: accent }}>Feel it give.</span>
+                  </h2>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
+                    A background that makes room for your cursor. Move across it, then let go.
+                  </p>
+                  <div className="mt-10 grid gap-3 sm:grid-cols-3">
+                    {[
+                      { label: "Pluck", text: "The nearest string lights up and carries particles." },
+                      { label: "Part", text: "Its neighbours lean away and catch the glow." },
+                      { label: "Calm", text: "Rest on a card and everything drifts in slow motion." },
+                    ].map((card) => (
+                      <div
+                        key={card.label}
+                        data-calm
+                        className="rounded-lg border border-white/10 bg-zinc-950/80 p-4 backdrop-blur-xs"
+                      >
+                        <h3 className="text-xs font-medium text-white">{card.label}</h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{card.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </StringField>
+            );
+          })()}
+
+          {/* Polaroid Arc Live Preview */}
+          {item.name === "polaroid-arc" && (
+            <div className="w-full overflow-hidden rounded-xl border border-[var(--border)]">
+              <PolaroidArc
+                slides={paVariant === "motion" ? MOTION_POLAROID_SLIDES : DEFAULT_POLAROID_SLIDES}
+                duration={paDuration}
+                height={600}
+              />
+            </div>
+          )}
+
+          {/* Folio Spread Live Preview */}
+          {item.name === "folio-spread" && (
+            <div className="w-full overflow-hidden rounded-xl border border-[var(--border)]">
+              <FolioSpread
+                plates={fsVariant === "motion" ? MOTION_FOLIO_PLATES : DEFAULT_FOLIO_PLATES}
+                duration={fsDuration}
+              />
+            </div>
+          )}
+
+          {/* Shutter Blinds Live Preview */}
+          {item.name === "shutter-blinds" && (
+            <div className="w-full overflow-hidden rounded-xl border border-[var(--border)]">
+              <ShutterBlinds
+                plates={sbVariant === "motion" ? MOTION_SHUTTER_PLATES : DEFAULT_SHUTTER_PLATES}
+                slats={sbSlats}
+                duration={sbDuration}
+              />
+            </div>
+          )}
+
+          {/* Contact Sheet Loupe Live Preview */}
+          {item.name === "contact-sheet-loupe" && (
+            <div className="w-full overflow-hidden rounded-xl border border-[var(--border)]">
+              <ContactSheetLoupe
+                plates={cslVariant === "motion" ? MOTION_CONTACT_PLATES : DEFAULT_CONTACT_PLATES}
+                duration={cslDuration}
+              />
+            </div>
+          )}
+
+          {/* Paper Tear Ticket Live Preview */}
+          {item.name === "tear-ticket" && (
+            <div className="w-full max-w-2xl p-2 sm:p-4">
+              <TearTicket
+                theme={ttTheme}
+                title={ttTitle}
+                seat={ttSeat}
+              />
+            </div>
+          )}
+
+          {/* Morphing Dock Live Preview */}
+          {item.name === "morphing-dock" && (
+            <div className="flex min-h-[450px] w-full items-end justify-center p-2 pb-6 sm:p-4 sm:pb-8">
+              <MorphingDock
+                theme={mdTheme}
+                accent={mdAccent}
+                radius={mdRadius}
+                stiffness={mdStiffness}
+                damping={mdDamping}
+                blur={mdBlur}
+              />
+            </div>
+          )}
+
+          {/* Fan Hover Live Preview */}
+          {item.name === "fan-hover" && (
+            <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d0d0f]">
+              <FanHover
+                preset={fhPreset}
+                spread={fhSpread}
+                lift={fhLift}
+                layers={fhLayers}
+                dimOpacity={fhDimOpacity}
+                blur={fhBlur}
+                showCounts={fhShowCounts}
+              />
+            </div>
+          )}
+
+          {/* Sticker Text Reveal Live Preview */}
+          {item.name === "sticker-text-reveal" && (
+            <div className="w-full overflow-visible rounded-2xl border border-white/10">
+              <StickerTextReveal
+                theme={strTheme}
+                highlightStyle={strHighlightStyle}
+                stickerSize={strStickerSize}
+                strokeWidth={strStrokeWidth}
+                followPointer={strFollowPointer}
               />
             </div>
           )}
@@ -17588,6 +18220,160 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Speed"><CustomizeSlider value={asSpeed} onChange={setAsSpeed} min={0.5} max={2} step={0.25} formatValue={(v) => `${v}×`} /></CustomizeTile>
                 <CustomizeTile label="Guides"><CustomizeSwitch checked={asGuides} onChange={setAsGuides} /></CustomizeTile>
                 <CustomizeTile label="Dark Mode"><CustomizeSwitch checked={asDark} onChange={setAsDark} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "conveyor-marquee" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={cmTheme} onChange={(v) => setCmTheme(v as ConveyorTheme)} options={["kilo", "obsidian", "archival", "neon"]} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={cmSpeed} onChange={setCmSpeed} min={-5} max={5} step={0.2} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Strike Force"><CustomizeSlider value={cmStrikeForce} onChange={setCmStrikeForce} min={0.5} max={2.5} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Show Controls"><CustomizeSwitch checked={cmShowControls} onChange={setCmShowControls} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "tactile-spec-rail" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={tsrTheme} onChange={(v) => setTsrTheme(v as SpecRailTheme)} options={["obsidian", "archival", "kraft", "blueprint"]} /></CustomizeTile>
+                <CustomizeTile label="Force"><CustomizeSlider value={tsrStrikeForce} onChange={setTsrStrikeForce} min={0.4} max={2.4} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Show Controls"><CustomizeSwitch checked={tsrShowControls} onChange={setTsrShowControls} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "tactile-command-deck" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={tcdTheme} onChange={(v) => setTcdTheme(v as CommandDeckTheme)} options={["obsidian", "archival", "kraft", "blueprint"]} /></CustomizeTile>
+                <CustomizeTile label="Show Controls"><CustomizeSwitch checked={tcdShowControls} onChange={setTcdShowControls} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "vernier-dial" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={vdTheme} onChange={(v) => setVdTheme(v as VernierTheme)} options={["nocturne", "alabaster", "mist", "parchment"]} /></CustomizeTile>
+            )}
+            {item.name === "elastic-thread-tabs" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={ettTheme} onChange={(v) => setEttTheme(v as ElasticThreadTheme)} options={["nocturne", "alabaster", "mist", "parchment"]} /></CustomizeTile>
+            )}
+            {item.name === "ink-curtain-index" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={iciTheme} onChange={(v) => setIciTheme(v as InkCurtainTheme)} options={["nocturne", "alabaster", "mist", "parchment"]} /></CustomizeTile>
+            )}
+            {item.name === "paper-stack-deck" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={psdTheme} onChange={(v) => setPsdTheme(v as PaperStackTheme)} options={["nocturne", "alabaster", "mist", "parchment"]} /></CustomizeTile>
+            )}
+            {item.name === "horizon-split-scrub" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={hssTheme} onChange={(v) => setHssTheme(v as HorizonSplitTheme)} options={["nocturne", "alabaster", "mist", "parchment"]} /></CustomizeTile>
+            )}
+            {item.name === "magnetic-glyph-field" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={mgfTheme} onChange={(v) => setMgfTheme(v as MagneticGlyphTheme)} options={["nocturne", "alabaster", "mist", "parchment"]} /></CustomizeTile>
+                <CustomizeTile label="Mode"><CustomizeSelect value={mgfMode} onChange={(v) => setMgfMode(v as GlyphFieldMode)} options={["compass", "tangent", "wave"]} /></CustomizeTile>
+              </>
+            )}
+            {item.name === "origami-fold-note" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={ofnTheme} onChange={(v) => setOfnTheme(v as OrigamiFoldTheme)} options={["nocturne", "alabaster", "mist", "parchment"]} /></CustomizeTile>
+                <CustomizeTile label="Default Open"><CustomizeSwitch checked={ofnDefaultOpen} onChange={setOfnDefaultOpen} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "edge-matrix" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={emTheme} onChange={(v) => setEmTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+            )}
+            {item.name === "build-waterfall" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={bwfTheme} onChange={(v) => setBwfTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+            )}
+            {item.name === "structural-diff" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={sdTheme} onChange={(v) => setSdTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+            )}
+            {item.name === "kinetic-keycaps" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={kkTheme} onChange={(v) => setKkTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+            )}
+            {item.name === "telemetry-brush" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={tbTheme} onChange={(v) => setTbTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+            )}
+            {item.name === "command-tree" && (
+              <CustomizeTile label="Theme"><CustomizeSelect value={ctTheme} onChange={(v) => setCtTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+            )}
+
+            {item.name === "string-field" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={sfVariant} onChange={(v) => setSfVariant(v as "lime" | "cyan" | "amber" | "rose")} options={["lime", "cyan", "amber", "rose"]} /></CustomizeTile>
+                <CustomizeTile label="Gap"><CustomizeSlider value={sfGap} onChange={setSfGap} min={10} max={48} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Reach"><CustomizeSlider value={sfReach} onChange={setSfReach} min={30} max={140} step={5} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Push"><CustomizeSlider value={sfPush} onChange={setSfPush} min={0} max={28} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Glow"><CustomizeSlider value={sfGlow} onChange={setSfGlow} min={0} max={2} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Particles"><CustomizeSlider value={sfParticles} onChange={setSfParticles} min={0} max={24} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={sfSpeed} onChange={setSfSpeed} min={0.2} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Ambient"><CustomizeSwitch checked={sfAmbient} onChange={setSfAmbient} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "polaroid-arc" && (
+              <>
+                <CustomizeTile label="Collection"><CustomizeSelect value={paVariant} onChange={(v) => setPaVariant(v as "editorial" | "motion")} options={["editorial", "motion"]} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={paDuration} onChange={setPaDuration} min={0.4} max={2.0} step={0.1} formatValue={(v) => `${v.toFixed(1)}s`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "folio-spread" && (
+              <>
+                <CustomizeTile label="Collection"><CustomizeSelect value={fsVariant} onChange={(v) => setFsVariant(v as "editorial" | "motion")} options={["editorial", "motion"]} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={fsDuration} onChange={setFsDuration} min={0.4} max={1.8} step={0.05} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "shutter-blinds" && (
+              <>
+                <CustomizeTile label="Collection"><CustomizeSelect value={sbVariant} onChange={(v) => setSbVariant(v as "editorial" | "motion")} options={["editorial", "motion"]} /></CustomizeTile>
+                <CustomizeTile label="Slats"><CustomizeSlider value={sbSlats} onChange={setSbSlats} min={4} max={12} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={sbDuration} onChange={setSbDuration} min={0.4} max={1.8} step={0.05} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "contact-sheet-loupe" && (
+              <>
+                <CustomizeTile label="Collection"><CustomizeSelect value={cslVariant} onChange={(v) => setCslVariant(v as "editorial" | "motion")} options={["editorial", "motion"]} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={cslDuration} onChange={setCslDuration} min={0.4} max={1.6} step={0.05} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "tear-ticket" && (
+              <>
+                <CustomizeTile label="Paper Stock"><CustomizeSelect value={ttTheme} onChange={(v) => setTtTheme(v as TearTicketTheme)} options={["archival", "kraft", "vellum", "obsidian"]} /></CustomizeTile>
+                <CustomizeTile label="Title"><CustomizeInput value={ttTitle} onChange={setTtTitle} placeholder="Tactile Systems 04" /></CustomizeTile>
+                <CustomizeTile label="Seat"><CustomizeInput value={ttSeat} onChange={setTtSeat} placeholder="04 / 12A" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "morphing-dock" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={mdTheme} onChange={(v) => setMdTheme(v as MorphingDockTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Accent"><CustomizeInput value={mdAccent} onChange={setMdAccent} placeholder="#3478F6" /></CustomizeTile>
+                <CustomizeTile label="Radius"><CustomizeSlider value={mdRadius} onChange={setMdRadius} min={16} max={40} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Stiffness"><CustomizeSlider value={mdStiffness} onChange={setMdStiffness} min={180} max={560} step={10} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Damping"><CustomizeSlider value={mdDamping} onChange={setMdDamping} min={18} max={52} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Blur"><CustomizeSlider value={mdBlur} onChange={setMdBlur} min={0} max={14} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "fan-hover" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={fhPreset} onChange={(v) => setFhPreset(v as FanHoverPreset)} options={["library", "gallery"]} /></CustomizeTile>
+                <CustomizeTile label="Spread"><CustomizeSlider value={fhSpread} onChange={setFhSpread} min={10} max={45} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Lift"><CustomizeSlider value={fhLift} onChange={setFhLift} min={0} max={24} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Layers"><CustomizeSlider value={fhLayers} onChange={setFhLayers} min={2} max={7} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Dim Opacity"><CustomizeSlider value={fhDimOpacity} onChange={setFhDimOpacity} min={0.1} max={1} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Blur"><CustomizeSlider value={fhBlur} onChange={setFhBlur} min={0} max={8} step={0.5} formatValue={(v) => `${v.toFixed(1)}px`} /></CustomizeTile>
+                <CustomizeTile label="Counts"><CustomizeSwitch checked={fhShowCounts} onChange={setFhShowCounts} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "sticker-text-reveal" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={strTheme} onChange={(v) => setStrTheme(v as StickerTextTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Highlight Style"><CustomizeSelect value={strHighlightStyle} onChange={(v) => setStrHighlightStyle(v as StickerHighlightStyle)} options={["pill", "underline", "marker"]} /></CustomizeTile>
+                <CustomizeTile label="Sticker Size"><CustomizeSlider value={strStickerSize} onChange={setStrStickerSize} min={48} max={104} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Outline Stroke"><CustomizeSlider value={strStrokeWidth} onChange={setStrStrokeWidth} min={2} max={8} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Follow Pointer"><CustomizeSwitch checked={strFollowPointer} onChange={setStrFollowPointer} /></CustomizeTile>
               </>
             )}
 

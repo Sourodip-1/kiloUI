@@ -28,6 +28,7 @@ import { ComponentCarousel } from "@/components/component-carousel";
 import { useAppShell } from "@/components/app-shell";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/registry/ui/tabs";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
+import { AiryBreadcrumbs } from "@/components/airy-breadcrumbs";
 import { cn } from "@/lib/utils";
 
 function OpenAILogo({ className }: { className?: string }) {
@@ -264,26 +265,20 @@ ${usageSnippet}
       {/* 1. Header Section */}
       <div className="space-y-4 border-b border-[var(--border)] pb-5">
         {/* Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
-          <Link href="/" className="hover:text-[var(--text-primary)] transition-colors flex items-center gap-0.5">
-            <span>kilo</span>
-            <span className="text-[var(--accent-green)] font-semibold">/</span>
-            <span>ui</span>
-          </Link>
-          <span>/</span>
-          <Link href="/components" className="hover:text-[var(--text-primary)] transition-colors flex items-center gap-1">
-            <span>Components</span>
-          </Link>
-          <span>/</span>
-          <Link
-            href={isMobileApp ? "/mobile-primitives" : `/components?category=${encodeURIComponent(item.category)}`}
-            className="hover:text-[var(--text-primary)] transition-colors"
-          >
-            {isMobileApp ? "Mobile Primitives" : item.category}
-          </Link>
-          <span>/</span>
-          <span className="text-[var(--text-primary)] font-medium">{item.title}</span>
-        </nav>
+        <AiryBreadcrumbs
+          variant="open"
+          items={[
+            { label: "kilo/ui", href: "/overview", isBrand: true },
+            { label: "Components", href: "/components" },
+            {
+              label: isMobileApp ? "Mobile Primitives" : item.category,
+              href: isMobileApp
+                ? "/mobile-primitives"
+                : `/components?category=${encodeURIComponent(item.category)}`,
+            },
+            { label: item.title },
+          ]}
+        />
 
         {/* Title & Quick Install Row */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

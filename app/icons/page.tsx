@@ -17,6 +17,7 @@ import {
   Repeat,
 } from "lucide-react";
 import { ICONS_LIST, IconItem } from "@/registry/icons-data";
+import { AiryBreadcrumbs } from "@/components/airy-breadcrumbs";
 import { cn } from "@/lib/utils";
 
 /** Master keyframe CSS ensuring all 41 SVG loaders animate smoothly at 60fps */
@@ -690,17 +691,14 @@ export default function IconsPage() {
 
       {/* 1. Header with Breadcrumbs & Title — Branded as Kilo/Icons */}
       <div className="space-y-2 border-b border-[var(--border)] pb-6">
-        <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-          <Link href="/" className="hover:text-[var(--text-primary)] transition-colors">
-            kilo/ui
-          </Link>
-          <span>/</span>
-          <Link href="/components" className="hover:text-[var(--text-primary)] transition-colors">
-            All Components
-          </Link>
-          <span>/</span>
-          <span className="text-[var(--text-primary)] font-semibold">Kilo/Icons</span>
-        </div>
+        <AiryBreadcrumbs
+          variant="open"
+          items={[
+            { label: "kilo/ui", href: "/overview", isBrand: true },
+            { label: "All Components", href: "/components" },
+            { label: "Kilo/Icons" },
+          ]}
+        />
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
           <div>

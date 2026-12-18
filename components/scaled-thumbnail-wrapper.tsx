@@ -3,6 +3,58 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+const HEAVY_WEBGL_SLUGS = new Set([
+  "3d-ai-mascot",
+  "cosmic-phenomenon",
+  "dither-music-player",
+  "orbital-horizon",
+  "conveyor-marquee",
+  "tactile-spec-rail",
+  "tactile-command-deck",
+  "asteroid-belt-planet",
+  "lanyard",
+  "liquid-orbit",
+  "caustics-pool",
+  "lenticular-card",
+  "edge-blur-marquee-hero",
+  "scatter-list",
+  "grain-dissolve",
+  "liquid-metal",
+  "liquid-metal-background",
+  "contour-tide",
+  "ethereal-smoke-shader",
+  "grainy-grid-shader",
+  "grainy-horizon-shader",
+  "prismatic-slats-bg",
+  "glass-reveal",
+  "morph-node-ring",
+  "particle-image",
+  "particle-morph",
+]);
+
+const mountQueue: Array<() => void> = [];
+let mountRafId = 0;
+
+function flushMountQueue() {
+  mountRafId = 0;
+  const next = mountQueue.shift();
+  if (next) next();
+  if (mountQueue.length > 0 && typeof requestAnimationFrame !== "undefined") {
+    mountRafId = requestAnimationFrame(flushMountQueue);
+  }
+}
+
+function enqueueThumbnailMount(fn: () => void): () => void {
+  mountQueue.push(fn);
+  if (!mountRafId && typeof requestAnimationFrame !== "undefined") {
+    mountRafId = requestAnimationFrame(flushMountQueue);
+  }
+  return () => {
+    const idx = mountQueue.indexOf(fn);
+    if (idx !== -1) mountQueue.splice(idx, 1);
+  };
+}
+
 export interface ScaledThumbnailWrapperProps {
   children: React.ReactNode;
   enabled?: boolean;
@@ -127,6 +179,14 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 960;
       targetBaseHeight = 600;
       defaultInitialScale = 0.32;
+    } else if (name === "agentic-swarm") {
+      targetBaseWidth = 960;
+      targetBaseHeight = 680;
+      defaultInitialScale = 0.34;
+    } else if (name === "dither-music-player") {
+      targetBaseWidth = 460;
+      targetBaseHeight = 460;
+      defaultInitialScale = 0.5;
     } else if (
       name === "pendulum-wipe-hero" ||
       name === "grow-reveal-hero" ||
@@ -136,12 +196,20 @@ export function ScaledThumbnailWrapper({
       name === "editorial-column-showcase" ||
       name === "circular-reveal-scroll" ||
       name === "window-grid" ||
-      name === "kinetic-project-grid"
+      name === "kinetic-project-grid" ||
+      name === "conveyor-marquee" ||
+      name === "tactile-spec-rail" ||
+      name === "tactile-command-deck" ||
+      name === "polaroid-arc" ||
+      name === "folio-spread" ||
+      name === "shutter-blinds" ||
+      name === "contact-sheet-loupe" ||
+      name === "fan-hover"
     ) {
       targetBaseWidth = 860;
       targetBaseHeight = 520;
       defaultInitialScale = 0.36;
-    } else if (name === "circular-gallery" || name === "browser-window" || name === "ghost-type" || name === "diagonal-band-marquee" || name === "chromatic-ridges") {
+    } else if (name === "circular-gallery" || name === "browser-window" || name === "ghost-type" || name === "diagonal-band-marquee" || name === "chromatic-ridges" || name === "sticker-text-reveal") {
       targetBaseWidth = 680;
       targetBaseHeight = 425;
       defaultInitialScale = 0.45;
@@ -157,12 +225,29 @@ export function ScaledThumbnailWrapper({
       name === "craft-buttons" ||
       name === "item-reviews-section" ||
       name === "collapsible-cards" ||
-      name === "vinyl-sleeve-carousel"
+      name === "vinyl-sleeve-carousel" ||
+      name === "ink-curtain-index" ||
+      name === "structural-diff" ||
+      name === "string-field" ||
+      name === "tear-ticket" ||
+      name === "morphing-dock"
     ) {
       targetBaseWidth = 680;
       targetBaseHeight = 360;
       defaultInitialScale = 0.42;
     } else if (
+      name === "vernier-dial" ||
+      name === "elastic-thread-tabs" ||
+      name === "paper-stack-deck" ||
+      name === "horizon-split-scrub" ||
+      name === "magnetic-glyph-field" ||
+      name === "origami-fold-note" ||
+      name === "3d-ai-mascot" ||
+      name === "edge-matrix" ||
+      name === "build-waterfall" ||
+      name === "kinetic-keycaps" ||
+      name === "telemetry-brush" ||
+      name === "command-tree" ||
       name === "mandapa-plinth-card" ||
       name === "orchid-dusk-arch-card" ||
       name === "toran-pavilion-card" ||
@@ -187,12 +272,10 @@ export function ScaledThumbnailWrapper({
       name === "lenticular-card" ||
       name === "edge-blur-marquee-hero" ||
       name === "scatter-list" ||
-      name === "3d-ai-mascot" ||
       name === "liquid-ribbon" ||
       name === "magnetic-veil" ||
       name === "kinetic-deck" ||
       name === "fluid-ink" ||
-      name === "dither-music-player" ||
       name === "citation-stack" ||
       name === "revision-lens" ||
       name === "entity-deck" ||
@@ -200,7 +283,6 @@ export function ScaledThumbnailWrapper({
       name === "token-gauge" ||
       name === "approval-gate" ||
       name === "section-rail" ||
-      name === "agentic-swarm" ||
       name === "orbital-horizon" ||
       name === "prism-carousel" ||
       name === "particle-morph" ||
@@ -257,18 +339,59 @@ export function ScaledThumbnailWrapper({
       setInView(true);
       return;
     }
-    const io = new IntersectionObserver(
+
+    const isHeavy =
+      HEAVY_WEBGL_SLUGS.has(name) ||
+      category === "Backgrounds & Shaders" ||
+      category === "Heroes";
+
+    let cancelQueuedMount: (() => void) | null = null;
+    let mounted = false;
+
+    const mountIo = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry) {
-          setInView(entry.isIntersecting);
+        if (!entry?.isIntersecting || mounted) return;
+        if (!isHeavy) {
+          mounted = true;
+          setInView(true);
+          return;
+        }
+        if (!cancelQueuedMount) {
+          cancelQueuedMount = enqueueThumbnailMount(() => {
+            cancelQueuedMount = null;
+            mounted = true;
+            setInView(true);
+          });
         }
       },
-      { rootMargin: "320px 200px" }
+      { rootMargin: "180px 80px" }
     );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [enabled]);
+
+    const unmountIo = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry || entry.isIntersecting) return;
+        if (cancelQueuedMount) {
+          cancelQueuedMount();
+          cancelQueuedMount = null;
+        }
+        if (mounted) {
+          mounted = false;
+          setInView(false);
+        }
+      },
+      { rootMargin: "650px 200px" }
+    );
+
+    mountIo.observe(el);
+    unmountIo.observe(el);
+    return () => {
+      if (cancelQueuedMount) cancelQueuedMount();
+      mountIo.disconnect();
+      unmountIo.disconnect();
+    };
+  }, [enabled, name, category]);
 
   React.useEffect(() => {
     if (!enabled || category === "Cursors") return;
@@ -277,38 +400,40 @@ export function ScaledThumbnailWrapper({
     if (!el) return;
 
     let rafId = 0;
-    const measure = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const parentRect = el.parentElement?.getBoundingClientRect();
-        const rect = el.getBoundingClientRect();
-        // Prefer explicit container dimensions so sizerWidth/sizerHeight inside `el` cannot self-trigger ResizeObserver loops
-        const availW =
-          rect.width > 0
-            ? rect.width
-            : parentRect && parentRect.width > 0
-            ? parentRect.width
-            : targetBaseWidth;
-        const availH =
-          rect.height > 20
-            ? rect.height
-            : parentRect && parentRect.height > 20
-            ? parentRect.height
-            : targetBaseHeight;
+    const applyMeasurement = () => {
+      const parentRect = el.parentElement?.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      // Prefer explicit container dimensions so sizerWidth/sizerHeight inside `el` cannot self-trigger ResizeObserver loops
+      const availW =
+        rect.width > 0
+          ? rect.width
+          : parentRect && parentRect.width > 0
+          ? parentRect.width
+          : targetBaseWidth;
+      const availH =
+        rect.height > 20
+          ? rect.height
+          : parentRect && parentRect.height > 20
+          ? parentRect.height
+          : targetBaseHeight;
 
-        if (availW > 0 && availH > 0) {
-          const sX = availW / targetBaseWidth;
-          const sY = availH / targetBaseHeight;
-          const computed = Math.max(Math.min(sX, sY, 1.0), 0.05);
-          setScale((prev) => (Math.abs(prev - computed) > 0.005 ? computed : prev));
-          setReady(true);
-        }
-      });
+      if (availW > 0 && availH > 0) {
+        const sX = availW / targetBaseWidth;
+        const sY = availH / targetBaseHeight;
+        const computed = Math.max(Math.min(sX, sY, 1.0), 0.05);
+        setScale((prev) => (Math.abs(prev - computed) > 0.005 ? computed : prev));
+        setReady(true);
+      }
     };
 
-    measure();
+    const scheduleMeasure = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(applyMeasurement);
+    };
+
+    applyMeasurement();
     const targetToObserve = el.parentElement || el;
-    const ro = new ResizeObserver(measure);
+    const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(targetToObserve);
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
@@ -340,7 +465,7 @@ export function ScaledThumbnailWrapper({
     <div
       ref={containerRef}
       className={cn(
-        "w-full h-full min-h-0 flex items-center justify-center overflow-hidden relative select-none",
+        "w-full h-full min-h-0 flex items-center justify-center overflow-hidden relative select-none [contain:layout_style_paint]",
         className
       )}
     >
@@ -364,14 +489,10 @@ export function ScaledThumbnailWrapper({
               position: "absolute",
               top: 0,
               left: 0,
-              opacity: ready ? 1 : 0.95,
-              transition: "transform 140ms ease-out, opacity 100ms ease-out",
+              opacity: 1,
             }}
             className="w-full h-full flex items-center justify-center"
           >
-            {!ready && (
-              <div className="absolute inset-0 pointer-events-none kilo-shimmer opacity-35 z-20 rounded-md" />
-            )}
             {children}
           </div>
         ) : (

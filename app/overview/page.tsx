@@ -15,6 +15,7 @@ import {
 import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
 import { VectorKiloLogo, VectorCategoryIcon } from "@/components/vector-icons";
 import { ComponentCarousel } from "@/components/component-carousel";
+import { FeaturedBentoGrid } from "@/components/featured-bento-grid";
 import { useAppShell } from "@/components/app-shell";
 import { OrbitalHorizon } from "@/registry/ui/orbital-horizon";
 
@@ -27,6 +28,31 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_DATA["sticker-text-reveal"],
+    REGISTRY_DATA["morphing-dock"],
+    REGISTRY_DATA["fan-hover"],
+    REGISTRY_DATA["tear-ticket"],
+    REGISTRY_DATA["folio-spread"],
+    REGISTRY_DATA["shutter-blinds"],
+    REGISTRY_DATA["contact-sheet-loupe"],
+    REGISTRY_DATA["polaroid-arc"],
+    REGISTRY_DATA["string-field"],
+    REGISTRY_DATA["edge-matrix"],
+    REGISTRY_DATA["build-waterfall"],
+    REGISTRY_DATA["structural-diff"],
+    REGISTRY_DATA["kinetic-keycaps"],
+    REGISTRY_DATA["telemetry-brush"],
+    REGISTRY_DATA["command-tree"],
+    REGISTRY_DATA["vernier-dial"],
+    REGISTRY_DATA["elastic-thread-tabs"],
+    REGISTRY_DATA["ink-curtain-index"],
+    REGISTRY_DATA["paper-stack-deck"],
+    REGISTRY_DATA["horizon-split-scrub"],
+    REGISTRY_DATA["magnetic-glyph-field"],
+    REGISTRY_DATA["origami-fold-note"],
+    REGISTRY_DATA["tactile-command-deck"],
+    REGISTRY_DATA["tactile-spec-rail"],
+    REGISTRY_DATA["conveyor-marquee"],
     REGISTRY_DATA["agentic-swarm"],
     REGISTRY_DATA["citation-stack"],
     REGISTRY_DATA["revision-lens"],
@@ -94,7 +120,7 @@ export default function OverviewPage() {
   return (
     <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
       {/* 1. Animated Orbital Horizon Hero Section */}
-      <section className="relative rounded-2xl border border-[var(--border)] overflow-hidden bg-[#050507] p-6 sm:p-10 shadow-sm transition-colors duration-300">
+      <section className="relative rounded-2xl border border-[var(--border)] overflow-hidden bg-[#050507] p-6 sm:p-10 shadow-sm transition-colors duration-300 [contain:layout_paint]">
         {/* Real-time WebGL Orbital Horizon Shader (Background layer) */}
         <OrbitalHorizon
           preset="Dawn"
@@ -147,7 +173,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.43.0 • Component Library &amp; Interactive Playground
+                  v1.44.0 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>
@@ -191,11 +217,14 @@ export default function OverviewPage() {
         </div>
       </section>
 
-      {/* 2. Latest Components Horizontal Carousel */}
+      {/* 2. Featured Components Bento Grid */}
+      <FeaturedBentoGrid />
+
+      {/* 3. Latest Components Horizontal Carousel */}
       <section className="space-y-4 pt-1">
         <ComponentCarousel
           title="Latest Components"
-          items={latestComponents}
+          items={latestComponents.slice(0, 12)}
           seeAllHref="/components"
           seeAllLabel="See all components"
           itemBadge="New"

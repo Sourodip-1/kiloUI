@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sidebar } from "@/components/sidebar";
+import { AiryBreadcrumbs, AiryBreadcrumbItem } from "@/components/airy-breadcrumbs";
 import { KiloTuckFooter } from "@/components/kilo-tuck-footer";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 import {
@@ -205,23 +206,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       wrapper,
       content,
       autoRaf: true,
-      lerp: 0.14,
+      lerp: 0.16,
       smoothWheel: true,
       wheelMultiplier: 1,
       anchors: true,
-      allowNestedScroll: true,
+      allowNestedScroll: false,
       stopInertiaOnNavigate: true,
     });
     lenisRef.current = lenis;
 
-    const ro = new ResizeObserver(() => {
-      lenis.resize();
-    });
-    ro.observe(content);
-    ro.observe(wrapper);
-
     return () => {
-      ro.disconnect();
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -651,65 +645,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
 
                 {/* Breadcrumb Navigation */}
-                <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-                  <Link
-                    href="/"
-                    className="hover:text-[var(--text-primary)] transition-colors flex items-center gap-0.5 font-bold"
-                  >
-                    <span>kilo</span>
-                    <span className="text-[var(--accent-green)] font-bold">/</span>
-                    <span>ui</span>
-                  </Link>
-
-                  {pathname === "/overview" && (
-                    <>
-                      <span>/</span>
-                      <span className="text-[var(--text-primary)] font-bold">Overview</span>
-                    </>
-                  )}
-
-                  {pathname === "/components" && (
-                    <>
-                      <span>/</span>
-                      <span className="text-[var(--text-primary)] font-bold">All Components</span>
-                    </>
-                  )}
-
-                  {pathname?.startsWith("/liked") && (
-                    <>
-                      <span>/</span>
-                      <span className="text-[var(--text-primary)] font-bold">Liked Components</span>
-                    </>
-                  )}
-
-                  {pathname?.startsWith("/mobile-primitives") && (
-                    <>
-                      <span>/</span>
-                      <span className="text-[var(--text-primary)] font-bold">Mobile Primitives</span>
-                    </>
-                  )}
-
-                  {pathname?.startsWith("/mcp") && (
-                    <>
-                      <span>/</span>
-                      <span className="text-[var(--text-primary)] font-bold">MCP Connect</span>
-                    </>
-                  )}
-
-                  {pathname?.startsWith("/components/") && currentItem && (
-                    <>
-                      <span>/</span>
-                      <Link
-                        href={`/components?category=${encodeURIComponent(currentItem.category)}`}
-                        className="hover:text-[var(--text-primary)] transition-colors hidden sm:inline font-semibold"
-                      >
-                        {currentItem.category}
-                      </Link>
-                      <span className="hidden sm:inline">/</span>
-                      <span className="max-w-[35vw] truncate text-[var(--text-primary)] font-bold">{currentItem.title}</span>
-                    </>
-                  )}
-                </nav>
+                {(() => {
+                  const breadcrumbItems: AiryBreadcrumbItem[] = [
+                    { label: "kilo/ui", href: "/overview", isBrand: true },
+                  ];
+                  if (pathname === "/overview") {
+                    breadcrumbItems.push({ label: "Overview" });
+                  } else if (pathname === "/components") {
+                    breadcrumbItems.push({ label: "All Components" });
+                  } else if (pathname?.startsWith("/liked")) {
+                    breadcrumbItems.push({ label: "Liked Components" });
+                  } else if (pathname?.startsWith("/mobile-primitives")) {
+                    breadcrumbItems.push({ label: "Mobile Primitives" });
+                  } else if (pathname?.startsWith("/mcp")) {
+                    breadcrumbItems.push({ label: "MCP Connect" });
+                  } else if (pathname?.startsWith("/icons")) {
+                    breadcrumbItems.push({ label: "Kilo/Icons" });
+                  } else if (pathname?.startsWith("/login")) {
+                    breadcrumbItems.push({ label: "Login" });
+                  } else if (pathname?.startsWith("/components/") && currentItem) {
+                    breadcrumbItems.push({
+                      label: currentItem.category,
+                      href: `/components?category=${encodeURIComponent(currentItem.category)}`,
+                      hideOnMobile: true,
+                    });
+                    breadcrumbItems.push({ label: currentItem.title });
+                  }
+                  return <AiryBreadcrumbs items={breadcrumbItems} variant="capsule" />;
+                })()}
               </div>
 
               <div className="flex items-center gap-1.5 sm:gap-2">

@@ -535,20 +535,22 @@ export function AgenticSwarm({
     delete registryRef.current[id];
   }, []);
 
-  // Measure every registered slot's exact rect relative to stageRef
+  // Measure every registered slot's exact rect relative to stageRef (compensating for any CSS transform scale)
   const measureAllSlots = useCallback(() => {
     const stage = stageRef.current;
     if (!stage) return;
     const sr = stage.getBoundingClientRect();
+    const scaleX = stage.offsetWidth > 0 && sr.width > 0 ? sr.width / stage.offsetWidth : 1;
+    const scaleY = stage.offsetHeight > 0 && sr.height > 0 ? sr.height / stage.offsetHeight : 1;
     const next: Record<string, SlotRect> = {};
     Object.entries(registryRef.current).forEach(([id, entry]) => {
       if (!entry?.el) return;
       const er = entry.el.getBoundingClientRect();
       next[id] = {
-        x: er.left - sr.left,
-        y: er.top - sr.top,
-        w: er.width,
-        h: er.height,
+        x: (er.left - sr.left) / scaleX,
+        y: (er.top - sr.top) / scaleY,
+        w: er.width / scaleX,
+        h: er.height / scaleY,
       };
     });
     rectsRef.current = next;
@@ -559,12 +561,14 @@ export function AgenticSwarm({
     const entry = registryRef.current[id];
     if (!stage || !entry?.el) return rectsRef.current[id] || null;
     const sr = stage.getBoundingClientRect();
+    const scaleX = stage.offsetWidth > 0 && sr.width > 0 ? sr.width / stage.offsetWidth : 1;
+    const scaleY = stage.offsetHeight > 0 && sr.height > 0 ? sr.height / stage.offsetHeight : 1;
     const er = entry.el.getBoundingClientRect();
     const rect: SlotRect = {
-      x: er.left - sr.left,
-      y: er.top - sr.top,
-      w: er.width,
-      h: er.height,
+      x: (er.left - sr.left) / scaleX,
+      y: (er.top - sr.top) / scaleY,
+      w: er.width / scaleX,
+      h: er.height / scaleY,
     };
     rectsRef.current[id] = rect;
     return rect;
@@ -610,19 +614,47 @@ export function AgenticSwarm({
       c.startTime = now;
       c.duration = Math.max(70, durationMs / speedRef.current);
       c.mode = opts.dragOrigin ? "drag" : "move";
-      if (opts.dragOrigin) c.dragOrigin = opts.dragOrigin;
+      if (opts.dragOrigin) {
+        c.dragOrigin = opts.dragOrigin;
+      } else if (agentId === "architect" && dragBoxRef.current) {
+        dragBoxRef.current.style.opacity = "0";
+      }
     },
     []
   );
 
   const hideDragBox = useCallback(() => {
     if (dragBoxRef.current) dragBoxRef.current.style.opacity = "0";
+    const arch = animRef.current.cursors.architect;
+    if (arch && arch.mode === "drag") {
+      arch.mode = "idle";
+    }
   }, []);
 
-  // Single 60fps RAF loop updating cursor transforms + Architect drag box directly
+  // Single 60fps RAF loop updating cursor transforms + Architect drag box directly (paused when off-screen)
   useEffect(() => {
+    const stage = stageRef.current;
     let raf = 0;
+    let isInView = true;
+    const paintedInit = new Set<AgentId>();
+
+    const startLoop = () => {
+      if (!raf && isInView) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
     const tick = (now: number) => {
+      raf = 0;
+      if (!isInView) return;
+
       for (let i = 0; i < AGENTS.length; i++) {
         const agent = AGENTS[i];
         const c = animRef.current.cursors[agent.id];
@@ -637,32 +669,55 @@ export function AgenticSwarm({
           c.y = pt.y;
 
           if (c.mode === "drag" && agent.id === "architect" && dragBoxRef.current) {
-            const left = Math.min(c.dragOrigin.x, c.x);
-            const top = Math.min(c.dragOrigin.y, c.y);
-            const w = Math.max(1, Math.abs(c.x - c.dragOrigin.x));
-            const h = Math.max(1, Math.abs(c.y - c.dragOrigin.y));
-            dragBoxRef.current.style.opacity = "1";
-            dragBoxRef.current.style.transform = `translate3d(${left}px, ${top}px, 0)`;
-            dragBoxRef.current.style.width = `${w}px`;
-            dragBoxRef.current.style.height = `${h}px`;
-            if (dragDimRef.current) {
-              dragDimRef.current.textContent = `${Math.round(w)} × ${Math.round(h)}`;
+            if (rawT < 1) {
+              const left = Math.min(c.dragOrigin.x, c.x);
+              const top = Math.min(c.dragOrigin.y, c.y);
+              const w = Math.max(1, Math.abs(c.x - c.dragOrigin.x));
+              const h = Math.max(1, Math.abs(c.y - c.dragOrigin.y));
+              dragBoxRef.current.style.opacity = "1";
+              dragBoxRef.current.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+              dragBoxRef.current.style.width = `${w}px`;
+              dragBoxRef.current.style.height = `${h}px`;
+              if (dragDimRef.current) {
+                dragDimRef.current.textContent = `${Math.round(w)} × ${Math.round(h)}`;
+              }
+            } else {
+              dragBoxRef.current.style.opacity = "0";
             }
           }
 
           if (rawT >= 1) {
             c.mode = "idle";
           }
+          el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+          paintedInit.add(agent.id);
+        } else if (!paintedInit.has(agent.id)) {
+          el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+          paintedInit.add(agent.id);
         }
-
-        el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
       }
 
       raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const io =
+      stage && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isInView = Boolean(entry?.isIntersecting);
+              if (isInView) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    if (stage && io) io.observe(stage);
+
+    startLoop();
+    return () => {
+      stopLoop();
+      io?.disconnect();
+    };
   }, []);
 
   const schedule = useCallback((runId: number, delayMs: number, fn: () => void) => {

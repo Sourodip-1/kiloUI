@@ -685,12 +685,15 @@ function mountMascot(
   canvas: HTMLCanvasElement,
   initial: MountOptions
 ): MascotHandle | null {
+  const initialWidth = canvas.getBoundingClientRect().width;
+  const isCompact = initialWidth > 0 && initialWidth < 460;
+
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: true,
+      antialias: !isCompact,
       powerPreference: "low-power",
     });
   } catch {
@@ -704,27 +707,29 @@ function mountMascot(
   const isPico = options.character === "pico";
   const isLuma = options.character === "luma";
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(isCompact ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = isCompact ? 1.16 : 1.08;
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = createStudioEnvScene();
-  const environment = pmrem.fromScene(envScene, 0.04).texture;
-  scene.environment = environment;
-  scene.environmentIntensity = isVex ? 1.1 : 0.9;
+  const pmrem = isCompact ? null : new THREE.PMREMGenerator(renderer);
+  const envScene = pmrem ? createStudioEnvScene() : null;
+  const environment = pmrem && envScene ? pmrem.fromScene(envScene, 0.04).texture : null;
+  if (environment) {
+    scene.environment = environment;
+    scene.environmentIntensity = isVex ? 1.1 : 0.9;
+  }
 
   const camera = new THREE.PerspectiveCamera(25, 1, 0.1, 50);
   camera.position.set(0, 0.45, 6.55);
   camera.lookAt(0, 0.2, 0);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
+  const keyLight = new THREE.DirectionalLight(0xffffff, isCompact ? 1.75 : 1.45);
   keyLight.position.set(-2.4, 3.4, 4.2);
-  const rimLight = new THREE.DirectionalLight(0xd8f0ff, 1.6);
+  const rimLight = new THREE.DirectionalLight(0xd8f0ff, isCompact ? 1.85 : 1.6);
   rimLight.position.set(2.6, 1.8, -3.2);
-  const fillLight = new THREE.HemisphereLight(0xffffff, 0x3b4978, 0.42);
+  const fillLight = new THREE.HemisphereLight(0xffffff, 0x3b4978, isCompact ? 0.78 : 0.42);
   scene.add(keyLight, rimLight, fillLight);
 
   // Character-specific body material
@@ -1553,8 +1558,8 @@ function mountMascot(
       motionQuery?.removeEventListener("change", onMotion);
       disposableMats.forEach((m) => m.dispose());
       disposableGeos.forEach((g) => g.dispose());
-      environment.dispose();
-      pmrem.dispose();
+      environment?.dispose();
+      pmrem?.dispose();
       renderer.dispose();
     },
   };

@@ -115,7 +115,7 @@ export function ComponentCarousel({
       {/* Horizontal Carousel Container with uniform-height cards */}
       <div
         ref={scrollContainerRef}
-        className="flex gap-4 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory scroll-smooth items-stretch"
+        className="flex gap-4 overflow-x-auto overflow-y-hidden pb-2 scrollbar-none snap-x snap-mandatory scroll-smooth items-stretch"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {items.map((item) => (

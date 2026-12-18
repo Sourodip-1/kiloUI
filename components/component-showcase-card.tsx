@@ -39,6 +39,10 @@ const FULL_BLEED_THUMBNAILS = new Set([
   "gradient-ascii",
   "ascii-ripple",
   "orbital-horizon",
+  "polaroid-arc",
+  "folio-spread",
+  "shutter-blinds",
+  "contact-sheet-loupe",
 ]);
 
 export function ComponentShowcaseCard({

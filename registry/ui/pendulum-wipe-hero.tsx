@@ -736,13 +736,17 @@ export function PendulumWipeHero({
             </span>
           ))}
         </h1>
-        <div className="pwh-foot pwh-fade">
-          <p className="pwh-tagline">{tagline}</p>
-          <a className="pwh-cta" href={ctaHref} tabIndex={tab} style={{ background: fg, color: bg }}>
-            {ctaLabel}
-            <ArrowIcon />
-          </a>
-        </div>
+        {(tagline || ctaLabel) && (
+          <div className="pwh-foot pwh-fade">
+            {tagline && <p className="pwh-tagline">{tagline}</p>}
+            {ctaLabel && (
+              <a className="pwh-cta" href={ctaHref} tabIndex={tab} style={{ background: fg, color: bg }}>
+                {ctaLabel}
+                <ArrowIcon />
+              </a>
+            )}
+          </div>
+        )}
       </div>
     );
   };

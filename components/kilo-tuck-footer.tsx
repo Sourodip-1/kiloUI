@@ -66,8 +66,8 @@ export function KiloTuckFooter({ className }: { className?: string }) {
               height="100%"
               primaryHeadline={"X-RAY\nOPTICS."}
               revealHeadline={"INSPECT\nLAYERS."}
-              tagline="Move cursor to steer loupe."
-              lensRadius={110}
+              tagline=""
+              lensRadius={90}
               palette="monochrome-xray"
               showNav={false}
               showReticle={false}
@@ -88,12 +88,14 @@ export function KiloTuckFooter({ className }: { className?: string }) {
           >
             <PendulumWipeHero
               height="100%"
+              tagline=""
+              ctaLabel=""
               showNav={false}
             />
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+        <div className="absolute inset-x-0 bottom-0 pt-5 pb-2 px-2.5 bg-gradient-to-t from-black/90 via-black/55 to-transparent">
           <span className="block font-mono text-[9px] font-semibold tracking-wider uppercase text-white/90 truncate">
             {label}
           </span>

@@ -990,12 +990,15 @@ export function CosmicPhenomenon({
     let height = 1;
     let dpr = 1;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const boxWidth = canvas.getBoundingClientRect().width;
+      const isCompact = boxWidth > 0 && boxWidth < 460;
+      dpr = isCompact ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       renderer.setSize(width, height, false);
-      const sw = Math.max(1, Math.round(width * (Math.min(dpr, 1.5) / dpr)));
-      const sh = Math.max(1, Math.round(height * (Math.min(dpr, 1.5) / dpr)));
+      const targetScale = isCompact ? 0.7 : Math.min(dpr, 1.5) / dpr;
+      const sw = Math.max(1, Math.round(width * targetScale));
+      const sh = Math.max(1, Math.round(height * targetScale));
       sceneTarget.setSize(sw, sh);
     };
     resize();
