@@ -4,6 +4,8 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const HEAVY_WEBGL_SLUGS = new Set([
+  "ferrofluid-sculpture",
+  "holographic-terrain",
   "3d-ai-mascot",
   "cosmic-phenomenon",
   "dither-music-player",
@@ -268,6 +270,8 @@ export function ScaledThumbnailWrapper({
       name === "liquid-orbit" ||
       name === "split-flap-board" ||
       name === "cosmic-phenomenon" ||
+      name === "ferrofluid-sculpture" ||
+      name === "holographic-terrain" ||
       name === "caustics-pool" ||
       name === "lenticular-card" ||
       name === "edge-blur-marquee-hero" ||
