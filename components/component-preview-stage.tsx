@@ -280,6 +280,14 @@ import {
   COSMIC_PHENOMENA,
   PRINT_PALETTES,
 } from "@/registry/ui/cosmic-phenomenon";
+import {
+  FerrofluidSculpture,
+  FerrofluidVariant,
+} from "@/registry/ui/ferrofluid-sculpture";
+import {
+  HolographicTerrain,
+  HolographicTerrainVariant,
+} from "@/registry/ui/holographic-terrain";
 import { CausticsPool } from "@/registry/ui/caustics-pool";
 import { LenticularCard } from "@/registry/ui/lenticular-card";
 import { EdgeBlurMarqueeHero } from "@/registry/ui/edge-blur-marquee-hero";
@@ -2369,6 +2377,26 @@ export function ComponentPreviewStage({
   const [cosmicSpeed, setCosmicSpeed] = React.useState<number>(1.0);
   const [cosmicInk, setCosmicInk] = React.useState<string>("#f5d79c");
   const [cosmicBg, setCosmicBg] = React.useState<string>("#090604");
+  // Ferrofluid Sculpture state
+  const [ffVariant, setFfVariant] = React.useState<FerrofluidVariant>("iridescent");
+  const [ffSpikeDensity, setFfSpikeDensity] = React.useState<number>(2.6);
+  const [ffSpikeHeight, setFfSpikeHeight] = React.useState<number>(0.32);
+  const [ffMagnetStrength, setFfMagnetStrength] = React.useState<number>(1.1);
+  const [ffSpeed, setFfSpeed] = React.useState<number>(0.85);
+  const [ffIridescence, setFfIridescence] = React.useState<number>(0.85);
+  const [ffAutoRotate, setFfAutoRotate] = React.useState<boolean>(true);
+  const [ffInteractive, setFfInteractive] = React.useState<boolean>(true);
+  const [ffBg, setFfBg] = React.useState<string>("#060608");
+  // Holographic Terrain state
+  const [htVariant, setHtVariant] = React.useState<HolographicTerrainVariant>("cyber");
+  const [htElevation, setHtElevation] = React.useState<number>(1.25);
+  const [htGridDensity, setHtGridDensity] = React.useState<number>(64);
+  const [htContourFreq, setHtContourFreq] = React.useState<number>(12);
+  const [htSpeed, setHtSpeed] = React.useState<number>(0.7);
+  const [htCameraTilt, setHtCameraTilt] = React.useState<number>(38);
+  const [htWireOpacity, setHtWireOpacity] = React.useState<number>(0.65);
+  const [htShowHud, setHtShowHud] = React.useState<boolean>(true);
+  const [htInteractive, setHtInteractive] = React.useState<boolean>(true);
   // Caustics Pool state
   const [cpVariant, setCpVariant] = React.useState<"abyss" | "emerald" | "solar">("abyss");
   const [cpSpeed, setCpSpeed] = React.useState<number>(1);
@@ -2876,6 +2904,8 @@ export function ComponentPreviewStage({
     if (item.name === "liquid-orbit") return ["liquid", "prism", "tunnel", "halo", "vortex"];
     if (item.name === "split-flap-board") return ["departure", "amber", "minimal"];
     if (item.name === "cosmic-phenomenon") return ["blackhole", "supernova", "gasgiant"];
+    if (item.name === "ferrofluid-sculpture") return ["iridescent", "obsidian", "mercury", "molten"];
+    if (item.name === "holographic-terrain") return ["cyber", "topographic", "thermal", "alpine"];
     if (item.name === "caustics-pool") return ["abyss", "emerald", "solar"];
     if (item.name === "lenticular-card") return ["prism", "mono", "editorial"];
     if (item.name === "edge-blur-marquee-hero") return ["light", "dark", "prism"];
@@ -3167,6 +3197,8 @@ export function ComponentPreviewStage({
           setCosmicBg(pal.background);
         }
       }
+      else if (item.name === "ferrofluid-sculpture") setFfVariant(v as FerrofluidVariant);
+      else if (item.name === "holographic-terrain") setHtVariant(v as HolographicTerrainVariant);
       else if (item.name === "caustics-pool") setCpVariant(v as "abyss" | "emerald" | "solar");
       else if (item.name === "lenticular-card") setLcVariant(v as "prism" | "mono" | "editorial");
       else if (item.name === "edge-blur-marquee-hero") {
@@ -5370,6 +5402,32 @@ export function ComponentPreviewStage({
   background="${cosmicBg}"
   className="h-[460px] rounded-2xl"
 />`;
+    } else if (item.name === "ferrofluid-sculpture") {
+      code = `<FerrofluidSculpture
+  variant="${ffVariant}"
+  spikeDensity={${ffSpikeDensity}}
+  spikeHeight={${ffSpikeHeight}}
+  magnetStrength={${ffMagnetStrength}}
+  speed={${ffSpeed}}
+  iridescence={${ffIridescence}}
+  autoRotate={${ffAutoRotate}}
+  interactive={${ffInteractive}}
+  background="${ffBg}"
+  className="h-[460px] rounded-2xl"
+/>`;
+    } else if (item.name === "holographic-terrain") {
+      code = `<HolographicTerrain
+  variant="${htVariant}"
+  elevation={${htElevation}}
+  gridDensity={${htGridDensity}}
+  contourFrequency={${htContourFreq}}
+  speed={${htSpeed}}
+  cameraTilt={${htCameraTilt}}
+  wireframeOpacity={${htWireOpacity}}
+  showHud={${htShowHud}}
+  interactive={${htInteractive}}
+  className="h-[460px] rounded-2xl"
+/>`;
     } else if (item.name === "caustics-pool") {
       code = `<CausticsPool
   variant="${cpVariant}"
@@ -6116,6 +6174,24 @@ export function ComponentPreviewStage({
     cosmicSpeed,
     cosmicInk,
     cosmicBg,
+    ffVariant,
+    ffSpikeDensity,
+    ffSpikeHeight,
+    ffMagnetStrength,
+    ffSpeed,
+    ffIridescence,
+    ffAutoRotate,
+    ffInteractive,
+    ffBg,
+    htVariant,
+    htElevation,
+    htGridDensity,
+    htContourFreq,
+    htSpeed,
+    htCameraTilt,
+    htWireOpacity,
+    htShowHud,
+    htInteractive,
     lrTheme,
     lrStretch,
     lrAberration,
@@ -8094,6 +8170,46 @@ export function ComponentPreviewStage({
                 speed={cosmicSpeed}
                 ink={cosmicInk}
                 background={cosmicBg}
+              />
+            </div>
+          )}
+
+          {/* Ferrofluid Sculpture Live Preview */}
+          {item.name === "ferrofluid-sculpture" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 480 : 320 }}
+            >
+              <FerrofluidSculpture
+                variant={ffVariant}
+                spikeDensity={ffSpikeDensity}
+                spikeHeight={ffSpikeHeight}
+                magnetStrength={ffMagnetStrength}
+                speed={ffSpeed}
+                iridescence={ffIridescence}
+                autoRotate={ffAutoRotate}
+                interactive={ffInteractive}
+                background={ffBg}
+              />
+            </div>
+          )}
+
+          {/* Holographic Terrain Live Preview */}
+          {item.name === "holographic-terrain" && (
+            <div
+              className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+              style={{ height: showKnobs ? 480 : 320 }}
+            >
+              <HolographicTerrain
+                variant={htVariant}
+                elevation={htElevation}
+                gridDensity={htGridDensity}
+                contourFrequency={htContourFreq}
+                speed={htSpeed}
+                cameraTilt={htCameraTilt}
+                wireframeOpacity={htWireOpacity}
+                showHud={htShowHud}
+                interactive={htInteractive}
               />
             </div>
           )}
@@ -18030,6 +18146,44 @@ export function ComponentPreviewStage({
                     />
                   </div>
                 </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "ferrofluid-sculpture" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={ffVariant} onChange={(v) => setFfVariant(v as FerrofluidVariant)} options={["iridescent", "obsidian", "mercury", "molten"]} /></CustomizeTile>
+                <CustomizeTile label="Spike Density"><CustomizeSlider value={ffSpikeDensity} onChange={setFfSpikeDensity} min={1.0} max={5.0} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Spike Height"><CustomizeSlider value={ffSpikeHeight} onChange={setFfSpikeHeight} min={0.05} max={0.65} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Magnet Pull"><CustomizeSlider value={ffMagnetStrength} onChange={setFfMagnetStrength} min={0.0} max={2.5} step={0.1} formatValue={(v) => v.toFixed(1)} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={ffSpeed} onChange={setFfSpeed} min={0.0} max={2.5} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+                <CustomizeTile label="Iridescence"><CustomizeSlider value={ffIridescence} onChange={setFfIridescence} min={0.0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Auto Rotate"><CustomizeSwitch checked={ffAutoRotate} onChange={setFfAutoRotate} label="Continuous spin" /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={ffInteractive} onChange={setFfInteractive} label="Pointer magnet & orbit" /></CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={ffBg} onChange={setFfBg} placeholder="#060608" />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(ffBg) ? ffBg : "#060608"}
+                      onChange={(e) => setFfBg(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "holographic-terrain" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={htVariant} onChange={(v) => setHtVariant(v as HolographicTerrainVariant)} options={["cyber", "topographic", "thermal", "alpine"]} /></CustomizeTile>
+                <CustomizeTile label="Elevation"><CustomizeSlider value={htElevation} onChange={setHtElevation} min={0.2} max={2.4} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Grid Density"><CustomizeSlider value={htGridDensity} onChange={setHtGridDensity} min={16} max={128} step={4} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Contours"><CustomizeSlider value={htContourFreq} onChange={setHtContourFreq} min={4} max={28} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={htSpeed} onChange={setHtSpeed} min={0.0} max={2.5} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+                <CustomizeTile label="Camera Tilt"><CustomizeSlider value={htCameraTilt} onChange={setHtCameraTilt} min={15} max={75} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Grid Opacity"><CustomizeSlider value={htWireOpacity} onChange={setHtWireOpacity} min={0.0} max={1.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Telemetry HUD"><CustomizeSwitch checked={htShowHud} onChange={setHtShowHud} label="Show corner coordinates" /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={htInteractive} onChange={setHtInteractive} label="Radar & sonar click" /></CustomizeTile>
               </>
             )}
 

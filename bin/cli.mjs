@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.44.0";
+const VERSION = "1.45.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -289,6 +289,12 @@ const COMPONENT_ALIASES = {
   "sticker-text-reveal": "sticker-text-reveal",
   "sticker-text": "sticker-text-reveal",
   "logo-sticker-text": "sticker-text-reveal",
+  "ferrofluid-sculpture": "ferrofluid-sculpture",
+  "ferrofluid": "ferrofluid-sculpture",
+  "magnetic-blob": "ferrofluid-sculpture",
+  "holographic-terrain": "holographic-terrain",
+  "topo-terrain": "holographic-terrain",
+  "3d-terrain": "holographic-terrain",
   "caustics-pool": "caustics-pool",
   "water-caustics": "caustics-pool",
   "lenticular-card": "lenticular-card",
@@ -338,7 +344,7 @@ const COMPANION_FILES = {
 
 // Peer dependencies by component keywords or names
 const COMPONENT_DEPS = {
-  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck"],
+  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck", "ferrofluid-sculpture", "holographic-terrain"],
   "cannon-es": ["conveyor-marquee", "tactile-spec-rail", "tactile-command-deck"],
   gsap: ["window-grid", "scatter-list"],
   "@gsap/react": ["window-grid", "scatter-list"],

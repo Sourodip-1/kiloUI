@@ -28,6 +28,8 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_DATA["ferrofluid-sculpture"],
+    REGISTRY_DATA["holographic-terrain"],
     REGISTRY_DATA["sticker-text-reveal"],
     REGISTRY_DATA["morphing-dock"],
     REGISTRY_DATA["fan-hover"],
@@ -173,7 +175,7 @@ export default function OverviewPage() {
                   className="font-mono text-[11px]"
                   style={{ color: "rgba(255, 255, 255, 0.75)" }}
                 >
-                  v1.44.0 • Component Library &amp; Interactive Playground
+                  v1.45.0 • Component Library &amp; Interactive Playground
                 </p>
               </div>
             </Link>
