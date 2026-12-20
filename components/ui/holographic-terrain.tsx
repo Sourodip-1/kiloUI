@@ -400,7 +400,7 @@ export function HolographicTerrain({
   speed = 0.7,
   cameraTilt = 38,
   wireframeOpacity = 0.65,
-  showHud = true,
+  showHud = false,
   interactive = true,
   className,
 }: HolographicTerrainProps) {
@@ -941,49 +941,20 @@ export function HolographicTerrain({
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-0 flex flex-col justify-between p-3.5 font-mono text-[11px] tracking-wider uppercase",
+            "pointer-events-none absolute inset-0 flex flex-col justify-between p-4 font-mono text-[10px] tracking-[0.16em] uppercase opacity-60",
             palette.hudText
           )}
         >
           <div className="flex items-start justify-between gap-2">
-            <div
-              className={cn(
-                "rounded border bg-black/35 px-2.5 py-1 backdrop-blur-sm",
-                palette.hudBorder
-              )}
-            >
-              {palette.label}
-            </div>
-            <span
-              ref={hudPulseRef}
-              className={cn(
-                "rounded border bg-black/35 px-2.5 py-1 backdrop-blur-sm",
-                palette.hudBorder
-              )}
-            >
+            <span>{palette.label}</span>
+            <span ref={hudPulseRef}>
               {interactive ? "RADAR // LOCK" : "RADAR // PASSIVE"}
             </span>
           </div>
 
-          <div className="flex items-end justify-between gap-2">
-            <span
-              ref={hudCoordRef}
-              className={cn(
-                "rounded border bg-black/35 px-2.5 py-1 tabular-nums backdrop-blur-sm",
-                palette.hudBorder
-              )}
-            >
-              X +0.00  Z +0.00
-            </span>
-            <span
-              ref={hudElevRef}
-              className={cn(
-                "rounded border bg-black/35 px-2.5 py-1 tabular-nums backdrop-blur-sm",
-                palette.hudBorder
-              )}
-            >
-              ALT 0.0m
-            </span>
+          <div className="flex items-end justify-between gap-2 tabular-nums">
+            <span ref={hudCoordRef}>X +0.00  Z +0.00</span>
+            <span ref={hudElevRef}>ALT 0.0m</span>
           </div>
         </div>
       )}

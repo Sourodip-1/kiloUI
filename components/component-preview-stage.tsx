@@ -340,6 +340,66 @@ import {
   StickerTextTheme,
   StickerHighlightStyle,
 } from "@/registry/ui/sticker-text-reveal";
+import {
+  DotMorphCard,
+  DotMorphVariant,
+  DotMorphSurface,
+  DotMorphMotion,
+} from "@/registry/ui/dot-morph-card";
+import {
+  KineticMarqueeRibbon,
+  KineticRibbonVariant,
+} from "@/registry/ui/kinetic-marquee-ribbon";
+import {
+  MagneticMeshButton,
+  MagneticMeshVariant,
+} from "@/registry/ui/magnetic-mesh-button";
+import {
+  ObstacleReflowEditorial,
+  ReflowSurface,
+} from "@/registry/ui/obstacle-reflow-editorial";
+import {
+  AnisotropicDialControl,
+  DialVariant,
+} from "@/registry/ui/anisotropic-dial-control";
+import {
+  PeelCornerNote,
+  PeelVariant,
+} from "@/registry/ui/peel-corner-note";
+import {
+  OscilloscopeStateBar,
+  OscilloscopeState,
+  OscilloscopeSurface,
+} from "@/registry/ui/oscilloscope-state-bar";
+import {
+  ClayTotemStack,
+  ClayTotemTheme,
+} from "@/registry/ui/clay-totem-stack";
+import {
+  ClayNewtonCradle,
+  ClayCradleTheme,
+} from "@/registry/ui/clay-newton-cradle";
+import {
+  ClayTumbleTray,
+  ClayTrayTheme,
+} from "@/registry/ui/clay-tumble-tray";
+import {
+  SandFileUpload,
+  type SandSurfaceTheme,
+} from "@/registry/ui/sand-file-upload";
+import { SandOtpVerification } from "@/registry/ui/sand-otp-verification";
+import { SandVoiceCapture } from "@/registry/ui/sand-voice-capture";
+import { SandPublishAction } from "@/registry/ui/sand-publish-action";
+import { GooeyActionDock, type GooeyDockTheme } from "@/registry/ui/gooey-action-dock";
+import {
+  DynamicStatusCapsule,
+  type CapsuleMode,
+  type CapsuleTheme,
+} from "@/registry/ui/dynamic-status-capsule";
+import { RadialIrisSwitch, type IrisSurfaceMode } from "@/registry/ui/radial-iris-switch";
+import { MagneticAppDock, type MagneticDockTheme } from "@/registry/ui/magnetic-app-dock";
+import { ElasticRubberSlider, type ElasticSliderTheme } from "@/registry/ui/elastic-rubber-slider";
+import { SpecularFlipCard, type SpecularCardVariant } from "@/registry/ui/specular-flip-card";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -2395,7 +2455,7 @@ export function ComponentPreviewStage({
   const [htSpeed, setHtSpeed] = React.useState<number>(0.7);
   const [htCameraTilt, setHtCameraTilt] = React.useState<number>(38);
   const [htWireOpacity, setHtWireOpacity] = React.useState<number>(0.65);
-  const [htShowHud, setHtShowHud] = React.useState<boolean>(true);
+  const [htShowHud, setHtShowHud] = React.useState<boolean>(false);
   const [htInteractive, setHtInteractive] = React.useState<boolean>(true);
   // Caustics Pool state
   const [cpVariant, setCpVariant] = React.useState<"abyss" | "emerald" | "solar">("abyss");
@@ -2563,6 +2623,72 @@ export function ComponentPreviewStage({
   const [strStickerSize, setStrStickerSize] = React.useState<number>(72);
   const [strStrokeWidth, setStrStrokeWidth] = React.useState<number>(4);
   const [strFollowPointer, setStrFollowPointer] = React.useState<boolean>(true);
+  // Dot Morph Card state
+  const [dmcVariant, setDmcVariant] = React.useState<DotMorphVariant>("code");
+  const [dmcSurface, setDmcSurface] = React.useState<DotMorphSurface>("obsidian");
+  const [dmcMotion, setDmcMotion] = React.useState<DotMorphMotion>("sand");
+  const [dmcTitle, setDmcTitle] = React.useState<string>("CLEAN CODE");
+  const [dmcGrain, setDmcGrain] = React.useState<number>(0.22);
+  const [dmcForceActive, setDmcForceActive] = React.useState<boolean>(false);
+  const [dmcRepel, setDmcRepel] = React.useState<boolean>(true);
+  // Kinetic Marquee Ribbon state
+  const [kmrVariant, setKmrVariant] = React.useState<KineticRibbonVariant>("editorial");
+  const [kmrSpeed, setKmrSpeed] = React.useState<number>(48);
+  const [kmrAngle, setKmrAngle] = React.useState<number>(-3);
+  const [kmrPause, setKmrPause] = React.useState<boolean>(true);
+  // Magnetic Mesh Button state
+  const [mmbVariant, setMmbVariant] = React.useState<MagneticMeshVariant>("obsidian");
+  const [mmbLabel, setMmbLabel] = React.useState<string>("Deploy Primitive");
+  const [mmbSpacing, setMmbSpacing] = React.useState<number>(9);
+  const [mmbStrength, setMmbStrength] = React.useState<number>(10);
+  const [mmbRipple, setMmbRipple] = React.useState<boolean>(true);
+  // Kilo/Flow state
+  const [oreSurface, setOreSurface] = React.useState<ReflowSurface>("alabaster");
+  const [oreRadius, setOreRadius] = React.useState<number>(56);
+  const [oreFontSize, setOreFontSize] = React.useState<number>(16);
+  // Kilo/Optics state
+  const [adcVariant, setAdcVariant] = React.useState<DialVariant>("clay");
+  const [adcLabel, setAdcLabel] = React.useState<string>("DAMPING");
+  // Kilo/Paper state
+  const [pcnVariant, setPcnVariant] = React.useState<PeelVariant>("cotton");
+  const [pcnTitle, setPcnTitle] = React.useState<string>("Archival Note · 04");
+  const [pcnHiddenLabel, setPcnHiddenLabel] = React.useState<string>("REV 1.45 // VERIFIED");
+  // Kilo/Signal state
+  const [osbSurface, setOsbSurface] = React.useState<OscilloscopeSurface>("obsidian");
+  const [osbState, setOsbState] = React.useState<OscilloscopeState>("listening");
+  const [osbAmp, setOsbAmp] = React.useState<number>(1);
+  const [osbFreq, setOsbFreq] = React.useState<number>(1);
+  // 3D Claymorphic Physics state
+  const [ctsTheme, setCtsTheme] = React.useState<ClayTotemTheme>("terracotta");
+  const [ctsGravity, setCtsGravity] = React.useState<number>(14);
+  const [ctsNudge, setCtsNudge] = React.useState<number>(12);
+  const [cncTheme, setCncTheme] = React.useState<ClayCradleTheme>("alabaster");
+  const [cncBalls, setCncBalls] = React.useState<number>(5);
+  const [cttTheme, setCttTheme] = React.useState<ClayTrayTheme>("ceramic");
+  const [cttPieces, setCttPieces] = React.useState<number>(14);
+  const [cttTilt, setCttTilt] = React.useState<number>(1);
+  // Sand-Physics UI Kit state
+  const [sfuTheme, setSfuTheme] = React.useState<SandSurfaceTheme>("dark");
+  const [sfuGrain, setSfuGrain] = React.useState<number>(0.2);
+  const [sovTheme, setSovTheme] = React.useState<SandSurfaceTheme>("dark");
+  const [sovGrain, setSovGrain] = React.useState<number>(0.2);
+  const [svcTheme, setSvcTheme] = React.useState<SandSurfaceTheme>("dark");
+  const [svcGrain, setSvcGrain] = React.useState<number>(0.2);
+  const [spaTheme, setSpaTheme] = React.useState<SandSurfaceTheme>("dark");
+  const [spaGrain, setSpaGrain] = React.useState<number>(0.2);
+  // 6 Motion Graphics UI state
+  const [gadTheme, setGadTheme] = React.useState<GooeyDockTheme>("dark");
+  const [gadSpread, setGadSpread] = React.useState<number>(148);
+  const [dscMode, setDscMode] = React.useState<CapsuleMode>("idle");
+  const [dscTheme, setDscTheme] = React.useState<CapsuleTheme>("dark");
+  const [risMode, setRisMode] = React.useState<IrisSurfaceMode>("midnight");
+  const [risTheme, setRisTheme] = React.useState<"dark" | "light">("dark");
+  const [madTheme, setMadTheme] = React.useState<MagneticDockTheme>("dark");
+  const [madMag, setMadMag] = React.useState<number>(1.55);
+  const [ersValue, setErsValue] = React.useState<number>(62);
+  const [ersTheme, setErsTheme] = React.useState<ElasticSliderTheme>("dark");
+  const [sfcVariant, setSfcVariant] = React.useState<SpecularCardVariant>("obsidian");
+  const [sfcTheme, setSfcTheme] = React.useState<"dark" | "light">("dark");
   const [loBg, setLoBg] = React.useState<string>("#0A0A0A");
   const [loCircles, setLoCircles] = React.useState<number>(20);
   const [loRings, setLoRings] = React.useState<number>(2);
@@ -2979,6 +3105,60 @@ export function ComponentPreviewStage({
     if (item.name === "sticker-text-reveal") {
       return ["dark", "light"];
     }
+    if (item.name === "dot-morph-card") {
+      return ["code", "lotus", "orbit", "prism", "pulse"];
+    }
+    if (item.name === "kinetic-marquee-ribbon") {
+      return ["editorial", "brutalist", "neon-ink", "paper"];
+    }
+    if (item.name === "magnetic-mesh-button") {
+      return ["obsidian", "chalk", "cobalt", "amber"];
+    }
+    if (item.name === "obstacle-reflow-editorial") {
+      return ["alabaster", "clay", "obsidian", "slate"];
+    }
+    if (item.name === "anisotropic-dial-control") {
+      return ["clay", "obsidian", "ceramic", "sand"];
+    }
+    if (item.name === "peel-corner-note") {
+      return ["cotton", "kraft", "charcoal", "vellum"];
+    }
+    if (item.name === "oscilloscope-state-bar") {
+      return ["obsidian", "clay", "paper", "phosphor"];
+    }
+    if (item.name === "clay-totem-stack") {
+      return ["terracotta", "studio-clay", "obsidian", "sage"];
+    }
+    if (item.name === "clay-newton-cradle") {
+      return ["alabaster", "terracotta", "obsidian", "cobalt"];
+    }
+    if (item.name === "clay-tumble-tray") {
+      return ["ceramic", "terracotta", "obsidian", "matcha"];
+    }
+    if (
+      item.name === "sand-file-upload" ||
+      item.name === "sand-otp-verification" ||
+      item.name === "sand-voice-capture" ||
+      item.name === "sand-publish-action"
+    ) {
+      return ["obsidian", "paper"];
+    }
+    if (
+      item.name === "gooey-action-dock" ||
+      item.name === "magnetic-app-dock" ||
+      item.name === "elastic-rubber-slider"
+    ) {
+      return ["dark", "light"];
+    }
+    if (item.name === "dynamic-status-capsule") {
+      return ["idle", "huddle", "export", "synced"];
+    }
+    if (item.name === "radial-iris-switch") {
+      return ["midnight", "daylight"];
+    }
+    if (item.name === "specular-flip-card") {
+      return ["obsidian", "silver"];
+    }
     if (item.name === "concave-carousel") return ["Rotunda", "Tunnel", "Flat", "Panoramic", "Convex"];
     if (item.name === "prismatic-slats-bg") return ["Violet", "Cyan", "Sunset", "Emerald"];
     if (item.name === "grainy-grid-shader") return ["rough-matte", "tactile-kraft", "cyber-mesh"];
@@ -3301,6 +3481,57 @@ export function ComponentPreviewStage({
         setFhPreset(v as FanHoverPreset);
       } else if (item.name === "sticker-text-reveal") {
         setStrTheme(v as StickerTextTheme);
+      } else if (item.name === "dot-morph-card") {
+        const nextVar = v as DotMorphVariant;
+        setDmcVariant(nextVar);
+        const defaultTitles: Record<DotMorphVariant, string> = {
+          code: "CLEAN CODE",
+          lotus: "STILLNESS",
+          orbit: "ORBITAL",
+          prism: "REFRACT",
+          pulse: "HARMONIC",
+        };
+        if (Object.values(defaultTitles).includes(dmcTitle)) {
+          setDmcTitle(defaultTitles[nextVar]);
+        }
+      } else if (item.name === "kinetic-marquee-ribbon") {
+        setKmrVariant(v as KineticRibbonVariant);
+      } else if (item.name === "magnetic-mesh-button") {
+        setMmbVariant(v as MagneticMeshVariant);
+      } else if (item.name === "obstacle-reflow-editorial") {
+        setOreSurface(v as ReflowSurface);
+      } else if (item.name === "anisotropic-dial-control") {
+        setAdcVariant(v as DialVariant);
+      } else if (item.name === "peel-corner-note") {
+        setPcnVariant(v as PeelVariant);
+      } else if (item.name === "oscilloscope-state-bar") {
+        setOsbSurface(v as OscilloscopeSurface);
+      } else if (item.name === "clay-totem-stack") {
+        setCtsTheme(v as ClayTotemTheme);
+      } else if (item.name === "clay-newton-cradle") {
+        setCncTheme(v as ClayCradleTheme);
+      } else if (item.name === "clay-tumble-tray") {
+        setCttTheme(v as ClayTrayTheme);
+      } else if (item.name === "sand-file-upload") {
+        setSfuTheme(v === "paper" ? "light" : "dark");
+      } else if (item.name === "sand-otp-verification") {
+        setSovTheme(v === "paper" ? "light" : "dark");
+      } else if (item.name === "sand-voice-capture") {
+        setSvcTheme(v === "paper" ? "light" : "dark");
+      } else if (item.name === "sand-publish-action") {
+        setSpaTheme(v === "paper" ? "light" : "dark");
+      } else if (item.name === "gooey-action-dock") {
+        setGadTheme(v === "light" ? "light" : "dark");
+      } else if (item.name === "dynamic-status-capsule") {
+        setDscMode(v as CapsuleMode);
+      } else if (item.name === "radial-iris-switch") {
+        setRisMode(v as IrisSurfaceMode);
+      } else if (item.name === "magnetic-app-dock") {
+        setMadTheme(v === "light" ? "light" : "dark");
+      } else if (item.name === "elastic-rubber-slider") {
+        setErsTheme(v === "light" ? "light" : "dark");
+      } else if (item.name === "specular-flip-card") {
+        setSfcVariant(v as SpecularCardVariant);
       }
       else if (item.name === "expanding-card") setExpandingForced(v === "expanded");
       else if (item.name === "blurred-carousel") setCarouselAutoplay(v === "autoplay");
@@ -5684,6 +5915,125 @@ export function ComponentPreviewStage({
   strokeWidth={${strStrokeWidth}}
   followPointer={${strFollowPointer}}
 />`;
+    } else if (item.name === "dot-morph-card") {
+      code = `<DotMorphCard
+  variant="${dmcVariant}"
+  surface="${dmcSurface}"
+  motionStyle="${dmcMotion}"
+  title="${dmcTitle}"
+  tag="Interactive"
+  subtitle="Hover to scatter into dot-matrix type. Click to pin."
+  grainOpacity={${dmcGrain}}
+  forceActive={${dmcForceActive}}
+  interactiveRepel={${dmcRepel}}
+/>`;
+    } else if (item.name === "kinetic-marquee-ribbon") {
+      code = `<KineticMarqueeRibbon
+  variant="${kmrVariant}"
+  speed={${kmrSpeed}}
+  angle={${kmrAngle}}
+  pauseOnHover={${kmrPause}}
+/>`;
+    } else if (item.name === "magnetic-mesh-button") {
+      code = `<MagneticMeshButton
+  variant="${mmbVariant}"
+  label="${mmbLabel}"
+  dotSpacing={${mmbSpacing}}
+  magnetStrength={${mmbStrength}}
+  rippleOnClick={${mmbRipple}}
+/>`;
+    } else if (item.name === "obstacle-reflow-editorial") {
+      code = `<ObstacleReflowEditorial
+  surface="${oreSurface}"
+  orbRadius={${oreRadius}}
+  fontSize={${oreFontSize}}
+/>`;
+    } else if (item.name === "anisotropic-dial-control") {
+      code = `<AnisotropicDialControl
+  variant="${adcVariant}"
+  label="${adcLabel}"
+  defaultValue={64}
+/>`;
+    } else if (item.name === "peel-corner-note") {
+      code = `<PeelCornerNote
+  variant="${pcnVariant}"
+  title="${pcnTitle}"
+  hiddenLabel="${pcnHiddenLabel}"
+/>`;
+    } else if (item.name === "oscilloscope-state-bar") {
+      code = `<OscilloscopeStateBar
+  surface="${osbSurface}"
+  state="${osbState}"
+  amplitude={${osbAmp}}
+  frequency={${osbFreq}}
+/>`;
+    } else if (item.name === "clay-totem-stack") {
+      code = `<ClayTotemStack
+  theme="${ctsTheme}"
+  gravity={${ctsGravity}}
+  nudgeForce={${ctsNudge}}
+/>`;
+    } else if (item.name === "clay-newton-cradle") {
+      code = `<ClayNewtonCradle
+  theme="${cncTheme}"
+  ballCount={${cncBalls}}
+/>`;
+    } else if (item.name === "clay-tumble-tray") {
+      code = `<ClayTumbleTray
+  theme="${cttTheme}"
+  pieceCount={${cttPieces}}
+  tiltStrength={${cttTilt}}
+/>`;
+    } else if (item.name === "sand-file-upload") {
+      code = `<SandFileUpload
+  theme="${sfuTheme}"
+  grainOpacity={${sfuGrain.toFixed(2)}}
+/>`;
+    } else if (item.name === "sand-otp-verification") {
+      code = `<SandOtpVerification
+  theme="${sovTheme}"
+  grainOpacity={${sovGrain.toFixed(2)}}
+/>`;
+    } else if (item.name === "sand-voice-capture") {
+      code = `<SandVoiceCapture
+  theme="${svcTheme}"
+  grainOpacity={${svcGrain.toFixed(2)}}
+/>`;
+    } else if (item.name === "sand-publish-action") {
+      code = `<SandPublishAction
+  theme="${spaTheme}"
+  grainOpacity={${spaGrain.toFixed(2)}}
+/>`;
+    } else if (item.name === "gooey-action-dock") {
+      code = `<GooeyActionDock
+  theme="${gadTheme}"
+  spread={${gadSpread}}
+/>`;
+    } else if (item.name === "dynamic-status-capsule") {
+      code = `<DynamicStatusCapsule
+  mode="${dscMode}"
+  theme="${dscTheme}"
+/>`;
+    } else if (item.name === "radial-iris-switch") {
+      code = `<RadialIrisSwitch
+  mode="${risMode}"
+  theme="${risTheme}"
+/>`;
+    } else if (item.name === "magnetic-app-dock") {
+      code = `<MagneticAppDock
+  theme="${madTheme}"
+  magnification={${madMag.toFixed(2)}}
+/>`;
+    } else if (item.name === "elastic-rubber-slider") {
+      code = `<ElasticRubberSlider
+  value={${ersValue}}
+  theme="${ersTheme}"
+/>`;
+    } else if (item.name === "specular-flip-card") {
+      code = `<SpecularFlipCard
+  variant="${sfcVariant}"
+  theme="${sfcTheme}"
+/>`;
     }
     onConfiguredCodeChange(code);
   }, [
@@ -6296,6 +6646,62 @@ export function ComponentPreviewStage({
     strStickerSize,
     strStrokeWidth,
     strFollowPointer,
+    dmcVariant,
+    dmcSurface,
+    dmcMotion,
+    dmcTitle,
+    dmcGrain,
+    dmcForceActive,
+    dmcRepel,
+    kmrVariant,
+    kmrSpeed,
+    kmrAngle,
+    kmrPause,
+    mmbVariant,
+    mmbLabel,
+    mmbSpacing,
+    mmbStrength,
+    mmbRipple,
+    oreSurface,
+    oreRadius,
+    oreFontSize,
+    adcVariant,
+    adcLabel,
+    pcnVariant,
+    pcnTitle,
+    pcnHiddenLabel,
+    osbSurface,
+    osbState,
+    osbAmp,
+    osbFreq,
+    ctsTheme,
+    ctsGravity,
+    ctsNudge,
+    cncTheme,
+    cncBalls,
+    cttTheme,
+    cttPieces,
+    cttTilt,
+    sfuTheme,
+    sfuGrain,
+    sovTheme,
+    sovGrain,
+    svcTheme,
+    svcGrain,
+    spaTheme,
+    spaGrain,
+    gadTheme,
+    gadSpread,
+    dscMode,
+    dscTheme,
+    risMode,
+    risTheme,
+    madTheme,
+    madMag,
+    ersValue,
+    ersTheme,
+    sfcVariant,
+    sfcTheme,
     onConfiguredCodeChange,
   ]);
 
@@ -8722,6 +9128,223 @@ export function ComponentPreviewStage({
                 strokeWidth={strStrokeWidth}
                 followPointer={strFollowPointer}
               />
+            </div>
+          )}
+
+          {/* Dot Morph Card Live Preview */}
+          {item.name === "dot-morph-card" && (
+            <div className="grid w-full max-w-4xl grid-cols-1 gap-5 p-2 sm:p-4 md:grid-cols-2">
+              <DotMorphCard
+                variant={dmcVariant}
+                surface={dmcSurface}
+                motionStyle={dmcMotion}
+                title={dmcTitle}
+                tag="Primary"
+                subtitle="Hover to scatter into dot-matrix type. Click to pin."
+                grainOpacity={dmcGrain}
+                forceActive={dmcForceActive}
+                interactiveRepel={dmcRepel}
+              />
+              <DotMorphCard
+                variant={dmcVariant === "lotus" ? "orbit" : "lotus"}
+                surface={dmcSurface}
+                motionStyle={dmcMotion}
+                title={dmcVariant === "lotus" ? "ORBITAL" : "STILLNESS"}
+                tag="Companion"
+                subtitle="Procedural dot geometry with film-grain surface physics."
+                grainOpacity={dmcGrain}
+                forceActive={dmcForceActive}
+                interactiveRepel={dmcRepel}
+              />
+            </div>
+          )}
+
+          {/* Kinetic Marquee Ribbon Live Preview */}
+          {item.name === "kinetic-marquee-ribbon" && (
+            <div className="w-full max-w-3xl p-2 sm:p-4">
+              <KineticMarqueeRibbon
+                variant={kmrVariant}
+                speed={kmrSpeed}
+                angle={kmrAngle}
+                pauseOnHover={kmrPause}
+              />
+            </div>
+          )}
+
+          {/* Magnetic Mesh Button Live Preview */}
+          {item.name === "magnetic-mesh-button" && (
+            <div className="flex min-h-[200px] w-full items-center justify-center p-6">
+              <MagneticMeshButton
+                variant={mmbVariant}
+                label={mmbLabel}
+                dotSpacing={mmbSpacing}
+                magnetStrength={mmbStrength}
+                rippleOnClick={mmbRipple}
+              />
+            </div>
+          )}
+
+          {/* Obstacle Reflow Editorial Live Preview */}
+          {item.name === "obstacle-reflow-editorial" && (
+            <div className="w-full p-2 sm:p-4">
+              <ObstacleReflowEditorial
+                surface={oreSurface}
+                orbRadius={oreRadius}
+                fontSize={oreFontSize}
+                className="h-[400px]"
+              />
+            </div>
+          )}
+
+          {/* Anisotropic Dial Control Live Preview */}
+          {item.name === "anisotropic-dial-control" && (
+            <div className="flex min-h-[280px] w-full items-center justify-center p-4">
+              <AnisotropicDialControl
+                variant={adcVariant}
+                label={adcLabel}
+                defaultValue={64}
+              />
+            </div>
+          )}
+
+          {/* Peel Corner Note Live Preview */}
+          {item.name === "peel-corner-note" && (
+            <div className="flex min-h-[300px] w-full items-center justify-center p-4">
+              <PeelCornerNote
+                variant={pcnVariant}
+                title={pcnTitle}
+                hiddenLabel={pcnHiddenLabel}
+              />
+            </div>
+          )}
+
+          {/* Oscilloscope State Bar Live Preview */}
+          {item.name === "oscilloscope-state-bar" && (
+            <div className="flex min-h-[200px] w-full items-center justify-center p-4">
+              <OscilloscopeStateBar
+                surface={osbSurface}
+                state={osbState}
+                amplitude={osbAmp}
+                frequency={osbFreq}
+                onStateChange={setOsbState}
+              />
+            </div>
+          )}
+
+          {/* Clay Totem Stack Live Preview */}
+          {item.name === "clay-totem-stack" && (
+            <div className="w-full p-2 sm:p-4">
+              <ClayTotemStack
+                theme={ctsTheme}
+                gravity={ctsGravity}
+                nudgeForce={ctsNudge}
+                height={500}
+              />
+            </div>
+          )}
+
+          {/* Clay Newton Cradle Live Preview */}
+          {item.name === "clay-newton-cradle" && (
+            <div className="w-full p-2 sm:p-4">
+              <ClayNewtonCradle
+                theme={cncTheme}
+                ballCount={cncBalls}
+                height={500}
+              />
+            </div>
+          )}
+
+          {/* Clay Tumble Tray Live Preview */}
+          {item.name === "clay-tumble-tray" && (
+            <div className="w-full p-2 sm:p-4">
+              <ClayTumbleTray
+                theme={cttTheme}
+                pieceCount={cttPieces}
+                tiltStrength={cttTilt}
+                height={500}
+              />
+            </div>
+          )}
+
+          {/* Sand File Upload Live Preview */}
+          {item.name === "sand-file-upload" && (
+            <div className="w-full max-w-2xl mx-auto p-2 sm:p-4">
+              <SandFileUpload theme={sfuTheme} grainOpacity={sfuGrain} />
+            </div>
+          )}
+
+          {/* Sand OTP Verification Live Preview */}
+          {item.name === "sand-otp-verification" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <SandOtpVerification theme={sovTheme} grainOpacity={sovGrain} />
+            </div>
+          )}
+
+          {/* Sand Voice Capture Live Preview */}
+          {item.name === "sand-voice-capture" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <SandVoiceCapture theme={svcTheme} grainOpacity={svcGrain} />
+            </div>
+          )}
+
+          {/* Sand Publish Action Live Preview */}
+          {item.name === "sand-publish-action" && (
+            <div className="w-full max-w-2xl mx-auto p-2 sm:p-4">
+              <SandPublishAction theme={spaTheme} grainOpacity={spaGrain} />
+            </div>
+          )}
+
+          {/* Gooey Action Dock Live Preview */}
+          {item.name === "gooey-action-dock" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <GooeyActionDock theme={gadTheme} spread={gadSpread} />
+            </div>
+          )}
+
+          {/* Dynamic Status Capsule Live Preview */}
+          {item.name === "dynamic-status-capsule" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <DynamicStatusCapsule
+                mode={dscMode}
+                onModeChange={setDscMode}
+                theme={dscTheme}
+              />
+            </div>
+          )}
+
+          {/* Radial Iris Switch Live Preview */}
+          {item.name === "radial-iris-switch" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <RadialIrisSwitch
+                mode={risMode}
+                onModeChange={setRisMode}
+                theme={risTheme}
+              />
+            </div>
+          )}
+
+          {/* Magnetic App Dock Live Preview */}
+          {item.name === "magnetic-app-dock" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <MagneticAppDock theme={madTheme} magnification={madMag} />
+            </div>
+          )}
+
+          {/* Elastic Rubber Slider Live Preview */}
+          {item.name === "elastic-rubber-slider" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <ElasticRubberSlider
+                value={ersValue}
+                onChange={setErsValue}
+                theme={ersTheme}
+              />
+            </div>
+          )}
+
+          {/* Specular Flip Card Live Preview */}
+          {item.name === "specular-flip-card" && (
+            <div className="w-full max-w-md mx-auto p-2 sm:p-4">
+              <SpecularFlipCard variant={sfcVariant} theme={sfcTheme} />
             </div>
           )}
 
@@ -18528,6 +19151,162 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Sticker Size"><CustomizeSlider value={strStickerSize} onChange={setStrStickerSize} min={48} max={104} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
                 <CustomizeTile label="Outline Stroke"><CustomizeSlider value={strStrokeWidth} onChange={setStrStrokeWidth} min={2} max={8} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
                 <CustomizeTile label="Follow Pointer"><CustomizeSwitch checked={strFollowPointer} onChange={setStrFollowPointer} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "dot-morph-card" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={dmcVariant} onChange={(v) => setDmcVariant(v as DotMorphVariant)} options={["code", "lotus", "orbit", "prism", "pulse"]} /></CustomizeTile>
+                <CustomizeTile label="Surface"><CustomizeSelect value={dmcSurface} onChange={(v) => setDmcSurface(v as DotMorphSurface)} options={["obsidian", "paper", "blueprint", "ember"]} /></CustomizeTile>
+                <CustomizeTile label="Motion Style"><CustomizeSelect value={dmcMotion} onChange={(v) => setDmcMotion(v as DotMorphMotion)} options={["sand", "vortex", "cascade", "magnetic"]} /></CustomizeTile>
+                <CustomizeTile label="Title"><CustomizeInput value={dmcTitle} onChange={setDmcTitle} placeholder="CLEAN CODE" /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={dmcGrain} onChange={setDmcGrain} min={0} max={0.45} step={0.01} formatValue={(v) => `${Math.round(v * 100)}%`} /></CustomizeTile>
+                <CustomizeTile label="Pin Morphed"><CustomizeSwitch checked={dmcForceActive} onChange={setDmcForceActive} /></CustomizeTile>
+                <CustomizeTile label="Cursor Repel"><CustomizeSwitch checked={dmcRepel} onChange={setDmcRepel} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "kinetic-marquee-ribbon" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={kmrVariant} onChange={(v) => setKmrVariant(v as KineticRibbonVariant)} options={["editorial", "brutalist", "neon-ink", "paper"]} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={kmrSpeed} onChange={setKmrSpeed} min={12} max={120} step={4} formatValue={(v) => `${v}px/s`} /></CustomizeTile>
+                <CustomizeTile label="Angle"><CustomizeSlider value={kmrAngle} onChange={setKmrAngle} min={-8} max={8} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Pause on Hover"><CustomizeSwitch checked={kmrPause} onChange={setKmrPause} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "magnetic-mesh-button" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={mmbVariant} onChange={(v) => setMmbVariant(v as MagneticMeshVariant)} options={["obsidian", "chalk", "cobalt", "amber"]} /></CustomizeTile>
+                <CustomizeTile label="Label"><CustomizeInput value={mmbLabel} onChange={setMmbLabel} placeholder="Deploy Primitive" /></CustomizeTile>
+                <CustomizeTile label="Dot Spacing"><CustomizeSlider value={mmbSpacing} onChange={setMmbSpacing} min={6} max={16} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Magnet Pull"><CustomizeSlider value={mmbStrength} onChange={setMmbStrength} min={0} max={20} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Click Ripple"><CustomizeSwitch checked={mmbRipple} onChange={setMmbRipple} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "obstacle-reflow-editorial" && (
+              <>
+                <CustomizeTile label="Surface"><CustomizeSelect value={oreSurface} onChange={(v) => setOreSurface(v as ReflowSurface)} options={["alabaster", "clay", "obsidian", "slate"]} /></CustomizeTile>
+                <CustomizeTile label="Orb Radius"><CustomizeSlider value={oreRadius} onChange={setOreRadius} min={32} max={84} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Font Size"><CustomizeSlider value={oreFontSize} onChange={setOreFontSize} min={13} max={20} step={1} formatValue={(v) => `${v}px`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "anisotropic-dial-control" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={adcVariant} onChange={(v) => setAdcVariant(v as DialVariant)} options={["clay", "obsidian", "ceramic", "sand"]} /></CustomizeTile>
+                <CustomizeTile label="Label"><CustomizeInput value={adcLabel} onChange={setAdcLabel} placeholder="DAMPING" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "peel-corner-note" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={pcnVariant} onChange={(v) => setPcnVariant(v as PeelVariant)} options={["cotton", "kraft", "charcoal", "vellum"]} /></CustomizeTile>
+                <CustomizeTile label="Title"><CustomizeInput value={pcnTitle} onChange={setPcnTitle} placeholder="Archival Note · 04" /></CustomizeTile>
+                <CustomizeTile label="Hidden Stamp"><CustomizeInput value={pcnHiddenLabel} onChange={setPcnHiddenLabel} placeholder="REV 1.45 // VERIFIED" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "oscilloscope-state-bar" && (
+              <>
+                <CustomizeTile label="Surface"><CustomizeSelect value={osbSurface} onChange={(v) => setOsbSurface(v as OscilloscopeSurface)} options={["obsidian", "clay", "paper", "phosphor"]} /></CustomizeTile>
+                <CustomizeTile label="State"><CustomizeSelect value={osbState} onChange={(v) => setOsbState(v as OscilloscopeState)} options={["idle", "listening", "processing", "ready"]} /></CustomizeTile>
+                <CustomizeTile label="Amplitude"><CustomizeSlider value={osbAmp} onChange={setOsbAmp} min={0.4} max={1.6} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Frequency"><CustomizeSlider value={osbFreq} onChange={setOsbFreq} min={0.5} max={2} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "clay-totem-stack" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={ctsTheme} onChange={(v) => setCtsTheme(v as ClayTotemTheme)} options={["terracotta", "studio-clay", "obsidian", "sage"]} /></CustomizeTile>
+                <CustomizeTile label="Gravity"><CustomizeSlider value={ctsGravity} onChange={setCtsGravity} min={6} max={24} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Nudge Force"><CustomizeSlider value={ctsNudge} onChange={setCtsNudge} min={4} max={24} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "clay-newton-cradle" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={cncTheme} onChange={(v) => setCncTheme(v as ClayCradleTheme)} options={["alabaster", "terracotta", "obsidian", "cobalt"]} /></CustomizeTile>
+                <CustomizeTile label="Spheres"><CustomizeSlider value={cncBalls} onChange={setCncBalls} min={3} max={7} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "clay-tumble-tray" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={cttTheme} onChange={(v) => setCttTheme(v as ClayTrayTheme)} options={["ceramic", "terracotta", "obsidian", "matcha"]} /></CustomizeTile>
+                <CustomizeTile label="Pieces"><CustomizeSlider value={cttPieces} onChange={setCttPieces} min={8} max={22} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Tilt Strength"><CustomizeSlider value={cttTilt} onChange={setCttTilt} min={0.3} max={2} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "sand-file-upload" && (
+              <>
+                <CustomizeTile label="Surface"><CustomizeSelect value={sfuTheme} onChange={(v) => setSfuTheme(v as SandSurfaceTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={sfuGrain} onChange={setSfuGrain} min={0} max={0.42} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "sand-otp-verification" && (
+              <>
+                <CustomizeTile label="Surface"><CustomizeSelect value={sovTheme} onChange={(v) => setSovTheme(v as SandSurfaceTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={sovGrain} onChange={setSovGrain} min={0} max={0.42} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "sand-voice-capture" && (
+              <>
+                <CustomizeTile label="Surface"><CustomizeSelect value={svcTheme} onChange={(v) => setSvcTheme(v as SandSurfaceTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={svcGrain} onChange={setSvcGrain} min={0} max={0.42} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "sand-publish-action" && (
+              <>
+                <CustomizeTile label="Surface"><CustomizeSelect value={spaTheme} onChange={(v) => setSpaTheme(v as SandSurfaceTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={spaGrain} onChange={setSpaGrain} min={0} max={0.42} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "gooey-action-dock" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={gadTheme} onChange={(v) => setGadTheme(v as GooeyDockTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Spread"><CustomizeSlider value={gadSpread} onChange={setGadSpread} min={120} max={176} step={4} formatValue={(v) => `${v}px`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "dynamic-status-capsule" && (
+              <>
+                <CustomizeTile label="Mode"><CustomizeSelect value={dscMode} onChange={(v) => setDscMode(v as CapsuleMode)} options={["idle", "huddle", "export", "synced"]} /></CustomizeTile>
+                <CustomizeTile label="Theme"><CustomizeSelect value={dscTheme} onChange={(v) => setDscTheme(v as CapsuleTheme)} options={["dark", "light"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "radial-iris-switch" && (
+              <>
+                <CustomizeTile label="Iris"><CustomizeSelect value={risMode} onChange={(v) => setRisMode(v as IrisSurfaceMode)} options={["midnight", "daylight"]} /></CustomizeTile>
+                <CustomizeTile label="Frame"><CustomizeSelect value={risTheme} onChange={(v) => setRisTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "magnetic-app-dock" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={madTheme} onChange={(v) => setMadTheme(v as MagneticDockTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Magnification"><CustomizeSlider value={madMag} onChange={setMadMag} min={1.2} max={2.0} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "elastic-rubber-slider" && (
+              <>
+                <CustomizeTile label="Value"><CustomizeSlider value={ersValue} onChange={setErsValue} min={0} max={100} step={1} formatValue={(v) => `${v}%`} /></CustomizeTile>
+                <CustomizeTile label="Theme"><CustomizeSelect value={ersTheme} onChange={(v) => setErsTheme(v as ElasticSliderTheme)} options={["dark", "light"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "specular-flip-card" && (
+              <>
+                <CustomizeTile label="Finish"><CustomizeSelect value={sfcVariant} onChange={(v) => setSfcVariant(v as SpecularCardVariant)} options={["obsidian", "silver"]} /></CustomizeTile>
+                <CustomizeTile label="Frame"><CustomizeSelect value={sfcTheme} onChange={(v) => setSfcTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
               </>
             )}
 

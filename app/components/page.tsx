@@ -16,6 +16,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
+import { smartSearchRegistry } from "@/lib/smart-search";
 import { ComponentCarousel } from "@/components/component-carousel";
 import { ComponentShowcaseCard } from "@/components/component-showcase-card";
 import { VectorCategoryIcon } from "@/components/vector-icons";
@@ -39,16 +40,15 @@ function ComponentsDiscoveryContent() {
   const allItems = Object.values(REGISTRY_DATA);
   const categories = Array.from(new Set(allItems.map((item) => item.category)));
 
-  // Filter items if search is active
-  const filteredItems = filterQuery.trim()
-    ? allItems.filter(
-        (i) =>
-          i.title.toLowerCase().includes(filterQuery.toLowerCase()) ||
-          i.name.toLowerCase().includes(filterQuery.toLowerCase()) ||
-          i.description.toLowerCase().includes(filterQuery.toLowerCase()) ||
-          i.category.toLowerCase().includes(filterQuery.toLowerCase())
-      )
-    : null;
+  // Tiered smart search when filterQuery is active
+  const smartResults = React.useMemo(() => {
+    if (!filterQuery.trim()) return null;
+    return smartSearchRegistry(allItems, filterQuery);
+  }, [allItems, filterQuery]);
+
+  const totalMatches = smartResults
+    ? smartResults.primary.length + smartResults.allied.length
+    : 0;
 
   return (
     <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
@@ -87,18 +87,45 @@ function ComponentsDiscoveryContent() {
       </div>
 
       {/* 2. Dynamic Bottom Content Area with Smooth Motion Transition */}
-      <div key={activeCategoryParam || (filteredItems ? "search" : "all")} className="animate-fade-rise duration-200">
-        {filteredItems ? (
-          /* Search Results */
-          <div className="space-y-4">
+      <div key={activeCategoryParam || (smartResults ? "search" : "all")} className="animate-fade-rise duration-200">
+        {smartResults ? (
+          /* Tiered Search Results */
+          <div className="space-y-8">
             <div className="font-mono text-xs text-[var(--text-muted)]">
-              Found {filteredItems.length} {filteredItems.length === 1 ? "component" : "components"} matching &quot;{filterQuery}&quot;
+              Found {totalMatches} {totalMatches === 1 ? "component" : "components"} matching &quot;{filterQuery}&quot;
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredItems.map((item) => (
-                <ComponentShowcaseCard key={item.name} item={item} />
-              ))}
-            </div>
+
+            {smartResults.primary.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                  <span>{smartResults.primaryLabel}</span>
+                  <span className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                    {smartResults.primary.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {smartResults.primary.map(({ item }) => (
+                    <ComponentShowcaseCard key={item.name} item={item} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {smartResults.allied.length > 0 && (
+              <div className="space-y-3 border-t border-[var(--border)] pt-6">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                  <span>{smartResults.alliedLabel}</span>
+                  <span className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                    {smartResults.allied.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {smartResults.allied.map(({ item }) => (
+                    <ComponentShowcaseCard key={item.name} item={item} />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         ) : activeCategoryParam && categories.includes(activeCategoryParam as any) ? (
           /* Specific Category Selected View */

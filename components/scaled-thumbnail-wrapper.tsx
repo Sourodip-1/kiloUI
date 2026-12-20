@@ -4,6 +4,9 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const HEAVY_WEBGL_SLUGS = new Set([
+  "clay-totem-stack",
+  "clay-newton-cradle",
+  "clay-tumble-tray",
   "ferrofluid-sculpture",
   "holographic-terrain",
   "3d-ai-mascot",
@@ -206,12 +209,16 @@ export function ScaledThumbnailWrapper({
       name === "folio-spread" ||
       name === "shutter-blinds" ||
       name === "contact-sheet-loupe" ||
-      name === "fan-hover"
+      name === "fan-hover" ||
+      name === "dot-morph-card" ||
+      name === "clay-totem-stack" ||
+      name === "clay-newton-cradle" ||
+      name === "clay-tumble-tray"
     ) {
       targetBaseWidth = 860;
       targetBaseHeight = 520;
       defaultInitialScale = 0.36;
-    } else if (name === "circular-gallery" || name === "browser-window" || name === "ghost-type" || name === "diagonal-band-marquee" || name === "chromatic-ridges" || name === "sticker-text-reveal") {
+    } else if (name === "circular-gallery" || name === "browser-window" || name === "ghost-type" || name === "diagonal-band-marquee" || name === "chromatic-ridges" || name === "sticker-text-reveal" || name === "kinetic-marquee-ribbon" || name === "obstacle-reflow-editorial" || name === "peel-corner-note") {
       targetBaseWidth = 680;
       targetBaseHeight = 425;
       defaultInitialScale = 0.45;
@@ -232,11 +239,26 @@ export function ScaledThumbnailWrapper({
       name === "structural-diff" ||
       name === "string-field" ||
       name === "tear-ticket" ||
-      name === "morphing-dock"
+      name === "morphing-dock" ||
+      name === "sand-file-upload" ||
+      name === "sand-publish-action"
     ) {
       targetBaseWidth = 680;
       targetBaseHeight = 360;
       defaultInitialScale = 0.42;
+    } else if (
+      name === "sand-otp-verification" ||
+      name === "sand-voice-capture" ||
+      name === "gooey-action-dock" ||
+      name === "dynamic-status-capsule" ||
+      name === "radial-iris-switch" ||
+      name === "magnetic-app-dock" ||
+      name === "elastic-rubber-slider" ||
+      name === "specular-flip-card"
+    ) {
+      targetBaseWidth = 520;
+      targetBaseHeight = 325;
+      defaultInitialScale = 0.6;
     } else if (
       name === "vernier-dial" ||
       name === "elastic-thread-tabs" ||

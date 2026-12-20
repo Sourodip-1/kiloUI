@@ -19,7 +19,6 @@ import {
   Heart,
   Trash2,
   Copy,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sidebar } from "@/components/sidebar";
@@ -34,6 +33,7 @@ import {
 } from "@/components/vector-icons";
 import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
 import { KiloSplash } from "@/components/kilo-splash";
+import { SmartSearchModal } from "@/components/smart-search-modal";
 
 type ThemeMode = "dark" | "light" | "system";
 export type AccentColor = "green" | "violet" | "blue" | "amber" | "rose" | "cyan";
@@ -85,9 +85,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState<boolean>(false);
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
   const [searchOpen, setSearchOpen] = React.useState<boolean>(false);
-  const [searchQuery, setSearchQuery] = React.useState<string>("");
-  const [searchActiveIndex, setSearchActiveIndex] = React.useState<number>(0);
-  const searchResultsRef = React.useRef<HTMLDivElement>(null);
   const [favorites, setFavorites] = React.useState<string[]>([]);
   const [likedDrawerOpen, setLikedDrawerOpen] = React.useState<boolean>(false);
   const [likedFilterQuery, setLikedFilterQuery] = React.useState<string>("");
@@ -326,73 +323,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           i.description.toLowerCase().includes(likedFilterQuery.toLowerCase())
       )
     : likedItems;
-
-  // Filter items for search palette
-  const allItems = Object.values(REGISTRY_DATA);
-  const searchResults = searchQuery.trim()
-    ? allItems.filter(
-        (i) =>
-          i.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          i.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          i.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          i.description.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : allItems;
-
-  React.useEffect(() => {
-    setSearchActiveIndex(0);
-  }, [searchQuery, searchOpen]);
-
-  React.useEffect(() => {
-    if (!searchOpen) return;
-    const container = searchResultsRef.current;
-    if (!container) return;
-    const activeEl = container.querySelector<HTMLElement>(`[data-search-index="${searchActiveIndex}"]`);
-    if (activeEl) {
-      const top = activeEl.offsetTop;
-      const bottom = top + activeEl.offsetHeight;
-      if (top < container.scrollTop) {
-        container.scrollTop = top;
-      } else if (bottom > container.scrollTop + container.clientHeight) {
-        container.scrollTop = bottom - container.clientHeight;
-      }
-    }
-  }, [searchActiveIndex, searchOpen]);
-
-  const handleSearchInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "ArrowDown" || (e.ctrlKey && e.key.toLowerCase() === "n")) {
-      e.preventDefault();
-      if (searchResults.length > 0) {
-        setSearchActiveIndex((prev) => (prev + 1) % searchResults.length);
-      }
-    } else if (e.key === "ArrowUp" || (e.ctrlKey && e.key.toLowerCase() === "p")) {
-      e.preventDefault();
-      if (searchResults.length > 0) {
-        setSearchActiveIndex((prev) => (prev - 1 + searchResults.length) % searchResults.length);
-      }
-    } else if (e.key === "PageDown") {
-      e.preventDefault();
-      if (searchResults.length > 0) {
-        setSearchActiveIndex((prev) => Math.min(searchResults.length - 1, prev + 5));
-      }
-    } else if (e.key === "PageUp") {
-      e.preventDefault();
-      if (searchResults.length > 0) {
-        setSearchActiveIndex((prev) => Math.max(0, prev - 5));
-      }
-    } else if (e.key === "Enter") {
-      const target = searchResults[searchActiveIndex] ?? searchResults[0];
-      if (target) {
-        e.preventDefault();
-        setSearchOpen(false);
-        setSearchQuery("");
-        router.push(`/components/${target.name}`);
-      }
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      setSearchOpen(false);
-    }
-  };
 
   // Main content scroll container ref
   const mainScrollRef = React.useRef<HTMLDivElement>(null);
@@ -871,122 +801,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
         </div>
 
-        {/* Global Command Palette / Search Modal */}
-        {searchOpen && (
-          <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
-            <div
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
-              onClick={() => setSearchOpen(false)}
-            />
-            <div className="relative z-50 w-full max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
-              <div className="flex items-center border-b border-[var(--border)] px-3 py-2.5">
-                <Search className="h-4 w-4 text-[var(--text-secondary)] mr-2.5 shrink-0" />
-                <input
-                  type="text"
-                  autoFocus
-                  role="combobox"
-                  aria-expanded={searchOpen}
-                  aria-controls="global-search-listbox"
-                  aria-activedescendant={
-                    searchResults[searchActiveIndex]
-                      ? `global-search-option-${searchResults[searchActiveIndex].name}`
-                      : undefined
-                  }
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={handleSearchInputKeyDown}
-                  placeholder="Type a component name, category, or keyword..."
-                  className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none font-sans"
-                />
-                <button
-                  type="button"
-                  onClick={() => setSearchOpen(false)}
-                  className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded cursor-pointer"
-                >
-                  <kbd className="font-mono text-[10px] text-[var(--text-muted)]">ESC</kbd>
-                </button>
-              </div>
-
-              <div
-                ref={searchResultsRef}
-                id="global-search-listbox"
-                role="listbox"
-                className="relative max-h-80 overflow-y-auto p-2 space-y-1"
-              >
-                {searchResults.length === 0 ? (
-                  <div className="p-6 text-center text-xs font-mono text-[var(--text-muted)]">
-                    No components matching "{searchQuery}"
-                  </div>
-                ) : (
-                  searchResults.map((item, idx) => {
-                    const isActive = idx === searchActiveIndex;
-                    return (
-                      <button
-                        key={item.name}
-                        id={`global-search-option-${item.name}`}
-                        data-search-index={idx}
-                        role="option"
-                        aria-selected={isActive}
-                        type="button"
-                        onMouseEnter={() => setSearchActiveIndex(idx)}
-                        onClick={() => {
-                          setSearchOpen(false);
-                          setSearchQuery("");
-                          router.push(`/components/${item.name}`);
-                        }}
-                        className={cn(
-                          "w-full flex items-center justify-between p-2.5 rounded-lg text-left transition-colors cursor-pointer group",
-                          isActive
-                            ? "bg-[var(--surface-secondary)] ring-1 ring-[var(--border-hover)]"
-                            : "hover:bg-[var(--surface-secondary)]"
-                        )}
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                          <VectorComponentIcon
-                            name={item.name}
-                            className={cn(
-                              "h-4 w-4 transition-colors shrink-0",
-                              isActive
-                                ? "text-[var(--accent-green)]"
-                                : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
-                            )}
-                          />
-                          <div className="min-w-0">
-                            <div
-                              className={cn(
-                                "text-xs font-medium transition-colors truncate",
-                                isActive
-                                  ? "text-[var(--accent-green)]"
-                                  : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
-                              )}
-                            >
-                              {item.title}
-                            </div>
-                            <div className="text-[11px] text-[var(--text-secondary)] line-clamp-1">
-                              {item.description}
-                            </div>
-                          </div>
-                        </div>
-                        <span className="font-mono text-[9px] text-[var(--text-muted)] uppercase tracking-wider rounded border border-[var(--border)] px-1.5 py-0.5 shrink-0 whitespace-nowrap bg-[var(--surface-secondary)]/50">
-                          {item.category}
-                        </span>
-                      </button>
-                    );
-                  })
-                )}
-              </div>
-
-              <div className="flex items-center justify-between border-t border-[var(--border)] px-3 py-1.5 bg-[var(--surface-secondary)]/30 text-[10px] font-mono text-[var(--text-muted)]">
-                <div className="flex items-center gap-3">
-                  <span>↑↓ navigate</span>
-                  <span>↵ open</span>
-                  <span>ESC close</span>
-                </div>
-                <span>{searchResults.length} results</span>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Global Smart Search Modal with Tiered Ranking & Live Preview */}
+        <SmartSearchModal
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          onSelect={(item) => {
+            setSearchOpen(false);
+            router.push(`/components/${item.name}`);
+          }}
+          onCopyCli={(cmd) => showToast(`Copied "${cmd}"`)}
+        />
 
         {/* Liked Components Slide-Over Drawer Tab */}
         {likedDrawerOpen && (
