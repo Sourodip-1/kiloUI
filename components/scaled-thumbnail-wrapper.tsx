@@ -112,7 +112,11 @@ export function ScaledThumbnailWrapper({
   let defaultInitialScale = 1.0;
 
   if (!customBaseWidth || !customBaseHeight) {
-    if (name === "minimalist-login" || name === "horizon-login" || name === "blueprint-login" || name === "dot-matrix-signin") {
+    if (name === "neon-script-partners") {
+      targetBaseWidth = 960;
+      targetBaseHeight = 600;
+      defaultInitialScale = 0.34;
+    } else if (name === "minimalist-login" || name === "horizon-login" || name === "blueprint-login" || name === "dot-matrix-signin") {
       targetBaseWidth = 780;
       targetBaseHeight = 460;
       defaultInitialScale = 0.44;
@@ -247,6 +251,12 @@ export function ScaledThumbnailWrapper({
       targetBaseHeight = 360;
       defaultInitialScale = 0.42;
     } else if (
+      name === "zipper-reveal"
+    ) {
+      targetBaseWidth = 680;
+      targetBaseHeight = 360;
+      defaultInitialScale = 0.42;
+    } else if (
       name === "sand-otp-verification" ||
       name === "sand-voice-capture" ||
       name === "gooey-action-dock" ||
@@ -254,7 +264,12 @@ export function ScaledThumbnailWrapper({
       name === "radial-iris-switch" ||
       name === "magnetic-app-dock" ||
       name === "elastic-rubber-slider" ||
-      name === "specular-flip-card"
+      name === "specular-flip-card" ||
+      name === "liquid-drag" ||
+      name === "peel-sticker" ||
+      name === "ink-stamp" ||
+      name === "pull-cord" ||
+      name === "subject-depth-stage"
     ) {
       targetBaseWidth = 520;
       targetBaseHeight = 325;

@@ -33,6 +33,13 @@ const NEW_COMPONENTS = new Set<string>([
   "radial-iris-switch",
   "magnetic-app-dock",
   "elastic-rubber-slider",
+  "subject-depth-stage",
+  "neon-script-partners",
+  "peel-sticker",
+  "ink-stamp",
+  "pull-cord",
+  "zipper-reveal",
+  "liquid-drag",
   "specular-flip-card",
   "obstacle-reflow-editorial",
   "anisotropic-dial-control",
@@ -1471,7 +1478,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.46.0
+            v1.47.0
           </span>
         </a>
       </div>

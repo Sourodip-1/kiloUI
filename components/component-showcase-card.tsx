@@ -43,6 +43,8 @@ const FULL_BLEED_THUMBNAILS = new Set([
   "folio-spread",
   "shutter-blinds",
   "contact-sheet-loupe",
+  "neon-script-partners",
+  "subject-depth-stage",
 ]);
 
 export function ComponentShowcaseCard({

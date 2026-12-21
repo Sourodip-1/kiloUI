@@ -399,6 +399,13 @@ import {
 import { RadialIrisSwitch, type IrisSurfaceMode } from "@/registry/ui/radial-iris-switch";
 import { MagneticAppDock, type MagneticDockTheme } from "@/registry/ui/magnetic-app-dock";
 import { ElasticRubberSlider, type ElasticSliderTheme } from "@/registry/ui/elastic-rubber-slider";
+import { LiquidDrag, type LiquidDragVariant } from "@/registry/ui/liquid-drag";
+import { NeonScriptPartners, type NeonScriptTheme } from "@/registry/ui/neon-script-partners";
+import { SubjectDepthStage, type SubjectDepthPreset } from "@/registry/ui/subject-depth-stage";
+import { PeelSticker, type PeelStickerPreset } from "@/registry/ui/peel-sticker";
+import { InkStamp, type InkStampType } from "@/registry/ui/ink-stamp";
+import { PullCord, type PullCordFinish } from "@/registry/ui/pull-cord";
+import { ZipperReveal, type ZipperFinish } from "@/registry/ui/zipper-reveal";
 import { SpecularFlipCard, type SpecularCardVariant } from "@/registry/ui/specular-flip-card";
 import { RegistryItem } from "@/registry/registry-data";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
@@ -2687,6 +2694,37 @@ export function ComponentPreviewStage({
   const [madMag, setMadMag] = React.useState<number>(1.55);
   const [ersValue, setErsValue] = React.useState<number>(62);
   const [ersTheme, setErsTheme] = React.useState<ElasticSliderTheme>("dark");
+  const [psPreset, setPsPreset] = React.useState<PeelStickerPreset>("atelier");
+  const [psTheme, setPsTheme] = React.useState<"dark" | "light">("dark");
+  const [psSound, setPsSound] = React.useState<boolean>(true);
+  const [isStamp, setIsStamp] = React.useState<InkStampType>("approved");
+  const [isTheme, setIsTheme] = React.useState<"dark" | "light">("dark");
+  const [isAutoCycle, setIsAutoCycle] = React.useState<boolean>(true);
+  const [isSound, setIsSound] = React.useState<boolean>(true);
+  const [pcFinish, setPcFinish] = React.useState<PullCordFinish>("brass");
+  const [pcSound, setPcSound] = React.useState<boolean>(true);
+  const [zrFinish, setZrFinish] = React.useState<ZipperFinish>("brass");
+  const [zrTheme, setZrTheme] = React.useState<"dark" | "light">("dark");
+  const [zrSound, setZrSound] = React.useState<boolean>(true);
+  const [sdsPreset, setSdsPreset] = React.useState<SubjectDepthPreset>("radial-rush");
+  const [sdsConvex, setSdsConvex] = React.useState<number>(0.48);
+  const [sdsBlur, setSdsBlur] = React.useState<number>(1.1);
+  const [sdsGrain, setSdsGrain] = React.useState<number>(0.45);
+  const [sdsAmp, setSdsAmp] = React.useState<number>(0.3);
+  const [sdsSpeed, setSdsSpeed] = React.useState<number>(0.2);
+  const [sdsAllowUpload, setSdsAllowUpload] = React.useState<boolean>(true);
+  const [sdsClickCycle, setSdsClickCycle] = React.useState<boolean>(false);
+  const [nspTheme, setNspTheme] = React.useState<NeonScriptTheme>("paper");
+  const [nspAccent, setNspAccent] = React.useState<string>("#ff6a13");
+  const [nspGrain, setNspGrain] = React.useState<number>(0.22);
+  const [nspReplay, setNspReplay] = React.useState<number>(0);
+  const [ldVariant, setLdVariant] = React.useState<LiquidDragVariant>("glass");
+  const [ldDistortion, setLdDistortion] = React.useState<number>(1);
+  const [ldDispersion, setLdDispersion] = React.useState<number>(1);
+  const [ldShine, setLdShine] = React.useState<number>(1);
+  const [ldCustom, setLdCustom] = React.useState<number>(0.5);
+  const [ldDuration, setLdDuration] = React.useState<number>(0.85);
+  const [ldLoop, setLdLoop] = React.useState<boolean>(true);
   const [sfcVariant, setSfcVariant] = React.useState<SpecularCardVariant>("obsidian");
   const [sfcTheme, setSfcTheme] = React.useState<"dark" | "light">("dark");
   const [loBg, setLoBg] = React.useState<string>("#0A0A0A");
@@ -3156,6 +3194,13 @@ export function ComponentPreviewStage({
     if (item.name === "radial-iris-switch") {
       return ["midnight", "daylight"];
     }
+    if (item.name === "peel-sticker") return ["atelier", "mono", "object"];
+    if (item.name === "ink-stamp") return ["approved", "verified", "shipped", "draft"];
+    if (item.name === "pull-cord") return ["brass", "graphite"];
+    if (item.name === "zipper-reveal") return ["brass", "steel"];
+    if (item.name === "subject-depth-stage") return ["radial-rush", "cine-convex", "dream-float", "analog-grain", "noir-halftone", "prism-split", "ripple-shock", "pixel-mosaic", "duotone-flash"];
+    if (item.name === "neon-script-partners") return ["paper", "obsidian"];
+    if (item.name === "liquid-drag") return ["glass", "prism-shutter", "mercury-ripple", "silk-fold"];
     if (item.name === "specular-flip-card") {
       return ["obsidian", "silver"];
     }
@@ -3530,6 +3575,20 @@ export function ComponentPreviewStage({
         setMadTheme(v === "light" ? "light" : "dark");
       } else if (item.name === "elastic-rubber-slider") {
         setErsTheme(v === "light" ? "light" : "dark");
+      } else if (item.name === "peel-sticker") {
+        setPsPreset(v as PeelStickerPreset);
+      } else if (item.name === "ink-stamp") {
+        setIsStamp(v as InkStampType);
+      } else if (item.name === "pull-cord") {
+        setPcFinish(v as PullCordFinish);
+      } else if (item.name === "zipper-reveal") {
+        setZrFinish(v as ZipperFinish);
+      } else if (item.name === "subject-depth-stage") {
+        setSdsPreset(v as SubjectDepthPreset);
+      } else if (item.name === "neon-script-partners") {
+        setNspTheme(v as NeonScriptTheme);
+      } else if (item.name === "liquid-drag") {
+        setLdVariant(v as LiquidDragVariant);
       } else if (item.name === "specular-flip-card") {
         setSfcVariant(v as SpecularCardVariant);
       }
@@ -6029,6 +6088,57 @@ export function ComponentPreviewStage({
   value={${ersValue}}
   theme="${ersTheme}"
 />`;
+    } else if (item.name === "peel-sticker") {
+      code = `<PeelSticker
+  preset="${psPreset}"
+  theme="${psTheme}"
+  soundEnabled={${psSound}}
+/>`;
+    } else if (item.name === "ink-stamp") {
+      code = `<InkStamp
+  defaultStamp="${isStamp}"
+  theme="${isTheme}"
+  autoCycle={${isAutoCycle}}
+  soundEnabled={${isSound}}
+/>`;
+    } else if (item.name === "pull-cord") {
+      code = `<PullCord
+  finish="${pcFinish}"
+  soundEnabled={${pcSound}}
+/>`;
+    } else if (item.name === "zipper-reveal") {
+      code = `<ZipperReveal
+  finish="${zrFinish}"
+  theme="${zrTheme}"
+  soundEnabled={${zrSound}}
+/>`;
+    } else if (item.name === "subject-depth-stage") {
+      code = `<SubjectDepthStage
+  preset="${sdsPreset}"
+  convexStrength={${sdsConvex.toFixed(2)}}
+  motionBlur={${sdsBlur.toFixed(2)}}
+  grainStrength={${sdsGrain.toFixed(2)}}
+  sineAmplitude={${sdsAmp.toFixed(1)}}
+  sineSpeed={${sdsSpeed.toFixed(1)}}
+  clickCycle={${sdsClickCycle}}
+  allowUpload={${sdsAllowUpload}}
+/>`;
+    } else if (item.name === "neon-script-partners") {
+      code = `<NeonScriptPartners
+  theme="${nspTheme}"
+  accentColor="${nspAccent}"
+  grainOpacity={${nspGrain.toFixed(2)}}
+/>`;
+    } else if (item.name === "liquid-drag") {
+      code = `<LiquidDrag
+  variant="${ldVariant}"
+  distortion={${ldDistortion}}
+  dispersion={${ldDispersion}}
+  shine={${ldShine}}${ldVariant !== "glass" ? `
+  customParam={${ldCustom}}` : ""}
+  duration={${ldDuration}}
+  loop={${ldLoop}}
+/>`;
     } else if (item.name === "specular-flip-card") {
       code = `<SpecularFlipCard
   variant="${sfcVariant}"
@@ -6702,6 +6812,36 @@ export function ComponentPreviewStage({
     ersTheme,
     sfcVariant,
     sfcTheme,
+    ldVariant,
+    ldDistortion,
+    ldDispersion,
+    ldShine,
+    ldCustom,
+    ldDuration,
+    ldLoop,
+    psPreset,
+    psTheme,
+    psSound,
+    isStamp,
+    isTheme,
+    isAutoCycle,
+    isSound,
+    pcFinish,
+    pcSound,
+    zrFinish,
+    zrTheme,
+    zrSound,
+    nspTheme,
+    nspAccent,
+    nspGrain,
+    sdsPreset,
+    sdsConvex,
+    sdsBlur,
+    sdsGrain,
+    sdsAmp,
+    sdsSpeed,
+    sdsAllowUpload,
+    sdsClickCycle,
     onConfiguredCodeChange,
   ]);
 
@@ -9342,6 +9482,65 @@ export function ComponentPreviewStage({
           )}
 
           {/* Specular Flip Card Live Preview */}
+          {item.name === "peel-sticker" && (
+            <div className="w-full max-w-md mx-auto flex items-center justify-center p-4">
+              <PeelSticker preset={psPreset} theme={psTheme} soundEnabled={psSound} />
+            </div>
+          )}
+
+          {item.name === "ink-stamp" && (
+            <div className="w-full max-w-lg mx-auto flex items-center justify-center p-3">
+              <InkStamp defaultStamp={isStamp} theme={isTheme} autoCycle={isAutoCycle} soundEnabled={isSound} />
+            </div>
+          )}
+
+          {item.name === "pull-cord" && (
+            <div className="w-full max-w-xs h-[320px] mx-auto p-2">
+              <PullCord finish={pcFinish} soundEnabled={pcSound} />
+            </div>
+          )}
+
+          {item.name === "zipper-reveal" && (
+            <div className="w-full max-w-2xl mx-auto flex items-center justify-center p-3">
+              <ZipperReveal finish={zrFinish} theme={zrTheme} soundEnabled={zrSound} />
+            </div>
+          )}
+
+          {item.name === "subject-depth-stage" && (
+            <div className="w-full max-w-sm mx-auto aspect-[3/4] max-h-[440px]">
+              <SubjectDepthStage
+                preset={sdsPreset}
+                convexStrength={sdsConvex}
+                motionBlur={sdsBlur}
+                grainStrength={sdsGrain}
+                sineAmplitude={sdsAmp}
+                sineSpeed={sdsSpeed}
+                clickCycle={sdsClickCycle}
+                allowUpload={sdsAllowUpload}
+              />
+            </div>
+          )}
+
+          {item.name === "neon-script-partners" && (
+            <div className="w-full overflow-hidden rounded-xl border border-[var(--border)]">
+              <NeonScriptPartners
+                key={nspReplay}
+                compact={true}
+                theme={nspTheme}
+                accentColor={nspAccent}
+                grainOpacity={nspGrain}
+              />
+            </div>
+          )}
+
+          {item.name === "liquid-drag" && (
+            <div className="w-full max-w-3xl mx-auto p-2 sm:p-4">
+              <div className="rounded-2xl overflow-hidden">
+                <LiquidDrag key={ldVariant} variant={ldVariant} distortion={ldDistortion} dispersion={ldDispersion} shine={ldShine} customParam={ldCustom} duration={ldDuration} loop={ldLoop} />
+              </div>
+            </div>
+          )}
+
           {item.name === "specular-flip-card" && (
             <div className="w-full max-w-md mx-auto p-2 sm:p-4">
               <SpecularFlipCard variant={sfcVariant} theme={sfcTheme} />
@@ -19300,6 +19499,82 @@ export function ComponentPreviewStage({
               <>
                 <CustomizeTile label="Value"><CustomizeSlider value={ersValue} onChange={setErsValue} min={0} max={100} step={1} formatValue={(v) => `${v}%`} /></CustomizeTile>
                 <CustomizeTile label="Theme"><CustomizeSelect value={ersTheme} onChange={(v) => setErsTheme(v as ElasticSliderTheme)} options={["dark", "light"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "peel-sticker" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={psPreset} onChange={(v) => setPsPreset(v as PeelStickerPreset)} options={["atelier", "mono", "object"]} /></CustomizeTile>
+                <CustomizeTile label="Surface"><CustomizeSelect value={psTheme} onChange={(v) => setPsTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Sound"><CustomizeSwitch checked={psSound} onChange={setPsSound} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "ink-stamp" && (
+              <>
+                <CustomizeTile label="Stamp"><CustomizeSelect value={isStamp} onChange={(v) => setIsStamp(v as InkStampType)} options={["approved", "verified", "shipped", "draft"]} /></CustomizeTile>
+                <CustomizeTile label="Surface"><CustomizeSelect value={isTheme} onChange={(v) => setIsTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Auto Cycle"><CustomizeSwitch checked={isAutoCycle} onChange={setIsAutoCycle} /></CustomizeTile>
+                <CustomizeTile label="Sound"><CustomizeSwitch checked={isSound} onChange={setIsSound} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "pull-cord" && (
+              <>
+                <CustomizeTile label="Finish"><CustomizeSelect value={pcFinish} onChange={(v) => setPcFinish(v as PullCordFinish)} options={["brass", "graphite"]} /></CustomizeTile>
+                <CustomizeTile label="Sound"><CustomizeSwitch checked={pcSound} onChange={setPcSound} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "zipper-reveal" && (
+              <>
+                <CustomizeTile label="Finish"><CustomizeSelect value={zrFinish} onChange={(v) => setZrFinish(v as ZipperFinish)} options={["brass", "steel"]} /></CustomizeTile>
+                <CustomizeTile label="Surface"><CustomizeSelect value={zrTheme} onChange={(v) => setZrTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Sound"><CustomizeSwitch checked={zrSound} onChange={setZrSound} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "subject-depth-stage" && (
+              <>
+                <CustomizeTile label="Preset"><CustomizeSelect value={sdsPreset} onChange={(v) => setSdsPreset(v as SubjectDepthPreset)} options={["radial-rush", "cine-convex", "dream-float", "analog-grain", "noir-halftone", "prism-split", "ripple-shock", "pixel-mosaic", "duotone-flash"]} /></CustomizeTile>
+                <CustomizeTile label="Convex"><CustomizeSlider value={sdsConvex} onChange={setSdsConvex} min={0} max={1} step={0.02} /></CustomizeTile>
+                <CustomizeTile label="Motion Blur"><CustomizeSlider value={sdsBlur} onChange={setSdsBlur} min={0} max={1.5} step={0.05} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={sdsGrain} onChange={setSdsGrain} min={0} max={1} step={0.05} /></CustomizeTile>
+                <CustomizeTile label="Sine Wave"><CustomizeSlider value={sdsAmp} onChange={setSdsAmp} min={0} max={2} step={0.1} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={sdsSpeed} onChange={setSdsSpeed} min={0.2} max={2.5} step={0.1} /></CustomizeTile>
+                <CustomizeTile label="Click Cycle"><CustomizeSwitch checked={sdsClickCycle} onChange={setSdsClickCycle} /></CustomizeTile>
+                <CustomizeTile label="Drop Slots"><CustomizeSwitch checked={sdsAllowUpload} onChange={setSdsAllowUpload} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "neon-script-partners" && (
+              <>
+                <CustomizeTile label="Surface"><CustomizeSelect value={nspTheme} onChange={(v) => setNspTheme(v as NeonScriptTheme)} options={["paper", "obsidian"]} /></CustomizeTile>
+                <CustomizeTile label="Ink"><CustomizeSelect value={nspAccent} onChange={(v) => setNspAccent(v)} options={["#ff6a13", "#2563eb", "#16a34a", "#dc2626"]} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={nspGrain} onChange={setNspGrain} min={0} max={0.4} step={0.02} /></CustomizeTile>
+                <CustomizeTile label="Animation">
+                  <button
+                    type="button"
+                    onClick={() => setNspReplay((n) => n + 1)}
+                    className="h-7 px-3 rounded border border-[var(--border)] bg-[var(--surface-secondary)] text-[11px] font-mono text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors cursor-pointer"
+                  >
+                    Replay
+                  </button>
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "liquid-drag" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={ldVariant} onChange={(v) => setLdVariant(v as LiquidDragVariant)} options={["glass", "prism-shutter", "mercury-ripple", "silk-fold"]} /></CustomizeTile>
+                <CustomizeTile label="Distortion"><CustomizeSlider value={ldDistortion} onChange={setLdDistortion} min={0} max={2} step={0.05} /></CustomizeTile>
+                <CustomizeTile label="Dispersion"><CustomizeSlider value={ldDispersion} onChange={setLdDispersion} min={0} max={2} step={0.05} /></CustomizeTile>
+                <CustomizeTile label="Shine"><CustomizeSlider value={ldShine} onChange={setLdShine} min={0} max={2} step={0.05} /></CustomizeTile>
+                {ldVariant !== "glass" && (
+                  <CustomizeTile label={ldVariant === "prism-shutter" ? "Glass Reeds" : ldVariant === "mercury-ripple" ? "Ripple Density" : "Curl Angle"}><CustomizeSlider value={ldCustom} onChange={setLdCustom} min={0} max={1} step={0.02} /></CustomizeTile>
+                )}
+                <CustomizeTile label="Duration"><CustomizeSlider value={ldDuration} onChange={setLdDuration} min={0.3} max={1.6} step={0.05} unit="s" /></CustomizeTile>
+                <CustomizeTile label="Loop"><CustomizeSwitch checked={ldLoop} onChange={setLdLoop} /></CustomizeTile>
               </>
             )}
 
