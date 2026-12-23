@@ -245,6 +245,7 @@ import { DiagonalBandMarquee } from "@/registry/ui/diagonal-band-marquee";
 import { ChromaticRidges, ChromaticRidgesBlend } from "@/registry/ui/chromatic-ridges";
 import { KineticProjectGrid, KineticDistortionMode } from "@/registry/ui/kinetic-project-grid";
 import { DotMatrixSignIn } from "@/registry/ui/dot-matrix-signin";
+import { NoelSnowAuth, type NoelLightMode, type NoelTheme } from "@/registry/ui/noel-snow-auth";
 import {
   LatticeLoader,
   LatticeStatus,
@@ -407,7 +408,7 @@ import { InkStamp, type InkStampType } from "@/registry/ui/ink-stamp";
 import { PullCord, type PullCordFinish } from "@/registry/ui/pull-cord";
 import { ZipperReveal, type ZipperFinish } from "@/registry/ui/zipper-reveal";
 import { SpecularFlipCard, type SpecularCardVariant } from "@/registry/ui/specular-flip-card";
-import { RegistryItem } from "@/registry/registry-data";
+import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
   VectorKiloLogo,
@@ -2344,6 +2345,10 @@ export function ComponentPreviewStage({
   const [kpgScramble, setKpgScramble] = React.useState<boolean>(true);
   // Dot Matrix Sign In state
   const [dmSignInStyle, setDmSignInStyle] = React.useState<"column" | "floating">("column");
+  const [noelTheme, setNoelTheme] = React.useState<NoelTheme>("dark");
+  const [noelLightMode, setNoelLightMode] = React.useState<NoelLightMode>("warm");
+  const [noelEnableSnow, setNoelEnableSnow] = React.useState(true);
+  const [noelShowControls, setNoelShowControls] = React.useState(true);
   const [dmSignInDotColor, setDmSignInDotColor] = React.useState<string>("#ffffff");
   const [dmSignInDotSize, setDmSignInDotSize] = React.useState<number>(2.5);
   const [dmSignInDotGap, setDmSignInDotGap] = React.useState<number>(11);
@@ -3058,6 +3063,7 @@ export function ComponentPreviewStage({
     if (item.name === "scroll-marquee") return ["scroll-left", "scroll-right", "dual-scroll", "velocity-skew"];
     if (item.name === "kinetic-text") return ["rubber-band", "wave-ripple", "scramble-decode", "magnetic-tilt"];
     if (item.name === "minimalist-login") return ["sharp-edges", "rounded-corners"];
+    if (item.name === "noel-snow-auth") return ["dark", "light"];
     if (item.name === "dot-matrix-signin") return ["column", "floating"];
     if (item.name === "lattice-loader") return ["pill", "inline", "card"];
     if (item.name === "prompt-bar") return ["default", "floating", "minimal"];
@@ -3403,6 +3409,7 @@ export function ComponentPreviewStage({
       else if (item.name === "scroll-marquee") setMarqueeVariant((v as any) || "scroll-left");
       else if (item.name === "kinetic-text") setKineticVariant((v as any) || "rubber-band");
       else if (item.name === "minimalist-login") setLoginVariant(v as any);
+      else if (item.name === "noel-snow-auth") setNoelTheme(v as NoelTheme);
       else if (item.name === "dot-matrix-signin") setDmSignInStyle(v as "column" | "floating");
       else if (item.name === "lattice-loader") setLlVariant(v as LatticeVariant);
       else if (item.name === "prompt-bar") setPbVariant(v as PromptBarVariant);
@@ -3999,7 +4006,9 @@ export function ComponentPreviewStage({
                                     ? kineticVariant
                                     : item.name === "minimalist-login"
                                       ? loginVariant
-                                      : item.name === "concave-carousel"
+                                      : item.name === "noel-snow-auth"
+                                        ? noelTheme
+                                        : item.name === "concave-carousel"
                                         ? concavePreset
                                         : item.name === "prismatic-slats-bg"
                                           ? slatPreset
@@ -4731,6 +4740,13 @@ export function ComponentPreviewStage({
   defaultTab="${bpLoginDefaultTab}"${bpExpandRatio !== 1.42 ? `\n  expandRatio={${bpExpandRatio}}` : ""}${!bpNeighborWave ? `\n  neighborWave={false}` : ""}${bpRotationY !== -26 ? `\n  rotationY={${bpRotationY}}` : ""}${bpRotationX !== 3 ? `\n  rotationX={${bpRotationX}}` : ""}
   onLogin={(data) => console.log("Login submitted:", data)}
   onSignUp={(data) => console.log("Sign-up submitted:", data)}
+/>`;
+    } else if (item.name === "noel-snow-auth") {
+      code = `<NoelSnowAuth
+  defaultTheme="${noelTheme}"
+  defaultLightMode="${noelLightMode}"${!noelEnableSnow ? `\n  enablePanelSnow={false}` : ""}${!noelShowControls ? `\n  showSceneControls={false}` : ""}
+  onSignIn={(data) => console.log("Sign in:", data)}
+  onSignUp={(data) => console.log("Sign up:", data)}
 />`;
     } else if (item.name === "concave-carousel") {
       code = `<ConcaveCarousel
@@ -8534,6 +8550,18 @@ export function ComponentPreviewStage({
                 neighborWave={bpNeighborWave}
                 rotationY={bpRotationY}
                 rotationX={bpRotationX}
+              />
+            </div>
+          )}
+
+          {/* Noël Snow Auth Live Preview */}
+          {item.name === "noel-snow-auth" && (
+            <div className="w-full">
+              <NoelSnowAuth
+                defaultTheme={noelTheme}
+                defaultLightMode={noelLightMode}
+                enablePanelSnow={noelEnableSnow}
+                showSceneControls={noelShowControls}
               />
             </div>
           )}
@@ -18740,6 +18768,15 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Distortion"><CustomizeSelect value={kpgDistortion} onChange={(v) => setKpgDistortion(v as KineticDistortionMode)} options={["convex", "concave", "ribbon", "fisheye", "trapezoid", "parallax"]} /></CustomizeTile>
                 <CustomizeTile label="Max Curve"><CustomizeSlider value={kpgMaxSkew} onChange={setKpgMaxSkew} min={0} max={10} step={0.5} formatValue={(v) => `${v}°`} /></CustomizeTile>
                 <CustomizeTile label="Scramble On View"><CustomizeSwitch checked={kpgScramble} onChange={setKpgScramble} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "noel-snow-auth" && (
+              <>
+                <CustomizeTile label="Theme"><CustomizeSelect value={noelTheme} onChange={(v) => setNoelTheme(v as NoelTheme)} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Light Mode"><CustomizeSelect value={noelLightMode} onChange={(v) => setNoelLightMode(v as NoelLightMode)} options={["warm", "festive", "chase", "radiant"]} /></CustomizeTile>
+                <CustomizeTile label="Panel Snow"><CustomizeSwitch checked={noelEnableSnow} onChange={setNoelEnableSnow} /></CustomizeTile>
+                <CustomizeTile label="Scene Controls"><CustomizeSwitch checked={noelShowControls} onChange={setNoelShowControls} /></CustomizeTile>
               </>
             )}
 

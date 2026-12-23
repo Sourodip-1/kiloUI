@@ -1,4 +1,4 @@
-import { RegistryItem } from "@/registry/registry-data";
+import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 
 export interface SmartSearchMatch {
   item: RegistryItem;
@@ -447,11 +447,14 @@ export function smartSearchRegistry(
     const catLower = item.category.toLowerCase();
     const descLower = item.description.toLowerCase();
     const depsLower = (item.dependencies ?? []).join(" ").toLowerCase();
-    const fullText = `${titleLower} ${nameLower} ${catLower} ${descLower} ${depsLower}`;
+    const tagsLower = (item.tags ?? []).map((t) => t.toLowerCase());
+    const tagsJoined = tagsLower.join(" ");
+    const fullText = `${titleLower} ${nameLower} ${catLower} ${descLower} ${depsLower} ${tagsJoined}`;
 
     let lexicalScore = 0;
     let matchedTitleOrName = false;
     let matchedDep = false;
+    let matchedTag = false;
 
     if (nameLower === q || titleLower === q) {
       lexicalScore += 140;
@@ -469,6 +472,19 @@ export function smartSearchRegistry(
 
     if (q.length > 2 && catLower.includes(q)) {
       lexicalScore += 36;
+    }
+
+    if (tagsLower.length > 0) {
+      if (tagsLower.includes(q)) {
+        lexicalScore += 85;
+        matchedTag = true;
+      } else if (
+        (q.length > 2 && tagsLower.some((t) => t.includes(q))) ||
+        tokens.some((tok) => tagsLower.includes(tok))
+      ) {
+        lexicalScore += 40;
+        matchedTag = true;
+      }
     }
 
     if (depsLower && ((q.length > 2 && depsLower.includes(q)) || tokens.some((t) => hasWord(depsLower, t)))) {
@@ -537,6 +553,7 @@ export function smartSearchRegistry(
       conceptPrimaryScore > 0 ||
       matchedTitleOrName ||
       matchedDep ||
+      matchedTag ||
       (!primaryCluster && catLower.includes(q));
 
     if (isPrimary) {

@@ -1,22 +1,25 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import {
   Search,
   ChevronDown,
   Check,
   Copy,
-  Sparkles,
-  Layers,
   Box,
   RotateCcw,
-  SlidersHorizontal,
   Play,
   MousePointer,
   Repeat,
 } from "lucide-react";
 import { ICONS_LIST, IconItem } from "@/registry/icons-data";
+import {
+  GEMINI_ICONS_LIST,
+  GEMINI_ICON_CATEGORIES,
+  GEMINI_ICONS_SPACE_TAG,
+  GEMINI_MONOLINE_CSS,
+  GeminiIconItem,
+} from "@/registry/gemini-icons-data";
 import { AiryBreadcrumbs } from "@/components/airy-breadcrumbs";
 import { cn } from "@/lib/utils";
 
@@ -358,10 +361,10 @@ function VectrMenuIconCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "group relative flex flex-col items-center justify-center p-3.5 rounded-xl border transition-all text-center select-none cursor-pointer",
+        "group relative flex flex-col items-center justify-center p-3.5 rounded-xl border border-transparent transition-colors text-center select-none cursor-pointer",
         effectiveOpen
-          ? "border-[var(--accent-green)]/70 bg-[var(--surface-secondary)] shadow-sm"
-          : "border-[var(--border)] bg-[var(--surface-secondary)]/40 hover:bg-[var(--surface-secondary)] hover:border-[var(--border-hover)]"
+          ? "bg-[var(--surface-secondary)]"
+          : "hover:bg-[var(--surface-secondary)]/70"
       )}
       title={
         triggerMode === "click"
@@ -389,24 +392,116 @@ function VectrMenuIconCard({
         style={{ width: size, height: size }}
       />
 
-      <span className="mt-2 text-xs font-sans font-medium text-[var(--text-primary)] line-clamp-1">
+      <span className="mt-2 text-xs font-sans font-normal text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] truncate max-w-full transition-colors">
         {icon.name}
       </span>
-      <div className="flex items-center gap-1.5 mt-0.5">
-        <span className="text-[10px] font-mono text-[var(--text-muted)]">
-          {icon.category}
+      <span className="text-[10px] font-mono text-[var(--text-muted)] mt-0.5 truncate max-w-full">
+        {icon.category}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * GeminiIconCard: Card for monoline icons inside the "Gemini Style Icons" Space.
+ * Supports hover-to-animate, always-animated, and static modes with live stroke/size/color.
+ */
+function GeminiIconCard({
+  icon,
+  motionMode,
+  strokeWidth,
+  size,
+  color,
+  isSelected,
+  isCopied,
+  onCopy,
+}: {
+  icon: GeminiIconItem;
+  motionMode: "hover" | "animated" | "static";
+  strokeWidth: number;
+  size: number;
+  color: string;
+  isSelected: boolean;
+  isCopied: boolean;
+  onCopy: (icon: GeminiIconItem, variant: "static" | "animated") => void;
+}) {
+  const [isHovered, setIsHovered] = React.useState(false);
+  const shouldAnimate = motionMode === "animated" || (motionMode === "hover" && isHovered);
+
+  const svgHtml = React.useMemo(() => {
+    const raw = shouldAnimate ? icon.animatedSvg : icon.staticSvg;
+    return raw
+      .replaceAll('stroke-width="1.75"', `stroke-width="${strokeWidth}"`)
+      .replace(/width="[0-9]+"/, `width="${size}"`)
+      .replace(/height="[0-9]+"/, `height="${size}"`);
+  }, [icon.animatedSvg, icon.staticSvg, shouldAnimate, strokeWidth, size]);
+
+  const primaryVariant: "static" | "animated" = motionMode === "static" ? "static" : "animated";
+  const alternateVariant: "static" | "animated" = primaryVariant === "static" ? "animated" : "static";
+
+  return (
+    <div
+      onClick={() => onCopy(icon, primaryVariant)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onCopy(icon, primaryVariant);
+        }
+      }}
+      className={cn(
+        "group relative flex flex-col items-center justify-center p-3.5 rounded-xl border border-transparent transition-colors text-center select-none cursor-pointer",
+        "focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-hover)]",
+        isSelected
+          ? "bg-[var(--surface-secondary)]"
+          : "hover:bg-[var(--surface-secondary)]/70"
+      )}
+      title={`Click to copy ${primaryVariant} SVG`}
+    >
+      {/* Secondary quick-copy button for alternate variant */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onCopy(icon, alternateVariant);
+        }}
+        title={`Copy ${alternateVariant} SVG`}
+        className="absolute top-2 right-2 px-1.5 py-0.5 rounded-md opacity-0 group-hover:opacity-100 hover:bg-[var(--surface-tertiary)] text-[9px] font-mono uppercase tracking-wide text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all cursor-pointer z-10"
+      >
+        {alternateVariant === "static" ? "SVG" : "Anim"}
+      </button>
+
+      {/* Icon Glyph Container */}
+      <div
+        dangerouslySetInnerHTML={{ __html: svgHtml }}
+        className="flex items-center justify-center text-[var(--text-primary)] transition-transform group-hover:scale-105 pointer-events-none"
+        style={{
+          width: size,
+          height: size,
+          color: color === "currentColor" ? undefined : color,
+        }}
+      />
+
+      <span className="mt-2.5 text-xs font-sans font-normal text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] truncate max-w-full transition-colors">
+        {icon.name}
+      </span>
+
+      {/* Floating copy feedback */}
+      {isCopied && (
+        <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-[var(--text-primary)] text-[var(--bg-main)] font-medium animate-in fade-in z-20">
+          Copied!
         </span>
-        {effectiveOpen && (
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)] animate-pulse" />
-        )}
-      </div>
+      )}
     </div>
   );
 }
 
 export default function IconsPage() {
-  // Global Tab: Standard Clean Icons (Image 1) vs Animated Motion & Loaders
-  const [activeTab, setActiveTab] = React.useState<"standard" | "animated">("standard");
+  // Global Tab: Standard Clean Icons vs Gemini Style Icons Space vs Animated Motion & Loaders
+  const [activeTab, setActiveTab] = React.useState<"standard" | "gemini" | "animated">("standard");
 
   /* ─────────────────────────────────────────────────────────────────── */
   /* 1. Interface Icons State (Matching Image 1)                          */
@@ -425,6 +520,21 @@ export default function IconsPage() {
   const [selectedIconId, setSelectedIconId] = React.useState<string>("search");
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
+
+  /* ─────────────────────────────────────────────────────────────────── */
+  /* 1b. Gemini Style Icons Space State                                  */
+  /* ─────────────────────────────────────────────────────────────────── */
+  const [geminiSearchQuery, setGeminiSearchQuery] = React.useState("");
+  const [geminiMotionMode, setGeminiMotionMode] = React.useState<"hover" | "animated" | "static">("hover");
+  const [geminiStrokeWidth, setGeminiStrokeWidth] = React.useState<1.25 | 1.5 | 1.75 | 2>(1.75);
+  const [geminiSize, setGeminiSize] = React.useState<24 | 32 | 40>(32);
+  const [geminiColor, setGeminiColor] = React.useState<string>("currentColor");
+  const [selectedGeminiCats, setSelectedGeminiCats] = React.useState<string[]>([
+    ...GEMINI_ICON_CATEGORIES,
+  ]);
+  const [isGeminiCatsOpen, setIsGeminiCatsOpen] = React.useState(true);
+  const [selectedGeminiId, setSelectedGeminiId] = React.useState<string | null>(null);
+  const [copiedGeminiId, setCopiedGeminiId] = React.useState<string | null>(null);
 
   /* ─────────────────────────────────────────────────────────────────── */
   /* 2. Motion Icons & Loaders State (Right-side customization)          */
@@ -546,6 +656,27 @@ export default function IconsPage() {
     );
   };
 
+  const toggleGeminiCat = (cat: string) => {
+    setSelectedGeminiCats((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
+    );
+  };
+
+  // Filtered Gemini Style Icons
+  const filteredGeminiIcons = React.useMemo(() => {
+    const q = geminiSearchQuery.trim().toLowerCase();
+    return GEMINI_ICONS_LIST.filter((icon) => {
+      const matchesSearch =
+        !q ||
+        icon.name.toLowerCase().includes(q) ||
+        icon.id.toLowerCase().includes(q) ||
+        icon.category.toLowerCase().includes(q) ||
+        icon.tags.some((t) => t.toLowerCase().includes(q));
+      const matchesCat = selectedGeminiCats.includes(icon.category);
+      return matchesSearch && matchesCat;
+    });
+  }, [geminiSearchQuery, selectedGeminiCats]);
+
   // Filtered standard icons
   const filteredIcons = React.useMemo(() => {
     return ICONS_LIST.filter((icon) => {
@@ -619,6 +750,21 @@ export default function IconsPage() {
     }
   };
 
+  const handleCopyGeminiIcon = (icon: GeminiIconItem, variant: "static" | "animated") => {
+    setSelectedGeminiId(icon.id);
+    const raw = variant === "animated" ? icon.animatedSvg : icon.staticSvg;
+    const svgCode = raw.replaceAll('stroke-width="1.75"', `stroke-width="${geminiStrokeWidth}"`);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(svgCode);
+      setCopiedGeminiId(icon.id);
+      setToastMessage(
+        `Copied "${icon.name}" (${variant === "animated" ? "Animated" : "Static"} SVG) to clipboard`
+      );
+      setTimeout(() => setCopiedGeminiId(null), 1800);
+      setTimeout(() => setToastMessage(null), 2400);
+    }
+  };
+
   /* ─────────────────────────────────────────────────────────────────── */
   /* SVG String Transformers for Loaders & Menu Icons                    */
   /* ─────────────────────────────────────────────────────────────────── */
@@ -644,6 +790,13 @@ export default function IconsPage() {
     { name: "Media", count: ICONS_LIST.filter((i) => i.category === "Media").length },
     { name: "Status", count: ICONS_LIST.filter((i) => i.category === "Status").length },
   ];
+
+  const geminiCategoryList = React.useMemo(() => {
+    return GEMINI_ICON_CATEGORIES.map((name) => ({
+      name,
+      count: GEMINI_ICONS_LIST.filter((i) => i.category === name).length,
+    }));
+  }, []);
 
   const appCategoryList = React.useMemo(() => {
     const defaults = [
@@ -687,10 +840,10 @@ export default function IconsPage() {
   return (
     <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 select-none">
       {/* Global CSS injection for SVG keyframe animations */}
-      <style dangerouslySetInnerHTML={{ __html: MASTER_LOADER_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: `${MASTER_LOADER_CSS}\n${GEMINI_MONOLINE_CSS}` }} />
 
       {/* 1. Header with Breadcrumbs & Title — Branded as Kilo/Icons */}
-      <div className="space-y-2 border-b border-[var(--border)] pb-6">
+      <div className="space-y-2 border-b border-[var(--border-subtle)] pb-6">
         <AiryBreadcrumbs
           variant="open"
           items={[
@@ -700,54 +853,62 @@ export default function IconsPage() {
           ]}
         />
 
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-2">
           <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text-primary)] font-mono">
-                Kilo<span className="text-[var(--accent-green)]">/</span>Icons
-              </h1>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-[var(--surface-secondary)] border border-[var(--border)] text-[var(--accent-green)] font-semibold">
-                Collection
-              </span>
-            </div>
+            <h1 className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text-primary)] font-mono">
+              Kilo<span className="text-[var(--text-muted)]">/</span>Icons
+            </h1>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
-              A crafted collection of clean vector icons, morphing menu actions, and responsive SVG loaders.
+              Clean vector icons, morphing menu actions, and SVG loaders.
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             {/* View Mode Tabs */}
-            <div className="inline-flex items-center p-1 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] text-xs font-mono">
+            <div className="inline-flex items-center p-1 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setActiveTab("standard")}
                 className={cn(
-                  "px-3 py-1.5 rounded-md transition-colors cursor-pointer",
+                  "px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap",
                   activeTab === "standard"
-                    ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] font-semibold shadow-2xs"
+                    ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] font-medium"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 )}
               >
-                Interface Icons ({ICONS_LIST.length})
+                Interface ({ICONS_LIST.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("gemini")}
+                className={cn(
+                  "px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap",
+                  activeTab === "gemini"
+                    ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] font-medium"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                )}
+              >
+                {GEMINI_ICONS_SPACE_TAG} ({GEMINI_ICONS_LIST.length})
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("animated")}
                 className={cn(
-                  "px-3 py-1.5 rounded-md transition-colors cursor-pointer flex items-center gap-1.5",
+                  "px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap",
                   activeTab === "animated"
-                    ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] font-semibold shadow-2xs"
+                    ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] font-medium"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 )}
               >
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-green)]" />
-                <span>Motion & Loaders ({animatedAppIcons.length + animatedIcons.length + animatedLoaders.length || 104})</span>
+                Motion & Loaders ({animatedAppIcons.length + animatedIcons.length + animatedLoaders.length || 104})
               </button>
             </div>
 
-            <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums">
+            <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums whitespace-nowrap">
               {activeTab === "standard"
                 ? `${filteredIcons.length} icons`
+                : activeTab === "gemini"
+                ? `${filteredGeminiIcons.length} icons`
                 : `${filteredAnimatedAppIcons.length + filteredAnimatedIcons.length + filteredAnimatedLoaders.length} icons`}
             </span>
           </div>
@@ -758,7 +919,7 @@ export default function IconsPage() {
       {activeTab === "standard" ? (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
           {/* LEFT 3 COLS: Standard Interface Icon Grid Container */}
-          <div className="lg:col-span-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8 min-h-[520px]">
+          <div className="lg:col-span-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-8 min-h-[520px]">
             {filteredIcons.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-64 text-center space-y-2">
                 <Box className="h-8 w-8 text-[var(--text-muted)] opacity-50" />
@@ -769,7 +930,7 @@ export default function IconsPage() {
                     setSearchQuery("");
                     setSelectedCategories(["Navigation", "Actions", "Interface", "Media", "Status"]);
                   }}
-                  className="text-xs font-mono text-[var(--accent-green)] hover:underline cursor-pointer"
+                  className="text-xs font-mono text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--text-secondary)] cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -786,11 +947,11 @@ export default function IconsPage() {
                       type="button"
                       onClick={() => handleCopyIcon(icon)}
                       className={cn(
-                        "group relative flex flex-col items-center justify-center p-3 rounded-xl transition-all cursor-pointer text-center",
-                        "focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-green)]",
+                        "group relative flex flex-col items-center justify-center p-3 rounded-xl transition-colors cursor-pointer text-center border border-transparent",
+                        "focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-hover)]",
                         isSelected
-                          ? "bg-[var(--surface-secondary)] border border-[var(--border)] shadow-xs"
-                          : "hover:bg-[var(--surface-secondary)]/50 border border-transparent"
+                          ? "bg-[var(--surface-secondary)]"
+                          : "hover:bg-[var(--surface-secondary)]/70"
                       )}
                       title={`Click to copy <${icon.name} />`}
                     >
@@ -810,7 +971,7 @@ export default function IconsPage() {
 
                       {/* Floating copy feedback */}
                       {isCopied && (
-                        <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-[var(--accent-green)] text-[var(--bg-main)] font-semibold shadow-xs animate-in fade-in">
+                        <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-[var(--text-primary)] text-[var(--bg-main)] font-medium animate-in fade-in">
                           Copied!
                         </span>
                       )}
@@ -821,9 +982,9 @@ export default function IconsPage() {
             )}
           </div>
 
-          {/* RIGHT COL: Interface Filters Panel matching Image 1 */}
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 space-y-6">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+          {/* RIGHT COL: Interface Filters Panel */}
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 space-y-6">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
               Filters
             </h3>
 
@@ -835,7 +996,7 @@ export default function IconsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search icons..."
-                className="w-full h-8.5 rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)]/60 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-green)] transition-colors font-mono"
+                className="w-full h-8.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)]/60 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--border-hover)] transition-colors font-mono"
               />
             </div>
 
@@ -889,7 +1050,7 @@ export default function IconsPage() {
             </div>
 
             {/* 3. Stroke Width Selector */}
-            <div className="space-y-3 pt-3 border-t border-[var(--border)]">
+            <div className="space-y-3 pt-3 border-t border-[var(--border-subtle)]">
               <span className="block text-xs font-sans font-medium text-[var(--text-primary)]">
                 Stroke
               </span>
@@ -920,7 +1081,7 @@ export default function IconsPage() {
             </div>
 
             {/* 4. Style Selector (Outline vs Solid) */}
-            <div className="space-y-3 pt-3 border-t border-[var(--border)]">
+            <div className="space-y-3 pt-3 border-t border-[var(--border-subtle)]">
               <span className="block text-xs font-sans font-medium text-[var(--text-primary)]">
                 Style
               </span>
@@ -954,6 +1115,316 @@ export default function IconsPage() {
             </div>
           </div>
         </div>
+      ) : activeTab === "gemini" ? (
+        /* ─────────────────────────────────────────────────────────────────── */
+        /* GEMINI STYLE ICONS SPACE: Left Grid (3 cols) + Right Controls Panel */
+        /* ─────────────────────────────────────────────────────────────────── */
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+          {/* LEFT 3 COLS: Monoline Space Container */}
+          <div className="lg:col-span-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-7 space-y-5 min-h-[520px]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border-subtle)] pb-4 gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="font-mono text-sm font-medium text-[var(--text-primary)]">
+                    Monoline Space
+                  </h3>
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[var(--surface-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                    {GEMINI_ICONS_SPACE_TAG}
+                  </span>
+                  <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums">
+                    {filteredGeminiIcons.length} / {GEMINI_ICONS_LIST.length}
+                  </span>
+                </div>
+                <p className="text-xs text-[var(--text-muted)] mt-1">
+                  Paired static and animated monoline SVGs. Click an icon to copy.
+                </p>
+              </div>
+              <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
+                Mode:{" "}
+                {geminiMotionMode === "hover"
+                  ? "Hover"
+                  : geminiMotionMode === "animated"
+                  ? "Animated"
+                  : "Static"}
+              </span>
+            </div>
+
+            {filteredGeminiIcons.length === 0 ? (
+              <div className="flex flex-col items-center justify-center h-64 text-center space-y-2">
+                <Box className="h-8 w-8 text-[var(--text-muted)] opacity-50" />
+                <p className="text-sm font-mono text-[var(--text-secondary)]">
+                  No Gemini Style Icons match your filters
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGeminiSearchQuery("");
+                    setSelectedGeminiCats([...GEMINI_ICON_CATEGORIES]);
+                  }}
+                  className="text-xs font-mono text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--text-secondary)] cursor-pointer"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-y-5 gap-x-2">
+                {filteredGeminiIcons.map((icon) => (
+                  <GeminiIconCard
+                    key={icon.id}
+                    icon={icon}
+                    motionMode={geminiMotionMode}
+                    strokeWidth={geminiStrokeWidth}
+                    size={geminiSize}
+                    color={geminiColor}
+                    isSelected={selectedGeminiId === icon.id}
+                    isCopied={copiedGeminiId === icon.id}
+                    onCopy={handleCopyGeminiIcon}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT COL: Filters Panel */}
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 space-y-6">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Filters
+            </h3>
+
+            {/* 1. Search Box */}
+            <div className="relative">
+              <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--text-muted)] pointer-events-none" />
+              <input
+                type="text"
+                value={geminiSearchQuery}
+                onChange={(e) => setGeminiSearchQuery(e.target.value)}
+                placeholder="Search icons..."
+                className="w-full h-8.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)]/60 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--border-hover)] transition-colors font-mono"
+              />
+            </div>
+
+            {/* 2. Motion Mode Switcher */}
+            <div className="space-y-2.5">
+              <span className="block text-xs font-sans font-medium text-[var(--text-primary)]">
+                Motion Mode
+              </span>
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[var(--surface-secondary)]/60 border border-[var(--border-subtle)]">
+                {[
+                  { id: "hover", label: "Hover" },
+                  { id: "animated", label: "Animated" },
+                  { id: "static", label: "Static" },
+                ].map((mode) => {
+                  const isSelected = geminiMotionMode === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => setGeminiMotionMode(mode.id as "hover" | "animated" | "static")}
+                      className={cn(
+                        "py-1 rounded text-xs font-mono transition-colors cursor-pointer",
+                        isSelected
+                          ? "bg-[var(--surface-elevated)] text-[var(--text-primary)] font-medium"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      )}
+                    >
+                      {mode.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Stroke Width Selector */}
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-sans font-medium text-[var(--text-primary)]">
+                  Stroke Width
+                </span>
+                <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums">
+                  {geminiStrokeWidth}px
+                </span>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {([1.25, 1.5, 1.75, 2] as const).map((sw) => {
+                  const isSelected = geminiStrokeWidth === sw;
+                  return (
+                    <button
+                      key={sw}
+                      type="button"
+                      onClick={() => setGeminiStrokeWidth(sw)}
+                      className={cn(
+                        "py-1 rounded-md text-xs font-mono border transition-colors cursor-pointer text-center",
+                        isSelected
+                          ? "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-main)] font-medium"
+                          : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/50"
+                      )}
+                    >
+                      {sw}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 4. Icon Size Selector */}
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-sans font-medium text-[var(--text-primary)]">
+                  Icon Size
+                </span>
+                <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums">
+                  {geminiSize}px
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {([24, 32, 40] as const).map((sz) => {
+                  const isSelected = geminiSize === sz;
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setGeminiSize(sz)}
+                      className={cn(
+                        "py-1 rounded-md text-xs font-mono border transition-colors cursor-pointer text-center",
+                        isSelected
+                          ? "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-main)] font-medium"
+                          : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/50"
+                      )}
+                    >
+                      {sz}px
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 5. Color Accent Swatches */}
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-sans font-medium text-[var(--text-primary)]">
+                  Color
+                </span>
+                <span className="text-[11px] font-mono text-[var(--text-muted)] uppercase">
+                  {geminiColor === "currentColor" ? "Theme" : geminiColor}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                {[
+                  { color: "currentColor", label: "Theme" },
+                  { color: "#4285f4", label: "Blue" },
+                  { color: "#8bc49a", label: "Sage" },
+                  { color: "#6366f1", label: "Indigo" },
+                  { color: "#22d3ee", label: "Cyan" },
+                  { color: "#fb7185", label: "Rose" },
+                ].map((item) => {
+                  const isSelected = geminiColor.toLowerCase() === item.color.toLowerCase();
+                  return (
+                    <button
+                      key={item.color}
+                      type="button"
+                      onClick={() => setGeminiColor(item.color)}
+                      title={item.label}
+                      className={cn(
+                        "h-5.5 w-5.5 rounded-full border transition-transform cursor-pointer relative",
+                        isSelected
+                          ? "scale-110 border-[var(--text-primary)] ring-1 ring-[var(--text-primary)] ring-offset-2 ring-offset-[var(--surface-elevated)]"
+                          : "border-[var(--border)] opacity-80 hover:opacity-100 hover:scale-105"
+                      )}
+                      style={{
+                        background:
+                          item.color === "currentColor"
+                            ? "linear-gradient(135deg, var(--text-primary) 50%, var(--surface-secondary) 50%)"
+                            : item.color,
+                      }}
+                    />
+                  );
+                })}
+                <label className="relative flex items-center cursor-pointer ml-auto" title="Custom color">
+                  <input
+                    type="color"
+                    value={geminiColor === "currentColor" ? "#f2f2f0" : geminiColor}
+                    onChange={(e) => setGeminiColor(e.target.value)}
+                    className="sr-only"
+                  />
+                  <div
+                    className="h-5.5 w-5.5 rounded-md border border-[var(--border)] hover:border-[var(--border-hover)] transition-colors"
+                    style={{
+                      backgroundColor: geminiColor === "currentColor" ? "var(--text-primary)" : geminiColor,
+                    }}
+                  />
+                </label>
+              </div>
+            </div>
+
+            {/* 6. Categories Accordion */}
+            <div className="space-y-3 pt-3 border-t border-[var(--border-subtle)]">
+              <button
+                type="button"
+                onClick={() => setIsGeminiCatsOpen(!isGeminiCatsOpen)}
+                className="flex items-center justify-between w-full text-xs font-sans font-medium text-[var(--text-primary)] cursor-pointer"
+              >
+                <span>Categories</span>
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 text-[var(--text-muted)] transition-transform duration-200",
+                    isGeminiCatsOpen ? "rotate-0" : "-rotate-90"
+                  )}
+                />
+              </button>
+
+              {isGeminiCatsOpen && (
+                <div className="space-y-2 pt-1 pl-0.5">
+                  {geminiCategoryList.map((cat) => {
+                    const isChecked = selectedGeminiCats.includes(cat.name);
+                    return (
+                      <label
+                        key={cat.name}
+                        onClick={() => toggleGeminiCat(cat.name)}
+                        className="flex items-center justify-between text-xs font-sans text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer select-none py-0.5"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className={cn(
+                              "h-4 w-4 rounded border flex items-center justify-center transition-colors",
+                              isChecked
+                                ? "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-main)]"
+                                : "border-[var(--border)] bg-transparent"
+                            )}
+                          >
+                            {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                          </div>
+                          <span>{cat.name}</span>
+                        </div>
+                        <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums">
+                          {cat.count}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Reset Space Controls */}
+            <div className="pt-3 border-t border-[var(--border-subtle)]">
+              <button
+                type="button"
+                onClick={() => {
+                  setGeminiSearchQuery("");
+                  setGeminiMotionMode("hover");
+                  setGeminiStrokeWidth(1.75);
+                  setGeminiSize(32);
+                  setGeminiColor("currentColor");
+                  setSelectedGeminiCats([...GEMINI_ICON_CATEGORIES]);
+                }}
+                className="flex items-center justify-center gap-1.5 w-full py-1.5 rounded-lg border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/60 transition-colors cursor-pointer"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
       ) : (
         /* ─────────────────────────────────────────────────────────────────── */
         /* MOTION & LOADERS TAB: Left Grid (3 cols) + Right Customization Panel */
@@ -963,26 +1434,23 @@ export default function IconsPage() {
           <div className="lg:col-span-3 space-y-6">
             {/* 1. Animated App & UI Icons Card */}
             {(motionTypeFilter === "all" || motionTypeFilter === "app") && (
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-7 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border)] pb-3 gap-2">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-7 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border-subtle)] pb-3 gap-2">
                   <div>
-                    <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-[var(--accent-green)]" />
-                      <span>VECTR App & UI Icons ({filteredAnimatedAppIcons.length})</span>
+                    <h3 className="font-mono text-sm font-medium text-[var(--text-primary)]">
+                      VECTR App & UI Icons ({filteredAnimatedAppIcons.length})
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                      Reactive motion icons for dashboards, commerce, files, and settings. Mode:{" "}
-                      <span className="font-mono text-[var(--accent-green)] font-semibold uppercase">
-                        {motionTriggerMode === "click"
-                          ? "Click to Toggle"
-                          : motionTriggerMode === "hover"
-                          ? "Hover to Morph"
-                          : "Continuous Loop"}
-                      </span>
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                      Reactive motion icons for dashboards, commerce, files, and settings.
                     </p>
                   </div>
                   <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
-                    Click to morph • Copy icon on hover
+                    Mode:{" "}
+                    {motionTriggerMode === "click"
+                      ? "Click"
+                      : motionTriggerMode === "hover"
+                      ? "Hover"
+                      : "Loop"}
                   </span>
                 </div>
 
@@ -991,7 +1459,7 @@ export default function IconsPage() {
                     No app icons match your filters
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-y-5 gap-x-2">
                     {filteredAnimatedAppIcons.map((icon: any) => (
                       <VectrMenuIconCard
                         key={icon.uid || `app-${icon.id}`}
@@ -1011,26 +1479,23 @@ export default function IconsPage() {
 
             {/* 2. Animated Menu Icons Card */}
             {(motionTypeFilter === "all" || motionTypeFilter === "menu") && (
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-7 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border)] pb-3 gap-2">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-7 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border-subtle)] pb-3 gap-2">
                   <div>
-                    <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-[var(--accent-green)]" />
-                      <span>VECTR Menu Icons ({filteredAnimatedIcons.length})</span>
+                    <h3 className="font-mono text-sm font-medium text-[var(--text-primary)]">
+                      VECTR Menu Icons ({filteredAnimatedIcons.length})
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                      State-morphing navigation triggers. Mode:{" "}
-                      <span className="font-mono text-[var(--accent-green)] font-semibold uppercase">
-                        {motionTriggerMode === "click"
-                          ? "Click to Toggle"
-                          : motionTriggerMode === "hover"
-                          ? "Hover to Morph"
-                          : "Continuous Loop"}
-                      </span>
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                      State-morphing navigation triggers.
                     </p>
                   </div>
                   <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
-                    Click to morph • Copy icon on hover
+                    Mode:{" "}
+                    {motionTriggerMode === "click"
+                      ? "Click"
+                      : motionTriggerMode === "hover"
+                      ? "Hover"
+                      : "Loop"}
                   </span>
                 </div>
 
@@ -1039,7 +1504,7 @@ export default function IconsPage() {
                     No menu icons match your filters
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-y-5 gap-x-2">
                     {filteredAnimatedIcons.map((icon: any) => (
                       <VectrMenuIconCard
                         key={icon.id}
@@ -1059,19 +1524,18 @@ export default function IconsPage() {
 
             {/* 3. Animated UI Loaders Card */}
             {(motionTypeFilter === "all" || motionTypeFilter === "loaders") && (
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-7 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border)] pb-3 gap-2">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-7 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border-subtle)] pb-3 gap-2">
                   <div>
-                    <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-[var(--accent-green)]" />
-                      <span>Minimal UI Loaders & Spinners ({filteredAnimatedLoaders.length})</span>
+                    <h3 className="font-mono text-sm font-medium text-[var(--text-primary)]">
+                      Minimal UI Loaders & Spinners ({filteredAnimatedLoaders.length})
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                      Continuously running 60fps SVG spinners, elastic sweeps, and harmonic ripples.
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                      Continuously running SVG spinners, elastic sweeps, and harmonic ripples.
                     </p>
                   </div>
                   <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
-                    Click loader to copy SVG
+                    Click to copy SVG
                   </span>
                 </div>
 
@@ -1080,12 +1544,12 @@ export default function IconsPage() {
                     No UI loaders match your filters
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-y-5 gap-x-2">
                     {filteredAnimatedLoaders.map((ldr: any) => (
                       <div
                         key={ldr.id}
                         onClick={() => handleCopyMotionItem(ldr.name, ldr.svgString || ldr.htmlSnippet)}
-                        className="group flex flex-col items-center justify-center p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]/40 hover:bg-[var(--surface-secondary)] hover:border-[var(--border-hover)] transition-all text-center cursor-pointer select-none"
+                        className="group flex flex-col items-center justify-center p-3.5 rounded-xl border border-transparent hover:bg-[var(--surface-secondary)]/70 transition-colors text-center cursor-pointer select-none"
                         title="Click to copy loader SVG"
                       >
                         <div
@@ -1094,10 +1558,10 @@ export default function IconsPage() {
                           }}
                           className="flex items-center justify-center h-12 w-12 transition-transform group-hover:scale-110"
                         />
-                        <span className="mt-2 text-xs font-sans font-medium text-[var(--text-primary)] line-clamp-1">
+                        <span className="mt-2 text-xs font-sans font-normal text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] truncate max-w-full transition-colors">
                           {ldr.name}
                         </span>
-                        <span className="text-[10px] font-mono text-[var(--text-muted)] mt-0.5">
+                        <span className="text-[10px] font-mono text-[var(--text-muted)] mt-0.5 truncate max-w-full">
                           {ldr.category}
                         </span>
                       </div>
@@ -1109,15 +1573,10 @@ export default function IconsPage() {
           </div>
 
           {/* RIGHT COL: Motion Customization & Filters Panel */}
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 space-y-6">
-            <div className="flex items-center justify-between pb-1 border-b border-[var(--border)]">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                Filters & Motion
-              </h3>
-              <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase">
-                Reactive
-              </span>
-            </div>
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 space-y-6">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Filters & Motion
+            </h3>
 
             {/* 1. Motion Search Box */}
             <div className="relative">
@@ -1127,7 +1586,7 @@ export default function IconsPage() {
                 value={motionSearchQuery}
                 onChange={(e) => setMotionSearchQuery(e.target.value)}
                 placeholder="Search motion & loaders..."
-                className="w-full h-8.5 rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)]/60 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-green)] transition-colors font-mono"
+                className="w-full h-8.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)]/60 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--border-hover)] transition-colors font-mono"
               />
             </div>
 
@@ -1136,7 +1595,7 @@ export default function IconsPage() {
               <span className="block text-xs font-sans font-medium text-[var(--text-primary)]">
                 Content Type
               </span>
-              <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)]">
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[var(--surface-secondary)]/60 border border-[var(--border-subtle)]">
                 {[
                   { id: "all", label: "All" },
                   { id: "app", label: "App UI" },
@@ -1152,7 +1611,7 @@ export default function IconsPage() {
                       className={cn(
                         "py-1 rounded text-xs font-mono transition-colors cursor-pointer",
                         isSelected
-                          ? "bg-[var(--surface-elevated)] text-[var(--text-primary)] font-semibold shadow-xs"
+                          ? "bg-[var(--surface-elevated)] text-[var(--text-primary)] font-medium"
                           : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                       )}
                     >
@@ -1164,13 +1623,13 @@ export default function IconsPage() {
             </div>
 
             {/* 3. Trigger Mode (App & Menu Icons) */}
-            <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-medium text-[var(--text-primary)]">
                   Trigger Mode
                 </span>
                 <span className="text-[10px] font-mono text-[var(--text-muted)]">
-                  App & Menu Icons
+                  App & Menu
                 </span>
               </div>
               <div className="space-y-1.5">
@@ -1189,15 +1648,15 @@ export default function IconsPage() {
                       className={cn(
                         "flex items-center justify-between w-full px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors cursor-pointer text-left",
                         isSelected
-                          ? "bg-[var(--surface-secondary)] border-[var(--accent-green)] text-[var(--text-primary)] font-medium"
-                          : "border-[var(--border)] hover:bg-[var(--surface-secondary)]/50 text-[var(--text-secondary)]"
+                          ? "bg-[var(--surface-secondary)] border-[var(--border-hover)] text-[var(--text-primary)] font-medium"
+                          : "border-[var(--border-subtle)] hover:bg-[var(--surface-secondary)]/50 text-[var(--text-secondary)]"
                       )}
                     >
                       <div className="flex items-center gap-2">
-                        <IconComp className={cn("h-3.5 w-3.5", isSelected ? "text-[var(--accent-green)]" : "text-[var(--text-muted)]")} />
+                        <IconComp className={cn("h-3.5 w-3.5", isSelected ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]")} />
                         <span>{mode.label}</span>
                       </div>
-                      {isSelected && <Check className="h-3 w-3 text-[var(--accent-green)]" />}
+                      {isSelected && <Check className="h-3 w-3 text-[var(--text-primary)]" />}
                     </button>
                   );
                 })}
@@ -1205,12 +1664,12 @@ export default function IconsPage() {
             </div>
 
             {/* 4. Animation Speed Multiplier */}
-            <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-medium text-[var(--text-primary)]">
                   Animation Speed
                 </span>
-                <span className="text-xs font-mono text-[var(--accent-green)]">
+                <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums">
                   {motionSpeed}x
                 </span>
               </div>
@@ -1225,8 +1684,8 @@ export default function IconsPage() {
                       className={cn(
                         "py-1 rounded-md text-xs font-mono border transition-colors cursor-pointer text-center",
                         isSelected
-                          ? "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-main)] font-bold shadow-xs"
-                          : "border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          ? "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-main)] font-medium"
+                          : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/50"
                       )}
                     >
                       {spd}x
@@ -1237,10 +1696,10 @@ export default function IconsPage() {
             </div>
 
             {/* 5. Accent Color Tint */}
-            <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-medium text-[var(--text-primary)]">
-                  Color Accent
+                  Color
                 </span>
                 <span className="text-[11px] font-mono text-[var(--text-muted)] uppercase">
                   {motionColor}
@@ -1249,8 +1708,8 @@ export default function IconsPage() {
               <div className="flex items-center gap-2">
                 {[
                   { color: "#6366f1", label: "Indigo" },
-                  { color: "#8bc49a", label: "Sage Green" },
-                  { color: "#ffffff", label: "Pure White" },
+                  { color: "#8bc49a", label: "Sage" },
+                  { color: "#ffffff", label: "White" },
                   { color: "#22d3ee", label: "Cyan" },
                   { color: "#fb7185", label: "Rose" },
                   { color: "#fbbf24", label: "Amber" },
@@ -1263,10 +1722,10 @@ export default function IconsPage() {
                       onClick={() => setMotionColor(item.color)}
                       title={item.label}
                       className={cn(
-                        "h-6 w-6 rounded-full border transition-transform cursor-pointer relative",
+                        "h-5.5 w-5.5 rounded-full border transition-transform cursor-pointer relative",
                         isSelected
-                          ? "scale-125 border-white ring-2 ring-[var(--accent-green)]"
-                          : "border-transparent opacity-80 hover:opacity-100 hover:scale-110"
+                          ? "scale-110 border-[var(--text-primary)] ring-1 ring-[var(--text-primary)] ring-offset-2 ring-offset-[var(--surface-elevated)]"
+                          : "border-transparent opacity-80 hover:opacity-100 hover:scale-105"
                       )}
                       style={{ backgroundColor: item.color }}
                     />
@@ -1280,7 +1739,7 @@ export default function IconsPage() {
                     className="sr-only"
                   />
                   <div
-                    className="h-6 w-6 rounded-md border border-[var(--border)] hover:border-white transition-colors"
+                    className="h-5.5 w-5.5 rounded-md border border-[var(--border)] hover:border-[var(--border-hover)] transition-colors"
                     style={{ backgroundColor: motionColor }}
                   />
                 </label>
@@ -1288,12 +1747,12 @@ export default function IconsPage() {
             </div>
 
             {/* 6. Size Scale */}
-            <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
+            <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-medium text-[var(--text-primary)]">
                   Icon Size
                 </span>
-                <span className="text-xs font-mono text-[var(--text-muted)]">
+                <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums">
                   {motionSize}px
                 </span>
               </div>
@@ -1308,8 +1767,8 @@ export default function IconsPage() {
                       className={cn(
                         "py-1 rounded-md text-xs font-mono border transition-colors cursor-pointer text-center",
                         isSelected
-                          ? "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-main)] font-bold shadow-xs"
-                          : "border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          ? "bg-[var(--text-primary)] border-[var(--text-primary)] text-[var(--bg-main)] font-medium"
+                          : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/50"
                       )}
                     >
                       {sz}px
@@ -1321,7 +1780,7 @@ export default function IconsPage() {
 
             {/* 7. App UI Categories Accordion */}
             {(motionTypeFilter === "all" || motionTypeFilter === "app") && (
-              <div className="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div className="space-y-3 pt-3 border-t border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => setIsAppCatsOpen(!isAppCatsOpen)}
@@ -1372,7 +1831,7 @@ export default function IconsPage() {
 
             {/* 8. Menu Categories Accordion */}
             {(motionTypeFilter === "all" || motionTypeFilter === "menu") && (
-              <div className="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div className="space-y-3 pt-3 border-t border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => setIsMenuCatsOpen(!isMenuCatsOpen)}
@@ -1423,7 +1882,7 @@ export default function IconsPage() {
 
             {/* 9. Loader Categories Accordion */}
             {(motionTypeFilter === "all" || motionTypeFilter === "loaders") && (
-              <div className="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div className="space-y-3 pt-3 border-t border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => setIsLoaderCatsOpen(!isLoaderCatsOpen)}
@@ -1473,7 +1932,7 @@ export default function IconsPage() {
             )}
 
             {/* Reset All Motion Settings */}
-            <div className="pt-2 border-t border-[var(--border)]">
+            <div className="pt-3 border-t border-[var(--border-subtle)]">
               <button
                 type="button"
                 onClick={() => {
@@ -1504,10 +1963,10 @@ export default function IconsPage() {
                     "Minimal Morphs & UI",
                   ]);
                 }}
-                className="flex items-center justify-center gap-1.5 w-full py-1.5 rounded-lg border border-[var(--border)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer"
+                className="flex items-center justify-center gap-1.5 w-full py-1.5 rounded-lg border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/60 transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" />
-                <span>Reset Motion Controls</span>
+                <span>Reset</span>
               </button>
             </div>
           </div>
@@ -1516,8 +1975,8 @@ export default function IconsPage() {
 
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]/95 backdrop-blur-md text-xs font-mono text-[var(--text-primary)] shadow-2xl animate-in fade-in slide-in-from-bottom-2">
-          <Check className="h-3.5 w-3.5 text-[var(--accent-green)] shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/95 backdrop-blur-md text-xs font-mono text-[var(--text-primary)] shadow-lg animate-in fade-in slide-in-from-bottom-2">
+          <Check className="h-3.5 w-3.5 text-[var(--text-primary)] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { RegistryItem } from "@/registry/registry-data";
+import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ComponentPreviewStage } from "@/components/component-preview-stage";
 import { cn } from "@/lib/utils";
 
@@ -99,6 +99,7 @@ export function ComponentShowcaseCard({
           <div className="flex items-center gap-2 min-w-0">
             <Link
               href={`/components/${item.name}`}
+              prefetch={false}
               className="font-sans text-sm font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-green)] transition-colors truncate"
             >
               {item.title}
@@ -114,6 +115,7 @@ export function ComponentShowcaseCard({
             {headerAction}
             <Link
               href={`/components/${item.name}`}
+              prefetch={false}
               aria-label={`View ${item.title}`}
               className="p-0.5 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors"
             >
@@ -122,7 +124,7 @@ export function ComponentShowcaseCard({
           </div>
         </div>
 
-        <Link href={`/components/${item.name}`} className="block">
+        <Link href={`/components/${item.name}`} prefetch={false} className="block">
           <p className="text-xs leading-relaxed text-[var(--text-muted)] line-clamp-2 min-h-[2.25rem]">
             {item.description}
           </p>

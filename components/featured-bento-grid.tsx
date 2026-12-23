@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
-import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
+import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ComponentPreviewStage } from "@/components/component-preview-stage";
 import { useAppShell } from "@/components/app-shell";
 import { cn } from "@/lib/utils";
@@ -97,7 +97,7 @@ export function FeaturedBentoGrid() {
 
       <div className="grid grid-cols-1 md:grid-cols-12 md:auto-rows-[255px] gap-4">
         {BENTO_ITEMS.map((spec) => {
-          const item: RegistryItem | undefined = REGISTRY_DATA[spec.slug];
+          const item: RegistryItem | undefined = REGISTRY_META[spec.slug];
           if (!item) return null;
           const isCopied = copiedSlug === item.name;
 
@@ -140,6 +140,7 @@ export function FeaturedBentoGrid() {
               <div className="relative z-20 flex items-center justify-between gap-3 border-t border-[var(--border)]/70 bg-[var(--surface-elevated)] px-3.5 py-2.5">
                 <Link
                   href={`/components/${item.name}`}
+                  prefetch={false}
                   className="min-w-0 flex-1 block"
                 >
                   <div className="font-sans text-sm font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-green)] transition-colors truncate">
@@ -167,6 +168,7 @@ export function FeaturedBentoGrid() {
 
                   <Link
                     href={`/components/${item.name}`}
+                    prefetch={false}
                     aria-label={`Open ${item.title}`}
                     className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-secondary)]/70 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors"
                   >

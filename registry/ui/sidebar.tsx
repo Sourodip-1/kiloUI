@@ -21,6 +21,7 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "noel-snow-auth",
   "clay-totem-stack",
   "clay-newton-cradle",
   "clay-tumble-tray",
@@ -1478,7 +1479,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.47.0
+            v1.48.0
           </span>
         </a>
       </div>

@@ -19,7 +19,9 @@ import {
   Maximize2,
   ChevronDown,
 } from "lucide-react";
-import { RegistryItem, REGISTRY_DATA } from "@/registry/registry-data";
+import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
+
+const sourceCodeCache = new Map<string, string>();
 import { VectorComponentIcon } from "@/components/vector-icons";
 import { ComponentPreviewStage } from "@/components/component-preview-stage";
 import { PropsTable } from "@/components/props-table";
@@ -97,7 +99,46 @@ export function ComponentDetailClient({ item, initialVariant }: ComponentDetailC
   }, [isMobileApp]);
 
   const mainFile = item.files[0];
-  const sourceCode = mainFile?.content || "";
+  const inlineSource = mainFile?.content || "";
+  const [fetchedSource, setFetchedSource] = React.useState<string | null>(
+    () => inlineSource || sourceCodeCache.get(item.name) || null
+  );
+  const [isLoadingSource, setIsLoadingSource] = React.useState(false);
+
+  const sourceCode = inlineSource || fetchedSource || "";
+
+  React.useEffect(() => {
+    setFetchedSource(inlineSource || sourceCodeCache.get(item.name) || null);
+  }, [item.name, inlineSource]);
+
+  const loadSourceCode = React.useCallback(async (): Promise<string> => {
+    if (inlineSource) return inlineSource;
+    const cached = sourceCodeCache.get(item.name);
+    if (cached !== undefined) {
+      setFetchedSource(cached);
+      return cached;
+    }
+    setIsLoadingSource(true);
+    try {
+      const res = await fetch(`/api/registry/${encodeURIComponent(item.name)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const content: string = data?.files?.[0]?.content || "";
+      sourceCodeCache.set(item.name, content);
+      setFetchedSource(content);
+      return content;
+    } catch {
+      return "";
+    } finally {
+      setIsLoadingSource(false);
+    }
+  }, [item.name, inlineSource]);
+
+  React.useEffect(() => {
+    if (activeTab === "code" && !sourceCode) {
+      void loadSourceCode();
+    }
+  }, [activeTab, sourceCode, loadSourceCode]);
 
   // Guarantee page always opens at the top when navigating between components
   React.useEffect(() => {
@@ -140,15 +181,15 @@ export function ComponentDetailClient({ item, initialVariant }: ComponentDetailC
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [dropdownOpen, isFullscreen]);
 
-  const mobileItems = Object.values(REGISTRY_DATA).filter(
+  const mobileItems = Object.values(REGISTRY_META).filter(
     (i) => i.category === "Mobile App" && i.name !== item.name
   );
-  const otherItems = Object.values(REGISTRY_DATA).filter(
+  const otherItems = Object.values(REGISTRY_META).filter(
     (i) => i.name !== item.name && i.name !== "bento-cluster" && i.category !== "Mobile App"
   );
   const relatedItems = isMobileApp
     ? [...mobileItems, ...otherItems]
-    : Object.values(REGISTRY_DATA).filter(
+    : Object.values(REGISTRY_META).filter(
         (i) => i.name !== item.name && i.name !== "bento-cluster"
       );
 
@@ -217,10 +258,10 @@ ${usageSnippet}
         content = aiPrompt;
         label = "Copied AI integration prompt!";
       } else if (type === "configured") {
-        content = configuredCode || item.usage || sourceCode;
+        content = configuredCode || item.usage || (await loadSourceCode());
         label = "Copied configured code!";
       } else if (type === "source") {
-        content = sourceCode;
+        content = await loadSourceCode();
         label = "Copied TSX component source!";
       } else if (type === "cli") {
         content = `npx @kilo-ui/cli add ${item.name}`;
@@ -292,6 +333,18 @@ ${usageSnippet}
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-2xl pt-1">
               {item.description}
             </p>
+            {item.tags && item.tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-2">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2 py-0.5 rounded text-[10px] font-mono border border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-muted)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Quick CLI Pill */}
@@ -663,11 +716,17 @@ ${usageSnippet}
                   </div>
                 </div>
 
-                <CodeBlock
-                  code={sourceCode}
-                  language="tsx"
-                  filename={mainFile?.name || `${item.name}.tsx`}
-                />
+                {isLoadingSource && !sourceCode ? (
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 font-mono text-xs text-[var(--text-muted)]">
+                    Loading source code...
+                  </div>
+                ) : (
+                  <CodeBlock
+                    code={sourceCode}
+                    language="tsx"
+                    filename={mainFile?.name || `${item.name}.tsx`}
+                  />
+                )}
               </section>
 
               {item.props && item.props.length > 0 && (

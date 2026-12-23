@@ -15,7 +15,7 @@ import {
   Code,
   Terminal,
 } from "lucide-react";
-import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
+import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { smartSearchRegistry } from "@/lib/smart-search";
 import { ComponentCarousel } from "@/components/component-carousel";
 import { ComponentShowcaseCard } from "@/components/component-showcase-card";
@@ -37,8 +37,11 @@ function ComponentsDiscoveryContent() {
   const activeCategoryParam = searchParams.get("category");
   const [filterQuery, setFilterQuery] = React.useState("");
 
-  const allItems = Object.values(REGISTRY_DATA);
-  const categories = Array.from(new Set(allItems.map((item) => item.category)));
+  const allItems = React.useMemo(() => Object.values(REGISTRY_META).reverse(), []);
+  const categories = React.useMemo(
+    () => Array.from(new Set(Object.values(REGISTRY_META).map((item) => item.category))),
+    []
+  );
 
   // Tiered smart search when filterQuery is active
   const smartResults = React.useMemo(() => {
@@ -144,6 +147,7 @@ function ComponentsDiscoveryContent() {
 
               <Link
                 href="/components"
+                prefetch={false}
                 className="font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors flex items-center gap-1"
               >
                 <span>View all categories</span>
@@ -166,6 +170,15 @@ function ComponentsDiscoveryContent() {
         ) : (
           /* All Categories Carousel View */
           <div className="space-y-12">
+            {/* Latest Components across the entire registry */}
+            <section className="space-y-3">
+              <ComponentCarousel
+                title="Latest Components"
+                items={allItems.slice(0, 12)}
+                itemBadge="New"
+              />
+            </section>
+
             {categories.map((category) => {
               const catItems = allItems.filter((i) => i.category === category);
               return (
@@ -407,6 +420,7 @@ function ScrollableCategoryFilters({
               <Link
                 key={cat}
                 href={`/components?category=${encodeURIComponent(cat)}`}
+                prefetch={false}
                 data-hover-item="true"
                 data-active={isSelected ? "true" : undefined}
                 draggable={false}

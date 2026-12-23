@@ -17,6 +17,11 @@ const MCP_TOOLS = [
           description:
             'Filter by category (e.g. "Heroes", "Actions", "Forms & Inputs", "Overlays", "Data Display", "Navigation", "Media & Layout", "Backgrounds & Shaders", "Cursors", "Mobile App"). If omitted, returns all primitives.',
         },
+        tag: {
+          type: "string",
+          description:
+            'Filter by semantic tag (e.g. "minimal", "saas", "dashboard", "ai", "agent", "auth", "3d", "webgl", "shader", "editorial", "tactile", "mobile", "devtools", "commerce").',
+        },
       },
       required: [],
     },
@@ -118,7 +123,7 @@ function handleRpc(body: any): any {
           },
           serverInfo: {
             name: "kilo-ui-hosted",
-            version: "1.47.0",
+            version: "1.48.0",
           },
         },
       };
@@ -142,13 +147,21 @@ function handleRpc(body: any): any {
 
       if (toolName === "list_kilo_primitives") {
         const categoryFilter = args?.category?.toLowerCase();
-        const items = Object.values(REGISTRY_DATA).filter((item) =>
-          categoryFilter ? item.category.toLowerCase() === categoryFilter : true
-        );
+        const tagFilter = args?.tag?.toLowerCase().trim();
+        const items = Object.values(REGISTRY_DATA).filter((item) => {
+          const matchesCat = categoryFilter
+            ? item.category.toLowerCase() === categoryFilter
+            : true;
+          const matchesTag = tagFilter
+            ? (item.tags || []).some((t) => t.toLowerCase() === tagFilter)
+            : true;
+          return matchesCat && matchesTag;
+        });
         const catalog = items.map((i) => ({
           name: i.name,
           title: i.title,
           category: i.category,
+          tags: i.tags || [],
           variants: i.variants || ["default"],
           description: i.description,
           dependencies: i.dependencies,
@@ -198,6 +211,7 @@ function handleRpc(body: any): any {
                     name: item.name,
                     title: item.title,
                     category: item.category,
+                    tags: item.tags || [],
                     variants: item.variants || ["default"],
                     description: item.description,
                     dependencies: item.dependencies,
@@ -412,7 +426,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(
     {
       name: "kilo-ui-hosted-mcp",
-      version: "1.47.0",
+      version: "1.48.0",
       description: "Official Kilo UI Hosted Model Context Protocol (MCP) Server",
       protocolVersion: "2024-11-05",
       transports: ["streamable-http", "sse", "http-post"],

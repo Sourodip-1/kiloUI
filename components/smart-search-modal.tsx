@@ -11,7 +11,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
+import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { VectorComponentIcon } from "@/components/vector-icons";
 import { ComponentPreviewStage } from "@/components/component-preview-stage";
 import {
@@ -75,7 +75,7 @@ export function SmartSearchModal({
   const resultsContentRef = React.useRef<HTMLDivElement>(null);
   const [measuredHeight, setMeasuredHeight] = React.useState(0);
 
-  const allItems = React.useMemo(() => Object.values(REGISTRY_DATA), []);
+  const allItems = React.useMemo(() => Object.values(REGISTRY_META), []);
 
   const hasQuery = query.trim().length > 0;
   const normalizedQuery = query.trim().toLowerCase();
@@ -164,9 +164,12 @@ export function SmartSearchModal({
       const top = activeEl.offsetTop;
       const bottom = top + activeEl.offsetHeight;
       if (top < container.scrollTop) {
-        container.scrollTop = Math.max(0, top - 8);
+        container.scrollTo({ top: Math.max(0, top - 8), behavior: "smooth" });
       } else if (bottom > container.scrollTop + container.clientHeight) {
-        container.scrollTop = bottom - container.clientHeight + 8;
+        container.scrollTo({
+          top: bottom - container.clientHeight + 8,
+          behavior: "smooth",
+        });
       }
     }
   }, [activeIndex, open, hasQuery]);
@@ -266,9 +269,9 @@ export function SmartSearchModal({
               }
         }
         transition={{
-          duration: 0.24,
-          delay: Math.min(flatIdx, 10) * 0.022,
-          ease: [0.16, 1, 0.3, 1],
+          duration: 0.38,
+          delay: Math.min(flatIdx, 10) * 0.035,
+          ease: [0.22, 1, 0.36, 1],
         }}
         onMouseEnter={() => setActiveIndex(flatIdx)}
         onFocus={() => setActiveIndex(flatIdx)}
@@ -338,7 +341,7 @@ export function SmartSearchModal({
         }
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          "relative z-50 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl overflow-hidden transition-[max-width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "relative z-50 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl overflow-hidden transition-[max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           hasQuery && hasResults ? "max-w-4xl" : "max-w-xl"
         )}
       >
@@ -412,7 +415,7 @@ export function SmartSearchModal({
           <motion.div
             initial={false}
             animate={{ height: targetHeight }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden flex"
           >
             {/* Left Column: Tiered Search Results */}

@@ -1,1 +1,1 @@
-export * from "@/registry/ui/sidebar";
+export * from "@/components/ui/sidebar";

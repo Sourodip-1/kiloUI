@@ -16,11 +16,12 @@ import {
   VectorCubeIcon,
   VectorMobileIcon,
 } from "@/components/vector-icons";
-import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
+import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-preview";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "noel-snow-auth",
   "clay-totem-stack",
   "clay-newton-cradle",
   "clay-tumble-tray",
@@ -269,6 +270,7 @@ function ComponentVariantsTree({
 
                 <Link
                   href={`/components/${comp.name}?variant=${variant}`}
+                  prefetch={false}
                   data-hover-item="true"
                   onClick={() => {
                     onMobileOpenChange?.(false);
@@ -320,7 +322,12 @@ function SidebarBase({
   const pathname = usePathname();
   const router = useRouter();
   const [internalCollapsed, setInternalCollapsed] = React.useState(false);
+  const [isMounted, setIsMounted] = React.useState(false);
   const isCollapsed = collapsed !== undefined ? collapsed : internalCollapsed;
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleToggleCollapse = () => {
     const next = !isCollapsed;
@@ -328,7 +335,7 @@ function SidebarBase({
     onCollapsedChange?.(next);
   };
 
-  const registryItems = Object.values(REGISTRY_DATA);
+  const registryItems = Object.values(REGISTRY_META);
   const categories = Array.from(new Set(registryItems.map((item) => item.category)));
   const webCategories = categories.filter((c) => c !== "Mobile App");
   const mobileItems = registryItems.filter((i) => i.category === "Mobile App");
@@ -461,12 +468,12 @@ function SidebarBase({
     if (
       pathname === "/mobile-primitives" ||
       pathname?.startsWith("/mobile-primitives") ||
-      (activeComponent && REGISTRY_DATA[activeComponent]?.category === "Mobile App")
+      (activeComponent && REGISTRY_META[activeComponent]?.category === "Mobile App")
     ) {
       setActivePlatform("mobile");
     } else if (
       pathname === "/components" ||
-      (activeComponent && REGISTRY_DATA[activeComponent]?.category !== "Mobile App")
+      (activeComponent && REGISTRY_META[activeComponent]?.category !== "Mobile App")
     ) {
       setActivePlatform("web");
     }
@@ -954,6 +961,7 @@ function SidebarBase({
                   >
                     <Link
                       href={`/components?category=${encodeURIComponent(cat)}`}
+                      prefetch={false}
                       onClick={() => onMobileOpenChange?.(false)}
                       onMouseEnter={(e) => {
                         if (isCollapsed && catItems[0]) {
@@ -1016,15 +1024,8 @@ function SidebarBase({
                     </div>
                   </div>
 
-                  {/* Sub-items with smooth expand/collapse transition */}
-                  <div
-                    className={cn(
-                      "grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                      !isCollapsed && isExpanded
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                    )}
-                  >
+                  {/* Sub-items (deferred on SSR to keep cached HTML minimal) */}
+                  {isMounted && !isCollapsed && isExpanded && (
                     <div className="overflow-hidden">
                       <div className="ml-3.5 pl-2 border-l border-[var(--border)] py-0.5 space-y-1">
                         {catItems.map((comp) => {
@@ -1048,6 +1049,7 @@ function SidebarBase({
                               >
                                 <Link
                                   href={`/components/${comp.name}`}
+                                  prefetch={false}
                                   onClick={() => onMobileOpenChange?.(false)}
                                   onMouseEnter={(e) => handleComponentMouseEnter(comp, e)}
                                   onMouseLeave={handleComponentMouseLeave}
@@ -1103,8 +1105,8 @@ function SidebarBase({
                                 )}
                               </div>
 
-                              {/* Expandable Variants Tree with animated glide & height transitions */}
-                              {hasVariants && (
+                              {/* Expandable Variants Tree (only mounted when expanded) */}
+                              {hasVariants && isVariantExpanded && (
                                 <ComponentVariantsTree
                                   comp={comp}
                                   isCompActive={isCompActive}
@@ -1122,7 +1124,7 @@ function SidebarBase({
                         })}
                       </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             })}
@@ -1197,6 +1199,7 @@ function SidebarBase({
                   >
                     <Link
                       href={`/mobile-primitives?category=${MOBILE_CATEGORY_PARAM_MAP[cat] || "all"}`}
+                      prefetch={false}
                       onClick={() => {
                         onMobileOpenChange?.(false);
                         setCurrentMobileCategory(MOBILE_CATEGORY_PARAM_MAP[cat]);
@@ -1261,15 +1264,8 @@ function SidebarBase({
                     </div>
                   </div>
 
-                  {/* Sub-items with smooth expand/collapse transition */}
-                  <div
-                    className={cn(
-                      "grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                      !isCollapsed && isExpanded
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                    )}
-                  >
+                  {/* Sub-items (deferred on SSR to keep cached HTML minimal) */}
+                  {isMounted && !isCollapsed && isExpanded && (
                     <div className="overflow-hidden space-y-0.5">
                       <div className="pl-3 space-y-0.5">
                         {catItems.map((comp) => {
@@ -1293,6 +1289,7 @@ function SidebarBase({
                     >
                       <Link
                         href={`/components/${comp.name}`}
+                        prefetch={false}
                         onClick={() => onMobileOpenChange?.(false)}
                         onMouseEnter={(e) => handleComponentMouseEnter(comp, e)}
                         onMouseLeave={handleComponentMouseLeave}
@@ -1348,7 +1345,7 @@ function SidebarBase({
                       )}
                     </div>
 
-                    {hasVariants && (
+                    {hasVariants && isVariantExpanded && (
                       <ComponentVariantsTree
                         comp={comp}
                         isCompActive={isCompActive}
@@ -1366,7 +1363,7 @@ function SidebarBase({
                         })}
                       </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             })}
@@ -1478,7 +1475,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.47.0
+            v1.48.0
           </span>
         </a>
       </div>

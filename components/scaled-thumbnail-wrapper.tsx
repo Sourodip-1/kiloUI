@@ -116,7 +116,7 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 960;
       targetBaseHeight = 600;
       defaultInitialScale = 0.34;
-    } else if (name === "minimalist-login" || name === "horizon-login" || name === "blueprint-login" || name === "dot-matrix-signin") {
+    } else if (name === "minimalist-login" || name === "horizon-login" || name === "blueprint-login" || name === "dot-matrix-signin" || name === "noel-snow-auth") {
       targetBaseWidth = 780;
       targetBaseHeight = 460;
       defaultInitialScale = 0.44;

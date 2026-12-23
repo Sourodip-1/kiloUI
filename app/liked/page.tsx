@@ -11,7 +11,7 @@ import {
   Trash2,
   Layers,
 } from "lucide-react";
-import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
+import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ComponentShowcaseCard } from "@/components/component-showcase-card";
 import { useAppShell } from "@/components/app-shell";
 
@@ -21,7 +21,7 @@ export default function LikedComponentsPage() {
 
   const likedItems = React.useMemo(() => {
     return favorites
-      .map((name) => REGISTRY_DATA[name])
+      .map((name) => REGISTRY_META[name])
       .filter((item): item is RegistryItem => Boolean(item));
   }, [favorites]);
 

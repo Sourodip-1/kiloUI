@@ -23,7 +23,14 @@ import {
 import { cn } from "@/lib/utils";
 import { Sidebar } from "@/components/sidebar";
 import { AiryBreadcrumbs, AiryBreadcrumbItem } from "@/components/airy-breadcrumbs";
-import { KiloTuckFooter } from "@/components/kilo-tuck-footer";
+import dynamic from "next/dynamic";
+const KiloTuckFooter = dynamic(
+  () => import("@/components/kilo-tuck-footer").then((m) => m.KiloTuckFooter),
+  {
+    ssr: false,
+    loading: () => <div className="mt-auto shrink-0 min-h-[280px]" aria-hidden="true" />,
+  }
+);
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 import {
   VectorKiloLogo,
@@ -31,7 +38,7 @@ import {
   VectorComponentIcon,
   VectorGithubIcon,
 } from "@/components/vector-icons";
-import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
+import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { KiloSplash } from "@/components/kilo-splash";
 import { SmartSearchModal } from "@/components/smart-search-modal";
 
@@ -305,12 +312,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     ? pathname.replace("/components/", "")
     : undefined;
 
-  const currentItem = activeComponent ? REGISTRY_DATA[activeComponent] : null;
+  const currentItem = activeComponent ? REGISTRY_META[activeComponent] : null;
 
   // Liked items resolved from registry
   const likedItems = React.useMemo(() => {
     return favorites
-      .map((name) => REGISTRY_DATA[name])
+      .map((name) => REGISTRY_META[name])
       .filter((item): item is RegistryItem => Boolean(item));
   }, [favorites]);
 

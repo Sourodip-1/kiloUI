@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { RegistryItem } from "@/registry/registry-data";
+import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ComponentShowcaseCard } from "@/components/component-showcase-card";
 
 interface ComponentCarouselProps {
@@ -81,6 +81,7 @@ export function ComponentCarousel({
           {seeAllHref && (
             <Link
               href={seeAllHref}
+              prefetch={false}
               className="group flex items-center gap-1 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors mr-1 cursor-pointer"
             >
               <span>{seeAllLabel}</span>

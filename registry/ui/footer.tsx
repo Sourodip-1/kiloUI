@@ -232,7 +232,7 @@ export const Footer = React.forwardRef<HTMLElement, FooterProps>(
                   )}
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)] animate-pulse" />
-                  <span>v1.43.0 • 198+ Primitives</span>
+                  <span>v1.48.0 • 248+ Primitives</span>
                 </span>
               </div>
 
@@ -438,7 +438,7 @@ export const Footer = React.forwardRef<HTMLElement, FooterProps>(
               <span>•</span>
               <span>100% Copy-Paste</span>
               <span>•</span>
-              <span className="text-[var(--accent-green)]">v1.43.0</span>
+              <span className="text-[var(--accent-green)]">v1.48.0</span>
             </div>
           </div>
         </div>

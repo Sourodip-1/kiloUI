@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { PropDefinition } from "@/registry/registry-data";
+import { PropDefinition } from "@/registry/registry-meta";
 
 interface PropsTableProps {
   props: PropDefinition[];

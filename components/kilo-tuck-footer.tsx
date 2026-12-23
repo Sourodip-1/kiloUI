@@ -5,13 +5,13 @@ import { TuckPileFooter, TuckPhoto } from "@/registry/ui/tuck-pile-footer";
 import { OrbitalHorizon } from "@/registry/ui/orbital-horizon";
 import { CircularGallery } from "@/registry/ui/circular-gallery";
 import { SpotlightIrisHero } from "@/registry/ui/spotlight-iris-hero";
-import PendulumWipeHero from "@/registry/ui/pendulum-wipe-hero";
+import { ChromaticRidges } from "@/registry/ui/chromatic-ridges";
 
 const KILO_CARD_META: TuckPhoto[] = [
   { src: "", alt: "Orbital Horizon WebGL2 Shader" },
   { src: "", alt: "Circular Gallery Ring Physics" },
   { src: "", alt: "Spotlight Iris Optical Loupe Hero" },
-  { src: "", alt: "Pendulum Wipe Dual-Polarity Hero" },
+  { src: "", alt: "Chromatic Ridges WebGL Shader" },
 ];
 
 export function KiloTuckFooter({ className }: { className?: string }) {
@@ -23,7 +23,7 @@ export function KiloTuckFooter({ className }: { className?: string }) {
         ? "Circular Gallery"
         : index === 2
         ? "Spotlight Iris"
-        : "Pendulum Wipe";
+        : "Chromatic Ridges";
 
     return (
       <div className="relative w-full h-full bg-[#090a0d] overflow-hidden select-none pointer-events-none">
@@ -75,24 +75,7 @@ export function KiloTuckFooter({ className }: { className?: string }) {
           </div>
         )}
         {index === 3 && (
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "250%",
-              height: "250%",
-              transform: "scale(0.4)",
-              transformOrigin: "top left",
-            }}
-          >
-            <PendulumWipeHero
-              height="100%"
-              tagline=""
-              ctaLabel=""
-              showNav={false}
-            />
-          </div>
+          <ChromaticRidges height="100%" className="w-full h-full" />
         )}
 
         <div className="absolute inset-x-0 bottom-0 pt-5 pb-2 px-2.5 bg-gradient-to-t from-black/90 via-black/55 to-transparent">
@@ -109,6 +92,7 @@ export function KiloTuckFooter({ className }: { className?: string }) {
       className={className}
       photos={KILO_CARD_META}
       renderPhoto={renderPhoto}
+      note={["kilo/ui", "v1.48.0 • Open Source", "248+ UI Primitives", "MIT Licensed"]}
       height="620px"
     />
   );

@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowRight, Layers, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { RegistryItem } from "@/registry/registry-data";
+import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { VectorComponentIcon } from "@/components/vector-icons";
 import { ComponentPreviewStage } from "@/components/component-preview-stage";
 
@@ -142,6 +142,7 @@ export function SidebarHoverPreview({
               ? `/components/${item.name}?variant=${encodeURIComponent(current.variant)}`
               : `/components/${item.name}`
           }
+          prefetch={false}
           className="flex items-center gap-1 font-mono text-[10px] text-[var(--accent-green)] hover:underline shrink-0 group/link"
         >
           <span>Explore</span>

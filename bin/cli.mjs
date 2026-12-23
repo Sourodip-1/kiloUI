@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.47.0";
+const VERSION = "1.48.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -345,6 +345,9 @@ const COMPONENT_ALIASES = {
   "subject-depth-stage": "subject-depth-stage",
   "depth-stage": "subject-depth-stage",
   "convex-portrait": "subject-depth-stage",
+  "noel-snow-auth": "noel-snow-auth",
+  "noel-auth": "noel-snow-auth",
+  "snow-auth": "noel-snow-auth",
   "flip-card": "specular-flip-card",
   "ferrofluid-sculpture": "ferrofluid-sculpture",
   "ferrofluid": "ferrofluid-sculpture",
@@ -402,7 +405,7 @@ const COMPANION_FILES = {
 
 // Peer dependencies by component keywords or names
 const COMPONENT_DEPS = {
-  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck", "ferrofluid-sculpture", "holographic-terrain"],
+  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck", "ferrofluid-sculpture", "holographic-terrain", "noel-snow-auth"],
   "cannon-es": ["conveyor-marquee", "tactile-spec-rail", "tactile-command-deck"],
   gsap: ["window-grid", "scatter-list"],
   "@gsap/react": ["window-grid", "scatter-list"],
@@ -424,7 +427,7 @@ const COMPONENT_DEPS = {
     "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards",
     "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero",
     "lattice-loader", "prompt-bar", "agent-reasoning-trace", "ai-response-stream", "magnetic-veil", "kinetic-deck",
-    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal"
+    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal", "noel-snow-auth"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",

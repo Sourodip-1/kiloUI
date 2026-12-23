@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { REGISTRY_DATA } from "@/registry/registry-data";
+import { REGISTRY_META } from "@/registry/registry-meta";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.kiloui.dev";
@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Dynamic component pages for all active primitives in the registry (39 verified components)
-  const componentRoutes: MetadataRoute.Sitemap = Object.keys(REGISTRY_DATA).map((name) => ({
+  const componentRoutes: MetadataRoute.Sitemap = Object.keys(REGISTRY_META).map((name) => ({
     url: `${baseUrl}/components/${name}`,
     lastModified: now,
     changeFrequency: "weekly",
