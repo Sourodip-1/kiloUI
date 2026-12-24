@@ -682,7 +682,7 @@ function SidebarBase({
       >
         <nav className="space-y-1">
           {/* Overview */}
-          <Link
+          <Link prefetch={false}
             href="/overview"
             data-hover-item="true"
             onClick={() => onMobileOpenChange?.(false)}
@@ -716,7 +716,7 @@ function SidebarBase({
           </Link>
 
           {/* All Components */}
-          <Link
+          <Link prefetch={false}
             href="/components"
             data-hover-item="true"
             onClick={() => onMobileOpenChange?.(false)}
@@ -752,7 +752,7 @@ function SidebarBase({
             </div>
           </Link>
           {/* Icons */}
-          <Link
+          <Link prefetch={false}
             href="/icons"
             data-hover-item="true"
             onClick={() => onMobileOpenChange?.(false)}
@@ -789,7 +789,7 @@ function SidebarBase({
           </Link>
 
           {/* MCP Connect */}
-          <Link
+          <Link prefetch={false}
             href="/mcp"
             data-hover-item="true"
             onClick={() => onMobileOpenChange?.(false)}
@@ -1134,7 +1134,7 @@ function SidebarBase({
             {/* Mobile Studio header with expand/collapse all button (aligned with Categories header, no highlight) */}
             {!isCollapsed && (
               <div className="flex items-center justify-between w-full rounded p-2 text-[10px] font-sans font-semibold uppercase tracking-wider text-[var(--text-muted)] select-none">
-                <Link
+                <Link prefetch={false}
                   href="/mobile-primitives"
                   onClick={() => onMobileOpenChange?.(false)}
                   className="flex items-center flex-1 min-w-0 hover:text-[var(--text-primary)] transition-colors group/studio"
@@ -1377,7 +1377,7 @@ function SidebarBase({
     <div className="flex flex-col h-full w-64 shrink-0 bg-[var(--bg-sidebar)] text-[var(--text-primary)] select-none overflow-hidden">
       {/* 1. Header & Brand */}
       <div className="flex h-14 items-center justify-between px-3 border-b border-[var(--border)] shrink-0 w-64">
-        <Link
+        <Link prefetch={false}
           href="/"
           className="flex items-center gap-2.5 group/brand py-1 px-1 rounded transition-colors overflow-visible"
           onClick={(e) => {

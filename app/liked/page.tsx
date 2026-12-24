@@ -101,7 +101,7 @@ export default function LikedComponentsPage() {
               Explore our primitives in the registry and click the heart icon on any component to curate your personalized toolkit.
             </p>
           </div>
-          <Link
+          <Link prefetch={false}
             href="/components"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] text-xs font-mono font-medium text-[var(--text-primary)] transition-all cursor-pointer shadow-xs"
           >

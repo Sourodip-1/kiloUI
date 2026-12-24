@@ -399,7 +399,7 @@ function ScrollableCategoryFilters({
           activeSelector='[data-active="true"]'
           activeKey={activeCategoryParam || "all"}
         >
-          <Link
+          <Link prefetch={false}
             href="/components"
             data-hover-item="true"
             data-active={!activeCategoryParam ? "true" : undefined}

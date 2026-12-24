@@ -38,7 +38,7 @@ export default function NotFound() {
 
       {/* Minimal Top Header */}
       <header className="relative z-10 p-5 sm:px-10 flex items-center justify-between border-b border-white/[0.06] backdrop-blur-md">
-        <Link href="/" className="flex items-center gap-2.5 group cursor-pointer">
+        <Link prefetch={false} href="/" className="flex items-center gap-2.5 group cursor-pointer">
           <VectorKiloLogo kColor="#ffffff" className="h-6 w-6" />
           <span className="font-mono text-sm font-bold tracking-tight text-white">
             kilo<span className="text-[var(--accent-green)]">/</span>ui
@@ -46,14 +46,14 @@ export default function NotFound() {
         </Link>
 
         <div className="flex items-center gap-4 text-xs font-mono text-zinc-400">
-          <Link
+          <Link prefetch={false}
             href="/components"
             className="hover:text-white transition-colors"
           >
             Components
           </Link>
           <span className="text-zinc-600">/</span>
-          <Link
+          <Link prefetch={false}
             href="/overview"
             className="hover:text-white transition-colors"
           >
@@ -83,13 +83,13 @@ export default function NotFound() {
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center font-mono">
-              <Link
+              <Link prefetch={false}
                 href="/"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-zinc-200 transition-all cursor-pointer"
               >
                 <span>Return to Home</span>
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/components"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs hover:bg-zinc-800 transition-all cursor-pointer"
               >
@@ -156,14 +156,14 @@ export default function NotFound() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center font-mono text-xs pt-2">
-              <Link
+              <Link prefetch={false}
                 href="/"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 transition-all cursor-pointer shadow-md active:scale-98"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Return to Landing</span>
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/components"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-700 transition-all cursor-pointer shadow-xs active:scale-98"
               >

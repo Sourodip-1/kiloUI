@@ -52,7 +52,7 @@ export function LoginViewClient() {
             </button>
           </div>
 
-          <Link
+          <Link prefetch={false}
             href={styleMode === "blueprint" ? "/components/blueprint-login" : "/components/horizon-login"}
             className="hover:text-[var(--accent-green)] transition-colors hidden sm:flex items-center gap-1"
           >

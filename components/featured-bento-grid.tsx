@@ -86,7 +86,7 @@ export function FeaturedBentoGrid() {
           </p>
         </div>
 
-        <Link
+        <Link prefetch={false}
           href="/components"
           className="group inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >

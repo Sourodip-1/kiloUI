@@ -615,7 +615,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-1.5 sm:gap-2">
 
               {/* Liked Navigation Button */}
-              <Link
+              <Link prefetch={false}
                 href="/liked"
                 className={cn(
                   "relative hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded border text-xs transition-all cursor-pointer font-medium",
@@ -642,7 +642,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
               </Link>
 
-              <Link
+              <Link prefetch={false}
                 href="/liked"
                 className={cn(
                   "sm:hidden relative p-2 rounded transition-colors cursor-pointer",
@@ -847,7 +847,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <Link
+                  <Link prefetch={false}
                     href="/liked"
                     onClick={() => setLikedDrawerOpen(false)}
                     className="p-1.5 rounded border border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors text-xs flex items-center gap-1"
@@ -998,7 +998,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <span>Clear all</span>
                   </button>
 
-                  <Link
+                  <Link prefetch={false}
                     href="/liked"
                     onClick={() => setLikedDrawerOpen(false)}
                     className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-primary)] hover:text-[var(--accent-green)] transition-colors font-medium"

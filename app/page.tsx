@@ -296,7 +296,7 @@ export default function LandingPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
-          <Link
+          <Link prefetch={false}
             href="/"
             className="flex items-center gap-2.5 group cursor-pointer"
             aria-label="kilo/ui Home"
@@ -314,19 +314,19 @@ export default function LandingPage() {
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-6 text-xs font-mono text-zinc-400">
-            <Link
+            <Link prefetch={false}
               href="/overview"
               className="hover:text-white transition-colors py-1"
             >
               Overview
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/components"
               className="hover:text-white transition-colors py-1"
             >
               Components
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/icons"
               className="hover:text-white transition-colors py-1"
             >
@@ -476,7 +476,7 @@ export default function LandingPage() {
               <span>Star on GitHub</span>
             </a>
 
-            <Link
+            <Link prefetch={false}
               href="/overview"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-mono font-semibold transition-all active:scale-[0.98] cursor-pointer"
             >
@@ -512,7 +512,7 @@ export default function LandingPage() {
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-7 pointer-events-none">
             <div className="space-y-4 flex flex-col items-center">
               {/* Version 1.48.0 Release Pill */}
-              <Link
+              <Link prefetch={false}
                 href="/components"
                 className="group inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 backdrop-blur-md shadow-2xs pointer-events-auto transition-all duration-200"
               >
@@ -536,7 +536,7 @@ export default function LandingPage() {
 
             {/* Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pointer-events-auto">
-              <Link
+              <Link prefetch={false}
                 href="/overview"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white text-black font-semibold text-sm hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md cursor-pointer"
               >
@@ -719,7 +719,7 @@ export default function LandingPage() {
                         )
                       )}
                     </div>
-                    <Link
+                    <Link prefetch={false}
                       href="/components/orbital-horizon"
                       className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
@@ -766,7 +766,7 @@ export default function LandingPage() {
                         </button>
                       ))}
                     </div>
-                    <Link
+                    <Link prefetch={false}
                       href="/components/arc-list"
                       className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
@@ -810,7 +810,7 @@ export default function LandingPage() {
                         </button>
                       ))}
                     </div>
-                    <Link
+                    <Link prefetch={false}
                       href="/components/circular-gallery"
                       className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
@@ -852,7 +852,7 @@ export default function LandingPage() {
                         </button>
                       ))}
                     </div>
-                    <Link
+                    <Link prefetch={false}
                       href="/components/spotlight-iris-hero"
                       className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors shrink-0 ml-2"
                     >
@@ -875,7 +875,7 @@ export default function LandingPage() {
                   {/* Actions Bar */}
                   <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
                     <span className="text-zinc-500">HOVER OR TAP CARD TO MORPH</span>
-                    <Link
+                    <Link prefetch={false}
                       href="/components/reading-morph-card"
                       className="inline-flex items-center gap-1 text-white hover:text-[var(--accent-green)] transition-colors"
                     >

@@ -182,7 +182,7 @@ export default function OverviewPage() {
         <div className="relative z-10 space-y-4 max-w-2xl text-white">
           {/* Clean Logo without background container or decorative frame */}
           <div className="flex items-center gap-3">
-            <Link
+            <Link prefetch={false}
               href="/"
               className="group/logo inline-flex items-center gap-3 cursor-pointer"
               aria-label="kilo/ui Home"
@@ -221,7 +221,7 @@ export default function OverviewPage() {
 
           {/* Quick Actions & CLI Command */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
+            <Link prefetch={false}
               href="/components"
               className="inline-flex items-center gap-2 h-9 px-4 rounded-md bg-white text-black font-mono text-xs font-semibold hover:bg-white/90 active:scale-98 transition-all cursor-pointer shadow-md"
             >
@@ -409,7 +409,7 @@ export default function OverviewPage() {
           {categories.map((cat) => {
             const count = allItems.filter((i) => i.category === cat).length;
             return (
-              <Link
+              <Link prefetch={false}
                 key={cat}
                 href={`/components?category=${encodeURIComponent(cat)}`}
                 className="group flex flex-col justify-between p-3 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]/50 hover:border-[var(--border-hover)] hover:bg-[var(--surface-secondary)]/60 transition-all cursor-pointer"

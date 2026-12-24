@@ -504,7 +504,7 @@ function MobilePrimitivesContent() {
         
         {/* Navigation Breadcrumb & Back Link */}
         <div className="flex items-center justify-between pb-1">
-          <Link
+          <Link prefetch={false}
             href="/components"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
@@ -641,7 +641,7 @@ function MobilePrimitivesContent() {
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
-                        <Link href="/components/m3-button" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                        <Link prefetch={false} href="/components/m3-button" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                           M3 Buttons
                           <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                         </Link>
@@ -698,7 +698,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Floating Action Button", "M3 FAB Speed Dial Popover", "Actions") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all relative">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-fab" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-fab" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 FAB &amp; Dial
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -731,7 +731,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Segmented Button", "Single select multi select pill", "Actions") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-segmented-button" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-segmented-button" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Segmented Buttons
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -780,7 +780,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Icon Button", "Standard tonal outlined filled", "Actions") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-icon-button" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-icon-button" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Icon Buttons
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -825,7 +825,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Biometric Pulse Scanner", "Fingerprint TouchID face hardware sensor passkey", "Actions") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/biometric-scanner" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/biometric-scanner" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Biometric Scanner
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -903,7 +903,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Floating Action Dock", "Dock navigation anchored island", "Actions") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/floating-action-dock" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/floating-action-dock" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Floating Action Dock
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -957,7 +957,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Booking Action Bar", "Check Availability calendar cta bottom bar share", "Actions") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/booking-action-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/booking-action-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Booking Action Bar
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -989,7 +989,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Text Field", "Outlined Filled Floating Label Password", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-text-field" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-text-field" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Text Fields
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1029,7 +1029,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Search Bar", "Search voice suggestions", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-search-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-search-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Search Bar
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1054,7 +1054,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Switch", "Switch toggle thumb spring", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-switch" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-switch" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Switches
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1088,7 +1088,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Checkbox Radio", "Checkbox Radio group spring pop", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-checkbox" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-checkbox" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Checkbox &amp; Radio
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1130,7 +1130,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Slider", "Continuous discrete balloon pin bubble", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-slider" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-slider" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Sliders
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1163,7 +1163,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Chips", "Filter assist input suggestion chips", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-chip" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-chip" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Chips
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1214,7 +1214,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("OTP Input", "PIN verification 6 digits auth code", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/otp-input" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/otp-input" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         OTP Code Input
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1251,7 +1251,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Mobile Haptic Stepper", "Touch quantity stepper counter reach", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/haptic-stepper" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/haptic-stepper" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Haptic Stepper
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1318,7 +1318,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Mobile Numeric Keypad", "Touch-calibrated PIN passcode checkout dialer", "Forms & Inputs") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/mobile-numeric-keypad" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/mobile-numeric-keypad" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Mobile Numeric Keypad
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1363,7 +1363,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Navigation Bar", "Bottom navigation pill active indicators", "Navigation") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-navigation-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-navigation-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Navigation Bar
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1394,7 +1394,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Top App Bar", "Center aligned small medium large toolbar", "Navigation") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-top-app-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-top-app-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Top App Bar
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1427,7 +1427,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Tabs", "Primary secondary minimal sliding tabs", "Navigation") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-tabs" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-tabs" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Tabs
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1468,7 +1468,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Thumb Segment", "Ergonomic thumb reach arc controller", "Navigation") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/thumb-segment-controller" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/thumb-segment-controller" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Thumb Segment
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1499,7 +1499,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Curated Filter Bar", "Pill filters collection header horizontal tabs", "Navigation") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/curated-filter-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/curated-filter-bar" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Curated Filter Bar
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1533,7 +1533,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Mobile Bottom Sheet", "Multi snap points gesture fling velocity", "Overlays") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/mobile-bottom-sheet" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/mobile-bottom-sheet" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Mobile Bottom Sheet
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1587,7 +1587,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Swipe Action Card", "Gesture swipe left right archive delete", "Overlays") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/swipe-action-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/swipe-action-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Swipe Action Card
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1641,7 +1641,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Dialog Modal", "Alert confirmation dialog popup", "Overlays") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-dialog" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-dialog" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Dialog
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1683,7 +1683,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Dynamic Island Capsule", "Live activity capsule HUD status notch", "Overlays") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/dynamic-island" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/dynamic-island" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Dynamic Island HUD
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1816,7 +1816,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Mobile Action Sheet", "Cupertino M3 contextual action sheet destructive cancel", "Overlays") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/mobile-action-sheet" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/mobile-action-sheet" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Mobile Action Sheet
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1861,7 +1861,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Shaped Image Card", "Multi-silhouette geometric arch ticket blob hexagon image cards", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/shaped-image-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/shaped-image-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Shaped Image Card
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1917,7 +1917,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("3D Depth Card Carousel", "Curated collection perspective 3d cards sanctuary peek tilt", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/3d-depth-carousel" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/3d-depth-carousel" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         3D Depth Carousel
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1947,7 +1947,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Property Specs Grid Card", "Villa specs 3 column metrics amenities starlink onsen", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/specs-grid-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/specs-grid-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Specs Grid Card
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -1977,7 +1977,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("Host Trust Card", "Verified host author credentialing sub minute response chat", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/host-trust-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/host-trust-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Host Trust Card
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -2006,7 +2006,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Card Surfaces", "Elevated filled outlined minimal surface", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-card" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Cards
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -2039,7 +2039,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 List Item", "1-line 2-line 3-line list items", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-list" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-list" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Lists
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -2077,7 +2077,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Progress Loaders", "Circular linear buffer step progression pipeline", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-progress-indicator" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-progress-indicator" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         Progress &amp; Pipeline
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -2121,7 +2121,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Badge Status", "Badges dots counter tags halo", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link href="/components/m3-badge" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
+                      <Link prefetch={false} href="/components/m3-badge" className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1">
                         M3 Badges
                         <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
                       </Link>
@@ -2174,7 +2174,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Squiggly Loader", "Squiggly horizontal circular undulating wave android sine", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link
+                      <Link prefetch={false}
                         href="/components/m3-progress-indicator?variant=squiggly-circular"
                         className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1"
                       >
@@ -2313,7 +2313,7 @@ function MobilePrimitivesContent() {
                 {matchesSearch("M3 Physics Loader", "Shape morph spin elastic membrane punch through resistance physics", "Data Display") && (
                   <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/40 flex flex-col justify-between space-y-4 hover:border-[var(--border-hover)] transition-all overflow-hidden">
                     <div className="flex items-center justify-between">
-                      <Link
+                      <Link prefetch={false}
                         href="/components/m3-progress-indicator?variant=elastic-line"
                         className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1"
                       >

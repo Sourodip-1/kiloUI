@@ -230,7 +230,7 @@ export function McpLandingSection() {
 
         {/* ── Main Action Buttons ── */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
+          <Link prefetch={false}
             href="/mcp"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-black font-semibold text-xs sm:text-sm hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md cursor-pointer"
           >

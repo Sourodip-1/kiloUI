@@ -63,7 +63,7 @@ export function AiryBreadcrumbs({
         const hideClass = item.hideOnMobile ? "hidden sm:inline-flex" : "inline-flex";
 
         const content = item.isBrand ? (
-          <Link
+          <Link prefetch={false}
             href={item.href || "/"}
             className={cn(
               hideClass,
@@ -87,7 +87,7 @@ export function AiryBreadcrumbs({
             </span>
           </span>
         ) : item.href ? (
-          <Link
+          <Link prefetch={false}
             href={item.href}
             className={cn(
               hideClass,
