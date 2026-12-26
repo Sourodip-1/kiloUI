@@ -14,7 +14,7 @@ export interface AiryBreadcrumbItem {
 
 export interface AiryBreadcrumbsProps {
   items: AiryBreadcrumbItem[];
-  variant?: "capsule" | "open";
+  variant?: "capsule" | "open" | "retro-ash" | "ash-pill";
   className?: string;
 }
 
@@ -48,13 +48,20 @@ export function AiryBreadcrumbs({
 
   if (!items.length) return null;
 
+  const isRetro = variant === "retro-ash";
+  const isAshPill = variant === "ash-pill";
+
   return (
     <nav
       aria-label="Breadcrumb"
       className={cn(
-        variant === "capsule"
-          ? "inline-flex min-w-0 items-center gap-0.5 rounded-full border border-[var(--border)]/55 bg-[var(--surface-elevated)]/55 px-1.5 py-1 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-          : "inline-flex flex-wrap items-center gap-1 sm:gap-1.5",
+        isRetro
+          ? "inline-flex min-w-0 items-center gap-0.5 rounded-none border border-[#2c2e33] bg-[#18191b] px-1.5 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)]"
+          : isAshPill
+            ? "inline-flex min-w-0 items-center gap-0.5 rounded-full border border-[#2d3036] bg-[#191a1d] px-1.5 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_18px_-8px_rgba(0,0,0,0.85)] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)]"
+            : variant === "capsule"
+              ? "inline-flex min-w-0 items-center gap-0.5 rounded-full border border-[var(--border)]/55 bg-[var(--surface-elevated)]/55 px-1.5 py-1 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+              : "inline-flex flex-wrap items-center gap-1 sm:gap-1.5",
         className
       )}
     >
@@ -67,7 +74,11 @@ export function AiryBreadcrumbs({
             href={item.href || "/"}
             className={cn(
               hideClass,
-              "items-center gap-0.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--surface-secondary)]/70 hover:text-[var(--text-primary)] whitespace-nowrap"
+              isRetro
+                ? "items-center gap-0.5 rounded-none px-2 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-[#d4d4d8] transition-colors hover:bg-[#24262a] hover:text-[#f4f4f2] whitespace-nowrap [.light_&]:text-[var(--text-secondary)] [.light_&]:hover:bg-[var(--surface-secondary)] [.light_&]:hover:text-[var(--text-primary)]"
+                : isAshPill
+                  ? "items-center gap-0.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-[#d4d4d8] transition-colors hover:bg-[#26282d] hover:text-[#f4f4f2] whitespace-nowrap [.light_&]:text-[var(--text-secondary)] [.light_&]:hover:bg-[var(--surface-secondary)] [.light_&]:hover:text-[var(--text-primary)]"
+                  : "items-center gap-0.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-[var(--text-secondary)] transition-all duration-200 hover:bg-[var(--surface-secondary)]/70 hover:text-[var(--text-primary)] whitespace-nowrap"
             )}
           >
             <span>kilo</span>
@@ -79,7 +90,11 @@ export function AiryBreadcrumbs({
             aria-current="page"
             className={cn(
               hideClass,
-              "items-center rounded-full border border-[var(--border)]/50 bg-[var(--surface-secondary)]/75 px-2.5 py-0.5 text-[12px] font-medium tracking-[-0.01em] text-[var(--text-primary)]"
+              isRetro
+                ? "items-center rounded-none border border-[#383b42] bg-[#24262a] px-2 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-[#f2f2f0] [.light_&]:border-[var(--border)] [.light_&]:bg-[var(--surface-secondary)] [.light_&]:text-[var(--text-primary)]"
+                : isAshPill
+                  ? "items-center rounded-full border border-[#3a3e46] bg-[#26282d] px-2.5 py-0.5 text-[12px] font-medium tracking-[-0.01em] text-[#f4f4f2] [.light_&]:border-[var(--border)] [.light_&]:bg-[var(--surface-secondary)] [.light_&]:text-[var(--text-primary)]"
+                  : "items-center rounded-full border border-[var(--border)]/50 bg-[var(--surface-secondary)]/75 px-2.5 py-0.5 text-[12px] font-medium tracking-[-0.01em] text-[var(--text-primary)]"
             )}
           >
             <span className="max-w-[34vw] truncate sm:max-w-[260px]">
@@ -91,7 +106,11 @@ export function AiryBreadcrumbs({
             href={item.href}
             className={cn(
               hideClass,
-              "items-center rounded-full px-2.5 py-0.5 font-sans text-[12px] font-medium tracking-[-0.01em] text-[var(--text-muted)]/85 transition-all duration-200 hover:bg-[var(--surface-secondary)]/65 hover:text-[var(--text-primary)] whitespace-nowrap"
+              isRetro
+                ? "items-center rounded-none px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight text-[#9ca3af] transition-colors hover:bg-[#24262a] hover:text-[#f4f4f2] whitespace-nowrap [.light_&]:text-[var(--text-secondary)] [.light_&]:hover:bg-[var(--surface-secondary)] [.light_&]:hover:text-[var(--text-primary)]"
+                : isAshPill
+                  ? "items-center rounded-full px-2.5 py-0.5 font-sans text-[12px] font-medium tracking-[-0.01em] text-[#a1a1aa] transition-colors hover:bg-[#26282d] hover:text-[#f4f4f2] whitespace-nowrap [.light_&]:text-[var(--text-secondary)] [.light_&]:hover:bg-[var(--surface-secondary)] [.light_&]:hover:text-[var(--text-primary)]"
+                  : "items-center rounded-full px-2.5 py-0.5 font-sans text-[12px] font-medium tracking-[-0.01em] text-[var(--text-muted)]/85 transition-all duration-200 hover:bg-[var(--surface-secondary)]/65 hover:text-[var(--text-primary)] whitespace-nowrap"
             )}
           >
             {item.label}
@@ -100,7 +119,11 @@ export function AiryBreadcrumbs({
           <span
             className={cn(
               hideClass,
-              "items-center rounded-full px-2.5 py-0.5 font-sans text-[12px] font-medium tracking-[-0.01em] text-[var(--text-muted)]/85 whitespace-nowrap"
+              isRetro
+                ? "items-center rounded-none px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight text-[#9ca3af] whitespace-nowrap [.light_&]:text-[var(--text-muted)]"
+                : isAshPill
+                  ? "items-center rounded-full px-2.5 py-0.5 font-sans text-[12px] font-medium tracking-[-0.01em] text-[#a1a1aa] whitespace-nowrap [.light_&]:text-[var(--text-muted)]"
+                  : "items-center rounded-full px-2.5 py-0.5 font-sans text-[12px] font-medium tracking-[-0.01em] text-[var(--text-muted)]/85 whitespace-nowrap"
             )}
           >
             {item.label}
@@ -109,7 +132,20 @@ export function AiryBreadcrumbs({
 
         return (
           <React.Fragment key={`${item.label}-${idx}`}>
-            {idx > 0 && <HairlineChevron className={item.hideOnMobile ? "hidden sm:block" : undefined} />}
+            {idx > 0 &&
+              (isRetro ? (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "font-mono text-[11px] px-0.5 text-[var(--text-muted)]/60 select-none shrink-0",
+                    item.hideOnMobile ? "hidden sm:inline" : undefined
+                  )}
+                >
+                  /
+                </span>
+              ) : (
+                <HairlineChevron className={item.hideOnMobile ? "hidden sm:block" : undefined} />
+              ))}
             {item.isBrand ? (
               content
             ) : (

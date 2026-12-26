@@ -15,7 +15,7 @@ export async function GET() {
   return NextResponse.json(
     {
       name: "kilo-ui",
-      version: "1.48.0",
+      version: "1.49.0",
       description: "Official Kilo UI Component Registry",
       components: list,
     },

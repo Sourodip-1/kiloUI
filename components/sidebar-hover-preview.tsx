@@ -3,7 +3,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { VectorComponentIcon } from "@/components/vector-icons";
@@ -107,9 +107,8 @@ export function SidebarHoverPreview({
           "top 260ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease",
       }}
       className={cn(
-        "z-50 w-[310px] max-h-[calc(100vh-32px)] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/95 shadow-2xl backdrop-blur-xl overflow-hidden select-none",
-        "ring-1 ring-white/10 dark:ring-white/5",
-        "shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.06)]"
+        "z-50 w-[310px] max-h-[calc(100vh-32px)] flex flex-col rounded-2xl border border-[var(--border)]/75 bg-[var(--surface-elevated)]/95 backdrop-blur-xl overflow-hidden select-none",
+        "shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)]"
       )}
     >
       {/* 1. Header with Physics Icon & Tags */}
@@ -200,7 +199,7 @@ export function SidebarHoverPreview({
 
         <div className="flex items-center justify-between pt-1 border-t border-[var(--border)]/60 text-[10px] font-mono text-[var(--text-muted)]">
           <div className="flex items-center gap-1.5 truncate">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)] shrink-0 animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--text-muted)]/60 shrink-0" />
             <span className="truncate">{item.files[0]?.name || `${item.name}.tsx`}</span>
           </div>
           <span className="text-[9px] uppercase tracking-wider text-[var(--text-muted)] shrink-0 ml-2">

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.48.0";
+const VERSION = "1.49.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -348,6 +348,16 @@ const COMPONENT_ALIASES = {
   "noel-snow-auth": "noel-snow-auth",
   "noel-auth": "noel-snow-auth",
   "snow-auth": "noel-snow-auth",
+  "retro-ash-navbar": "ash-glow-navbar",
+  "retro-navbar": "ash-glow-navbar",
+  "ash-navbar": "ash-glow-navbar",
+  "ash-glow-navbar": "ash-glow-navbar",
+  "ash-pill-navbar": "ash-glow-navbar",
+  "glow-navbar": "ash-glow-navbar",
+  "pill-navbar": "ash-glow-navbar",
+  "finance-bento": "finance-bento",
+  "finance-dashboard": "finance-bento",
+  "personal-finance-bento": "finance-bento",
   "flip-card": "specular-flip-card",
   "ferrofluid-sculpture": "ferrofluid-sculpture",
   "ferrofluid": "ferrofluid-sculpture",
@@ -427,7 +437,7 @@ const COMPONENT_DEPS = {
     "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards",
     "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero",
     "lattice-loader", "prompt-bar", "agent-reasoning-trace", "ai-response-stream", "magnetic-veil", "kinetic-deck",
-    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal", "noel-snow-auth"
+    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal", "noel-snow-auth", "ash-glow-navbar", "finance-bento"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",

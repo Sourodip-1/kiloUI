@@ -8,6 +8,10 @@
 }
 
 :root {
+  /* Gradient interpolation color-space fallback */
+  --in-oklab: ;
+  --in-oklch: ;
+
   /* Dark mode default - developer tool aesthetic */
   --bg-main: #090a0a;
   --bg-sidebar: #0d0e0e;
@@ -36,6 +40,13 @@
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-fluid: cubic-bezier(0.2, 0, 0, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
 }
 
 html.light {
@@ -320,6 +331,46 @@ code, pre {
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--border-hover);
+}
+
+/* Scrollability affordance shadows for sidebar scroll region */
+.kilo-sidebar-scroll {
+  container-type: scroll-state;
+  scroll-padding-top: 2.5rem;
+}
+.kilo-sidebar-scroll::after {
+  content: "";
+  display: block;
+  position: sticky;
+  block-size: 0.75rem;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  inset-block-end: 0;
+  margin-block-start: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.24), transparent);
+}
+html.light .kilo-sidebar-scroll::after {
+  background: radial-gradient(farthest-side at 50% 100%, rgb(15 23 42 / 0.08), transparent);
+}
+@container scroll-state(scrollable: block-end) {
+  .kilo-sidebar-scroll::after {
+    opacity: 1;
+  }
+}
+@supports not (container-type: scroll-state) {
+  .kilo-sidebar-scroll::after {
+    animation: kilo-sidebar-shadow linear both;
+    animation-timeline: scroll();
+    animation-direction: reverse;
+    animation-range: calc(100% - 2rem) 100%;
+  }
+}
+@keyframes kilo-sidebar-shadow {
+  to {
+    opacity: 1;
+  }
 }
 
 /* Signature tactile main viewport scrollbar (easy to spot & grab) */

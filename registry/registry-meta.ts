@@ -17684,5 +17684,244 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
       "webgl",
       "shader"
     ]
+  },
+  "ash-glow-navbar": {
+    "name": "ash-glow-navbar",
+    "category": "Navigation",
+    "title": "Ash Glow Navbar",
+    "description": "Borderless Dark Ash navigation bar with a descending dark blurry top glow canopy, split ticket CTA, rounded or sharp edge variants, and 5 layouts.",
+    "variants": [
+      "command",
+      "minimal",
+      "floating-pills",
+      "compact",
+      "terminal"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { AshGlowNavbar } from \"@/components/ui/ash-glow-navbar\";\n\nexport function AshGlowNavbarDemo() {\n  return (\n    <AshGlowNavbar\n      variant=\"command\"\n      edges=\"rounded\"\n      glowHeight={128}\n      glowIntensity={1.05}\n      ashSurface=\"#191a1d\"\n      accentColor=\"#0088ff\"\n      onSegmentChange={(id) => console.log(\"Mode:\", id)}\n      onCtaClick={() => console.log(\"Upgrade\")}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"command\" | \"minimal\" | \"floating-pills\" | \"compact\" | \"terminal\"",
+        "defaultValue": "\"command\"",
+        "description": "Selects between 5 Dark Ash navbar layout designs."
+      },
+      {
+        "name": "edges",
+        "type": "\"rounded\" | \"sharp\"",
+        "defaultValue": "\"rounded\"",
+        "description": "Toggle between rounded pill geometry and retro sharp edges."
+      },
+      {
+        "name": "contained",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Render inline inside a preview or container instead of fixed to the viewport."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Keep header pinned to the top of its scroll container when contained is true."
+      },
+      {
+        "name": "showTopGlow",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Toggle the descending dark blurry top glow behind borderless modules."
+      },
+      {
+        "name": "glowColor",
+        "type": "string",
+        "defaultValue": "\"#08090b\"",
+        "description": "Base dark color for AshTopGlow gradients and soft canopy."
+      },
+      {
+        "name": "glowHeight",
+        "type": "number",
+        "defaultValue": "128",
+        "description": "Height in pixels of the descending top glow fade."
+      },
+      {
+        "name": "glowIntensity",
+        "type": "number",
+        "defaultValue": "1.05",
+        "description": "Opacity multiplier for the overhead top glow (0 to 1.4)."
+      },
+      {
+        "name": "ashSurface",
+        "type": "string",
+        "defaultValue": "\"#191a1d\"",
+        "description": "Solid Dark Ash surface color for floating controls (zero backdrop blur)."
+      },
+      {
+        "name": "accentColor",
+        "type": "string",
+        "defaultValue": "\"#0088ff\"",
+        "description": "Accent color applied to the split ticket CTA and active indicators."
+      },
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"KILO\"",
+        "description": "Wordmark label rendered next to the geometric brand icon."
+      },
+      {
+        "name": "segments",
+        "type": "AshGlowNavSegment[]",
+        "description": "Mode toggle items displayed in command and compact variants."
+      },
+      {
+        "name": "links",
+        "type": "AshGlowNavLink[]",
+        "description": "Navigation links displayed in minimal, floating-pills, and terminal variants."
+      },
+      {
+        "name": "searchPlaceholder",
+        "type": "string",
+        "defaultValue": "\"Search everything\"",
+        "description": "Placeholder text for the recessed search bar."
+      },
+      {
+        "name": "searchShortcut",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Keycap label rendered inside the search well."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Upgrade\"",
+        "description": "Primary split CTA text."
+      },
+      {
+        "name": "ctaBadge",
+        "type": "string",
+        "defaultValue": "\"2 free\"",
+        "description": "Optional white ticket-stub badge inside the primary CTA."
+      },
+      {
+        "name": "onSegmentChange",
+        "type": "(id: string) => void",
+        "description": "Callback fired when a mode segment is selected."
+      },
+      {
+        "name": "onLinkClick",
+        "type": "(id: string, link: AshGlowNavLink) => void",
+        "description": "Callback fired when a navigation link is clicked."
+      },
+      {
+        "name": "onBookmarkToggle",
+        "type": "(next: boolean) => void",
+        "description": "Callback fired when the bookmark button is toggled."
+      },
+      {
+        "name": "onCtaClick",
+        "type": "() => void",
+        "description": "Callback fired when the primary CTA is clicked."
+      }
+    ],
+    "tags": [
+      "navigation",
+      "navbar",
+      "pill",
+      "rounded",
+      "sharp",
+      "retro",
+      "dark-ash",
+      "glow",
+      "command",
+      "minimal"
+    ],
+    "files": [
+      {
+        "name": "ash-glow-navbar.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "finance-bento": {
+    "name": "finance-bento",
+    "category": "Data Display",
+    "title": "Finance Bento",
+    "description": "Dark personal-finance bento dashboard for fiat, stocks, and crypto with animated dot-matrix net-worth counter, stream chart, allocation half-gauge, KPI tiles, mirrored cash flow waves, crypto sparklines, and weekly stock bars.",
+    "variants": [
+      "default"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "usage": "import { FinanceBento, FINANCE_BENTO_DEMO_DATA, FINANCE_BENTO_DEMO_AVATAR } from \"@/components/ui/finance-bento\";\n\nexport function FinanceBentoDemo() {\n  return (\n    <FinanceBento\n      className=\"mx-auto max-w-[1320px]\"\n      data={FINANCE_BENTO_DEMO_DATA}\n      title=\"Overview\"\n      subtitle=\"Updated today, 09:41\"\n      avatar={FINANCE_BENTO_DEMO_AVATAR}\n      avatarAlt=\"Profile\"\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "data",
+        "type": "FinanceBentoData",
+        "defaultValue": "FINANCE_BENTO_DEMO_DATA",
+        "description": "Month-end balances history, upcoming payments, goals, cash flow waves, crypto OHLC rows, and weekly stock volume."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Overview\"",
+        "description": "Main dashboard header title."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"Updated today, 09:41\"",
+        "description": "Secondary status timestamp shown beside the title."
+      },
+      {
+        "name": "avatar",
+        "type": "string",
+        "description": "Optional profile avatar image URL or data URI."
+      },
+      {
+        "name": "avatarAlt",
+        "type": "string",
+        "defaultValue": "\"Profile\"",
+        "description": "Accessible alt text for the profile avatar."
+      },
+      {
+        "name": "credit",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Show the optional attribution badge beneath the bento grid."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Additional classes applied to the root container."
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "description": "Optional inline styles on the root container."
+      }
+    ],
+    "tags": [
+      "finance",
+      "bento",
+      "dashboard",
+      "charts",
+      "crypto",
+      "stocks",
+      "portfolio",
+      "data-display",
+      "svg",
+      "dark"
+    ],
+    "files": [
+      {
+        "name": "finance-bento.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

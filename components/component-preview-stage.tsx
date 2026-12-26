@@ -247,6 +247,16 @@ import { KineticProjectGrid, KineticDistortionMode } from "@/registry/ui/kinetic
 import { DotMatrixSignIn } from "@/registry/ui/dot-matrix-signin";
 import { NoelSnowAuth, type NoelLightMode, type NoelTheme } from "@/registry/ui/noel-snow-auth";
 import {
+  AshGlowNavbar,
+  type AshGlowNavbarEdge,
+  type AshGlowNavbarVariant,
+} from "@/registry/ui/ash-glow-navbar";
+import {
+  FinanceBento,
+  FINANCE_BENTO_DEMO_DATA,
+  FINANCE_BENTO_DEMO_AVATAR,
+} from "@/registry/ui/finance-bento";
+import {
   LatticeLoader,
   LatticeStatus,
   LatticePattern,
@@ -3053,6 +3063,19 @@ export function ComponentPreviewStage({
   const [rcLabel, setRcLabel] = React.useState<string>("Total Units");
   const [haAllowMultiple, setHaAllowMultiple] = React.useState<boolean>(false);
   const [csPlaceholder, setCsPlaceholder] = React.useState<string>("Type a command...");
+  // Ash Glow Navbar state (unified rounded/sharp Dark Ash)
+  const [ashNavVariant, setAshNavVariant] = React.useState<AshGlowNavbarVariant>("command");
+  const [ashNavEdges, setAshNavEdges] = React.useState<AshGlowNavbarEdge>("rounded");
+  const [ashNavGlowIntensity, setAshNavGlowIntensity] = React.useState<number>(1.05);
+  const [ashNavGlowHeight, setAshNavGlowHeight] = React.useState<number>(128);
+  const [ashNavSurface, setAshNavSurface] = React.useState<string>("#191a1d");
+  const [ashNavAccent, setAshNavAccent] = React.useState<string>("#0088ff");
+  const [ashNavShowUnderlay, setAshNavShowUnderlay] = React.useState<boolean>(true);
+  const [financeTitle, setFinanceTitle] = React.useState<string>("Overview");
+  const [financeSubtitle, setFinanceSubtitle] = React.useState<string>("Updated today, 09:41");
+  const [financeShowAvatar, setFinanceShowAvatar] = React.useState<boolean>(true);
+  const [financeShowCredit, setFinanceShowCredit] = React.useState<boolean>(false);
+  const [ashNavLastEvent, setAshNavLastEvent] = React.useState<string | null>(null);
 
   // Available semantic variants for this component
   const variants = React.useMemo(() => {
@@ -3064,6 +3087,7 @@ export function ComponentPreviewStage({
     if (item.name === "kinetic-text") return ["rubber-band", "wave-ripple", "scramble-decode", "magnetic-tilt"];
     if (item.name === "minimalist-login") return ["sharp-edges", "rounded-corners"];
     if (item.name === "noel-snow-auth") return ["dark", "light"];
+    if (item.name === "ash-glow-navbar") return ["command", "minimal", "floating-pills", "compact", "terminal"];
     if (item.name === "dot-matrix-signin") return ["column", "floating"];
     if (item.name === "lattice-loader") return ["pill", "inline", "card"];
     if (item.name === "prompt-bar") return ["default", "floating", "minimal"];
@@ -3859,6 +3883,7 @@ export function ComponentPreviewStage({
       else if (item.name === "theme-toggle") setThemeToggleCompact(v === "compact");
       else if (item.name === "themed-select") setThemedSelectDisabled(v === "disabled");
       else if (item.name === "floating-navbar") setNavScrolled(v === "scrolled");
+      else if (item.name === "ash-glow-navbar") setAshNavVariant(v as AshGlowNavbarVariant);
       else if (item.name === "dashboard-shell") setShellVariant(v);
       else if (item.name === "marketplace-tabs") setMktMode(v);
       else if (item.name === "inspector-detail-drawer") setInspectorTab(v as "config" | "notes");
@@ -4130,6 +4155,8 @@ export function ComponentPreviewStage({
                                                                                                                                                                 ? (themedSelectDisabled ? "disabled" : "default")
                                                                                                                                                                 : item.name === "floating-navbar"
                                                                                                                                                                   ? (navScrolled ? "scrolled" : "default")
+                                                                                                                                                                  : item.name === "ash-glow-navbar"
+                                                                                                                                                                    ? ashNavVariant
                                                                                                                                                                   : item.name === "dashboard-shell"
                                                                                                                                                                     ? shellVariant
                                                                                                                                                                     : item.name === "marketplace-tabs"
@@ -4747,6 +4774,26 @@ export function ComponentPreviewStage({
   defaultLightMode="${noelLightMode}"${!noelEnableSnow ? `\n  enablePanelSnow={false}` : ""}${!noelShowControls ? `\n  showSceneControls={false}` : ""}
   onSignIn={(data) => console.log("Sign in:", data)}
   onSignUp={(data) => console.log("Sign up:", data)}
+/>`;
+    } else if (item.name === "ash-glow-navbar") {
+      code = `<AshGlowNavbar
+  variant="${ashNavVariant}"
+  edges="${ashNavEdges}"
+  glowHeight={${ashNavGlowHeight}}
+  glowIntensity={${ashNavGlowIntensity}}
+  ashSurface="${ashNavSurface}"
+  accentColor="${ashNavAccent}"
+  contained
+  sticky
+  onSegmentChange={(id) => console.log("Segment:", id)}
+  onLinkClick={(id) => console.log("Link:", id)}
+  onCtaClick={() => console.log("CTA clicked")}
+/>`;
+    } else if (item.name === "finance-bento") {
+      code = `<FinanceBento
+  data={FINANCE_BENTO_DEMO_DATA}
+  title="${financeTitle}"
+  subtitle="${financeSubtitle}"${financeShowAvatar ? `\n  avatar={FINANCE_BENTO_DEMO_AVATAR}\n  avatarAlt="Profile"` : ""}${financeShowCredit ? `\n  credit={true}` : ""}
 />`;
     } else if (item.name === "concave-carousel") {
       code = `<ConcaveCarousel
@@ -12719,6 +12766,122 @@ export function ComponentPreviewStage({
             </div>
           )}
 
+          {/* Ash Glow Navbar (Unified Rounded Pill / Retro Sharp Dark Ash) */}
+          {item.name === "ash-glow-navbar" && (
+            <div className="w-full max-w-5xl space-y-2">
+              <div
+                className={cn(
+                  "h-[340px] w-full overflow-y-auto relative border border-[#26282c] bg-[#0b0c0e] custom-scrollbar",
+                  ashNavEdges === "sharp" ? "rounded-none" : "rounded-2xl"
+                )}
+              >
+                <AshGlowNavbar
+                  contained
+                  sticky
+                  variant={ashNavVariant}
+                  edges={ashNavEdges}
+                  glowColor="#08090b"
+                  glowHeight={ashNavGlowHeight}
+                  glowIntensity={ashNavGlowIntensity}
+                  ashSurface={ashNavSurface}
+                  accentColor={ashNavAccent}
+                  onSegmentChange={(id) => setAshNavLastEvent(`Mode → ${id}`)}
+                  onLinkClick={(id) => setAshNavLastEvent(`Route → ${id}`)}
+                  onBookmarkToggle={(next) => setAshNavLastEvent(next ? "Bookmarked" : "Bookmark cleared")}
+                  onCtaClick={() => setAshNavLastEvent("Primary CTA clicked")}
+                />
+                {ashNavShowUnderlay ? (
+                  <div className="-mt-[68px] pt-[54px] px-4 pb-6 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div className="h-[220px] rounded-xl bg-white p-4 flex flex-col justify-between text-zinc-900 border border-zinc-200">
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                            <span>Workspace</span>
+                            <span>01</span>
+                          </div>
+                          <div className="h-2.5 w-2/3 rounded bg-zinc-200" />
+                          <div className="h-2 w-1/2 rounded bg-zinc-100" />
+                        </div>
+                        <div className="space-y-1.5">
+                          <div className="h-12 rounded-lg bg-zinc-100 border border-zinc-200" />
+                          <div className="h-8 rounded-lg bg-zinc-900/5 border border-zinc-200" />
+                        </div>
+                      </div>
+                      <div className="h-[220px] rounded-xl bg-[#f7f7f5] p-4 flex flex-col justify-between text-zinc-900 border border-zinc-200">
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                            <span>Analytics</span>
+                            <span>LIVE</span>
+                          </div>
+                          <div className="h-20 rounded-lg bg-white border border-zinc-200 p-2 flex items-end gap-1.5">
+                            <div className="flex-1 h-[38%] rounded-sm bg-zinc-300" />
+                            <div className="flex-1 h-[62%] rounded-sm bg-zinc-400" />
+                            <div className="flex-1 h-[48%] rounded-sm bg-zinc-300" />
+                            <div className="flex-1 h-[84%] rounded-sm bg-zinc-700" />
+                            <div className="flex-1 h-[68%] rounded-sm bg-zinc-500" />
+                          </div>
+                        </div>
+                        <div className="h-2.5 w-3/4 rounded bg-zinc-200" />
+                      </div>
+                      <div className="h-[220px] rounded-xl bg-white p-4 flex flex-col justify-between text-zinc-900 border border-zinc-200">
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                            <span>Delivery</span>
+                            <span>99.9%</span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <div className="h-14 rounded-lg bg-zinc-100 border border-zinc-200" />
+                            <div className="h-14 rounded-lg bg-zinc-100 border border-zinc-200" />
+                          </div>
+                        </div>
+                        <div className="h-8 rounded-full bg-zinc-900 text-white font-mono text-[10px] flex items-center justify-center uppercase tracking-wider">
+                          Scroll underneath ↑
+                        </div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div className="h-[160px] rounded-xl bg-[#f4f4f2] border border-zinc-200 p-4 flex flex-col justify-between">
+                        <div className="text-[10px] font-mono uppercase text-zinc-500">Row 02 · Metrics</div>
+                        <div className="text-2xl font-mono font-bold text-zinc-900">1.42M</div>
+                      </div>
+                      <div className="h-[160px] rounded-xl bg-white border border-zinc-200 p-4 flex flex-col justify-between">
+                        <div className="text-[10px] font-mono uppercase text-zinc-500">Row 02 · Latency</div>
+                        <div className="text-2xl font-mono font-bold text-zinc-900">14ms</div>
+                      </div>
+                      <div className="h-[160px] rounded-xl bg-[#f7f7f5] border border-zinc-200 p-4 flex flex-col justify-between">
+                        <div className="text-[10px] font-mono uppercase text-zinc-500">Row 02 · Nodes</div>
+                        <div className="text-2xl font-mono font-bold text-zinc-900">24 / 24</div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="h-[260px] flex items-center justify-center font-mono text-xs text-zinc-500 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px]">
+                    Borderless rounded pill navbar over dark grid surface
+                  </div>
+                )}
+              </div>
+              {ashNavLastEvent && (
+                <div className="font-mono text-[11px] text-[var(--text-muted)] px-1">
+                  Last event: <span className="text-[var(--text-primary)]">{ashNavLastEvent}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Finance Bento Dashboard */}
+          {item.name === "finance-bento" && (
+            <div className="w-full max-w-[1320px]">
+              <FinanceBento
+                data={FINANCE_BENTO_DEMO_DATA}
+                title={financeTitle}
+                subtitle={financeSubtitle}
+                avatar={financeShowAvatar ? FINANCE_BENTO_DEMO_AVATAR : undefined}
+                avatarAlt="Profile"
+                credit={financeShowCredit}
+              />
+            </div>
+          )}
+
           {/* Workspace Dashboard Shell */}
           {item.name === "dashboard-shell" && (
             <div className="w-full max-w-3xl">
@@ -18257,6 +18420,101 @@ export function ComponentPreviewStage({
               <>
                 <CustomizeTile label="Scrolled State"><CustomizeSwitch checked={navScrolled} onChange={(checked) => { const val = checked ? "scrolled" : "default"; applyVariant(val); onVariantChange?.(val); }} label="Show scrolled state" /></CustomizeTile>
                 <CustomizeTile label="Navigation Set"><CustomizeSelect value={navLinkSet} onChange={(val) => setNavLinkSet(val as "full" | "minimal")} options={["full", "minimal"]} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "ash-glow-navbar" && (
+              <>
+                <CustomizeTile label="Design Variant">
+                  <CustomizeSelect
+                    value={ashNavVariant}
+                    onChange={(val) => { applyVariant(val); onVariantChange?.(val); }}
+                    options={[
+                      { label: "Command Bar", value: "command" },
+                      { label: "Minimal Centered", value: "minimal" },
+                      { label: "Floating Pills", value: "floating-pills" },
+                      { label: "Compact Center", value: "compact" },
+                      { label: "Terminal Telemetry", value: "terminal" },
+                    ]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Edge Geometry">
+                  <CustomizeSelect
+                    value={ashNavEdges}
+                    onChange={(val) => setAshNavEdges(val as AshGlowNavbarEdge)}
+                    options={[
+                      { label: "Rounded Pill", value: "rounded" },
+                      { label: "Retro Sharp", value: "sharp" },
+                    ]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Glow Intensity">
+                  <CustomizeSlider value={ashNavGlowIntensity} onChange={setAshNavGlowIntensity} min={0.4} max={1.4} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} />
+                </CustomizeTile>
+                <CustomizeTile label="Glow Height">
+                  <CustomizeSlider value={ashNavGlowHeight} onChange={setAshNavGlowHeight} min={72} max={180} step={4} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Ash Surface">
+                  <div className="flex items-center gap-2">
+                    <CustomizeSelect
+                      value={ashNavSurface}
+                      onChange={setAshNavSurface}
+                      options={[
+                        { label: "Dark Ash (#191a1d)", value: "#191a1d" },
+                        { label: "Deep Charcoal (#141517)", value: "#141517" },
+                        { label: "Warm Ash (#1e1d1b)", value: "#1e1d1b" },
+                        { label: "Slate Ash (#171a1f)", value: "#171a1f" },
+                      ]}
+                    />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(ashNavSurface) ? ashNavSurface : "#191a1d"}
+                      onChange={(e) => setAshNavSurface(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Accent Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeSelect
+                      value={ashNavAccent}
+                      onChange={setAshNavAccent}
+                      options={[
+                        { label: "Electric Blue (#0088ff)", value: "#0088ff" },
+                        { label: "Kilo Lime (#5CA904)", value: "#5CA904" },
+                        { label: "Amber (#f59e0b)", value: "#f59e0b" },
+                        { label: "Crimson (#e11d48)", value: "#e11d48" },
+                        { label: "Chalk (#f2f2f0)", value: "#f2f2f0" },
+                      ]}
+                    />
+                    <input
+                      type="color"
+                      value={/^#[0-9a-fA-F]{6}$/.test(ashNavAccent) ? ashNavAccent : "#0088ff"}
+                      onChange={(e) => setAshNavAccent(e.target.value)}
+                      className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0"
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Bright Underlay Cards">
+                  <CustomizeSwitch checked={ashNavShowUnderlay} onChange={setAshNavShowUnderlay} label="Show scroll contrast cards" />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "finance-bento" && (
+              <>
+                <CustomizeTile label="Dashboard Title">
+                  <CustomizeInput value={financeTitle} onChange={setFinanceTitle} />
+                </CustomizeTile>
+                <CustomizeTile label="Subtitle">
+                  <CustomizeInput value={financeSubtitle} onChange={setFinanceSubtitle} />
+                </CustomizeTile>
+                <CustomizeTile label="Profile Avatar">
+                  <CustomizeSwitch checked={financeShowAvatar} onChange={setFinanceShowAvatar} label="Show avatar" />
+                </CustomizeTile>
+                <CustomizeTile label="Attribution Badge">
+                  <CustomizeSwitch checked={financeShowCredit} onChange={setFinanceShowCredit} label="Show credit badge" />
+                </CustomizeTile>
               </>
             )}
 

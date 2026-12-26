@@ -14,7 +14,8 @@ import {
   LayoutGrid,
   Droplets,
   ChevronDown,
-  Sparkles,
+  Grid2x2,
+  Palette,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ContourTide } from "@/registry/ui/contour-tide";
@@ -28,6 +29,10 @@ import { KiloTuckFooter } from "@/components/kilo-tuck-footer";
 import { VectorKiloLogo } from "@/components/vector-icons";
 import { useAppShell } from "@/components/app-shell";
 import { McpLandingSection } from "@/components/mcp-landing-section";
+import { LandingDesignSystemsSection } from "@/components/landing-design-systems-section";
+import { LandingPlatformBento } from "@/components/landing-platform-bento";
+import { SteppingWatermarkStats } from "@/components/stepping-watermark-stats";
+import { AshGlowNavbar } from "@/registry/ui/ash-glow-navbar";
 
 function LogJsonIcon({ className }: { className?: string }) {
   return (
@@ -136,27 +141,60 @@ const WHEEL_ITEMS = [
 
 export default function LandingPage() {
   const { showToast } = useAppShell();
-  const [scrolled, setScrolled] = React.useState(false);
   const [copiedCli, setCopiedCli] = React.useState(false);
   const [productsOpen, setProductsOpen] = React.useState(false);
   const productsTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+  const navRowRef = React.useRef<HTMLDivElement>(null);
+  const [collapsedIslandWidth, setCollapsedIslandWidth] = React.useState<number | null>(null);
+
+  React.useLayoutEffect(() => {
+    const el = navRowRef.current;
+    if (!el) return;
+    const measure = () => {
+      const next = Math.ceil(el.getBoundingClientRect().width) + 2; // +2px for 1px left/right border
+      setCollapsedIslandWidth((prev) => (prev === next ? prev : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    return () => {
+      if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!productsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProductsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [productsOpen]);
 
   const handleProductsEnter = () => {
     if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
     setProductsOpen(true);
   };
 
-  const handleProductsLeave = () => {
+  const handleProductsLeave = (delay = 160) => {
+    if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
     productsTimeoutRef.current = setTimeout(() => {
       setProductsOpen(false);
-    }, 180);
+    }, delay);
+  };
+
+  const handleOtherNavEnter = () => {
+    if (productsOpen) handleProductsLeave(140);
   };
   const [copiedStageCli, setCopiedStageCli] = React.useState(false);
 
   // Sticky Scroll Pinned Section Ref & Active Index
   const showcaseSectionRef = React.useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const [scrollProgress, setScrollProgress] = React.useState(0);
 
   // Stage component states
   const [orbitalPreset, setOrbitalPreset] = React.useState<OrbitalHorizonPreset>("Dawn");
@@ -164,18 +202,15 @@ export default function LandingPage() {
   const [galleryMode, setGalleryMode] = React.useState<"compact" | "wide" | "static">("compact");
   const [irisLensShape, setIrisLensShape] = React.useState<SpotlightLensShape>("circle");
 
-  // Track scroll position to compact navbar and compute sticky scroll progress
+  // Track scroll position to compute sticky scroll progress
   React.useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
       if (showcaseSectionRef.current) {
         const rect = showcaseSectionRef.current.getBoundingClientRect();
         const totalDist = showcaseSectionRef.current.offsetHeight - window.innerHeight;
         if (totalDist > 0) {
           const scrolledDist = -rect.top;
           const progress = Math.max(0, Math.min(1, scrolledDist / totalDist));
-          setScrollProgress(progress);
 
           // Map progress directly to the 5 components (0 to 4)
           const count = WHEEL_ITEMS.length;
@@ -287,67 +322,92 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#070709] text-white selection:bg-[var(--accent-green)] selection:text-black">
-      {/* 1. Dynamic Sticky Navbar */}
-      <nav
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled
-            ? "py-3 bg-[#070709]/85 backdrop-blur-md border-b border-white/[0.08] shadow-md shadow-black/20"
-            : "py-5 sm:py-6 bg-transparent border-b border-transparent"
-          }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Brand Logo */}
+      {/* 1. Rounded Dark Ash Expanding Island Navbar (Borderless, Overhead Dark Blurry Glow) */}
+      <AshGlowNavbar
+        variant="command"
+        edges="rounded"
+        glowColor="#070709"
+        glowHeight={132}
+        glowIntensity={1.08}
+        ashSurface="#191a1d"
+        maxWidthClassName="max-w-7xl"
+        ariaLabel="Primary navigation"
+        brand={
           <Link prefetch={false}
             href="/"
             className="flex items-center gap-2.5 group cursor-pointer"
             aria-label="kilo/ui Home"
           >
-            <VectorKiloLogo kColor="#ffffff" className="h-6 w-6 sm:h-7 sm:w-7" />
-            <div className="font-mono text-base sm:text-lg font-bold tracking-tight text-white flex items-center">
+            <VectorKiloLogo kColor="#f4f4f2" className="h-6 w-6 sm:h-7 sm:w-7" />
+            <div className="font-mono text-base sm:text-lg font-bold tracking-tight text-[#f4f4f2] flex items-center">
               <span>kilo</span>
               <span className="text-[var(--accent-green)]">/</span>
               <span>ui</span>
             </div>
-            <span className="inline-flex items-center ml-2 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-white/10 text-white/90 border border-white/15 backdrop-blur-md shadow-xs">
-              v1.48.0
+            <span className="hidden sm:inline-flex items-center ml-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#191a1d] text-zinc-200 border border-[#2d3036] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
+              v1.49.0
             </span>
           </Link>
-
-          {/* Navigation Links */}
-          <div className="hidden md:flex items-center gap-6 text-xs font-mono text-zinc-400">
-            <Link prefetch={false}
-              href="/overview"
-              className="hover:text-white transition-colors py-1"
-            >
-              Overview
-            </Link>
-            <Link prefetch={false}
-              href="/components"
-              className="hover:text-white transition-colors py-1"
-            >
-              Components
-            </Link>
-            <Link prefetch={false}
-              href="/icons"
-              className="hover:text-white transition-colors py-1"
-            >
-              Icons
-            </Link>
-
-            {/* Products Opener with Hover Slide-Down Panel */}
+        }
+        centerSlot={
+          /* Single morphing island: hugs nav links when collapsed and expands downward ONLY on Products hover/click */
+          <div
+            onMouseLeave={() => handleProductsLeave(160)}
+            style={
+              collapsedIslandWidth
+                ? { width: productsOpen ? Math.max(collapsedIslandWidth, 520) : collapsedIslandWidth }
+                : undefined
+            }
+            className={cn(
+              "relative flex flex-col items-center border border-[#2d3036] bg-[#191a1d] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_18px_46px_-12px_rgba(0,0,0,0.92)] transition-[width,border-radius] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+              productsOpen ? "rounded-[22px]" : "rounded-[21px]",
+              !collapsedIslandWidth && (productsOpen ? "w-[520px]" : "w-fit")
+            )}
+          >
+            {/* Constant top link bar centered optically inside the island */}
             <div
-              className="relative"
-              onMouseEnter={handleProductsEnter}
-              onMouseLeave={handleProductsLeave}
+              ref={navRowRef}
+              className="inline-flex w-max h-[42px] items-center justify-center gap-0.5 px-1.5 text-xs font-sans font-medium text-zinc-300 whitespace-nowrap shrink-0"
             >
+              <Link prefetch={false}
+                href="/overview"
+                onMouseEnter={handleOtherNavEnter}
+                className="px-3 py-1.5 rounded-full hover:bg-[#26282d] hover:text-[#f4f4f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f2] transition-colors whitespace-nowrap"
+              >
+                Overview
+              </Link>
+              <Link prefetch={false}
+                href="/components"
+                onMouseEnter={handleOtherNavEnter}
+                className="px-3 py-1.5 rounded-full hover:bg-[#26282d] hover:text-[#f4f4f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f2] transition-colors whitespace-nowrap"
+              >
+                Components
+              </Link>
+              <Link prefetch={false}
+                href="/design-systems"
+                onMouseEnter={handleOtherNavEnter}
+                className="px-3 py-1.5 rounded-full hover:bg-[#26282d] hover:text-[#f4f4f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f2] transition-colors whitespace-nowrap"
+              >
+                Systems
+              </Link>
+              <Link prefetch={false}
+                href="/icons"
+                onMouseEnter={handleOtherNavEnter}
+                className="px-3 py-1.5 rounded-full hover:bg-[#26282d] hover:text-[#f4f4f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f2] transition-colors whitespace-nowrap"
+              >
+                Icons
+              </Link>
+
               <button
                 type="button"
+                onMouseEnter={handleProductsEnter}
                 onClick={() => setProductsOpen((prev) => !prev)}
                 className={cn(
-                  "hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer py-1 select-none",
-                  productsOpen && "text-white"
+                  "px-3 py-1.5 rounded-full hover:bg-[#26282d] hover:text-[#f4f4f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f2] transition-colors flex items-center gap-1 cursor-pointer select-none whitespace-nowrap",
+                  productsOpen && "bg-[#26282d] text-[#f4f4f2]"
                 )}
                 aria-expanded={productsOpen}
-                aria-haspopup="true"
+                aria-controls="island-products-panel"
               >
                 <span>Products</span>
                 <ChevronDown
@@ -358,92 +418,105 @@ export default function LandingPage() {
                 />
               </button>
 
-              {/* Slide-Down Mega Area */}
-              <div
-                className={cn(
-                  "absolute top-full -left-28 sm:left-1/2 sm:-translate-x-1/2 pt-3 w-[360px] sm:w-[500px] md:w-[560px] z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                  productsOpen
-                    ? "opacity-100 translate-y-0 pointer-events-auto"
-                    : "opacity-0 -translate-y-2 pointer-events-none"
-                )}
+              <a
+                href="https://github.com/Sourodip-1/kiloUI"
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={handleOtherNavEnter}
+                className="px-3 py-1.5 rounded-full hover:bg-[#26282d] hover:text-[#f4f4f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f2] transition-colors flex items-center gap-1 whitespace-nowrap"
               >
-                <div className="rounded-2xl border border-zinc-800/90 bg-[#0a0a0d]/95 backdrop-blur-2xl p-4 sm:p-5 shadow-2xl shadow-black/90 ring-1 ring-white/10">
-                  {/* Panel Top Header */}
-                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800/80 px-1 font-mono text-[11px]">
-                    <div className="flex items-center gap-1.5 text-zinc-300 font-semibold">
-                      <Sparkles className="h-3 w-3 text-[var(--accent-green)]" />
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </a>
+            </div>
+
+            {/* Expandable interior panel — part of the SAME continuous island (no detached second box) */}
+            <div
+              id="island-products-panel"
+              aria-hidden={!productsOpen}
+              onMouseEnter={() => {
+                if (productsOpen) handleProductsEnter();
+              }}
+              className={cn(
+                "w-full grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+                productsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+              )}
+            >
+              <div className={cn("overflow-hidden min-w-0", !collapsedIslandWidth && !productsOpen && "w-0")}>
+                <div className="w-[518px] mx-auto border-t border-[#2d3036] px-4 pt-3.5 pb-4">
+                  <div className="flex items-center justify-between pb-3 px-0.5 font-mono text-[11px]">
+                    <div className="flex items-center gap-1.5 text-zinc-200 font-semibold">
+                      <Grid2x2 className="h-3.5 w-3.5 text-[var(--accent-green)]" aria-hidden="true" />
                       <span>Ecosystem & Products</span>
                     </div>
-                    <span className="text-[10px] text-zinc-500 uppercase tracking-wider">Engineered by Sourodip</span>
+                    <span className="text-[10px] text-zinc-400 uppercase tracking-wider">Engineered by Sourodip</span>
                   </div>
 
-                  {/* 2x2 Grid of Products */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {ECOSYSTEM_PRODUCTS.map((prod) => {
-                      return (
-                        <a
-                          key={prod.name}
-                          href={prod.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex flex-col justify-between p-3 sm:p-3.5 rounded-xl border border-zinc-800/70 bg-zinc-900/40 hover:bg-zinc-800/80 hover:border-zinc-700/80 transition-all duration-150 cursor-pointer text-left"
-                        >
-                          <div className="space-y-1.5">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-2.5">
-                                <div
-                                  className={cn(
-                                    "h-7 w-7 rounded-lg flex items-center justify-center shrink-0 border border-white/10 shadow-xs overflow-hidden",
-                                    prod.containerBg || "bg-zinc-900"
-                                  )}
-                                >
-                                  {prod.imageSrc ? (
-                                    <img
-                                      src={prod.imageSrc}
-                                      alt={prod.name}
-                                      className={cn(
-                                        "h-full w-full",
-                                        prod.name === "Dev Portfolio" ? "object-cover" : "object-contain"
-                                      )}
-                                      loading="lazy"
-                                    />
-                                  ) : prod.renderLogo ? (
-                                    prod.renderLogo()
-                                  ) : null}
-                                </div>
-                                <span className="font-mono text-xs font-bold text-white group-hover:text-[var(--accent-green)] transition-colors">
-                                  {prod.name}
-                                </span>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {ECOSYSTEM_PRODUCTS.map((prod) => (
+                      <a
+                        key={prod.name}
+                        href={prod.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={productsOpen ? 0 : -1}
+                        className="group flex flex-col justify-between p-3 rounded-xl border border-[#2a2c31] bg-[#141517] hover:bg-[#24262b] hover:border-[#3e4148] transition-colors duration-150 cursor-pointer text-left"
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <div
+                                className={cn(
+                                  "h-7 w-7 rounded-lg flex items-center justify-center shrink-0 border border-[#32353b] overflow-hidden",
+                                  prod.containerBg || "bg-[#111214]"
+                                )}
+                              >
+                                {prod.imageSrc ? (
+                                  <img
+                                    src={prod.imageSrc}
+                                    alt={prod.name}
+                                    className={cn(
+                                      "h-full w-full",
+                                      prod.name === "Dev Portfolio" ? "object-cover" : "object-contain"
+                                    )}
+                                    loading="lazy"
+                                  />
+                                ) : prod.renderLogo ? (
+                                  prod.renderLogo()
+                                ) : null}
                               </div>
-                              <div className="flex items-center gap-1.5">
-                                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-medium bg-zinc-800 text-zinc-400 border border-zinc-700/50">
-                                  {prod.badge}
-                                </span>
-                                <ArrowUpRight className="h-3 w-3 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                              </div>
+                              <span className="font-mono text-xs font-bold text-[#f4f4f2] group-hover:text-[var(--accent-green)] transition-colors">
+                                {prod.name}
+                              </span>
                             </div>
-                            <p className="text-[11px] text-zinc-400 leading-snug line-clamp-2">
-                              {prod.desc}
-                            </p>
+                            <div className="flex items-center gap-1.5">
+                              <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-medium bg-[#191a1d] text-zinc-300 border border-[#2d3036]">
+                                {prod.badge}
+                              </span>
+                              <ArrowUpRight className="h-3 w-3 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                            </div>
                           </div>
+                          <p className="text-[11px] text-zinc-400 leading-snug line-clamp-2">
+                            {prod.desc}
+                          </p>
+                        </div>
 
-                          <div className="pt-2.5 font-mono text-[10px] text-zinc-500 group-hover:text-zinc-300 transition-colors flex items-center justify-between">
-                            <span>{prod.domain}</span>
-                            <span className="text-[var(--accent-green)] opacity-0 group-hover:opacity-100 transition-opacity">Visit →</span>
-                          </div>
-                        </a>
-                      );
-                    })}
+                        <div className="pt-2 font-mono text-[10px] text-zinc-400 group-hover:text-zinc-200 transition-colors flex items-center justify-between">
+                          <span>{prod.domain}</span>
+                          <span className="text-[var(--accent-green)] opacity-0 group-hover:opacity-100 transition-opacity">Visit →</span>
+                        </div>
+                      </a>
+                    ))}
                   </div>
 
-                  {/* Panel Sub-Footer */}
-                  <div className="mt-3 pt-2.5 border-t border-zinc-800/60 px-1 flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                  <div className="mt-3 pt-2.5 border-t border-[#2d3036] px-0.5 flex items-center justify-between font-mono text-[10px] text-zinc-400">
                     <span>Part of the kilo/ui software family</span>
                     <a
                       href="https://sourodip.me"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-zinc-400 hover:text-[var(--accent-green)] transition-colors"
+                      tabIndex={productsOpen ? 0 : -1}
+                      className="text-zinc-300 hover:text-[var(--accent-green)] transition-colors"
                     >
                       sourodip.me ↗
                     </a>
@@ -451,41 +524,102 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-
-            <a
-              href="https://github.com/Sourodip-1/kiloUI"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors flex items-center gap-1 py-1"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="h-3 w-3 opacity-60" />
-            </a>
           </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+        }
+        rightSlot={
+          <>
             <a
               href="https://github.com/Sourodip-1/kiloUI"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 hover:border-zinc-700 text-xs font-mono text-zinc-300 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-[40px] px-3.5 rounded-full border border-[#2d3036] bg-[#191a1d] hover:bg-[#26282d] hover:border-[#3e4148] text-xs font-sans font-medium text-zinc-200 transition-colors cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_22px_-8px_rgba(0,0,0,0.85)] whitespace-nowrap"
               title="Star on GitHub"
             >
-              <GitHubIcon className="h-3.5 w-3.5 text-zinc-300" />
-              <span>Star on GitHub</span>
+              <GitHubIcon className="h-3.5 w-3.5 text-zinc-200" />
+              <span className="hidden lg:inline">Star on GitHub</span>
+              <span className="lg:hidden">GitHub</span>
             </a>
 
             <Link prefetch={false}
               href="/overview"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-mono font-semibold transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center h-[40px] p-[3px] rounded-full bg-[var(--accent-green)] cursor-pointer hover:brightness-110 transition-all active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.85)] whitespace-nowrap"
             >
-              <span>Browse</span>
+              <span className="inline-flex items-center gap-1.5 pl-3.5 pr-2.5 text-[#090a0c] text-xs font-sans font-bold tracking-tight">
+                <span>Browse</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+              <span className="inline-flex items-center h-full px-2.5 rounded-r-full rounded-l-[5px] bg-white text-[#0c0d0f] text-[11px] font-mono font-bold border-l border-dashed border-black/20">
+                UI
+              </span>
+            </Link>
+          </>
+        }
+        mobileMenuContent={
+          <div className="space-y-3 font-sans text-xs">
+            <div className="grid grid-cols-2 gap-1.5">
+              <Link prefetch={false}
+                href="/overview"
+                className="px-3.5 py-2 rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-200 hover:bg-[#26282d] text-center"
+              >
+                Overview
+              </Link>
+              <Link prefetch={false}
+                href="/components"
+                className="px-3.5 py-2 rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-200 hover:bg-[#26282d] text-center"
+              >
+                Components
+              </Link>
+              <Link prefetch={false}
+                href="/design-systems"
+                className="px-3.5 py-2 rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-200 hover:bg-[#26282d] text-center"
+              >
+                Design Systems
+              </Link>
+              <Link prefetch={false}
+                href="/icons"
+                className="px-3.5 py-2 rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-200 hover:bg-[#26282d] text-center"
+              >
+                Icons
+              </Link>
+              <a
+                href="https://github.com/Sourodip-1/kiloUI"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-span-2 px-3.5 py-2 rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-200 hover:bg-[#26282d] flex items-center justify-center gap-1"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
+            <div className="pt-2 border-t border-[#2d3036] space-y-1.5">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 px-1">
+                Ecosystem
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {ECOSYSTEM_PRODUCTS.map((prod) => (
+                  <a
+                    key={prod.name}
+                    href={prod.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 rounded-xl border border-[#2a2c31] bg-[#1b1c1f] text-zinc-200 hover:bg-[#26282d] flex items-center justify-between"
+                  >
+                    <span className="truncate">{prod.name}</span>
+                    <ArrowUpRight className="h-3 w-3 shrink-0 opacity-60" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <Link prefetch={false}
+              href="/overview"
+              className="flex items-center justify-center gap-2 w-full h-9 rounded-full bg-[#f4f4f2] text-[#0c0d0f] font-semibold"
+            >
+              <span>Browse Components</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-        </div>
-      </nav>
+        }
+      />
 
       {/* 2. Hero Section: Contour Tide Background */}
       <section className="relative w-full min-h-[92vh] sm:min-h-screen flex flex-col justify-center items-center overflow-hidden">
@@ -511,17 +645,17 @@ export default function LandingPage() {
           {/* Hero Foreground Content */}
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-7 pointer-events-none">
             <div className="space-y-4 flex flex-col items-center">
-              {/* Version 1.48.0 Release Pill */}
+              {/* Version 1.49.0 Release Pill */}
               <Link prefetch={false}
-                href="/components"
-                className="group inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 backdrop-blur-md shadow-2xs pointer-events-auto transition-all duration-200"
+                href="/overview"
+                className="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 backdrop-blur-md shadow-2xs pointer-events-auto transition-all duration-200"
               >
                 <span className="font-mono text-[11px] font-semibold text-[var(--accent-green)]">
-                  v1.48.0
+                  v1.49.0
                 </span>
                 <span className="h-3 w-[1px] bg-white/20" />
                 <span className="text-xs text-zinc-300 font-sans tracking-tight group-hover:text-white transition-colors">
-                  Tactile 3D, Editorial Motion, Geist Primitives &amp; Sticker Text
+                  250+ Components · 88 Design Systems · MCP Ready
                 </span>
                 <ArrowRight className="h-3 w-3 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-150" />
               </Link>
@@ -530,25 +664,33 @@ export default function LandingPage() {
                 Precision UI Primitives For Modern React
               </h1>
               <p className="text-sm sm:text-base md:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed font-normal">
-                Open-source, copy-and-paste components engineered for speed. Real-time WebGL, interactive physics, and clean TypeScript. Zero external bloat.
+                Copy-paste components, real company design systems, vector icons, mobile primitives, and an MCP server engineered for speed. Strict TypeScript, zero external bloat.
               </p>
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pointer-events-auto">
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 pointer-events-auto">
               <Link prefetch={false}
                 href="/overview"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white text-black font-semibold text-sm hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md cursor-pointer"
               >
-                <span>Browse Components</span>
+                <span>Explore Components</span>
                 <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <Link prefetch={false}
+                href="/design-systems"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-sm font-medium backdrop-blur-sm active:scale-[0.98] transition-all cursor-pointer shadow-md"
+              >
+                <Palette className="h-4 w-4 text-[var(--accent-green)]" />
+                <span>Design Systems</span>
               </Link>
 
               <a
                 href="https://github.com/Sourodip-1/kiloUI"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-sm font-medium backdrop-blur-sm active:scale-[0.98] transition-all cursor-pointer shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-sm font-medium backdrop-blur-sm active:scale-[0.98] transition-all cursor-pointer shadow-md"
               >
                 <GitHubIcon className="h-4 w-4 text-zinc-300" />
                 <span>Star on GitHub</span>
@@ -557,14 +699,14 @@ export default function LandingPage() {
 
             {/* General NPX Command Box */}
             <div className="pt-2 flex flex-col items-center justify-center gap-2 pointer-events-auto">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-black/80 border border-zinc-800 backdrop-blur-md font-mono text-xs text-zinc-300 shadow-xl">
-                <Terminal className="h-3.5 w-3.5 text-zinc-500" />
+              <div className="inline-flex h-11 items-center gap-2.5 px-5 rounded-full bg-black/80 border border-zinc-800 backdrop-blur-md font-mono text-xs text-zinc-300 shadow-xl">
+                <Terminal className="h-3.5 w-3.5 text-[var(--accent-green)]" />
                 <span className="text-zinc-600 select-none">$</span>
                 <span className="text-white font-medium">npx @kilo-ui/cli init</span>
                 <button
                   type="button"
                   onClick={() => handleCopy("npx @kilo-ui/cli init")}
-                  className="ml-3 p-1 rounded hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  className="ml-2 p-1.5 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                   title="Copy installation command"
                   aria-label="Copy installation command"
                 >
@@ -599,7 +741,13 @@ export default function LandingPage() {
         />
       </div>
 
-      {/* 4. Scroll-Driven Interactive Showcase (Sticky Lock: Pins firmly through 5 Components, then continues down) */}
+      {/* 4. Monumental Stepping-Up Scale Watermark Band */}
+      <SteppingWatermarkStats variant="monumental" />
+
+      {/* 5. Complete Platform Bento (Everything Inside Kilo UI) */}
+      <LandingPlatformBento />
+
+      {/* 6. Scroll-Driven Interactive Showcase (Sticky Lock: Pins firmly through 5 Components, then continues down) */}
       <section
         ref={showcaseSectionRef}
         className="relative w-full z-20"
@@ -709,7 +857,7 @@ export default function LandingPage() {
                             key={p}
                             type="button"
                             onClick={() => setOrbitalPreset(p)}
-                            className={`px-2.5 py-1 rounded text-xs transition-all cursor-pointer ${orbitalPreset === p
+                            className={`px-3 py-1 rounded-full text-xs transition-all cursor-pointer ${orbitalPreset === p
                                 ? "bg-white text-black font-semibold"
                                 : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                               }`}
@@ -757,7 +905,7 @@ export default function LandingPage() {
                           key={t}
                           type="button"
                           onClick={() => setArcTransition(t)}
-                          className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${arcTransition === t
+                          className={`px-3 py-1 rounded-full text-xs capitalize transition-all cursor-pointer ${arcTransition === t
                               ? "bg-white text-black font-semibold"
                               : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                             }`}
@@ -801,7 +949,7 @@ export default function LandingPage() {
                           key={m}
                           type="button"
                           onClick={() => setGalleryMode(m)}
-                          className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${galleryMode === m
+                          className={`px-3 py-1 rounded-full text-xs capitalize transition-all cursor-pointer ${galleryMode === m
                               ? "bg-white text-black font-semibold"
                               : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                             }`}
@@ -843,7 +991,7 @@ export default function LandingPage() {
                           key={shape}
                           type="button"
                           onClick={() => setIrisLensShape(shape)}
-                          className={`px-2.5 py-1 rounded text-xs capitalize transition-all cursor-pointer ${irisLensShape === shape
+                          className={`px-3 py-1 rounded-full text-xs capitalize transition-all cursor-pointer ${irisLensShape === shape
                               ? "bg-white text-black font-semibold"
                               : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
                             }`}
@@ -892,7 +1040,7 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => handleCopyStageCli(currentMeta.command)}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition-colors cursor-pointer shrink-0 ml-4"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition-colors cursor-pointer shrink-0 ml-4"
                   title="Copy command"
                 >
                   <Terminal className="h-3 w-3 text-zinc-500" />
@@ -909,206 +1057,28 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 5. Minimal Monochrome Bento Box (Zero Circus Colors • Minimal Text • Clean SVGs) */}
-      <section className="relative z-10 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-zinc-800/80">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-zinc-800/60">
-          <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono tracking-widest uppercase text-zinc-500">
-              <span>// ARCHITECTURE</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-              Core Principles
-            </h2>
-          </div>
-          <span className="text-xs font-mono text-zinc-500">
-            0 runtime overhead • 100% strict TypeScript
-          </span>
-        </div>
+      {/* 7. Real Company Design Systems Hub */}
+      <LandingDesignSystemsSection />
 
-        {/* Bento Grid: Clean Monochrome with Single Subtle Green Accent */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
-          {/* Tile 1: Code Ownership (8 cols) — Clean Pipeline Schematic */}
-          <div className="lg:col-span-8 p-6 sm:p-7 rounded-2xl border border-zinc-800/80 bg-zinc-950/40 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div className="flex items-center justify-between font-mono text-xs mb-3">
-              <span className="text-zinc-500 text-[11px]">01 // OWNERSHIP</span>
-              <span className="text-zinc-500 text-[11px]">0 KB RUNTIME</span>
-            </div>
-
-            <div className="mb-5">
-              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Direct Code Ownership
-              </h3>
-            </div>
-
-            {/* Clean Monochrome SVG: Registry to Local Source */}
-            <div className="w-full bg-black/60 rounded-xl border border-zinc-800/80 p-4">
-              <svg viewBox="0 0 680 110" fill="none" className="w-full h-auto text-zinc-400 font-mono text-[11px]">
-                {/* Node 1: CLI */}
-                <rect x="10" y="20" width="150" height="70" rx="8" fill="#121316" stroke="#27272a" strokeWidth="1" />
-                <circle cx="28" cy="40" r="3.5" fill="var(--accent-green)" />
-                <text x="40" y="44" fill="#ffffff" fontWeight="600">@kilo-ui/cli</text>
-                <text x="28" y="65" fill="#71717a">npx @kilo-ui/cli add</text>
-
-                {/* Laser flow connection path */}
-                <path d="M 160 55 L 290 55" stroke="#3f3f46" strokeWidth="1" strokeDasharray="3 3" />
-                <polygon points="295,55 287,51 287,59" fill="#71717a" />
-
-                {/* Middle zero overhead badge */}
-                <rect x="185" y="43" width="70" height="24" rx="12" fill="#070709" stroke="#3f3f46" strokeWidth="1" />
-                <text x="198" y="59" fill="#a1a1aa" fontSize="10">RAW TSX</text>
-
-                {/* Node 2: Local Project Components */}
-                <rect x="300" y="15" width="370" height="80" rx="8" fill="#121316" stroke="#27272a" strokeWidth="1" />
-                <text x="320" y="38" fill="#71717a" fontSize="10">src/components/ui/</text>
-
-                {/* File items inside project */}
-                <rect x="320" y="48" width="155" height="26" rx="4" fill="#18181b" stroke="#27272a" strokeWidth="1" />
-                <text x="332" y="65" fill="#e4e4e7">contour-tide.tsx</text>
-
-                <rect x="495" y="48" width="155" height="26" rx="4" fill="#18181b" stroke="#27272a" strokeWidth="1" />
-                <text x="507" y="65" fill="#e4e4e7">target-cursor.tsx</text>
-              </svg>
-            </div>
-          </div>
-
-          {/* Tile 2: GPU Raymarching (4 cols) — Monochrome 3D Wave Wireframe */}
-          <div className="lg:col-span-4 p-6 sm:p-7 rounded-2xl border border-zinc-800/80 bg-zinc-950/40 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div className="flex items-center justify-between font-mono text-xs mb-3">
-              <span className="text-zinc-500 text-[11px]">02 // WEBGL2</span>
-              <span className="text-zinc-400 text-[11px]">60.0 FPS</span>
-            </div>
-
-            <div className="mb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Hardware Raymarching
-              </h3>
-            </div>
-
-            {/* Clean Monochrome Waveform with subtle green accent */}
-            <div className="w-full bg-black/60 rounded-xl border border-zinc-800/80 p-3">
-              <svg viewBox="0 0 320 110" fill="none" className="w-full h-auto">
-                <path d="M 10 65 Q 50 15, 90 65 T 170 65 T 250 65 T 310 65" stroke="#3f3f46" strokeWidth="1" strokeDasharray="2 2" />
-                <path d="M 10 55 Q 60 10, 110 55 T 190 55 T 270 55 T 310 55" stroke="#71717a" strokeWidth="1.2" />
-                <path d="M 10 70 Q 70 30, 130 70 T 210 70 T 290 70 T 310 70" stroke="var(--accent-green)" strokeWidth="1.5" strokeOpacity="0.9" />
-                <circle cx="130" cy="70" r="3" fill="var(--accent-green)" />
-                <text x="15" y="100" fill="#52525b" fontSize="10" fontFamily="monospace">FRAME BUDGET</text>
-                <text x="250" y="100" fill="#a1a1aa" fontSize="10" fontFamily="monospace">16.6ms</text>
-              </svg>
-            </div>
-          </div>
-
-          {/* Tile 3: Design Tokens (4 cols) — Monochrome Swatches */}
-          <div className="lg:col-span-4 p-6 sm:p-7 rounded-2xl border border-zinc-800/80 bg-zinc-950/40 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div className="flex items-center justify-between font-mono text-xs mb-3">
-              <span className="text-zinc-500 text-[11px]">03 // TOKENS</span>
-              <span className="text-zinc-500 text-[11px]">TAILWIND V4</span>
-            </div>
-
-            <div className="mb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                CSS Variables Ready
-              </h3>
-            </div>
-
-            {/* Clean Monochrome Swatch Grid */}
-            <div className="w-full bg-black/60 rounded-xl border border-zinc-800/80 p-3">
-              <svg viewBox="0 0 320 110" fill="none" className="w-full h-auto font-mono text-[10px]">
-                {/* 4 Neutral Tones with 1 Accent */}
-                <rect x="15" y="15" width="58" height="42" rx="6" fill="var(--accent-green)" />
-                <text x="15" y="75" fill="#a1a1aa">--accent</text>
-                <text x="15" y="90" fill="#52525b">#5CA904</text>
-
-                <rect x="88" y="15" width="58" height="42" rx="6" fill="#070709" stroke="#27272a" strokeWidth="1" />
-                <text x="88" y="75" fill="#a1a1aa">--bg-main</text>
-                <text x="88" y="90" fill="#52525b">#070709</text>
-
-                <rect x="162" y="15" width="58" height="42" rx="6" fill="#18181b" stroke="#27272a" strokeWidth="1" />
-                <text x="162" y="75" fill="#a1a1aa">--surface</text>
-                <text x="162" y="90" fill="#52525b">#18181b</text>
-
-                <rect x="236" y="15" width="58" height="42" rx="6" fill="#ffffff" />
-                <text x="236" y="75" fill="#a1a1aa">--text</text>
-                <text x="236" y="90" fill="#52525b">#ffffff</text>
-              </svg>
-            </div>
-          </div>
-
-          {/* Tile 4: CLI Engine (4 cols) — Minimal Terminal */}
-          <div className="lg:col-span-4 p-6 sm:p-7 rounded-2xl border border-zinc-800/80 bg-zinc-950/40 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div className="flex items-center justify-between font-mono text-xs mb-3">
-              <span className="text-zinc-500 text-[11px]">04 // CLI ENGINE</span>
-              <span className="text-zinc-500 text-[11px]">NPX / PNPM</span>
-            </div>
-
-            <div className="mb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Single Command Add
-              </h3>
-            </div>
-
-            {/* Clean Monospace Terminal Output */}
-            <div className="w-full bg-black/60 rounded-xl border border-zinc-800/80 p-3">
-              <svg viewBox="0 0 320 110" fill="none" className="w-full h-auto font-mono text-[10px]">
-                <text x="15" y="30" fill="#52525b">$</text>
-                <text x="28" y="30" fill="#ffffff">npx @kilo-ui/cli add</text>
-                <text x="160" y="30" fill="var(--accent-green)">target-cursor</text>
-
-                <text x="15" y="58" fill="var(--accent-green)">✔</text>
-                <text x="28" y="58" fill="#71717a">Resolved dependencies</text>
-
-                <text x="15" y="80" fill="var(--accent-green)">✔</text>
-                <text x="28" y="80" fill="#a1a1aa">Wrote components/ui/target-cursor.tsx</text>
-              </svg>
-            </div>
-          </div>
-
-          {/* Tile 5: Type Safety (4 cols) — Strict Interface Inspector */}
-          <div className="lg:col-span-4 p-6 sm:p-7 rounded-2xl border border-zinc-800/80 bg-zinc-950/40 flex flex-col justify-between relative overflow-hidden group hover:border-zinc-700 transition-all">
-            <div className="flex items-center justify-between font-mono text-xs mb-3">
-              <span className="text-zinc-500 text-[11px]">05 // TYPESCRIPT</span>
-              <span className="text-zinc-500 text-[11px]">100% STRICT</span>
-            </div>
-
-            <div className="mb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Strict Type Contracts
-              </h3>
-            </div>
-
-            {/* Clean Monochrome Code Definition */}
-            <div className="w-full bg-black/60 rounded-xl border border-zinc-800/80 p-3">
-              <svg viewBox="0 0 320 110" fill="none" className="w-full h-auto font-mono text-[10px]">
-                <text x="12" y="24" fill="#71717a">interface</text>
-                <text x="75" y="24" fill="#ffffff" fontWeight="600">ContourTideProps</text>
-                <text x="195" y="24" fill="#52525b">&#123;</text>
-
-                <text x="22" y="46" fill="#a1a1aa">preset?:</text>
-                <text x="80" y="46" fill="#71717a">&apos;silver&apos; | &apos;ocean&apos; | &apos;gold&apos;</text>
-
-                <text x="22" y="68" fill="#a1a1aa">waveHeight?:</text>
-                <text x="100" y="68" fill="#71717a">number</text>
-
-                <text x="12" y="94" fill="#52525b">&#125;</text>
-                <rect x="210" y="80" width="95" height="20" rx="4" fill="#18181b" stroke="#27272a" strokeWidth="1" />
-                <text x="222" y="94" fill="#a1a1aa" fontSize="9">TYPES: STRICT</text>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. AI Agent Integration (MCP Server) */}
+      {/* 8. AI Agent Integration (MCP Server) */}
       <McpLandingSection />
 
-      {/* 7. Quickstart 3-Step Continuous Pipeline */}
+      {/* 9. Quickstart 3-Step Continuous Pipeline */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-zinc-800/80">
-        <div className="mb-10">
-          <div className="flex items-center gap-2 text-[11px] font-mono tracking-widest uppercase text-zinc-500">
-            <span>// QUICKSTART</span>
+        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2 text-[11px] font-mono tracking-widest uppercase text-zinc-500">
+              <span>{"// QUICKSTART"}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
+              Install and Deploy
+            </h2>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-            Install and Deploy
-          </h2>
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-zinc-400">
+            <span className="rounded-full border border-zinc-800 bg-zinc-950/70 px-2.5 py-1">0 KB runtime</span>
+            <span className="rounded-full border border-zinc-800 bg-zinc-950/70 px-2.5 py-1">Strict TypeScript</span>
+            <span className="rounded-full border border-zinc-800 bg-zinc-950/70 px-2.5 py-1">Tailwind v4</span>
+          </div>
         </div>
 
         <div className="border border-zinc-800/80 rounded-2xl bg-zinc-950/40 p-6 sm:p-8">

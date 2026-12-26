@@ -132,6 +132,14 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 430;
       targetBaseHeight = 155;
       defaultInitialScale = 1.0;
+    } else if (name === "ash-glow-navbar") {
+      targetBaseWidth = 1040;
+      targetBaseHeight = 360;
+      defaultInitialScale = 0.34;
+    } else if (name === "finance-bento") {
+      targetBaseWidth = 1280;
+      targetBaseHeight = 820;
+      defaultInitialScale = 0.28;
     } else if (name === "accordion") {
       targetBaseWidth = 400;
       targetBaseHeight = 160;

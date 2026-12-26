@@ -43,6 +43,7 @@ const nextConfig: NextConfig = {
       ["pill-filter-bar", "curated-filter-bar"],
       ["reactive-slates", "prismatic-slats-bg"],
       ["reactive-slats", "prismatic-slats-bg"],
+      ["retro-ash-navbar", "ash-glow-navbar"],
     ];
     return aliasPairs.map(([from, to]) => ({
       source: `/components/${from}`,

@@ -2,6 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { REGISTRY_DATA, RegistryItem } from "@/registry/registry-data";
 import { calculateM3Palette } from "@/lib/m3/palette";
 import { validateDesignAST } from "@/lib/ast/validator";
+import {
+  DESIGN_SYSTEMS,
+  DESIGN_SYSTEM_STATS,
+  filterDesignSystems,
+  getDesignSystemById,
+  toDesignSystemSummary,
+  type AestheticStyle,
+  type DesignSystemCategory,
+  type PromptAgentTarget,
+  type PromptFrameworkTarget,
+  type PromptStylingTarget,
+} from "@/lib/design-systems";
+import { buildAgentInitPrompt } from "@/lib/design-systems/prompt-builder";
+import { generateW3cTokensJson } from "@/lib/design-systems/css-generator";
 
 // ─── Authoritative Tool Definitions ──────────────────────────────────────────
 const MCP_TOOLS = [
@@ -77,6 +91,57 @@ const MCP_TOOLS = [
       required: ["ast"],
     },
   },
+  {
+    name: "list_design_systems",
+    description:
+      "List real company and public-sector design systems available in the Kilo UI Design Systems Hub. Filter by category, aesthetic style, or search query.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        category: {
+          type: "string",
+          description:
+            'Optional category slug ("big-tech-os", "devtools-infra", "enterprise-saas", "indian-tech", "fintech-banking", "consumer-social", "commerce-travel", "automotive-industrial", "media-publishing", "public-sector").',
+        },
+        style: {
+          type: "string",
+          description: 'Optional aesthetic style ("flat", "bordered", "elevated", "tactile-3d", "glass").',
+        },
+        query: {
+          type: "string",
+          description: "Optional text search across company, system name, summary, and tags.",
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    name: "get_design_system_init_prompt",
+    description:
+      "Fetch the complete self-contained AI Agent Initialization Prompt and W3C JSON tokens for a company design system preset.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: {
+          type: "string",
+          description: 'Design system slug (e.g. "vercel-geist", "google-m3", "razorpay-blade", "cred-neopop").',
+        },
+        agent: {
+          type: "string",
+          description: 'Optional target agent ("universal", "gemini-cli", "claude-code", "cursor"). Defaults to "universal".',
+        },
+        framework: {
+          type: "string",
+          description: 'Optional framework ("nextjs-app", "vite-react"). Defaults to "nextjs-app".',
+        },
+        styling: {
+          type: "string",
+          description: 'Optional Tailwind version ("tailwind-v4", "tailwind-v3"). Defaults to "tailwind-v4".',
+        },
+      },
+      required: ["id"],
+    },
+  },
 ];
 
 const MCP_RESOURCES = [
@@ -84,6 +149,12 @@ const MCP_RESOURCES = [
     uri: "kilo://registry/catalog",
     name: "Kilo UI Primitive Catalog",
     description: "Complete machine-readable catalog of all registered primitives.",
+    mimeType: "application/json",
+  },
+  {
+    uri: "kilo://design-systems/catalog",
+    name: "Kilo UI Company Design Systems Catalog",
+    description: "Catalog of real company and public-sector design systems with semantic tokens.",
     mimeType: "application/json",
   },
   {
@@ -123,7 +194,7 @@ function handleRpc(body: any): any {
           },
           serverInfo: {
             name: "kilo-ui-hosted",
-            version: "1.48.0",
+            version: "1.49.0",
           },
         },
       };
@@ -279,6 +350,70 @@ function handleRpc(body: any): any {
         };
       }
 
+      if (toolName === "list_design_systems") {
+        const category = (args?.category || "all") as DesignSystemCategory | "all";
+        const style = (args?.style || "all") as AestheticStyle | "all";
+        const query = String(args?.query || "");
+        const matched = filterDesignSystems(DESIGN_SYSTEMS, {
+          category,
+          style,
+          query,
+        }).map(toDesignSystemSummary);
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify(
+                  { count: matched.length, stats: DESIGN_SYSTEM_STATS, designSystems: matched },
+                  null,
+                  2
+                ),
+              },
+            ],
+          },
+        };
+      }
+
+      if (toolName === "get_design_system_init_prompt") {
+        const rawId = String(args?.id || "").toLowerCase().trim();
+        const system = getDesignSystemById(rawId);
+        if (!system) {
+          return {
+            jsonrpc: "2.0",
+            id,
+            result: {
+              isError: true,
+              content: [
+                {
+                  type: "text",
+                  text: `Design system "${rawId}" not found. Call list_design_systems to view valid IDs.`,
+                },
+              ],
+            },
+          };
+        }
+        const agent = (args?.agent || "universal") as PromptAgentTarget;
+        const framework = (args?.framework || "nextjs-app") as PromptFrameworkTarget;
+        const styling = (args?.styling || "tailwind-v4") as PromptStylingTarget;
+        const prompt = buildAgentInitPrompt(system, { agent, framework, styling });
+        const w3cTokens = JSON.parse(generateW3cTokensJson(system));
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify({ id: system.id, prompt, tokens: w3cTokens }, null, 2),
+              },
+            ],
+          },
+        };
+      }
+
       return {
         jsonrpc: "2.0",
         id,
@@ -306,6 +441,26 @@ function handleRpc(body: any): any {
                 uri,
                 mimeType: "application/json",
                 text: JSON.stringify({ count: items.length, primitives: items }, null, 2),
+              },
+            ],
+          },
+        };
+      }
+      if (uri === "kilo://design-systems/catalog") {
+        const summaries = DESIGN_SYSTEMS.map(toDesignSystemSummary);
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            contents: [
+              {
+                uri,
+                mimeType: "application/json",
+                text: JSON.stringify(
+                  { count: summaries.length, stats: DESIGN_SYSTEM_STATS, designSystems: summaries },
+                  null,
+                  2
+                ),
               },
             ],
           },
@@ -426,7 +581,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(
     {
       name: "kilo-ui-hosted-mcp",
-      version: "1.48.0",
+      version: "1.49.0",
       description: "Official Kilo UI Hosted Model Context Protocol (MCP) Server",
       protocolVersion: "2024-11-05",
       transports: ["streamable-http", "sse", "http-post"],

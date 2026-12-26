@@ -7,10 +7,8 @@ import {
   Terminal,
   Copy,
   Check,
-  Sparkles,
   Layers,
-  ShieldCheck,
-  Cpu,
+  Palette,
 } from "lucide-react";
 import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ICONS_LIST } from "@/registry/icons-data";
@@ -18,11 +16,13 @@ import { GEMINI_ICONS_LIST, GEMINI_ICONS_SPACE_TAG } from "@/registry/gemini-ico
 import { VectorKiloLogo, VectorCategoryIcon } from "@/components/vector-icons";
 import { ComponentCarousel } from "@/components/component-carousel";
 import { FeaturedBentoGrid } from "@/components/featured-bento-grid";
+import { OverviewDesignSystemsShowcase } from "@/components/overview-design-systems-showcase";
+import { SteppingWatermarkStats } from "@/components/stepping-watermark-stats";
 import { useAppShell } from "@/components/app-shell";
 import { OrbitalHorizon } from "@/registry/ui/orbital-horizon";
 
 export default function OverviewPage() {
-  const { showToast, theme } = useAppShell();
+  const { showToast } = useAppShell();
   const [copiedCli, setCopiedCli] = React.useState(false);
 
   const allItems = Object.values(REGISTRY_META);
@@ -30,6 +30,8 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_META["finance-bento"],
+    REGISTRY_META["ash-glow-navbar"],
     REGISTRY_META["noel-snow-auth"],
     REGISTRY_META["subject-depth-stage"],
     REGISTRY_META["neon-script-partners"],
@@ -179,72 +181,91 @@ export default function OverviewPage() {
         />
 
         {/* Foreground Content Layer — Clean open layout with crisp white typography on frosted black blur */}
-        <div className="relative z-10 space-y-4 max-w-2xl text-white">
-          {/* Clean Logo without background container or decorative frame */}
-          <div className="flex items-center gap-3">
-            <Link prefetch={false}
-              href="/"
-              className="group/logo inline-flex items-center gap-3 cursor-pointer"
-              aria-label="kilo/ui Home"
+        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8 text-white">
+          <div className="space-y-4 max-w-xl">
+            {/* Clean Logo without background container or decorative frame */}
+            <div className="flex items-center gap-3">
+              <Link prefetch={false}
+                href="/"
+                className="group/logo inline-flex items-center gap-3 cursor-pointer"
+                aria-label="kilo/ui Home"
+              >
+                {/* Logo has green slash, crisp white K on black blur, kinetic blade animation on hover */}
+                <div className="h-10 w-10 flex items-center justify-center">
+                  <VectorKiloLogo
+                    kColor="#ffffff"
+                    className="h-10 w-10"
+                  />
+                </div>
+                <div>
+                  <h1
+                    className="font-mono text-2xl font-bold tracking-tight select-none drop-shadow-md"
+                    style={{ color: "#ffffff" }}
+                  >
+                    kilo<span className="text-[var(--accent-green)]">/</span>ui
+                  </h1>
+                  <p
+                    className="font-mono text-[11px]"
+                    style={{ color: "rgba(255, 255, 255, 0.75)" }}
+                  >
+                    v1.49.0 • Component Library &amp; Interactive Playground
+                  </p>
+                </div>
+              </Link>
+            </div>
+
+            {/* Concise Description — White with drop shadow for pristine legibility on black blur */}
+            <p
+              className="text-sm leading-relaxed drop-shadow-sm font-sans font-normal"
+              style={{ color: "rgba(255, 255, 255, 0.9)" }}
             >
-              {/* Logo has green slash, crisp white K on black blur, kinetic blade animation on hover */}
-              <div className="h-10 w-10 flex items-center justify-center">
-                <VectorKiloLogo
-                  kColor="#ffffff"
-                  className="h-10 w-10"
-                />
-              </div>
-              <div>
-                <h1
-                  className="font-mono text-2xl font-bold tracking-tight select-none drop-shadow-md"
-                  style={{ color: "#ffffff" }}
+              A minimal, precision-engineered component library and interactive playground with a dark visual identity, clean navigation, subtle animations, and a complete documentation and editing experience for every component.
+            </p>
+
+            {/* Quick Actions & Flush-Aligned CLI Command */}
+            <div className="inline-flex flex-col gap-2.5 pt-2 w-full sm:w-fit">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                <Link prefetch={false}
+                  href="/components"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-white text-black font-mono text-xs font-semibold hover:bg-white/90 active:scale-98 transition-all cursor-pointer shadow-md whitespace-nowrap"
                 >
-                  kilo<span className="text-[var(--accent-green)]">/</span>ui
-                </h1>
-                <p
-                  className="font-mono text-[11px]"
-                  style={{ color: "rgba(255, 255, 255, 0.75)" }}
+                  <Layers className="h-3.5 w-3.5" />
+                  <span>Explore Components</span>
+                  <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                </Link>
+
+                <Link prefetch={false}
+                  href="/design-systems"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-white/20 bg-black/45 hover:bg-black/60 hover:border-white/40 backdrop-blur-md font-mono text-xs text-white/90 hover:text-white transition-all cursor-pointer shadow-sm whitespace-nowrap"
                 >
-                  v1.48.0 • Component Library &amp; Interactive Playground
-                </p>
+                  <Palette className="h-3.5 w-3.5 text-[var(--accent-green)]" />
+                  <span>Design Systems</span>
+                </Link>
               </div>
-            </Link>
+
+              {/* Full-width flush CLI snippet matching Row 1 width */}
+              <button
+                type="button"
+                onClick={() => handleCopyCli("npx @kilo-ui/cli add button")}
+                className="w-full h-10 px-5 rounded-full inline-flex items-center justify-between gap-4 border border-white/20 bg-black/45 hover:bg-black/60 hover:border-white/40 backdrop-blur-md font-mono text-[13px] text-white/90 hover:text-white transition-all cursor-pointer shadow-sm"
+                title="Click to copy CLI installation command"
+              >
+                <span className="inline-flex items-center gap-2.5 truncate">
+                  <Terminal className="h-3.5 w-3.5 text-[var(--accent-green)] shrink-0" />
+                  <span className="truncate">npx @kilo-ui/cli add button</span>
+                </span>
+                {copiedCli ? (
+                  <Check className="h-3.5 w-3.5 text-[var(--accent-green)] shrink-0" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 text-white/60 shrink-0" />
+                )}
+              </button>
+            </div>
           </div>
 
-          {/* Concise Description — White with drop shadow for pristine legibility on black blur */}
-          <p
-            className="text-sm leading-relaxed drop-shadow-sm font-sans font-normal"
-            style={{ color: "rgba(255, 255, 255, 0.9)" }}
-          >
-            A minimal, precision-engineered component library and interactive playground with a dark visual identity, clean navigation, subtle animations, and a complete documentation and editing experience for every component.
-          </p>
-
-          {/* Quick Actions & CLI Command */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link prefetch={false}
-              href="/components"
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-md bg-white text-black font-mono text-xs font-semibold hover:bg-white/90 active:scale-98 transition-all cursor-pointer shadow-md"
-            >
-              <Layers className="h-3.5 w-3.5" />
-              <span>Explore Components</span>
-              <ArrowRight className="h-3.5 w-3.5 ml-1" />
-            </Link>
-
-            {/* Quick CLI snippet with frosted glass button */}
-            <button
-              type="button"
-              onClick={() => handleCopyCli("npx @kilo-ui/cli add button")}
-              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-md border border-white/20 bg-black/45 hover:bg-black/60 hover:border-white/40 backdrop-blur-md font-mono text-xs text-white/90 hover:text-white transition-all cursor-pointer shadow-sm"
-              title="Click to copy CLI installation command"
-            >
-              <Terminal className="h-3.5 w-3.5 text-[var(--accent-green)]" />
-              <span>npx @kilo-ui/cli add button</span>
-              {copiedCli ? (
-                <Check className="h-3.5 w-3.5 text-[var(--accent-green)] ml-1" />
-              ) : (
-                <Copy className="h-3.5 w-3.5 text-white/60 ml-1" />
-              )}
-            </button>
+          {/* Right Stepping-Up Watermark Stats */}
+          <div className="hidden md:flex shrink-0 pb-0.5">
+            <SteppingWatermarkStats variant="hero-corner" />
           </div>
         </div>
       </section>
@@ -263,7 +284,10 @@ export default function OverviewPage() {
         />
       </section>
 
-      {/* 4. Icon Packs Showcase */}
+      {/* 4. Company Design Systems Showcase */}
+      <OverviewDesignSystemsShowcase />
+
+      {/* 5. Icon Packs Showcase */}
       <section className="space-y-4 pt-4 border-t border-[var(--border)]">
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -289,7 +313,7 @@ export default function OverviewPage() {
           <Link
             href="/icons"
             prefetch={false}
-            className="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 hover:bg-[var(--surface-elevated)] hover:border-[var(--border-hover)] transition-colors p-4 space-y-4"
+            className="group flex flex-col justify-between rounded-2xl border border-[var(--border)]/70 bg-[var(--surface-elevated)]/60 hover:bg-[var(--surface-elevated)] hover:border-[var(--border-hover)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors p-4 space-y-4"
           >
             <div className="grid grid-cols-6 gap-2 py-3 px-2 rounded-lg bg-[var(--surface-secondary)]/50">
               {ICONS_LIST.slice(0, 6).map((icon) => (
@@ -320,7 +344,7 @@ export default function OverviewPage() {
           <Link
             href="/icons"
             prefetch={false}
-            className="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 hover:bg-[var(--surface-elevated)] hover:border-[var(--border-hover)] transition-colors p-4 space-y-4"
+            className="group flex flex-col justify-between rounded-2xl border border-[var(--border)]/70 bg-[var(--surface-elevated)]/60 hover:bg-[var(--surface-elevated)] hover:border-[var(--border-hover)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors p-4 space-y-4"
           >
             <div className="grid grid-cols-6 gap-2 py-3 px-2 rounded-lg bg-[var(--surface-secondary)]/50">
               {["sparkles", "compose-edit", "bot-ai", "compass", "terminal", "layers"]
@@ -358,7 +382,7 @@ export default function OverviewPage() {
           <Link
             href="/icons"
             prefetch={false}
-            className="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 hover:bg-[var(--surface-elevated)] hover:border-[var(--border-hover)] transition-colors p-4 space-y-4"
+            className="group flex flex-col justify-between rounded-2xl border border-[var(--border)]/70 bg-[var(--surface-elevated)]/60 hover:bg-[var(--surface-elevated)] hover:border-[var(--border-hover)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors p-4 space-y-4"
           >
             <div className="grid grid-cols-6 gap-2 py-3 px-2 rounded-lg bg-[var(--surface-secondary)]/50">
               {[

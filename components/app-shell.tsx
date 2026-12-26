@@ -34,13 +34,13 @@ const KiloTuckFooter = dynamic(
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 import {
   VectorKiloLogo,
-  VectorPanelLeftIcon,
   VectorComponentIcon,
   VectorGithubIcon,
 } from "@/components/vector-icons";
 import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { KiloSplash } from "@/components/kilo-splash";
 import { SmartSearchModal } from "@/components/smart-search-modal";
+import { AshTopGlow } from "@/registry/ui/ash-glow-navbar";
 
 type ThemeMode = "dark" | "light" | "system";
 export type AccentColor = "green" | "violet" | "blue" | "amber" | "rose" | "cyan";
@@ -353,6 +353,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       clean === "/components" ||
       clean === "/mobile-primitives" ||
       clean === "/icons" ||
+      clean === "/design-systems" ||
       clean === "/mcp" ||
       clean === "/liked"
     );
@@ -364,6 +365,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (clean === "/components") return "All Components";
     if (clean === "/mobile-primitives") return "Mobile Studio";
     if (clean === "/icons") return "Icon Vault";
+    if (clean === "/design-systems" || clean.startsWith("/design-systems/")) return "Design Systems";
     if (clean === "/mcp") return "MCP Connect";
     if (clean === "/liked") return "Favorites";
     return "Precision UI";
@@ -531,7 +533,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           onComplete={handleSplashComplete}
         />
       )}
-      {pathname === "/" || !["/components", "/overview", "/icons", "/liked", "/login", "/mobile-primitives", "/mcp"].some(r => pathname === r || pathname?.startsWith(r + "/")) ? (
+      {pathname === "/" || !["/components", "/overview", "/icons", "/design-systems", "/liked", "/login", "/mobile-primitives", "/mcp"].some(r => pathname === r || pathname?.startsWith(r + "/")) ? (
         <div className="min-h-screen w-full bg-[#070709] text-white antialiased font-sans">
           {children}
         </div>
@@ -555,31 +557,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="flex-1 h-full overflow-y-auto overflow-x-hidden min-w-0 kilo-main-scrollbar"
           >
             <div ref={mainScrollContentRef} className="flex flex-col min-h-full w-full">
-            {/* Top Sticky Header */}
-            <header className="sticky top-0 z-[60] flex min-h-14 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-main)]/95 backdrop-blur px-3 sm:px-6 py-2 shrink-0">
-              <div className="flex items-center gap-3">
+            {/* Top Sticky Header — Borderless Rounded Dark Ash Pills with Overhead Blurry Glow */}
+            <header className="sticky top-0 z-[60] relative shrink-0 bg-transparent border-0 px-3 sm:px-6 py-2.5">
+              <AshTopGlow
+                glowColor={theme === "light" ? "#f8f9fa" : "#090a0a"}
+                glowHeight={theme === "light" ? 96 : 120}
+                glowIntensity={theme === "light" ? 0.94 : 1.05}
+              />
+              <div className="relative z-10 mx-auto flex w-full max-w-7xl min-h-9 items-center justify-between gap-2 sm:gap-3">
+              <div className="flex items-center gap-2 min-w-0">
                 {/* Mobile Menu Trigger */}
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
-                  className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] rounded lg:hidden cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-200 hover:text-[#f4f4f2] hover:bg-[#26282d] hover:border-[#3e4148] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_18px_-8px_rgba(0,0,0,0.85)] lg:hidden cursor-pointer [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)] [.light_&]:text-[var(--text-secondary)] [.light_&]:hover:text-[var(--text-primary)] [.light_&]:hover:bg-[var(--surface-secondary)]"
                   aria-label="Open navigation menu"
                 >
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-4 w-4" />
                 </button>
-
-                {/* Collapsed Sidebar Expand Button */}
-                {sidebarCollapsed && (
-                  <button
-                    type="button"
-                    onClick={() => setSidebarCollapsed(false)}
-                    className="hidden lg:flex p-1.5 rounded border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] active:scale-95 transition-all animate-in fade-in duration-200 cursor-pointer"
-                    aria-label="Expand sidebar"
-                    title="Expand sidebar (⌘B)"
-                  >
-                    <VectorPanelLeftIcon isCollapsed={true} className="h-3.5 w-3.5" />
-                  </button>
-                )}
 
                 {/* Breadcrumb Navigation */}
                 {(() => {
@@ -590,6 +585,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     breadcrumbItems.push({ label: "Overview" });
                   } else if (pathname === "/components") {
                     breadcrumbItems.push({ label: "All Components" });
+                  } else if (pathname === "/design-systems") {
+                    breadcrumbItems.push({ label: "Design Systems" });
+                  } else if (pathname?.startsWith("/design-systems/")) {
+                    const dsId = pathname.replace("/design-systems/", "").split("/")[0];
+                    breadcrumbItems.push({
+                      label: "Design Systems",
+                      href: "/design-systems",
+                      hideOnMobile: true,
+                    });
+                    breadcrumbItems.push({
+                      label: dsId
+                        .split("-")
+                        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                        .join(" "),
+                    });
                   } else if (pathname?.startsWith("/liked")) {
                     breadcrumbItems.push({ label: "Liked Components" });
                   } else if (pathname?.startsWith("/mobile-primitives")) {
@@ -608,20 +618,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     });
                     breadcrumbItems.push({ label: currentItem.title });
                   }
-                  return <AiryBreadcrumbs items={breadcrumbItems} variant="capsule" />;
+                  return <AiryBreadcrumbs items={breadcrumbItems} variant="ash-pill" />;
                 })()}
               </div>
 
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
               {/* Liked Navigation Button */}
               <Link prefetch={false}
                 href="/liked"
                 className={cn(
-                  "relative hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded border text-xs transition-all cursor-pointer font-medium",
+                  "relative hidden sm:flex items-center gap-1.5 h-9 px-3.5 rounded-full border text-xs transition-colors cursor-pointer font-sans font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_18px_-8px_rgba(0,0,0,0.85)]",
                   pathname === "/liked"
-                    ? "border-[var(--accent-green)] bg-[var(--surface-secondary)] text-[var(--text-primary)] shadow-xs"
-                    : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                    ? "border-[var(--accent-green)] bg-[#26282d] text-[#f4f4f2] [.light_&]:bg-[var(--surface-secondary)] [.light_&]:text-[var(--text-primary)]"
+                    : "border-[#2d3036] bg-[#191a1d] text-zinc-300 hover:border-[#3e4148] hover:bg-[#26282d] hover:text-[#f4f4f2] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)] [.light_&]:text-[var(--text-secondary)] [.light_&]:hover:border-[var(--border-hover)] [.light_&]:hover:text-[var(--text-primary)]"
                 )}
                 title="Liked components"
                 aria-label="Liked components"
@@ -631,12 +641,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     "h-3.5 w-3.5 transition-colors",
                     favorites.length > 0 || pathname === "/liked"
                       ? "fill-rose-500 text-rose-500"
-                      : "text-[var(--text-secondary)]"
+                      : "text-zinc-300 [.light_&]:text-[var(--text-secondary)]"
                   )}
                 />
                 <span>Liked</span>
                 {favorites.length > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500/10 text-rose-500 font-mono text-[10px] font-bold border border-rose-500/20">
+                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500/15 text-rose-400 font-mono text-[10px] font-bold border border-rose-500/30">
                     {favorites.length}
                   </span>
                 )}
@@ -645,10 +655,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link prefetch={false}
                 href="/liked"
                 className={cn(
-                  "sm:hidden relative p-2 rounded transition-colors cursor-pointer",
+                  "sm:hidden relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors cursor-pointer",
                   pathname === "/liked"
-                    ? "text-[var(--text-primary)] bg-[var(--surface-secondary)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
+                    ? "border-[var(--accent-green)] bg-[#26282d] text-[#f4f4f2] [.light_&]:bg-[var(--surface-secondary)] [.light_&]:text-[var(--text-primary)]"
+                    : "border-[#2d3036] bg-[#191a1d] text-zinc-300 hover:text-[#f4f4f2] hover:bg-[#26282d] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)] [.light_&]:text-[var(--text-secondary)]"
                 )}
                 aria-label="Liked components"
                 title="Liked components"
@@ -658,11 +668,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     "h-4 w-4",
                     favorites.length > 0 || pathname === "/liked"
                       ? "fill-rose-500 text-rose-500"
-                      : "text-[var(--text-secondary)]"
+                      : "text-zinc-300 [.light_&]:text-[var(--text-secondary)]"
                   )}
                 />
                 {favorites.length > 0 && (
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[var(--surface-elevated)]" />
+                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500 ring-1 ring-[#191a1d]" />
                 )}
               </Link>
 
@@ -671,7 +681,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href="https://github.com/sourodip-1/kiloUI"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded border border-[var(--border)] bg-[var(--surface-elevated)] text-xs text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer font-medium"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[#2d3036] bg-[#191a1d] text-xs text-zinc-300 hover:border-[#3e4148] hover:bg-[#26282d] hover:text-[#f4f4f2] transition-colors cursor-pointer font-sans font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_18px_-8px_rgba(0,0,0,0.85)] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)] [.light_&]:text-[var(--text-secondary)] [.light_&]:hover:border-[var(--border-hover)] [.light_&]:hover:text-[var(--text-primary)]"
                 title="GitHub (sourodip-1/kiloUI)"
                 aria-label="GitHub repository"
               >
@@ -683,7 +693,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href="https://github.com/sourodip-1/kiloUI"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sm:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] rounded cursor-pointer"
+                className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-300 hover:text-[#f4f4f2] hover:bg-[#26282d] cursor-pointer [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)] [.light_&]:text-[var(--text-secondary)]"
                 aria-label="GitHub repository"
                 title="GitHub: sourodip-1/kiloUI"
               >
@@ -694,11 +704,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="relative hidden sm:flex items-center gap-2 h-8 w-48 md:w-56 rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-xs text-[var(--text-muted)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="relative hidden sm:flex items-center gap-2 h-9 w-48 md:w-56 rounded-full border border-[#2d3036] bg-[#131417] pl-3.5 pr-2 text-xs text-zinc-400 hover:border-[#3e4148] hover:text-[#f4f4f2] transition-colors cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_6px_18px_-8px_rgba(0,0,0,0.85)] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)] [.light_&]:text-[var(--text-muted)] [.light_&]:hover:border-[var(--border-hover)] [.light_&]:hover:text-[var(--text-primary)]"
               >
-                <Search className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
-                <span className="truncate font-medium">Search primitives...</span>
-                <kbd className="ml-auto pointer-events-none rounded border border-[var(--border)] bg-[var(--surface-secondary)] px-1 py-0.5 font-mono text-[9px] font-bold text-[var(--text-muted)]">
+                <Search className="h-3.5 w-3.5 text-zinc-400 [.light_&]:text-[var(--text-secondary)]" />
+                <span className="truncate font-sans">Search primitives...</span>
+                <kbd className="ml-auto pointer-events-none rounded-full border border-[#363a42] bg-[#1e2024] px-1.5 py-0.5 font-mono text-[9px] font-bold text-zinc-300 [.light_&]:border-[var(--border)] [.light_&]:bg-[var(--surface-secondary)] [.light_&]:text-[var(--text-muted)]">
                   ⌘K
                 </kbd>
               </button>
@@ -706,7 +716,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="sm:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] rounded cursor-pointer"
+                className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2d3036] bg-[#191a1d] text-zinc-300 hover:text-[#f4f4f2] hover:bg-[#26282d] cursor-pointer [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)] [.light_&]:text-[var(--text-secondary)]"
                 aria-label="Search"
               >
                 <Search className="h-4 w-4" />
@@ -715,7 +725,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {/* Dynamic Accent Color Palette Picker */}
               <div
                 suppressHydrationWarning
-                className="hidden sm:inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-elevated)] p-1"
+                className="hidden sm:inline-flex h-9 items-center gap-1 rounded-full border border-[#2d3036] bg-[#191a1d] px-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_18px_-8px_rgba(0,0,0,0.85)] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)]"
               >
                 {ACCENT_PALETTES.map((p) => {
                   const isSelected = accent === p.id;
@@ -727,7 +737,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       className={cn(
                         "h-3.5 w-3.5 rounded-full transition-all cursor-pointer flex items-center justify-center",
                         isSelected
-                          ? "ring-1.5 ring-offset-1 ring-[var(--text-primary)] ring-offset-[var(--bg-main)] scale-110"
+                          ? "ring-1.5 ring-offset-1 ring-[#f4f4f2] ring-offset-[#191a1d] scale-110 [.light_&]:ring-[var(--text-primary)] [.light_&]:ring-offset-[var(--bg-main)]"
                           : "opacity-60 hover:opacity-100 hover:scale-105"
                       )}
                       style={{ backgroundColor: theme === "light" ? p.lightHex : p.hex }}
@@ -738,13 +748,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 })}
               </div>
 
-              {/* Theme Switcher: Dark / Light / System with smooth spring glide */}
+              {/* Theme Switcher: Dark / Light / System with smooth rounded pill glide */}
               <SlidingHighlightContainer
                 suppressHydrationWarning
                 activeSelector='[data-state="active"]'
                 activeKey={theme}
-                className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-0.5 select-none"
-                pillClassName="bg-[var(--surface-secondary)] border border-[var(--border)]/70 rounded shadow-xs"
+                className="inline-flex h-9 items-center rounded-full border border-[#2d3036] bg-[#191a1d] p-0.5 select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_18px_-8px_rgba(0,0,0,0.85)] [.light_&]:bg-[var(--surface-elevated)] [.light_&]:border-[var(--border)]"
+                pillClassName="bg-[#2a2c31] border border-[#3e4148] rounded-full [.light_&]:bg-[var(--surface-secondary)] [.light_&]:border-[var(--border)]"
               >
                 <button
                   type="button"
@@ -752,10 +762,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   data-state={theme === "dark" ? "active" : "inactive"}
                   onClick={() => handleSetTheme("dark")}
                   className={cn(
-                    "group relative z-10 p-1 rounded transition-colors cursor-pointer",
+                    "group relative z-10 p-1.5 rounded-full transition-colors cursor-pointer",
                     theme === "dark"
-                      ? "text-[var(--text-primary)]"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      ? "text-[#f4f4f2] [.light_&]:text-[var(--text-primary)]"
+                      : "text-zinc-400 hover:text-[#f4f4f2] [.light_&]:text-[var(--text-muted)] [.light_&]:hover:text-[var(--text-primary)]"
                   )}
                   aria-label="Dark mode"
                   title="Dark mode"
@@ -768,10 +778,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   data-state={theme === "light" ? "active" : "inactive"}
                   onClick={() => handleSetTheme("light")}
                   className={cn(
-                    "group relative z-10 p-1 rounded transition-colors cursor-pointer",
+                    "group relative z-10 p-1.5 rounded-full transition-colors cursor-pointer",
                     theme === "light"
-                      ? "text-[var(--text-primary)]"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      ? "text-[#f4f4f2] [.light_&]:text-[var(--text-primary)]"
+                      : "text-zinc-400 hover:text-[#f4f4f2] [.light_&]:text-[var(--text-muted)] [.light_&]:hover:text-[var(--text-primary)]"
                   )}
                   aria-label="Light mode"
                   title="Light mode"
@@ -784,10 +794,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   data-state={theme === "system" ? "active" : "inactive"}
                   onClick={() => handleSetTheme("system")}
                   className={cn(
-                    "group relative z-10 p-1 rounded transition-colors cursor-pointer",
+                    "group relative z-10 p-1.5 rounded-full transition-colors cursor-pointer",
                     theme === "system"
-                      ? "text-[var(--text-primary)]"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      ? "text-[#f4f4f2] [.light_&]:text-[var(--text-primary)]"
+                      : "text-zinc-400 hover:text-[#f4f4f2] [.light_&]:text-[var(--text-muted)] [.light_&]:hover:text-[var(--text-primary)]"
                   )}
                   aria-label="System mode"
                   title="System mode"
@@ -795,8 +805,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Monitor className="h-3.5 w-3.5" />
                 </button>
               </SlidingHighlightContainer>
-            </div>
-          </header>
+              </div>
+              </div>
+            </header>
 
           {/* Page Body */}
           <main className="flex-1 w-full max-w-7xl mx-auto p-3 sm:p-6 lg:p-8">

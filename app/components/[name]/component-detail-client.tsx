@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   Terminal,
   Copy,
-  Sparkles,
+  FileText,
   Code,
   FileCode,
   Share2,
@@ -588,7 +588,7 @@ ${usageSnippet}
                         onClick={() => handleCopyAction("prompt")}
                         className="group relative z-10 flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors text-left cursor-pointer"
                       >
-                        <Sparkles className="h-4 w-4 text-[var(--accent-green)] shrink-0 group-hover:scale-110 transition-transform" />
+                        <FileText className="h-4 w-4 text-[var(--accent-green)] shrink-0 group-hover:scale-110 transition-transform" />
                         <span className="font-medium">Copy prompt</span>
                       </button>
                       <button

@@ -1,15 +1,16 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronDown, X, Menu, Terminal, ChevronsUpDown, ChevronsDownUp, Sparkles, Monitor, Smartphone, Layers, ArrowUpDown, RefreshCw, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, X, Menu, Terminal, ChevronsUpDown, ChevronsDownUp, Monitor, Smartphone, Layers, Palette, ArrowUpDown, RefreshCw, SlidersHorizontal } from "lucide-react";
+import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import {
   VectorLayersIcon,
   VectorFolderIcon,
   VectorApiIcon,
-  VectorPanelLeftIcon,
   VectorKiloLogo,
   VectorCategoryIcon,
   VectorComponentIcon,
@@ -21,110 +22,15 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "finance-bento",
+  "ash-glow-navbar",
   "noel-snow-auth",
-  "clay-totem-stack",
-  "clay-newton-cradle",
-  "clay-tumble-tray",
-  "sand-file-upload",
-  "sand-otp-verification",
-  "sand-voice-capture",
-  "sand-publish-action",
-  "gooey-action-dock",
-  "dynamic-status-capsule",
-  "radial-iris-switch",
-  "magnetic-app-dock",
-  "elastic-rubber-slider",
   "subject-depth-stage",
   "neon-script-partners",
   "peel-sticker",
   "ink-stamp",
   "pull-cord",
   "zipper-reveal",
-  "liquid-drag",
-  "specular-flip-card",
-  "obstacle-reflow-editorial",
-  "anisotropic-dial-control",
-  "peel-corner-note",
-  "oscilloscope-state-bar",
-  "kinetic-marquee-ribbon",
-  "magnetic-mesh-button",
-  "dot-morph-card",
-  "ferrofluid-sculpture",
-  "holographic-terrain",
-  "sticker-text-reveal",
-  "morphing-dock",
-  "fan-hover",
-  "tear-ticket",
-  "folio-spread",
-  "shutter-blinds",
-  "contact-sheet-loupe",
-  "polaroid-arc",
-  "string-field",
-  "edge-matrix",
-  "build-waterfall",
-  "structural-diff",
-  "kinetic-keycaps",
-  "telemetry-brush",
-  "command-tree",
-  "vernier-dial",
-  "elastic-thread-tabs",
-  "ink-curtain-index",
-  "paper-stack-deck",
-  "horizon-split-scrub",
-  "magnetic-glyph-field",
-  "origami-fold-note",
-  "tactile-command-deck",
-  "tactile-spec-rail",
-  "conveyor-marquee",
-  "agentic-swarm",
-  "citation-stack",
-  "revision-lens",
-  "entity-deck",
-  "phantom-input",
-  "token-gauge",
-  "approval-gate",
-  "section-rail",
-  "dither-music-player",
-  "liquid-ribbon",
-  "magnetic-veil",
-  "kinetic-deck",
-  "fluid-ink",
-  "3d-ai-mascot",
-  "scatter-list",
-  "edge-blur-marquee-hero",
-  "split-flap-board",
-  "cosmic-phenomenon",
-  "caustics-pool",
-  "lenticular-card",
-  "liquid-orbit",
-  "lanyard",
-  "asteroid-belt-planet",
-  "lattice-loader",
-  "prompt-bar",
-  "agent-reasoning-trace",
-  "ai-response-stream",
-  "dot-matrix-signin",
-  "kinetic-project-grid",
-  "chromatic-ridges",
-  "diagonal-band-marquee",
-  "window-grid",
-  "circular-reveal-scroll",
-  "editorial-column-showcase",
-  "ghost-type",
-  "browser-window",
-  "bloom-reveal-hero",
-  "dot-matrix-loader",
-  "grain-dissolve",
-  "tuck-pile-footer",
-  "arc-list",
-  "magnetic-cursor",
-  "neon-ribbon-cursor",
-  "spotlight-cursor",
-  "magnetic-button",
-  "border-beam-button",
-  "cyber-glitch-button",
-  "liquid-wave-button",
-  "particle-burst-button",
 ]);
 
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
@@ -305,6 +211,41 @@ function ComponentVariantsTree({
   );
 }
 
+function SidebarRailGlyph({
+  direction,
+  className,
+}: {
+  direction: "collapse" | "expand";
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.45"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cn("shrink-0", className)}
+      aria-hidden="true"
+    >
+      <rect x="1.75" y="2.25" width="12.5" height="11.5" rx="3" />
+      <line x1="5.75" y1="2.75" x2="5.75" y2="13.25" />
+      {direction === "collapse" ? (
+        <path
+          d="M11 6.25L9.25 8L11 9.75"
+          className="transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/toggle:-translate-x-[1px]"
+        />
+      ) : (
+        <path
+          d="M9.25 6.25L11 8L9.25 9.75"
+          className="transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/brand:translate-x-[1px]"
+        />
+      )}
+    </svg>
+  );
+}
+
 function SidebarBase({
   className,
   collapsed = false,
@@ -316,20 +257,51 @@ function SidebarBase({
   theme = "dark",
   activeVariant,
   activeCategoryParam,
-  variant = "scrollable-categories",
+  variant = "default",
   ...props
 }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [internalCollapsed, setInternalCollapsed] = React.useState(false);
   const [isMounted, setIsMounted] = React.useState(false);
+  const [logoHovered, setLogoHovered] = React.useState(false);
+  const [toggleTooltip, setToggleTooltip] = React.useState<{
+    label: string;
+    top: number;
+    left: number;
+    placement: "right" | "bottom";
+  } | null>(null);
   const isCollapsed = collapsed !== undefined ? collapsed : internalCollapsed;
 
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
 
+  React.useEffect(() => {
+    setLogoHovered(false);
+    setToggleTooltip(null);
+  }, [isCollapsed]);
+
+  const showToggleTooltip = React.useCallback(
+    (
+      e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>,
+      label: string,
+      placement: "right" | "bottom"
+    ) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      setToggleTooltip(
+        placement === "right"
+          ? { label, top: rect.top + rect.height / 2, left: rect.right + 10, placement }
+          : { label, top: rect.bottom + 8, left: rect.left + rect.width / 2, placement }
+      );
+    },
+    []
+  );
+
   const handleToggleCollapse = () => {
+    setLogoHovered(false);
+    setToggleTooltip(null);
+    setStuckCategory(null);
     const next = !isCollapsed;
     setInternalCollapsed(next);
     onCollapsedChange?.(next);
@@ -445,6 +417,11 @@ function SidebarBase({
 
   const handlePlatformChange = (platform: "web" | "mobile") => {
     setActivePlatform(platform);
+    setIsNavCompact(false);
+    setStuckCategory(null);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("kilo:splash", {
@@ -499,10 +476,7 @@ function SidebarBase({
     "Data Display": true,
   });
 
-  const [expandedVariants, setExpandedVariants] = React.useState<Record<string, boolean>>({
-    button: true,
-    badge: true,
-  });
+  const [expandedVariants, setExpandedVariants] = React.useState<Record<string, boolean>>({});
 
   // Automatically expand variant tree & parent category when activeComponent is selected
   React.useEffect(() => {
@@ -662,175 +636,344 @@ function SidebarBase({
   const isOverview = pathname === "/overview";
   const isAllComponents = pathname === "/components";
   const isIcons = pathname === "/icons" || pathname?.startsWith("/icons");
+  const isDesignSystems = pathname === "/design-systems" || pathname?.startsWith("/design-systems");
   const isMobilePrimitives = pathname === "/mobile-primitives" || pathname?.startsWith("/mobile-primitives");
   const isMcp = pathname === "/mcp" || pathname?.startsWith("/mcp");
 
-  const isScrollableCategories = variant === "scrollable-categories";
+  const prefersReducedMotion = useReducedMotion();
+  const navMorphId = React.useId();
+  const scrollContainerRef = React.useRef<HTMLDivElement | null>(null);
+  const morphLockUntilRef = React.useRef<number>(0);
+  const morphSettleTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isNavCompact, setIsNavCompact] = React.useState(false);
+  const [stuckCategory, setStuckCategory] = React.useState<string | null>(null);
+  const [hoveredCompactTab, setHoveredCompactTab] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (morphSettleTimerRef.current) {
+        clearTimeout(morphSettleTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCategoriesScroll = React.useCallback((e: React.UIEvent<HTMLDivElement>) => {
+    const container = e.currentTarget;
+    const scrollTop = container.scrollTop;
+
+    if (scrollTop <= 2) {
+      setStuckCategory(null);
+    } else {
+      const rootTop = container.getBoundingClientRect().top;
+      const sections = container.querySelectorAll<HTMLElement>("[data-sticky-section]");
+      let nextStuck: string | null = null;
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < rootTop - 1 && rect.bottom > rootTop + 4) {
+          nextStuck = sec.dataset.stickySection || null;
+        }
+      }
+      setStuckCategory(nextStuck);
+    }
+
+    const now = Date.now();
+    if (now < morphLockUntilRef.current) {
+      if (morphSettleTimerRef.current) clearTimeout(morphSettleTimerRef.current);
+      morphSettleTimerRef.current = setTimeout(() => {
+        const latest = scrollContainerRef.current?.scrollTop ?? 0;
+        setIsNavCompact((prev) => {
+          if (!prev && latest > 32) return true;
+          if (prev && latest <= 8) return false;
+          return prev;
+        });
+      }, morphLockUntilRef.current - now + 16);
+      return;
+    }
+
+    setIsNavCompact((prev) => {
+      if (!prev && scrollTop > 32) {
+        morphLockUntilRef.current = now + 320;
+        return true;
+      }
+      if (prev && scrollTop <= 8) {
+        morphLockUntilRef.current = now + 320;
+        setHoveredCompactTab(null);
+        return false;
+      }
+      return prev;
+    });
+  }, []);
+
+  const showCompactDock = !isCollapsed && isNavCompact;
+  const calmEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
+  const dockPillTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 420, damping: 36, mass: 0.7 };
+
+  const primaryNavItems: {
+    id: string;
+    label: string;
+    href: string;
+    isActive: boolean;
+    meta?: string;
+    badge?: string;
+    renderIcon: (cls: string) => React.ReactNode;
+  }[] = [
+    {
+      id: "overview",
+      label: "Overview",
+      href: "/overview",
+      isActive: isOverview,
+      renderIcon: (cls) => <VectorFolderIcon isActive={isOverview} className={cls} />,
+    },
+    {
+      id: "components",
+      label: "All Components",
+      href: "/components",
+      isActive: isAllComponents,
+      meta: String(registryItems.length),
+      renderIcon: (cls) => <VectorLayersIcon isActive={isAllComponents} className={cls} />,
+    },
+    {
+      id: "icons",
+      label: "Kilo/Icons",
+      href: "/icons",
+      isActive: isIcons,
+      meta: "152",
+      renderIcon: (cls) => <VectorCubeIcon isActive={isIcons} className={cls} />,
+    },
+    {
+      id: "systems",
+      label: "Design Systems",
+      href: "/design-systems",
+      isActive: isDesignSystems,
+      badge: "New",
+      renderIcon: (cls) => <Palette className={cls} />,
+    },
+    {
+      id: "mcp",
+      label: "MCP Connect",
+      href: "/mcp",
+      isActive: isMcp,
+      meta: "6 tools",
+      renderIcon: (cls) => <VectorApiIcon isActive={isMcp} className={cls} />,
+    },
+  ];
+
+  const hoveredDockItem = hoveredCompactTab
+    ? primaryNavItems.find((item) => item.id === hoveredCompactTab)
+    : undefined;
 
   const topNavSection = (
     <div
       className={cn(
-        "pt-3 pb-1 select-none",
-        isScrollableCategories
-          ? cn("shrink-0", isCollapsed ? "w-14 px-2.5" : "w-64 px-2.5")
-          : "w-full"
+        "shrink-0 relative z-30 pt-2.5 pb-1.5 select-none",
+        isCollapsed ? "w-14 px-2" : "w-64 px-3"
       )}
     >
-      <SlidingHighlightContainer
-        className="space-y-1"
-        pillClassName="bg-[var(--surface-secondary)]/90 border border-[var(--border)]/40 rounded-md shadow-2xs"
-      >
-        <nav className="space-y-1">
-          {/* Overview */}
-          <Link prefetch={false}
-            href="/overview"
-            data-hover-item="true"
-            onClick={() => onMobileOpenChange?.(false)}
-            className={cn(
-              "group relative z-10 flex items-center w-full rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150 active:scale-[0.98]",
-              isOverview
-                ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
-            )}
-            title={isCollapsed ? "Overview" : undefined}
-          >
-            <div className="flex h-5 w-5 shrink-0 items-center justify-center">
-              <VectorFolderIcon
-                isActive={isOverview}
-                className={cn(
-                  "h-4 w-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:-translate-y-0.5",
-                  isOverview
-                    ? "text-[var(--accent-green)] scale-105"
-                    : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
-                )}
-              />
-            </div>
-            <span
-              className={cn(
-                "ml-2.5 whitespace-nowrap transition-opacity duration-200",
-                isCollapsed && "opacity-0 pointer-events-none"
-              )}
-            >
-              Overview
-            </span>
-          </Link>
-
-          {/* All Components */}
-          <Link prefetch={false}
-            href="/components"
-            data-hover-item="true"
-            onClick={() => onMobileOpenChange?.(false)}
-            className={cn(
-              "group relative z-10 flex items-center w-full rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150 active:scale-[0.98]",
-              isAllComponents
-                ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
-            )}
-            title={isCollapsed ? "All Components" : undefined}
-          >
-            <div className="flex h-5 w-5 shrink-0 items-center justify-center">
-              <VectorLayersIcon
-                isActive={isAllComponents}
-                className={cn(
-                  "h-4 w-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:-translate-y-0.5",
-                  isAllComponents
-                    ? "text-[var(--accent-green)] scale-105"
-                    : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
-                )}
-              />
-            </div>
+      <LayoutGroup id={navMorphId}>
+        {!isCollapsed ? (
+          <div className="relative">
+            {/* Deterministic height-morphing window — smooth 196px <-> 42px transition */}
             <div
               className={cn(
-                "flex items-center justify-between flex-1 ml-2.5 overflow-hidden transition-opacity duration-200",
-                isCollapsed && "opacity-0 pointer-events-none"
+                "relative overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                showCompactDock ? "h-[42px]" : "h-[196px]"
               )}
             >
-              <span className="whitespace-nowrap">All Components</span>
-              <span className="text-[10px] font-sans font-medium tabular-nums text-[var(--text-muted)]">
-                {registryItems.length}
-              </span>
-            </div>
-          </Link>
-          {/* Icons */}
-          <Link prefetch={false}
-            href="/icons"
-            data-hover-item="true"
-            onClick={() => onMobileOpenChange?.(false)}
-            className={cn(
-              "group relative z-10 flex items-center w-full rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150 active:scale-[0.98]",
-              isIcons
-                ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
-            )}
-            title={isCollapsed ? "Icons" : undefined}
-          >
-            <div className="flex h-5 w-5 shrink-0 items-center justify-center">
-              <VectorCubeIcon
-                isActive={isIcons}
-                className={cn(
-                  "h-4 w-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:rotate-6",
-                  isIcons
-                    ? "text-[var(--accent-green)] scale-105"
-                    : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
-                )}
-              />
-            </div>
-            <div
-              className={cn(
-                "flex items-center justify-between flex-1 ml-2.5 overflow-hidden transition-opacity duration-200",
-                isCollapsed && "opacity-0 pointer-events-none"
-              )}
-            >
-              <span className="whitespace-nowrap">Kilo/Icons</span>
-              <span className="text-[10px] font-sans font-medium tabular-nums text-[var(--text-muted)]">
-                152
-              </span>
-            </div>
-          </Link>
+              {/* Layer 1: Expanded 5-Row Stack */}
+              <motion.div
+                aria-hidden={showCompactDock}
+                initial={false}
+                animate={
+                  showCompactDock
+                    ? { opacity: 0, y: -8, scale: 0.985, filter: "blur(3px)" }
+                    : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: showCompactDock ? 0.16 : 0.24,
+                        delay: showCompactDock ? 0 : 0.06,
+                        ease: calmEase,
+                      }
+                }
+                className={cn("absolute inset-x-0 top-0", showCompactDock && "pointer-events-none")}
+              >
+                <SlidingHighlightContainer
+                  className="space-y-1"
+                  pillClassName="bg-[var(--surface-secondary)]/80 border border-[var(--border)]/50 rounded-xl shadow-2xs"
+                >
+                  <nav aria-label="Primary navigation" className="space-y-1">
+                    {primaryNavItems.map((item) => (
+                      <Link
+                        key={item.id}
+                        prefetch={false}
+                        href={item.href}
+                        tabIndex={showCompactDock ? -1 : undefined}
+                        data-hover-item="true"
+                        onClick={() => onMobileOpenChange?.(false)}
+                        className={cn(
+                          "group relative z-10 flex h-9 items-center gap-2.5 w-full rounded-xl px-2.5 text-[12.5px] font-medium tracking-[-0.01em] transition-colors duration-150 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-green)]",
+                          item.isActive
+                            ? "bg-[var(--surface-secondary)]/85 text-[var(--text-primary)] border border-[var(--border)]/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
+                        )}
+                      >
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+                          {item.renderIcon(
+                            cn(
+                              "h-4 w-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110",
+                              item.isActive
+                                ? "text-[var(--accent-green)]"
+                                : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
+                            )
+                          )}
+                        </span>
+                        <span className="truncate flex-1">{item.label}</span>
+                        {item.meta && (
+                          <span className="text-[11px] font-sans font-normal tabular-nums text-[var(--text-muted)] shrink-0">
+                            {item.meta}
+                          </span>
+                        )}
+                        {item.badge && (
+                          <span className="inline-flex items-center rounded-full border border-[var(--border)]/65 bg-[var(--surface-secondary)]/70 px-1.5 py-[1px] font-sans text-[9.5px] font-medium tracking-[-0.01em] text-[var(--text-secondary)] shrink-0">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    ))}
+                  </nav>
+                </SlidingHighlightContainer>
+              </motion.div>
 
-          {/* MCP Connect */}
-          <Link prefetch={false}
-            href="/mcp"
-            data-hover-item="true"
-            onClick={() => onMobileOpenChange?.(false)}
-            className={cn(
-              "group relative z-10 flex items-center w-full rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150 active:scale-[0.98]",
-              isMcp
-                ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
-            )}
-            title={isCollapsed ? "MCP Connect" : undefined}
-          >
-            <div className="flex h-5 w-5 shrink-0 items-center justify-center">
-              <VectorApiIcon
-                isActive={isMcp}
-                className={cn(
-                  "h-4 w-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:-translate-y-0.5",
-                  isMcp
-                    ? "text-[var(--accent-green)] scale-105"
-                    : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
-                )}
-              />
+              {/* Layer 2: Compact 1-Line 5-Icon Pill Dock */}
+              <motion.div
+                aria-hidden={!showCompactDock}
+                initial={false}
+                animate={
+                  showCompactDock
+                    ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+                    : { opacity: 0, y: -4, scale: 0.97, filter: "blur(3px)" }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: showCompactDock ? 0.24 : 0.14,
+                        delay: showCompactDock ? 0.06 : 0,
+                        ease: calmEase,
+                      }
+                }
+                className={cn("absolute inset-x-0 top-0", !showCompactDock && "pointer-events-none")}
+              >
+                <nav
+                  aria-label="Primary navigation"
+                  className="grid grid-cols-5 gap-1 p-1 rounded-full border border-[var(--border)]/75 bg-[var(--surface-elevated)]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_6px_18px_-10px_rgba(0,0,0,0.65)]"
+                >
+                  {primaryNavItems.map((item) => (
+                    <Link
+                      key={item.id}
+                      prefetch={false}
+                      href={item.href}
+                      tabIndex={showCompactDock ? undefined : -1}
+                      aria-label={item.label}
+                      title={item.meta ? `${item.label} (${item.meta})` : item.label}
+                      onClick={() => onMobileOpenChange?.(false)}
+                      onMouseEnter={() => setHoveredCompactTab(item.id)}
+                      onMouseLeave={() => setHoveredCompactTab(null)}
+                      onFocus={() => setHoveredCompactTab(item.id)}
+                      onBlur={() => setHoveredCompactTab(null)}
+                      className={cn(
+                        "relative flex h-8 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-green)]",
+                        item.isActive
+                          ? "text-[var(--text-primary)]"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/55"
+                      )}
+                    >
+                      {showCompactDock && item.isActive && (
+                        <motion.span
+                          layoutId={`${navMorphId}-dock-active`}
+                          transition={dockPillTransition}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full bg-[var(--surface-secondary)] border border-[var(--border)]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                        />
+                      )}
+                      <span className="relative z-10 flex h-5 w-5 items-center justify-center">
+                        {item.renderIcon(
+                          cn(
+                            "h-4 w-4 shrink-0 transition-colors",
+                            item.isActive
+                              ? "text-[var(--accent-green)]"
+                              : "text-[var(--text-secondary)]"
+                          )
+                        )}
+                      </span>
+                    </Link>
+                  ))}
+                </nav>
+              </motion.div>
             </div>
-            <div
-              className={cn(
-                "flex items-center justify-between flex-1 ml-2.5 overflow-hidden transition-opacity duration-200",
-                isCollapsed && "opacity-0 pointer-events-none"
-              )}
-            >
-              <span className="whitespace-nowrap">MCP Connect</span>
-              <span className="text-[9px] font-mono font-medium px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--text-muted)] bg-[var(--surface-secondary)]/60">
-                4 tools
-              </span>
-            </div>
-          </Link>
-        </nav>
-      </SlidingHighlightContainer>
 
-      {/* Horizontal Divider before Categories */}
+            {/* Floating hover caption rendered outside overflow-hidden so it is never clipped */}
+            <AnimatePresence>
+              {showCompactDock && hoveredDockItem && (
+                <motion.div
+                  key={hoveredDockItem.id}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -3, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -2, scale: 0.97 }}
+                  transition={{ duration: 0.14, ease: calmEase }}
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1.5 z-40 rounded-full border border-[var(--border)]/80 bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)] whitespace-nowrap shadow-md"
+                >
+                  <span>{hoveredDockItem.label}</span>
+                  {hoveredDockItem.meta && (
+                    <span className="ml-1.5 text-[var(--text-muted)] tabular-nums">
+                      · {hoveredDockItem.meta}
+                    </span>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        ) : (
+          <nav aria-label="Primary navigation" className="space-y-1">
+            {primaryNavItems.map((item) => (
+              <Link
+                key={item.id}
+                prefetch={false}
+                href={item.href}
+                onClick={() => onMobileOpenChange?.(false)}
+                className={cn(
+                  "group relative z-10 flex h-9 items-center justify-center w-full rounded-xl transition-colors duration-150 active:scale-[0.98]",
+                  item.isActive
+                    ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]/75"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
+                )}
+                title={item.label}
+                aria-label={item.label}
+              >
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+                  {item.renderIcon(
+                    cn(
+                      "h-4 w-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110",
+                      item.isActive
+                        ? "text-[var(--accent-green)]"
+                        : "text-[var(--text-primary)] group-hover:text-[var(--accent-green)]"
+                    )
+                  )}
+                </span>
+              </Link>
+            ))}
+          </nav>
+        )}
+      </LayoutGroup>
+
+      {/* Hairline Divider before Categories */}
       <div
         className={cn(
-          "border-t border-[var(--border)] mt-2 mb-1 transition-all duration-300",
+          "border-t border-[var(--border)]/70 mt-2 transition-all duration-300",
           isCollapsed ? "w-8 mx-auto" : "w-full"
         )}
       />
@@ -842,23 +985,26 @@ function SidebarBase({
       className="space-y-1 min-h-full"
       pillClassName="bg-[var(--surface-secondary)]/90 border border-[var(--border)]/40 rounded-md shadow-2xs"
     >
-      <div className="space-y-1">
+      <div className="space-y-1 pt-1.5">
         {/* Platform Tab Switcher: Web App | Mobile App (Single Line Height & Symmetrically Centered) */}
         {!isCollapsed ? (
-          <div className="flex items-center w-full p-1 bg-[var(--surface-primary)] border border-[var(--border)] rounded-lg mb-2 gap-1 select-none">
+          <div className="flex items-center w-full p-0.5 bg-[var(--surface-elevated)]/65 border border-[var(--border)]/70 rounded-full mb-2 gap-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] select-none">
             <button
               type="button"
               onClick={() => handlePlatformChange("web")}
               title={`Web App (${webItemsCount} components)`}
               className={cn(
-                "flex-1 min-w-0 h-7 flex items-center justify-center gap-1.5 px-2 rounded-md text-[11px] font-medium transition-all duration-150 cursor-pointer",
+                "flex-1 min-w-0 h-7 flex items-center justify-center gap-1.5 px-2.5 rounded-full text-[11px] font-medium transition-all duration-150 cursor-pointer",
                 activePlatform === "web"
-                  ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] shadow-2xs border border-[var(--border)] font-semibold"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent hover:bg-[var(--surface-secondary)]/50"
+                  ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] border border-[var(--border)]/80 font-semibold"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent hover:bg-[var(--surface-secondary)]/45"
               )}
             >
-              <Monitor className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Web App</span>
+              <Monitor className="h-3 w-3 shrink-0" />
+              <span className="truncate">Web</span>
+              <span className="text-[9.5px] font-normal tabular-nums text-[var(--text-muted)] shrink-0">
+                {webItemsCount}
+              </span>
             </button>
 
             <button
@@ -866,14 +1012,17 @@ function SidebarBase({
               onClick={() => handlePlatformChange("mobile")}
               title={`Mobile App (${mobileItems.length} primitives)`}
               className={cn(
-                "flex-1 min-w-0 h-7 flex items-center justify-center gap-1.5 px-2 rounded-md text-[11px] font-medium transition-all duration-150 cursor-pointer",
+                "flex-1 min-w-0 h-7 flex items-center justify-center gap-1.5 px-2.5 rounded-full text-[11px] font-medium transition-all duration-150 cursor-pointer",
                 activePlatform === "mobile"
-                  ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] shadow-2xs border border-[var(--border)] font-semibold"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent hover:bg-[var(--surface-secondary)]/50"
+                  ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] border border-[var(--border)]/80 font-semibold"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent hover:bg-[var(--surface-secondary)]/45"
               )}
             >
-              <Smartphone className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Mobile App</span>
+              <Smartphone className="h-3 w-3 shrink-0" />
+              <span className="truncate">Mobile</span>
+              <span className="text-[9.5px] font-normal tabular-nums text-[var(--text-muted)] shrink-0">
+                {mobileItems.length}
+              </span>
             </button>
           </div>
         ) : (
@@ -902,7 +1051,7 @@ function SidebarBase({
           <>
             {/* Categories Header */}
             {!isCollapsed && (
-              <div className="flex items-center justify-between w-full rounded p-2 text-[10px] font-sans font-semibold uppercase tracking-wider text-[var(--text-muted)] select-none">
+              <div className="flex items-center justify-between w-full rounded px-2 py-1 text-[10px] font-sans font-semibold uppercase tracking-wider text-[var(--text-muted)] select-none">
                 <div className="flex items-center flex-1 min-w-0">
                   <div
                     className="flex h-5 w-5 shrink-0 items-center justify-center cursor-default"
@@ -944,83 +1093,113 @@ function SidebarBase({
               const catItems = registryItems.filter((i) => i.category === cat);
               const isCategoryActive = activeCategory === cat;
               const isExpanded = expandedCategories[cat] ?? true;
+              const isStuck = !isCollapsed && stuckCategory === cat;
 
               return (
-                <div key={cat} className="space-y-0.5">
-                  <div
-                    data-hover-item="true"
-                    className={cn(
-                      "group/cat flex w-full items-center justify-between rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150",
-                      !isCollapsed && isExpanded
-                        ? "sticky top-0 z-20 bg-[var(--surface-primary)]/95 backdrop-blur-md"
-                        : "relative z-10",
-                      isCategoryActive
-                        ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
-                    )}
-                  >
-                    <Link
-                      href={`/components?category=${encodeURIComponent(cat)}`}
-                      prefetch={false}
-                      onClick={() => onMobileOpenChange?.(false)}
-                      onMouseEnter={(e) => {
-                        if (isCollapsed && catItems[0]) {
-                          handleComponentMouseEnter(catItems[0], e);
-                        }
-                      }}
-                      onMouseLeave={() => {
-                        if (isCollapsed) handleComponentMouseLeave();
-                      }}
-                      className="flex items-center flex-1 min-w-0 text-left"
-                      title={isCollapsed ? `${cat} (${catItems.length})` : undefined}
-                    >
-                      <div className="flex h-5 w-5 shrink-0 items-center justify-center">
-                        <VectorCategoryIcon
-                          category={cat}
-                          isActive={isCategoryActive}
-                          className={cn(
-                            "h-4 w-4 shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cat:scale-115 group-hover/cat:-translate-y-0.5",
-                            isCategoryActive
-                              ? "text-[var(--accent-green)] scale-105"
-                              : "text-[var(--text-primary)] group-hover/cat:text-[var(--accent-green)]"
-                          )}
-                        />
-                      </div>
-                      <span
-                        className={cn(
-                          "ml-2.5 truncate whitespace-nowrap transition-opacity duration-200",
-                          isCollapsed && "opacity-0 pointer-events-none"
-                        )}
-                      >
-                        {cat}
-                      </span>
-                    </Link>
-
+                <div key={cat} data-sticky-section={cat} className="space-y-0.5 [overflow-anchor:none]">
+                  <div className={cn(!isCollapsed && "sticky top-0 z-[25] -mx-2.5")}>
                     <div
                       className={cn(
-                        "flex items-center gap-1 transition-opacity duration-200 shrink-0",
-                        isCollapsed && "opacity-0 pointer-events-none"
+                        !isCollapsed &&
+                          "relative bg-[var(--bg-sidebar)] px-2.5 py-0.5 border-b transition-[border-color] duration-200",
+                        !isCollapsed && (isStuck ? "border-[var(--border)]/75" : "border-transparent")
                       )}
                     >
-                      <span className="text-[10px] font-sans font-medium tabular-nums text-[var(--text-muted)]">
-                        {catItems.length}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleCategory(cat);
-                        }}
-                        className="p-0.5 rounded hover:bg-[var(--surface-tertiary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-transform cursor-pointer"
-                        title={isExpanded ? "Collapse" : "Expand"}
+                      <div
+                        className={cn(
+                          "group/cat relative flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-xs font-medium tracking-tight transition-colors duration-150",
+                          isCategoryActive
+                            ? "bg-[var(--surface-secondary)]/85 text-[var(--text-primary)] border border-[var(--border)]/65"
+                            : isStuck
+                              ? "text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/70 border border-transparent"
+                              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/70 border border-transparent"
+                        )}
                       >
-                        <ChevronDown
+                        <Link
+                          href={`/components?category=${encodeURIComponent(cat)}`}
+                          prefetch={false}
+                          onClick={() => onMobileOpenChange?.(false)}
+                          onMouseEnter={(e) => {
+                            if (isCollapsed && catItems[0]) {
+                              handleComponentMouseEnter(catItems[0], e);
+                            }
+                          }}
+                          onMouseLeave={() => {
+                            if (isCollapsed) handleComponentMouseLeave();
+                          }}
+                          className="flex items-center flex-1 min-w-0 text-left"
+                          title={isCollapsed ? `${cat} (${catItems.length})` : undefined}
+                        >
+                          <div className="flex h-5 w-5 shrink-0 items-center justify-center">
+                            <VectorCategoryIcon
+                              category={cat}
+                              isActive={isCategoryActive}
+                              className={cn(
+                                "h-4 w-4 shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cat:scale-115 group-hover/cat:-translate-y-0.5",
+                                isCategoryActive
+                                  ? "text-[var(--accent-green)] scale-105"
+                                  : "text-[var(--text-primary)] group-hover/cat:text-[var(--accent-green)]"
+                              )}
+                            />
+                          </div>
+                          <span
+                            className={cn(
+                              "ml-2.5 truncate whitespace-nowrap transition-opacity duration-200",
+                              isCollapsed && "opacity-0 pointer-events-none"
+                            )}
+                          >
+                            {cat}
+                          </span>
+                        </Link>
+
+                        <div
                           className={cn(
-                            "h-3 w-3 transition-transform duration-200",
-                            isExpanded ? "rotate-0" : "-rotate-90"
+                            "flex items-center gap-1 transition-opacity duration-200 shrink-0",
+                            isCollapsed && "opacity-0 pointer-events-none"
                           )}
+                        >
+                          {!isCollapsed && (
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "h-1.5 w-1.5 rounded-full bg-[var(--accent-green)] transition-all duration-200 shrink-0",
+                                isStuck ? "opacity-100 scale-100" : "opacity-0 scale-50"
+                              )}
+                            />
+                          )}
+                          <span className="text-[10px] font-sans font-medium tabular-nums text-[var(--text-muted)]">
+                            {catItems.length}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleCategory(cat);
+                            }}
+                            className="p-0.5 rounded-full hover:bg-[var(--surface-tertiary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-transform cursor-pointer"
+                            title={isExpanded ? "Collapse" : "Expand"}
+                          >
+                            <ChevronDown
+                              className={cn(
+                                "h-3 w-3 transition-transform duration-200",
+                                isExpanded ? "rotate-0" : "-rotate-90"
+                              )}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                      {!isCollapsed && (
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "pointer-events-none absolute inset-x-0 top-full h-2.5 transition-opacity duration-200",
+                            isStuck ? "opacity-100" : "opacity-0"
+                          )}
+                          style={{
+                            background: "linear-gradient(to bottom, var(--bg-sidebar), transparent)",
+                          }}
                         />
-                      </button>
+                      )}
                     </div>
                   </div>
 
@@ -1068,10 +1247,9 @@ function SidebarBase({
                                   <span className="truncate font-medium">{comp.title}</span>
                                   {NEW_COMPONENTS.has(comp.name) && (
                                     <span
-                                      className="ml-1.5 inline-flex items-center gap-1 rounded-full border border-[var(--accent-green)]/30 bg-[var(--accent-green)]/10 px-1.5 py-[1px] font-mono text-[8.5px] font-semibold uppercase tracking-wider text-[var(--accent-green)] shrink-0"
-                                      title="New component"
+                                      className="ml-auto inline-flex items-center rounded-full border border-[var(--border)]/65 bg-[var(--surface-secondary)]/70 px-1.5 py-[1px] font-sans text-[9.5px] font-medium tracking-[-0.01em] text-[var(--text-secondary)] shrink-0"
+                                      title="Recently added"
                                     >
-                                      <span className="h-1 w-1 rounded-full bg-[var(--accent-green)]" />
                                       New
                                     </span>
                                   )}
@@ -1133,7 +1311,7 @@ function SidebarBase({
           <>
             {/* Mobile Studio header with expand/collapse all button (aligned with Categories header, no highlight) */}
             {!isCollapsed && (
-              <div className="flex items-center justify-between w-full rounded p-2 text-[10px] font-sans font-semibold uppercase tracking-wider text-[var(--text-muted)] select-none">
+              <div className="flex items-center justify-between w-full rounded px-2 py-1 text-[10px] font-sans font-semibold uppercase tracking-wider text-[var(--text-muted)] select-none">
                 <Link prefetch={false}
                   href="/mobile-primitives"
                   onClick={() => onMobileOpenChange?.(false)}
@@ -1182,85 +1360,115 @@ function SidebarBase({
                   (i) => pathname === `/components/${i.name}` || activeComponent === i.name
                 );
               const isExpanded = expandedMobileCategories[cat] ?? true;
+              const isStuck = !isCollapsed && stuckCategory === cat;
 
               return (
-                <div key={cat} className="space-y-0.5">
-                  <div
-                    data-hover-item="true"
-                    className={cn(
-                      "group/cat flex w-full items-center justify-between rounded p-2 text-xs font-semibold tracking-tight transition-colors duration-150",
-                      !isCollapsed && isExpanded
-                        ? "sticky top-0 z-20 bg-[var(--surface-primary)]/95 backdrop-blur-md"
-                        : "relative z-10",
-                      isCategoryActive
-                        ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
-                    )}
-                  >
-                    <Link
-                      href={`/mobile-primitives?category=${MOBILE_CATEGORY_PARAM_MAP[cat] || "all"}`}
-                      prefetch={false}
-                      onClick={() => {
-                        onMobileOpenChange?.(false);
-                        setCurrentMobileCategory(MOBILE_CATEGORY_PARAM_MAP[cat]);
-                        if (typeof window !== "undefined") {
-                          window.dispatchEvent(
-                            new CustomEvent("kilo:set-mobile-category", {
-                              detail: { category: MOBILE_CATEGORY_PARAM_MAP[cat] || "all" },
-                            })
-                          );
-                        }
-                      }}
-                      className="flex items-center flex-1 min-w-0 text-left cursor-pointer"
-                      title={isCollapsed ? `${cat} (${catItems.length})` : undefined}
-                    >
-                      <div className="flex h-5 w-5 shrink-0 items-center justify-center">
-                        <VectorCategoryIcon
-                          category={cat}
-                          isActive={isCategoryActive}
-                          className={cn(
-                            "h-4 w-4 shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cat:scale-115 group-hover/cat:-translate-y-0.5",
-                            isCategoryActive
-                              ? "text-[var(--accent-green)] scale-105"
-                              : "text-[var(--text-primary)] group-hover/cat:text-[var(--accent-green)]"
-                          )}
-                        />
-                      </div>
-                      <span
-                        className={cn(
-                          "ml-2.5 truncate whitespace-nowrap transition-opacity duration-200",
-                          isCollapsed && "opacity-0 pointer-events-none"
-                        )}
-                      >
-                        {cat}
-                      </span>
-                    </Link>
-
+                <div key={cat} data-sticky-section={cat} className="space-y-0.5 [overflow-anchor:none]">
+                  <div className={cn(!isCollapsed && "sticky top-0 z-[25] -mx-2.5")}>
                     <div
                       className={cn(
-                        "flex items-center gap-1 transition-opacity duration-200 shrink-0",
-                        isCollapsed && "opacity-0 pointer-events-none"
+                        !isCollapsed &&
+                          "relative bg-[var(--bg-sidebar)] px-2.5 py-0.5 border-b transition-[border-color] duration-200",
+                        !isCollapsed && (isStuck ? "border-[var(--border)]/75" : "border-transparent")
                       )}
                     >
-                      <span className="text-[10px] font-sans font-medium tabular-nums text-[var(--text-muted)]">
-                        {catItems.length}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleMobileCategory(cat);
-                        }}
-                        className="p-0.5 rounded hover:bg-[var(--surface-tertiary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-transform cursor-pointer"
-                        title={isExpanded ? "Collapse" : "Expand"}
+                      <div
+                        className={cn(
+                          "group/cat relative flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-xs font-medium tracking-tight transition-colors duration-150",
+                          isCategoryActive
+                            ? "bg-[var(--surface-secondary)]/85 text-[var(--text-primary)] border border-[var(--border)]/65"
+                            : isStuck
+                              ? "text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/70 border border-transparent"
+                              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/70 border border-transparent"
+                        )}
                       >
-                        <ChevronDown
+                        <Link
+                          href={`/mobile-primitives?category=${MOBILE_CATEGORY_PARAM_MAP[cat] || "all"}`}
+                          prefetch={false}
+                          onClick={() => {
+                            onMobileOpenChange?.(false);
+                            setCurrentMobileCategory(MOBILE_CATEGORY_PARAM_MAP[cat]);
+                            if (typeof window !== "undefined") {
+                              window.dispatchEvent(
+                                new CustomEvent("kilo:set-mobile-category", {
+                                  detail: { category: MOBILE_CATEGORY_PARAM_MAP[cat] || "all" },
+                                })
+                              );
+                            }
+                          }}
+                          className="flex items-center flex-1 min-w-0 text-left cursor-pointer"
+                          title={isCollapsed ? `${cat} (${catItems.length})` : undefined}
+                        >
+                          <div className="flex h-5 w-5 shrink-0 items-center justify-center">
+                            <VectorCategoryIcon
+                              category={cat}
+                              isActive={isCategoryActive}
+                              className={cn(
+                                "h-4 w-4 shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cat:scale-115 group-hover/cat:-translate-y-0.5",
+                                isCategoryActive
+                                  ? "text-[var(--accent-green)] scale-105"
+                                  : "text-[var(--text-primary)] group-hover/cat:text-[var(--accent-green)]"
+                              )}
+                            />
+                          </div>
+                          <span
+                            className={cn(
+                              "ml-2.5 truncate whitespace-nowrap transition-opacity duration-200",
+                              isCollapsed && "opacity-0 pointer-events-none"
+                            )}
+                          >
+                            {cat}
+                          </span>
+                        </Link>
+
+                        <div
                           className={cn(
-                            "h-3 w-3 transition-transform duration-200",
-                            isExpanded ? "rotate-0" : "-rotate-90"
+                            "flex items-center gap-1 transition-opacity duration-200 shrink-0",
+                            isCollapsed && "opacity-0 pointer-events-none"
                           )}
+                        >
+                          {!isCollapsed && (
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "h-1.5 w-1.5 rounded-full bg-[var(--accent-green)] transition-all duration-200 shrink-0",
+                                isStuck ? "opacity-100 scale-100" : "opacity-0 scale-50"
+                              )}
+                            />
+                          )}
+                          <span className="text-[10px] font-sans font-medium tabular-nums text-[var(--text-muted)]">
+                            {catItems.length}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleMobileCategory(cat);
+                            }}
+                            className="p-0.5 rounded-full hover:bg-[var(--surface-tertiary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-transform cursor-pointer"
+                            title={isExpanded ? "Collapse" : "Expand"}
+                          >
+                            <ChevronDown
+                              className={cn(
+                                "h-3 w-3 transition-transform duration-200",
+                                isExpanded ? "rotate-0" : "-rotate-90"
+                              )}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                      {!isCollapsed && (
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "pointer-events-none absolute inset-x-0 top-full h-2.5 transition-opacity duration-200",
+                            isStuck ? "opacity-100" : "opacity-0"
+                          )}
+                          style={{
+                            background: "linear-gradient(to bottom, var(--bg-sidebar), transparent)",
+                          }}
                         />
-                      </button>
+                      )}
                     </div>
                   </div>
 
@@ -1376,83 +1584,127 @@ function SidebarBase({
   const sidebarContent = (
     <div className="flex flex-col h-full w-64 shrink-0 bg-[var(--bg-sidebar)] text-[var(--text-primary)] select-none overflow-hidden">
       {/* 1. Header & Brand */}
-      <div className="flex h-14 items-center justify-between px-3 border-b border-[var(--border)] shrink-0 w-64">
-        <Link prefetch={false}
-          href="/"
-          className="flex items-center gap-2.5 group/brand py-1 px-1 rounded transition-colors overflow-visible"
-          onClick={(e) => {
-            if (isCollapsed) {
-              e.preventDefault();
-              handleToggleCollapse();
-            } else {
-              onMobileOpenChange?.(false);
-            }
-          }}
-          title={isCollapsed ? "Expand sidebar (⌘B)" : "kilo/ui"}
-        >
-          <div className="h-6 w-6 shrink-0 flex items-center justify-center overflow-visible">
-            <VectorKiloLogo theme={theme} className="h-6 w-6" />
-          </div>
-          <span
-            className={cn(
-              "font-sans text-sm font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap transition-opacity duration-200 select-none",
-              isCollapsed && "opacity-0 pointer-events-none"
-            )}
+      <div
+        className={cn(
+          "flex h-12 items-center border-b border-[var(--border)]/70 shrink-0 transition-[width,padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          isCollapsed ? "w-14 justify-center px-0" : "w-64 justify-between px-3"
+        )}
+      >
+        {isCollapsed ? (
+          <button
+            type="button"
+            onClick={handleToggleCollapse}
+            onMouseEnter={(e) => {
+              setLogoHovered(true);
+              showToggleTooltip(e, "Expand", "right");
+            }}
+            onMouseLeave={() => {
+              setLogoHovered(false);
+              setToggleTooltip(null);
+            }}
+            onFocus={(e) => {
+              setLogoHovered(true);
+              showToggleTooltip(e, "Expand", "right");
+            }}
+            onBlur={() => {
+              setLogoHovered(false);
+              setToggleTooltip(null);
+            }}
+            aria-label="Expand sidebar"
+            className="group/brand relative flex h-9 w-9 items-center justify-center rounded-full cursor-e-resize focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-green)]"
           >
-            kilo<span className="text-[var(--accent-green)] transition-all duration-300 group-hover/brand:scale-125 group-hover/brand:drop-shadow-[0_0_8px_var(--accent-green)] inline-block origin-center">/</span>ui
-          </span>
-        </Link>
+            <motion.span
+              animate={
+                logoHovered
+                  ? { opacity: 0, scale: 0.72, filter: "blur(2px)" }
+                  : { opacity: 1, scale: 1, filter: "blur(0px)" }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="flex h-6 w-6 items-center justify-center"
+            >
+              <VectorKiloLogo theme={theme} className="h-6 w-6" />
+            </motion.span>
+            <motion.span
+              animate={
+                logoHovered
+                  ? { opacity: 1, scale: 1, filter: "blur(0px)" }
+                  : { opacity: 0, scale: 0.76, filter: "blur(2px)" }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="absolute inset-0.5 flex items-center justify-center rounded-full border border-[var(--border)]/80 bg-[var(--surface-secondary)]/90 text-[var(--text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+            >
+              <SidebarRailGlyph direction="expand" className="h-4 w-4" />
+            </motion.span>
+          </button>
+        ) : (
+          <>
+            <Link
+              prefetch={false}
+              href="/"
+              className="flex items-center gap-2.5 group/brand py-1 px-1 rounded transition-colors overflow-visible"
+              onClick={() => onMobileOpenChange?.(false)}
+              title="kilo/ui"
+            >
+              <div className="h-6 w-6 shrink-0 flex items-center justify-center overflow-visible">
+                <VectorKiloLogo theme={theme} className="h-6 w-6" />
+              </div>
+              <span className="font-sans text-sm font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap select-none">
+                kilo<span className="text-[var(--accent-green)] transition-all duration-300 group-hover/brand:scale-125 group-hover/brand:drop-shadow-[0_0_8px_var(--accent-green)] inline-block origin-center">/</span>ui
+              </span>
+            </Link>
 
-        {/* Desktop Collapse Toggle Button */}
-        <button
-          type="button"
-          onClick={handleToggleCollapse}
-          className={cn(
-            "p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] rounded transition-opacity duration-200 cursor-pointer hidden lg:flex items-center justify-center shrink-0",
-            isCollapsed && "opacity-0 pointer-events-none"
-          )}
-          aria-label="Collapse sidebar"
-          title="Collapse sidebar (⌘B)"
-        >
-          <VectorPanelLeftIcon isCollapsed={false} className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-120" />
-        </button>
+            {/* Desktop Airy Collapse Toggle Button */}
+            <button
+              type="button"
+              onClick={handleToggleCollapse}
+              onMouseEnter={(e) => showToggleTooltip(e, "Collapse", "bottom")}
+              onMouseLeave={() => setToggleTooltip(null)}
+              onFocus={(e) => showToggleTooltip(e, "Collapse", "bottom")}
+              onBlur={() => setToggleTooltip(null)}
+              className="group/toggle hidden lg:inline-flex h-7 w-7 items-center justify-center rounded-full border border-transparent bg-transparent text-[var(--text-muted)] hover:border-[var(--border)]/80 hover:bg-[var(--surface-secondary)]/85 hover:text-[var(--text-primary)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-green)] transition-all duration-200 cursor-w-resize shrink-0"
+              aria-label="Collapse sidebar"
+            >
+              <SidebarRailGlyph direction="collapse" className="h-4 w-4" />
+            </button>
 
-        {/* Mobile Close Button */}
-        <button
-          type="button"
-          onClick={() => onMobileOpenChange?.(false)}
-          className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] rounded transition-colors lg:hidden"
-          aria-label="Close sidebar"
-        >
-          <X className="h-4 w-4" />
-        </button>
+            {/* Mobile Close Button */}
+            <button
+              type="button"
+              onClick={() => onMobileOpenChange?.(false)}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] transition-colors lg:hidden"
+              aria-label="Close sidebar"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </>
+        )}
       </div>
 
-      {/* 2 & 3. Navigation according to variant */}
-      {isScrollableCategories ? (
-        <>
-          {topNavSection}
-          <div className={cn(
-            "flex-1 min-h-0 overflow-y-auto overflow-x-hidden py-1 custom-scrollbar",
-            isCollapsed ? "w-14 px-2.5" : "w-64 px-2.5"
-          )}>
-            {categoriesNavSection}
-          </div>
-        </>
-      ) : (
-        <div className={cn(
-          "flex-1 min-h-0 overflow-y-auto overflow-x-hidden py-1 custom-scrollbar",
-          isCollapsed ? "w-14 px-2.5" : "w-64 px-2.5"
-        )}>
-          {topNavSection}
-          {categoriesNavSection}
-        </div>
-      )}
+      {/* 2 & 3. Pinned Morphing Primary Nav + Scrollable Categories */}
+      {topNavSection}
+      <div
+        ref={scrollContainerRef}
+        onScroll={handleCategoriesScroll}
+        className={cn(
+          "flex-1 min-h-0 overflow-y-auto overflow-x-hidden pt-0 pb-2 scroll-pt-10 custom-scrollbar kilo-sidebar-scroll",
+          isCollapsed ? "w-14 px-2" : "w-64 px-2.5"
+        )}
+      >
+        {categoriesNavSection}
+      </div>
 
       {/* 4. Minimal Clean Footer */}
       <div className={cn(
-        "border-t border-[var(--border)] shrink-0",
-        isCollapsed ? "w-14 p-2" : "w-64 p-2.5"
+        "border-t border-[var(--border)]/70 shrink-0",
+        isCollapsed ? "w-14 p-2" : "w-64 py-2 px-2.5"
       )}>
         <a
           href="https://github.com/Sourodip-1/kiloUI"
@@ -1475,7 +1727,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.48.0
+            v1.49.0
           </span>
         </a>
       </div>
@@ -1504,6 +1756,46 @@ function SidebarBase({
         onMouseLeavePreview={handleMouseLeavePreview}
         isCollapsed={isCollapsed}
       />
+
+      {/* Floating Airy Portal Tooltip Pill for Collapse / Expand */}
+      {isMounted &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {toggleTooltip && (
+              <motion.div
+                key={`${toggleTooltip.placement}-${toggleTooltip.label}`}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1 }
+                    : toggleTooltip.placement === "right"
+                      ? { opacity: 0, x: -4 }
+                      : { opacity: 0, y: -3 }
+                }
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : toggleTooltip.placement === "right"
+                      ? { opacity: 0, x: -3 }
+                      : { opacity: 0, y: -2 }
+                }
+                transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                style={{ top: toggleTooltip.top, left: toggleTooltip.left }}
+                className={cn(
+                  "pointer-events-none fixed z-[80] inline-flex items-center gap-1.5 rounded-full border border-[var(--border)]/80 bg-[var(--surface-elevated)]/95 px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] whitespace-nowrap",
+                  toggleTooltip.placement === "right" ? "-translate-y-1/2" : "-translate-x-1/2"
+                )}
+              >
+                <span>{toggleTooltip.label}</span>
+                <kbd className="rounded-full border border-[var(--border)]/70 bg-[var(--surface-secondary)]/80 px-1.5 py-px font-mono text-[9.5px] text-[var(--text-muted)]">
+                  ⌘B
+                </kbd>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
 
       {/* Mobile Drawer Overlay */}
       {mobileOpen && (

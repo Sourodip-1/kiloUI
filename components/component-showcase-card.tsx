@@ -34,6 +34,7 @@ const FULL_BLEED_THUMBNAILS = new Set([
   "scroll-marquee",
   "directional-marquee",
   "dashboard-shell",
+  "finance-bento",
   "liquid-metal-background",
   "grainient",
   "gradient-ascii",
@@ -65,14 +66,14 @@ export function ComponentShowcaseCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/70 hover:border-[var(--border-hover)] hover:bg-[var(--surface-elevated)] transition-all duration-200 p-2.5 gap-3 overflow-hidden",
+        "group relative flex flex-col rounded-2xl border border-[var(--border)]/70 bg-[var(--surface-elevated)]/60 hover:border-[var(--border-hover)] hover:bg-[var(--surface-elevated)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all duration-200 p-2.5 gap-3 overflow-hidden",
         className
       )}
     >
       {/* Top: Uniform 16:10 Live Preview Viewport */}
       <div
         className={cn(
-          "relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-black/10 dark:border-white/[0.07] bg-[var(--canvas-bg)] flex items-center justify-center",
+          "relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-black/10 dark:border-white/[0.07] bg-[var(--canvas-bg)] flex items-center justify-center",
           !isFullBleed && "p-2.5"
         )}
         onClick={(e) => e.stopPropagation()}
@@ -105,7 +106,7 @@ export function ComponentShowcaseCard({
               {item.title}
             </Link>
             {badgeText && (
-              <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium leading-none bg-[var(--surface-secondary)] text-[var(--text-muted)] border border-[var(--border)] shrink-0">
+              <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium leading-none bg-[var(--surface-secondary)]/75 text-[var(--text-secondary)] border border-[var(--border)]/65 shrink-0">
                 {badgeText}
               </span>
             )}

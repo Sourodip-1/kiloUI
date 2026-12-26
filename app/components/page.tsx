@@ -76,7 +76,7 @@ function ComponentsDiscoveryContent() {
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
               placeholder="Filter components..."
-              className="w-full h-8.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-green)] transition-colors font-mono"
+              className="w-full h-9 rounded-full border border-[var(--border)]/75 bg-[var(--surface-elevated)]/80 pl-9 pr-3.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] focus:outline-none focus:border-[var(--accent-green)] transition-colors font-mono"
             />
           </div>
         </div>
@@ -357,7 +357,7 @@ function ScrollableCategoryFilters({
       {/* Left Scroll Button & Subtle Fade Mask */}
       <div
         className={cn(
-          "absolute left-0 top-0 bottom-0 z-20 flex items-center pl-1 pr-5 bg-gradient-to-r from-[var(--surface-elevated)] via-[var(--surface-elevated)]/90 to-transparent rounded-l-lg transition-opacity duration-200 pointer-events-none",
+          "absolute left-0 top-0 bottom-0 z-20 flex items-center pl-1 pr-5 bg-gradient-to-r from-[var(--surface-elevated)] via-[var(--surface-elevated)]/90 to-transparent rounded-l-full transition-opacity duration-200 pointer-events-none",
           canScrollLeft ? "opacity-100" : "opacity-0"
         )}
       >
@@ -365,7 +365,7 @@ function ScrollableCategoryFilters({
           type="button"
           onClick={() => scrollByDirection("left")}
           className={cn(
-            "p-1 rounded-md border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-tertiary)] shadow-xs transition-all cursor-pointer pointer-events-auto",
+            "p-1 rounded-full border border-[var(--border)]/75 bg-[var(--surface-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-tertiary)] shadow-xs transition-all cursor-pointer pointer-events-auto",
             !canScrollLeft && "pointer-events-none"
           )}
           aria-label="Scroll categories left"
@@ -394,8 +394,8 @@ function ScrollableCategoryFilters({
       >
         <SlidingHighlightContainer
           ref={scrollContainerRef}
-          className="flex w-full max-w-full flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain scroll-smooth rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          pillClassName="bg-[var(--surface-secondary)] border border-[var(--border)] rounded-md shadow-2xs"
+          className="flex w-full max-w-full flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain scroll-smooth rounded-full border border-[var(--border)]/75 bg-[var(--surface-elevated)]/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          pillClassName="bg-[var(--surface-secondary)] border border-[var(--border)]/75 rounded-full shadow-2xs"
           activeSelector='[data-active="true"]'
           activeKey={activeCategoryParam || "all"}
         >
@@ -405,7 +405,7 @@ function ScrollableCategoryFilters({
             data-active={!activeCategoryParam ? "true" : undefined}
             draggable={false}
             className={cn(
-              "relative z-10 shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition-colors duration-150 select-none whitespace-nowrap",
+              "relative z-10 shrink-0 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors duration-150 select-none whitespace-nowrap",
               !activeCategoryParam
                 ? "text-[var(--text-primary)] font-semibold"
                 : "text-[var(--text-muted)] hover:text-[var(--text-primary)] font-medium"
@@ -425,7 +425,7 @@ function ScrollableCategoryFilters({
                 data-active={isSelected ? "true" : undefined}
                 draggable={false}
                 className={cn(
-                  "relative z-10 shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition-colors duration-150 select-none whitespace-nowrap",
+                  "relative z-10 shrink-0 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors duration-150 select-none whitespace-nowrap",
                   isSelected
                     ? "text-[var(--text-primary)] font-semibold"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)] font-medium"
@@ -441,7 +441,7 @@ function ScrollableCategoryFilters({
       {/* Right Scroll Button & Subtle Fade Mask */}
       <div
         className={cn(
-          "absolute right-0 top-0 bottom-0 z-20 flex items-center pr-1 pl-5 bg-gradient-to-l from-[var(--surface-elevated)] via-[var(--surface-elevated)]/90 to-transparent rounded-r-lg transition-opacity duration-200 pointer-events-none",
+          "absolute right-0 top-0 bottom-0 z-20 flex items-center pr-1 pl-5 bg-gradient-to-l from-[var(--surface-elevated)] via-[var(--surface-elevated)]/90 to-transparent rounded-r-full transition-opacity duration-200 pointer-events-none",
           canScrollRight ? "opacity-100" : "opacity-0"
         )}
       >
@@ -449,7 +449,7 @@ function ScrollableCategoryFilters({
           type="button"
           onClick={() => scrollByDirection("right")}
           className={cn(
-            "p-1 rounded-md border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-tertiary)] shadow-xs transition-all cursor-pointer pointer-events-auto",
+            "p-1 rounded-full border border-[var(--border)]/75 bg-[var(--surface-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-tertiary)] shadow-xs transition-all cursor-pointer pointer-events-auto",
             !canScrollRight && "pointer-events-none"
           )}
           aria-label="Scroll categories right"
