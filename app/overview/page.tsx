@@ -30,6 +30,11 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_META["morph-product-card"],
+    REGISTRY_META["radial-bloom-menu"],
+    REGISTRY_META["source-stack"],
+    REGISTRY_META["animated-scroll"],
+    REGISTRY_META["avatar-group"],
     REGISTRY_META["finance-bento"],
     REGISTRY_META["ash-glow-navbar"],
     REGISTRY_META["noel-snow-auth"],
@@ -208,7 +213,7 @@ export default function OverviewPage() {
                     className="font-mono text-[11px]"
                     style={{ color: "rgba(255, 255, 255, 0.75)" }}
                   >
-                    v1.49.0 • Component Library &amp; Interactive Playground
+                    v1.50.0 • Component Library &amp; Interactive Playground
                   </p>
                 </div>
               </Link>

@@ -194,7 +194,7 @@ function handleRpc(body: any): any {
           },
           serverInfo: {
             name: "kilo-ui-hosted",
-            version: "1.49.0",
+            version: "1.50.0",
           },
         },
       };
@@ -581,7 +581,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(
     {
       name: "kilo-ui-hosted-mcp",
-      version: "1.49.0",
+      version: "1.50.0",
       description: "Official Kilo UI Hosted Model Context Protocol (MCP) Server",
       protocolVersion: "2024-11-05",
       transports: ["streamable-http", "sse", "http-post"],

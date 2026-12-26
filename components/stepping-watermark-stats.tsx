@@ -159,29 +159,19 @@ export function SteppingWatermarkStats({
                 idx === 3 && "sm:border-l sm:border-zinc-800/75 lg:border-l-0"
               )}
             >
-              <div className="relative overflow-hidden min-w-0 pr-2">
+              <div
+                className="relative overflow-hidden min-w-0 pr-2"
+                style={{
+                  WebkitMaskImage:
+                    "linear-gradient(to right, black 0%, black 78%, transparent 100%)",
+                  maskImage:
+                    "linear-gradient(to right, black 0%, black 78%, transparent 100%)",
+                }}
+              >
                 <div className="whitespace-nowrap font-sans font-black tracking-[-0.06em] leading-[0.85] tabular-nums text-6xl sm:text-7xl lg:text-[4.75rem] xl:text-[5.75rem] bg-gradient-to-b from-white/35 via-white/16 to-white/[0.03] bg-clip-text text-transparent group-hover:from-white/55 group-hover:via-white/25 transition-all duration-300 select-none">
                   {monumentalCounts[idx]}
                   {stat.suffix}
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 right-0 w-12"
-                  style={{
-                    WebkitBackdropFilter: "blur(3px)",
-                    backdropFilter: "blur(3px)",
-                    WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 100%)",
-                    maskImage: "linear-gradient(to right, transparent 0%, black 100%)",
-                  }}
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 right-0 w-16"
-                  style={{
-                    background:
-                      "linear-gradient(to right, rgba(7,7,9,0) 0%, rgba(7,7,9,0.75) 58%, #070709 100%)",
-                  }}
-                />
               </div>
 
               <div className="space-y-1">

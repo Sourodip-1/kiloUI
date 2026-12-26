@@ -257,6 +257,18 @@ import {
   FINANCE_BENTO_DEMO_AVATAR,
 } from "@/registry/ui/finance-bento";
 import {
+  AvatarGroup,
+  AvatarGroupTooltip,
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AVATAR_GROUP_DEMO_ITEMS,
+} from "@/registry/ui/avatar-group";
+import { ScrollAdventure } from "@/registry/ui/animated-scroll";
+import { SourceStack } from "@/registry/ui/source-stack";
+import { RadialBloomMenu } from "@/registry/ui/radial-bloom-menu";
+import { MorphProductCard } from "@/registry/ui/morph-product-card";
+import {
   LatticeLoader,
   LatticeStatus,
   LatticePattern,
@@ -1053,6 +1065,7 @@ export function ComponentPreviewStage({
 }: ComponentPreviewStageProps) {
   // Adaptive light/dark theme tracking for chassis interior
   const [isLightMode, setIsLightMode] = React.useState(false);
+  const [resetSeed, setResetSeed] = React.useState(0);
   React.useEffect(() => {
     const checkLight = () => document.documentElement.classList.contains("light");
     setIsLightMode(checkLight());
@@ -3075,6 +3088,30 @@ export function ComponentPreviewStage({
   const [financeSubtitle, setFinanceSubtitle] = React.useState<string>("Updated today, 09:41");
   const [financeShowAvatar, setFinanceShowAvatar] = React.useState<boolean>(true);
   const [financeShowCredit, setFinanceShowCredit] = React.useState<boolean>(false);
+  const [avatarInvertOverlap, setAvatarInvertOverlap] = React.useState<boolean>(false);
+  const [avatarTooltipSide, setAvatarTooltipSide] = React.useState<"top" | "bottom">("top");
+  const [avatarTranslate, setAvatarTranslate] = React.useState<"-30%" | "-45%" | "-15%">("-30%");
+  const [avatarSize, setAvatarSize] = React.useState<"default" | "compact">("default");
+  const [animScrollVariant, setAnimScrollVariant] = React.useState<"default" | "autoplay" | "minimal">("default");
+  const [animScrollDuration, setAnimScrollDuration] = React.useState<number>(900);
+  const [animScrollControls, setAnimScrollControls] = React.useState<boolean>(true);
+  const [animScrollAutoPlay, setAnimScrollAutoPlay] = React.useState<boolean>(false);
+  const [sourceStackVariant, setSourceStackVariant] = React.useState<"default" | "expanded" | "compact">("default");
+  const [sourceStackLabel, setSourceStackLabel] = React.useState<string>("Sources");
+  const [sourceStackShowExcerpt, setSourceStackShowExcerpt] = React.useState<boolean>(true);
+  const [sourceStackOverlap, setSourceStackOverlap] = React.useState<number>(9);
+  const [sourceStackWidth, setSourceStackWidth] = React.useState<number>(332);
+  const [radialMenuVariant, setRadialMenuVariant] = React.useState<"right" | "left" | "light" | "minimal">("right");
+  const [radialMenuAlign, setRadialMenuAlign] = React.useState<"right" | "left">("right");
+  const [radialMenuSurface, setRadialMenuSurface] = React.useState<"dark" | "light">("dark");
+  const [radialMenuMinimal, setRadialMenuMinimal] = React.useState<boolean>(false);
+  const [radialMenuVeil, setRadialMenuVeil] = React.useState<boolean>(true);
+  const [radialMenuBloom, setRadialMenuBloom] = React.useState<boolean>(true);
+  const [radialMenuWidth, setRadialMenuWidth] = React.useState<number>(340);
+  const [radialMenuAccent, setRadialMenuAccent] = React.useState<string>("#7c3aed");
+  const [morphProductVariant, setMorphProductVariant] = React.useState<"default" | "expanded" | "light">("default");
+  const [morphProductSurface, setMorphProductSurface] = React.useState<"dark" | "light">("dark");
+  const [morphProductGlow, setMorphProductGlow] = React.useState<boolean>(true);
   const [ashNavLastEvent, setAshNavLastEvent] = React.useState<string | null>(null);
 
   // Available semantic variants for this component
@@ -3884,6 +3921,77 @@ export function ComponentPreviewStage({
       else if (item.name === "themed-select") setThemedSelectDisabled(v === "disabled");
       else if (item.name === "floating-navbar") setNavScrolled(v === "scrolled");
       else if (item.name === "ash-glow-navbar") setAshNavVariant(v as AshGlowNavbarVariant);
+      else if (item.name === "avatar-group") {
+        if (v === "inverted") {
+          setAvatarInvertOverlap(true);
+          setAvatarSize("default");
+        } else if (v === "compact") {
+          setAvatarInvertOverlap(false);
+          setAvatarSize("compact");
+        } else {
+          setAvatarInvertOverlap(false);
+          setAvatarSize("default");
+        }
+      } else if (item.name === "animated-scroll") {
+        const nextVariant = v === "autoplay" || v === "minimal" ? v : "default";
+        setAnimScrollVariant(nextVariant);
+        if (nextVariant === "autoplay") {
+          setAnimScrollAutoPlay(true);
+          setAnimScrollControls(true);
+        } else if (nextVariant === "minimal") {
+          setAnimScrollAutoPlay(false);
+          setAnimScrollControls(false);
+        } else {
+          setAnimScrollAutoPlay(false);
+          setAnimScrollControls(true);
+        }
+      } else if (item.name === "source-stack") {
+        const nextVariant = v === "expanded" || v === "compact" ? v : "default";
+        setSourceStackVariant(nextVariant);
+        if (nextVariant === "compact") {
+          setSourceStackShowExcerpt(false);
+          setSourceStackWidth(296);
+        } else {
+          setSourceStackShowExcerpt(true);
+          setSourceStackWidth(332);
+        }
+      } else if (item.name === "radial-bloom-menu") {
+        const nextVariant = v === "left" || v === "light" || v === "minimal" ? v : "right";
+        setRadialMenuVariant(nextVariant);
+        if (nextVariant === "minimal") {
+          setRadialMenuAlign("right");
+          setRadialMenuSurface("dark");
+          setRadialMenuMinimal(true);
+          setRadialMenuVeil(false);
+          setRadialMenuBloom(false);
+        } else if (nextVariant === "left") {
+          setRadialMenuAlign("left");
+          setRadialMenuSurface("dark");
+          setRadialMenuMinimal(false);
+          setRadialMenuVeil(true);
+          setRadialMenuBloom(true);
+        } else if (nextVariant === "light") {
+          setRadialMenuAlign("right");
+          setRadialMenuSurface("light");
+          setRadialMenuMinimal(false);
+          setRadialMenuVeil(true);
+          setRadialMenuBloom(true);
+        } else {
+          setRadialMenuAlign("right");
+          setRadialMenuSurface("dark");
+          setRadialMenuMinimal(false);
+          setRadialMenuVeil(true);
+          setRadialMenuBloom(true);
+        }
+      } else if (item.name === "morph-product-card") {
+        const nextVariant = v === "expanded" || v === "light" ? v : "default";
+        setMorphProductVariant(nextVariant);
+        if (nextVariant === "light") {
+          setMorphProductSurface("light");
+        } else {
+          setMorphProductSurface("dark");
+        }
+      }
       else if (item.name === "dashboard-shell") setShellVariant(v);
       else if (item.name === "marketplace-tabs") setMktMode(v);
       else if (item.name === "inspector-detail-drawer") setInspectorTab(v as "config" | "notes");
@@ -4157,6 +4265,16 @@ export function ComponentPreviewStage({
                                                                                                                                                                   ? (navScrolled ? "scrolled" : "default")
                                                                                                                                                                   : item.name === "ash-glow-navbar"
                                                                                                                                                                     ? ashNavVariant
+                                                                                                                                                                  : item.name === "avatar-group"
+                                                                                                                                                                    ? (avatarInvertOverlap ? "inverted" : avatarSize === "compact" ? "compact" : "default")
+                                                                                                                                                                  : item.name === "animated-scroll"
+                                                                                                                                                                    ? animScrollVariant
+                                                                                                                                                                  : item.name === "source-stack"
+                                                                                                                                                                    ? sourceStackVariant
+                                                                                                                                                                  : item.name === "radial-bloom-menu"
+                                                                                                                                                                    ? radialMenuVariant
+                                                                                                                                                                  : item.name === "morph-product-card"
+                                                                                                                                                                    ? morphProductVariant
                                                                                                                                                                   : item.name === "dashboard-shell"
                                                                                                                                                                     ? shellVariant
                                                                                                                                                                     : item.name === "marketplace-tabs"
@@ -4540,6 +4658,64 @@ export function ComponentPreviewStage({
     setRcLabel("Total Units");
     setHaAllowMultiple(false);
     setCsPlaceholder("Type a command...");
+
+    // Ash Glow Navbar
+    setAshNavVariant("command");
+    setAshNavEdges("rounded");
+    setAshNavGlowIntensity(1.05);
+    setAshNavGlowHeight(128);
+    setAshNavSurface("#191a1d");
+    setAshNavAccent("#0088ff");
+    setAshNavShowUnderlay(true);
+    setAshNavLastEvent(null);
+
+    // Finance Bento
+    setFinanceTitle("Overview");
+    setFinanceSubtitle("Updated today, 09:41");
+    setFinanceShowAvatar(true);
+    setFinanceShowCredit(false);
+
+    // Avatar Group
+    setAvatarInvertOverlap(false);
+    setAvatarTooltipSide("top");
+    setAvatarTranslate("-30%");
+    setAvatarSize("default");
+
+    // Animated Scroll
+    setAnimScrollVariant("default");
+    setAnimScrollDuration(900);
+    setAnimScrollControls(true);
+    setAnimScrollAutoPlay(false);
+
+    // Source Stack
+    setSourceStackVariant("default");
+    setSourceStackLabel("Sources");
+    setSourceStackShowExcerpt(true);
+    setSourceStackOverlap(9);
+    setSourceStackWidth(332);
+
+    // Radial Bloom Menu
+    setRadialMenuVariant("right");
+    setRadialMenuAlign("right");
+    setRadialMenuSurface("dark");
+    setRadialMenuMinimal(false);
+    setRadialMenuVeil(true);
+    setRadialMenuBloom(true);
+    setRadialMenuWidth(340);
+    setRadialMenuAccent("#7c3aed");
+
+    // Morph Product Card
+    setMorphProductVariant("default");
+    setMorphProductSurface("dark");
+    setMorphProductGlow(true);
+
+    // Reset active variant, scroll lock, and remount live preview component
+    if (variants.length > 0) {
+      applyVariant(variants[0]);
+      onVariantChange?.(variants[0]);
+    }
+    setPreviewScrollLocked(false);
+    setResetSeed((prev) => prev + 1);
     onReset?.();
   };
 
@@ -4795,6 +4971,59 @@ export function ComponentPreviewStage({
   title="${financeTitle}"
   subtitle="${financeSubtitle}"${financeShowAvatar ? `\n  avatar={FINANCE_BENTO_DEMO_AVATAR}\n  avatarAlt="Profile"` : ""}${financeShowCredit ? `\n  credit={true}` : ""}
 />`;
+    } else if (item.name === "avatar-group") {
+      const sizeClass = avatarSize === "compact" ? "size-9" : "size-12";
+      const groupClass = avatarSize === "compact" ? "h-9 -space-x-2" : "h-12 -space-x-3";
+      code = `<AvatarGroup
+  className="${groupClass}"${avatarInvertOverlap ? `\n  invertOverlap` : ""}
+  translate="${avatarTranslate}"
+  tooltipProps={{ side: "${avatarTooltipSide}", sideOffset: 16 }}
+>
+  {AVATAR_GROUP_DEMO_ITEMS.map((avatar, index) => (
+    <Avatar key={index} className="${sizeClass} border-2 border-background">
+      <AvatarImage src={avatar.src} alt={avatar.tooltip} />
+      <AvatarFallback>{avatar.fallback}</AvatarFallback>
+      <AvatarGroupTooltip>
+        <p>{avatar.tooltip}</p>
+      </AvatarGroupTooltip>
+    </Avatar>
+  ))}
+</AvatarGroup>`;
+    } else if (item.name === "animated-scroll") {
+      code = `<div className="w-full h-[540px] rounded-2xl overflow-hidden border border-white/10">
+  <ScrollAdventure
+    contained
+    durationMs={${animScrollDuration}}
+    showControls={${animScrollControls}}
+    autoPlay={${animScrollAutoPlay}}
+  />
+</div>`;
+    } else if (item.name === "source-stack") {
+      code = `<SourceStack${sourceStackVariant !== "default" ? `\n  defaultOpen` : ""}
+  label="${sourceStackLabel}"
+  showExcerpt={${sourceStackShowExcerpt}}
+  overlap={${sourceStackOverlap}}
+  width={${sourceStackWidth}}
+/>`;
+    } else if (item.name === "radial-bloom-menu") {
+      code = `<div className="flex w-full ${radialMenuAlign === "right" ? "justify-end" : "justify-start"} p-6">
+  <RadialBloomMenu
+    align="${radialMenuAlign}"
+    surface="${radialMenuSurface}"${radialMenuMinimal ? `\n    minimal` : ""}
+    accentColor="${radialMenuAccent}"
+    showBottomVeil={${radialMenuVeil}}
+    showAmbientBloom={${radialMenuBloom}}
+    width={${radialMenuWidth}}
+    defaultOpen
+  />
+</div>`;
+    } else if (item.name === "morph-product-card") {
+      code = `<div className="flex w-full items-center justify-center py-8 px-4">
+  <MorphProductCard
+    surface="${morphProductSurface}"${morphProductVariant === "expanded" ? `\n    defaultOpen` : ""}
+    showAmbientGlow={${morphProductGlow}}
+  />
+</div>`;
     } else if (item.name === "concave-carousel") {
       code = `<ConcaveCarousel
   preset="${concavePreset}"
@@ -7059,7 +7288,10 @@ export function ComponentPreviewStage({
               title="Reset component to default properties"
               aria-label="Reset to default"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw
+                className="h-3.5 w-3.5 transition-transform duration-500 ease-out"
+                style={{ transform: `rotate(${-resetSeed * 360}deg)` }}
+              />
             </button>
           </div>
         )}
@@ -7159,6 +7391,7 @@ export function ComponentPreviewStage({
 
         {/* --- ACTUAL LIVE COMPONENT PREVIEW --- */}
         <ScaledThumbnailWrapper
+          key={resetSeed}
           enabled={!showKnobs}
           category={item.category}
           name={item.name}
@@ -12882,6 +13115,134 @@ export function ComponentPreviewStage({
             </div>
           )}
 
+          {/* Avatar Group */}
+          {item.name === "avatar-group" && (
+            <div className="flex w-full flex-col items-center justify-center py-12">
+              <AvatarGroup
+                className={avatarSize === "compact" ? "h-9 -space-x-2" : "h-12 -space-x-3"}
+                invertOverlap={avatarInvertOverlap}
+                translate={avatarTranslate}
+                tooltipProps={{ side: avatarTooltipSide, sideOffset: 16 }}
+              >
+                {AVATAR_GROUP_DEMO_ITEMS.map((avatar, index) => (
+                  <Avatar
+                    key={index}
+                    className={
+                      avatarSize === "compact"
+                        ? "size-9 border-2 border-[var(--bg-canvas)]"
+                        : "size-12 border-2 border-[var(--bg-canvas)]"
+                    }
+                  >
+                    <AvatarImage src={avatar.src} alt={avatar.tooltip} />
+                    <AvatarFallback>{avatar.fallback}</AvatarFallback>
+                    <AvatarGroupTooltip>
+                      <p>{avatar.tooltip}</p>
+                    </AvatarGroupTooltip>
+                  </Avatar>
+                ))}
+              </AvatarGroup>
+            </div>
+          )}
+
+          {/* Animated Scroll Split-Screen Curtain */}
+          {item.name === "animated-scroll" && (
+            <div className="w-full max-w-5xl h-[540px] rounded-2xl overflow-hidden border border-white/10">
+              <ScrollAdventure
+                contained
+                durationMs={animScrollDuration}
+                showControls={animScrollControls}
+                autoPlay={animScrollAutoPlay}
+              />
+            </div>
+          )}
+
+          {/* Source Stack */}
+          {item.name === "source-stack" && (
+            <div className="flex w-full items-center justify-center py-10 min-h-[260px]">
+              <SourceStack
+                key={sourceStackVariant}
+                defaultOpen={sourceStackVariant !== "default"}
+                label={sourceStackLabel}
+                showExcerpt={sourceStackShowExcerpt}
+                overlap={sourceStackOverlap}
+                width={sourceStackWidth}
+              />
+            </div>
+          )}
+
+          {/* Radial Bloom Menu */}
+          {item.name === "radial-bloom-menu" && (
+            <div
+              className={cn(
+                "relative overflow-visible transition-colors",
+                showKnobs
+                  ? "w-full max-w-4xl min-h-[520px] mb-6 rounded-2xl border p-6"
+                  : "w-full h-full min-h-[520px] p-7",
+                radialMenuSurface === "light"
+                  ? "border-black/10 bg-[#e5e5e2] text-zinc-900"
+                  : "border-white/10 bg-[#141518] text-white"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex items-center justify-between gap-4",
+                  radialMenuAlign === "left" && "flex-row-reverse"
+                )}
+              >
+                <div className="flex items-center gap-2.5 select-none">
+                  <span
+                    className={cn(
+                      "inline-flex h-7 w-7 items-center justify-center rounded-full font-mono text-[11px] font-bold",
+                      radialMenuSurface === "light"
+                        ? "bg-zinc-900 text-white"
+                        : "bg-white text-zinc-900"
+                    )}
+                  >
+                    K
+                  </span>
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] opacity-70">
+                    kilo/ui
+                  </span>
+                </div>
+                <RadialBloomMenu
+                  align={radialMenuAlign}
+                  surface={radialMenuSurface}
+                  minimal={radialMenuMinimal}
+                  accentColor={radialMenuAccent}
+                  showBottomVeil={radialMenuVeil}
+                  showAmbientBloom={radialMenuBloom}
+                  width={radialMenuWidth}
+                  defaultOpen={true}
+                />
+              </div>
+              <div
+                className={cn(
+                  "pointer-events-none mt-40 max-w-[180px] space-y-2 select-none",
+                  radialMenuAlign === "left" && "ml-auto text-right"
+                )}
+              >
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-45">
+                  {radialMenuAlign === "right" ? "Grows Leftward" : "Grows Rightward"}
+                </p>
+                <p className="text-xs leading-relaxed opacity-55">
+                  Hover any watermark row to lift it out of the colored blur haze.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Morph Product Card */}
+          {item.name === "morph-product-card" && (
+            <div className="flex w-full min-h-[460px] items-center justify-center px-4 py-8">
+              <MorphProductCard
+                key={morphProductVariant}
+                defaultOpen={morphProductVariant === "expanded"}
+                surface={morphProductSurface}
+                showAmbientGlow={morphProductGlow}
+              />
+            </div>
+          )}
+
           {/* Workspace Dashboard Shell */}
           {item.name === "dashboard-shell" && (
             <div className="w-full max-w-3xl">
@@ -18514,6 +18875,230 @@ export function ComponentPreviewStage({
                 </CustomizeTile>
                 <CustomizeTile label="Attribution Badge">
                   <CustomizeSwitch checked={financeShowCredit} onChange={setFinanceShowCredit} label="Show credit badge" />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "avatar-group" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={avatarInvertOverlap ? "inverted" : avatarSize === "compact" ? "compact" : "default"}
+                    onChange={(val) => {
+                      applyVariant(val);
+                      onVariantChange?.(val);
+                    }}
+                    options={["default", "inverted", "compact"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Invert Overlap">
+                  <CustomizeSwitch
+                    checked={avatarInvertOverlap}
+                    onChange={setAvatarInvertOverlap}
+                    label="Leftmost avatar on top"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Tooltip Side">
+                  <CustomizeSelect
+                    value={avatarTooltipSide}
+                    onChange={(val) => setAvatarTooltipSide(val as "top" | "bottom")}
+                    options={["top", "bottom"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Lift Distance">
+                  <CustomizeSelect
+                    value={avatarTranslate}
+                    onChange={(val) => setAvatarTranslate(val as "-30%" | "-45%" | "-15%")}
+                    options={["-15%", "-30%", "-45%"]}
+                  />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "animated-scroll" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={animScrollVariant}
+                    onChange={(val) => {
+                      applyVariant(val);
+                      onVariantChange?.(val);
+                    }}
+                    options={["default", "autoplay", "minimal"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Auto Play">
+                  <CustomizeSwitch
+                    checked={animScrollAutoPlay}
+                    onChange={setAnimScrollAutoPlay}
+                    label="Cycle slides automatically"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Show Controls">
+                  <CustomizeSwitch
+                    checked={animScrollControls}
+                    onChange={setAnimScrollControls}
+                    label="Show rail & page counter"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Transition Duration">
+                  <CustomizeSlider
+                    value={animScrollDuration}
+                    min={400}
+                    max={1400}
+                    step={50}
+                    onChange={setAnimScrollDuration}
+                    unit="ms"
+                  />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "source-stack" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={sourceStackVariant}
+                    onChange={(val) => {
+                      applyVariant(val);
+                      onVariantChange?.(val);
+                    }}
+                    options={["default", "expanded", "compact"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Trigger Label">
+                  <CustomizeInput value={sourceStackLabel} onChange={setSourceStackLabel} />
+                </CustomizeTile>
+                <CustomizeTile label="Show Excerpt">
+                  <CustomizeSwitch
+                    checked={sourceStackShowExcerpt}
+                    onChange={setSourceStackShowExcerpt}
+                    label="Show citation snippet"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Icon Overlap">
+                  <CustomizeSlider
+                    value={sourceStackOverlap}
+                    min={0}
+                    max={16}
+                    step={1}
+                    onChange={setSourceStackOverlap}
+                    unit="px"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Panel Width">
+                  <CustomizeSlider
+                    value={sourceStackWidth}
+                    min={260}
+                    max={440}
+                    step={4}
+                    onChange={setSourceStackWidth}
+                    unit="px"
+                  />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "radial-bloom-menu" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={radialMenuVariant}
+                    onChange={(val) => {
+                      applyVariant(val);
+                      onVariantChange?.(val);
+                    }}
+                    options={["right", "left", "light", "minimal"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Minimal Mode">
+                  <CustomizeSwitch
+                    checked={radialMenuMinimal}
+                    onChange={setRadialMenuMinimal}
+                    label="Pure monochrome watermark"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Anchor Side">
+                  <CustomizeSelect
+                    value={radialMenuAlign}
+                    onChange={(val) => setRadialMenuAlign(val as "right" | "left")}
+                    options={["right", "left"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Surface">
+                  <CustomizeSelect
+                    value={radialMenuSurface}
+                    onChange={(val) => setRadialMenuSurface(val as "dark" | "light")}
+                    options={["dark", "light"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Bottom Blur Veil">
+                  <CustomizeSwitch
+                    checked={radialMenuVeil}
+                    onChange={setRadialMenuVeil}
+                    label="Soft-blur bottom edge of text"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Ambient Bloom">
+                  <CustomizeSwitch
+                    checked={radialMenuBloom}
+                    onChange={setRadialMenuBloom}
+                    label="Drifting accent glow on hover"
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Blur Tint">
+                  <div className="flex items-center gap-2">
+                    <CustomizeColorPicker
+                      value={radialMenuAccent}
+                      onChange={setRadialMenuAccent}
+                      presets={[
+                        { label: "Violet", color: "#7c3aed" },
+                        { label: "Blue", color: "#3b82f6" },
+                        { label: "Emerald", color: "#10b981" },
+                        { label: "Rose", color: "#f43f5e" },
+                        { label: "Amber", color: "#f59e0b" },
+                      ]}
+                    />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Panel Width">
+                  <CustomizeSlider
+                    value={radialMenuWidth}
+                    min={280}
+                    max={440}
+                    step={8}
+                    onChange={setRadialMenuWidth}
+                    unit="px"
+                  />
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "morph-product-card" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={morphProductVariant}
+                    onChange={(val) => {
+                      applyVariant(val);
+                      onVariantChange?.(val);
+                    }}
+                    options={["default", "expanded", "light"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Surface">
+                  <CustomizeSelect
+                    value={morphProductSurface}
+                    onChange={(val) => setMorphProductSurface(val as "dark" | "light")}
+                    options={["dark", "light"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Ambient Glow">
+                  <CustomizeSwitch
+                    checked={morphProductGlow}
+                    onChange={setMorphProductGlow}
+                    label="Tint glow with finish color"
+                  />
                 </CustomizeTile>
               </>
             )}

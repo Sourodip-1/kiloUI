@@ -35,6 +35,8 @@ const FULL_BLEED_THUMBNAILS = new Set([
   "directional-marquee",
   "dashboard-shell",
   "finance-bento",
+  "animated-scroll",
+  "radial-bloom-menu",
   "liquid-metal-background",
   "grainient",
   "gradient-ascii",

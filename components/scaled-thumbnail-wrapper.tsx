@@ -140,6 +140,26 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 1280;
       targetBaseHeight = 820;
       defaultInitialScale = 0.28;
+    } else if (name === "avatar-group") {
+      targetBaseWidth = 340;
+      targetBaseHeight = 160;
+      defaultInitialScale = 1.0;
+    } else if (name === "animated-scroll") {
+      targetBaseWidth = 960;
+      targetBaseHeight = 560;
+      defaultInitialScale = 0.34;
+    } else if (name === "source-stack") {
+      targetBaseWidth = 360;
+      targetBaseHeight = 200;
+      defaultInitialScale = 0.92;
+    } else if (name === "radial-bloom-menu") {
+      targetBaseWidth = 860;
+      targetBaseHeight = 520;
+      defaultInitialScale = 0.42;
+    } else if (name === "morph-product-card") {
+      targetBaseWidth = 360;
+      targetBaseHeight = 420;
+      defaultInitialScale = 0.54;
     } else if (name === "accordion") {
       targetBaseWidth = 400;
       targetBaseHeight = 160;

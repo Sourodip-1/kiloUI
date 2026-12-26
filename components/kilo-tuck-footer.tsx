@@ -92,7 +92,7 @@ export function KiloTuckFooter({ className }: { className?: string }) {
       className={className}
       photos={KILO_CARD_META}
       renderPhoto={renderPhoto}
-      note={["kilo/ui", "v1.49.0 • Open Source", "250+ UI Primitives", "MIT Licensed"]}
+      note={["kilo/ui", "v1.50.0 • Open Source", "250+ UI Primitives", "MIT Licensed"]}
       height="620px"
     />
   );

@@ -17923,5 +17923,481 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "components:ui"
       }
     ]
+  },
+  "avatar-group": {
+    "name": "avatar-group",
+    "category": "Data Display",
+    "title": "Avatar Group",
+    "description": "Overlapping avatar stack with spring-loaded lift animation, dynamic z-index elevation, accessible keyboard/hover tooltips, and invertible overlap order.",
+    "variants": [
+      "default",
+      "inverted",
+      "compact"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "usage": "import { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\";\nimport { AvatarGroup, AvatarGroupTooltip, AVATAR_GROUP_DEMO_ITEMS } from \"@/components/ui/avatar-group\";\n\nexport function AvatarGroupDemo() {\n  return (\n    <AvatarGroup className=\"h-12 -space-x-3\">\n      {AVATAR_GROUP_DEMO_ITEMS.map((avatar, index) => (\n        <Avatar key={index} className=\"size-12 border-2 border-background\">\n          <AvatarImage src={avatar.src} alt={avatar.tooltip} />\n          <AvatarFallback>{avatar.fallback}</AvatarFallback>\n          <AvatarGroupTooltip>\n            <p>{avatar.tooltip}</p>\n          </AvatarGroupTooltip>\n        </Avatar>\n      ))}\n    </AvatarGroup>\n  );\n}",
+    "props": [
+      {
+        "name": "children",
+        "type": "React.ReactElement[] | React.ReactNode",
+        "description": "Avatar elements rendered inside the overlapping stack."
+      },
+      {
+        "name": "invertOverlap",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Invert stacking order so the leftmost avatar renders on top."
+      },
+      {
+        "name": "translate",
+        "type": "string | number",
+        "defaultValue": "\"-30%\"",
+        "description": "Vertical lift offset applied on hover or focus."
+      },
+      {
+        "name": "transition",
+        "type": "Transition",
+        "defaultValue": "{ type: \"spring\", stiffness: 300, damping: 17 }",
+        "description": "Motion spring transition for avatar lift."
+      },
+      {
+        "name": "tooltipProps",
+        "type": "Omit<TooltipProps, \"children\">",
+        "defaultValue": "{ side: \"top\", sideOffset: 16 }",
+        "description": "Placement side and offset forwarded to each avatar tooltip."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Additional classes applied to the group container."
+      }
+    ],
+    "tags": [
+      "avatar",
+      "avatar-group",
+      "tooltip",
+      "stack",
+      "team",
+      "users",
+      "motion",
+      "spring",
+      "data-display"
+    ],
+    "files": [
+      {
+        "name": "avatar-group.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "animated-scroll": {
+    "name": "animated-scroll",
+    "category": "Media & Layout",
+    "title": "Animated Scroll",
+    "description": "Direction-aware split-screen curtain scroll showcase where opposing halves glide past one another via mouse wheel, keyboard arrows, floating rail controls, or autoplay.",
+    "variants": [
+      "default",
+      "autoplay",
+      "minimal"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "usage": "import ScrollAdventure from \"@/components/ui/animated-scroll\";\n\nexport function AnimatedScrollDemo() {\n  return (\n    <div className=\"w-full h-screen\">\n      <ScrollAdventure />\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "pages",
+        "type": "AnimatedScrollPage[]",
+        "defaultValue": "ANIMATED_SCROLL_DEMO_PAGES",
+        "description": "Slide definitions with alternating left/right background images and editorial content."
+      },
+      {
+        "name": "initialPage",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "1-indexed initial active slide."
+      },
+      {
+        "name": "durationMs",
+        "type": "number",
+        "defaultValue": "900",
+        "description": "Transition duration in milliseconds for the opposing curtain panels."
+      },
+      {
+        "name": "contained",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Confine wheel and keyboard listeners to the component container instead of window."
+      },
+      {
+        "name": "showControls",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display the floating right-side rail dots, chevron buttons, and bottom page counter."
+      },
+      {
+        "name": "autoPlay",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Automatically cycle through slides, pausing on pointer hover."
+      },
+      {
+        "name": "autoPlayIntervalMs",
+        "type": "number",
+        "defaultValue": "3800",
+        "description": "Interval in milliseconds between autoplay transitions."
+      },
+      {
+        "name": "onPageChange",
+        "type": "(page: number) => void",
+        "description": "Callback fired whenever the active 1-indexed page changes."
+      }
+    ],
+    "tags": [
+      "scroll",
+      "split-screen",
+      "curtain",
+      "fullpage",
+      "parallax",
+      "editorial",
+      "layout"
+    ],
+    "files": [
+      {
+        "name": "animated-scroll.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "source-stack": {
+    "name": "source-stack",
+    "category": "Data Display",
+    "title": "Source Stack",
+    "description": "Compact stack of overlapping citation badges that springs open into an interactive source preview card with directional transitions, keyboard navigation, and outbound links.",
+    "variants": [
+      "default",
+      "expanded",
+      "compact"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "usage": "import { SourceStack } from \"@/components/ui/source-stack\";\n\nexport function SourceStackDemo() {\n  return <SourceStack />;\n}",
+    "props": [
+      {
+        "name": "sources",
+        "type": "readonly Citation[]",
+        "defaultValue": "SOURCE_STACK_DEMO_SOURCES",
+        "description": "Citation entries containing publisher, title, href, optional excerpt, icon, and brand color."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Initial expanded state of the stack."
+      },
+      {
+        "name": "defaultIndex",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Initial active source index."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "\"Sources\"",
+        "description": "Plural label displayed beside the source count when collapsed."
+      },
+      {
+        "name": "showExcerpt",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show the citation excerpt snippet inside the expanded preview card."
+      },
+      {
+        "name": "newTab",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Open outbound source links in a new browser tab."
+      },
+      {
+        "name": "iconSize",
+        "type": "number",
+        "defaultValue": "30",
+        "description": "Diameter in pixels of each circular publisher badge."
+      },
+      {
+        "name": "overlap",
+        "type": "number",
+        "defaultValue": "9",
+        "description": "Pixel overlap between adjacent badges when collapsed."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "defaultValue": "332",
+        "description": "Width in pixels of the expanded source preview panel."
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "defaultValue": "22",
+        "description": "Outer border radius in pixels when expanded."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "defaultValue": "340",
+        "description": "Spring transition duration in milliseconds."
+      },
+      {
+        "name": "surfaceColor",
+        "type": "string",
+        "defaultValue": "\"light-dark(#f5f5f6, #19191b)\"",
+        "description": "CSS surface background color supporting light-dark()."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "defaultValue": "\"light-dark(#18181b, #fafafa)\"",
+        "description": "CSS foreground ink color supporting light-dark()."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Callback fired when the stack expands or collapses."
+      },
+      {
+        "name": "onSourceChange",
+        "type": "(index: number, source: Citation) => void",
+        "description": "Callback fired when the selected source changes."
+      }
+    ],
+    "tags": [
+      "citations",
+      "sources",
+      "stack",
+      "ai",
+      "references",
+      "popover",
+      "motion",
+      "data-display"
+    ],
+    "files": [
+      {
+        "name": "source-stack.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "radial-bloom-menu": {
+    "name": "radial-bloom-menu",
+    "category": "Navigation",
+    "title": "Radial Bloom Menu",
+    "description": "Minimalist circular 3-bar hamburger that smoothly morphs leftward or rightward into a rounded squircle card with huge watermark-faded typography that lifts into bright focus with colored blur glow on hover.",
+    "variants": [
+      "right",
+      "left",
+      "light",
+      "minimal"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "usage": "import { RadialBloomMenu } from \"@/components/ui/radial-bloom-menu\";\n\nexport function RadialBloomMenuDemo() {\n  return (\n    <div className=\"flex w-full justify-end p-6\">\n      <RadialBloomMenu align=\"right\" defaultOpen />\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "items",
+        "type": "RadialMenuItem[]",
+        "defaultValue": "RADIAL_BLOOM_DEMO_ITEMS",
+        "description": "Navigation items with label, optional href, description, routeHint, and hover accent hex."
+      },
+      {
+        "name": "align",
+        "type": "\"right\" | \"left\"",
+        "defaultValue": "\"right\"",
+        "description": "Trigger anchor side. \"right\" blooms leftward; \"left\" blooms rightward."
+      },
+      {
+        "name": "surface",
+        "type": "\"dark\" | \"light\"",
+        "defaultValue": "\"dark\"",
+        "description": "Surface palette for the circular trigger and expanded panel."
+      },
+      {
+        "name": "accentColor",
+        "type": "string",
+        "defaultValue": "\"#7c3aed\"",
+        "description": "Base colored tint used for the feathered bottom blur veil and ambient glow."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Initial expanded state when uncontrolled."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled expanded state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Callback fired when the menu opens or closes."
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: RadialMenuItem) => void",
+        "description": "Optional callback fired when a navigation item is clicked."
+      },
+      {
+        "name": "minimal",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Pure monochrome minimalist mode disabling colored blur glow, arrow, and descriptions."
+      },
+      {
+        "name": "contained",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Render inline inside a parent container (true) or fixed to viewport (false)."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "defaultValue": "340",
+        "description": "Width (in pixels) of the expanded squircle menu panel."
+      },
+      {
+        "name": "showBottomVeil",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display the solid-blur bottom mist tucking resting labels and the lower menu edge."
+      },
+      {
+        "name": "showAmbientBloom",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display the drifting radial accent glow and trigger ring echo on hover/focus."
+      },
+      {
+        "name": "brandLabel",
+        "type": "string",
+        "defaultValue": "\"Navigation\"",
+        "description": "Small mono heading beside the circular toggle inside the open panel."
+      },
+      {
+        "name": "footerLabel",
+        "type": "string",
+        "defaultValue": "\"ESC to close\"",
+        "description": "Quiet hint rendered along the bottom-left edge of the menu."
+      }
+    ],
+    "tags": [
+      "hamburger",
+      "menu",
+      "navigation",
+      "radial",
+      "clip-path",
+      "blur",
+      "spotlight",
+      "motion"
+    ],
+    "files": [
+      {
+        "name": "radial-bloom-menu.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "morph-product-card": {
+    "name": "morph-product-card",
+    "category": "Data Display",
+    "title": "Morph Product Card",
+    "description": "Compact product teaser card whose background smoothly grows on click while gliding the hero image into a swipeable horizontal scroll gallery and unfolding finishes, specs, and purchase actions.",
+    "variants": [
+      "default",
+      "expanded",
+      "light"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "usage": "import { MorphProductCard } from \"@/components/ui/morph-product-card\";\n\nexport function MorphProductCardDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center py-8 px-4\">\n      <MorphProductCard />\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "product",
+        "type": "MorphProductData",
+        "defaultValue": "MORPH_PRODUCT_DEMO_DATA",
+        "description": "Product metadata, gallery images, finish swatches, and spec chips."
+      },
+      {
+        "name": "surface",
+        "type": "\"dark\" | \"light\"",
+        "defaultValue": "\"dark\"",
+        "description": "Surface palette for the compact and expanded card states."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Initial expanded state when uncontrolled."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled expanded state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Callback fired when the card expands or collapses."
+      },
+      {
+        "name": "onAddToBag",
+        "type": "(product: MorphProductData, finish: ProductFinish) => void",
+        "description": "Callback fired when the user clicks Add to Bag."
+      },
+      {
+        "name": "showAmbientGlow",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show a soft ambient glow tinted by the selected finish swatch."
+      },
+      {
+        "name": "closeOnOutsideClick",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Collapse the expanded card when clicking outside."
+      }
+    ],
+    "tags": [
+      "product",
+      "card",
+      "ecommerce",
+      "morph",
+      "expand",
+      "gallery",
+      "scroll",
+      "motion",
+      "data-display"
+    ],
+    "files": [
+      {
+        "name": "morph-product-card.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

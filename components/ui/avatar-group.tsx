@@ -1,0 +1,26 @@
+export {
+  AvatarGroup,
+  AvatarGroupTooltip,
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  TooltipProvider,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  AVATAR_GROUP_DEMO_ITEMS,
+  default,
+} from "@/registry/ui/avatar-group";
+export type {
+  AvatarGroupProps,
+  AvatarGroupTooltipProps,
+  AvatarProps,
+  AvatarImageProps,
+  AvatarFallbackProps,
+  TooltipProviderProps,
+  TooltipProps,
+  TooltipTriggerProps,
+  TooltipContentProps,
+  TooltipSide,
+  AvatarGroupDemoItem,
+} from "@/registry/ui/avatar-group";

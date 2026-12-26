@@ -345,7 +345,7 @@ export default function LandingPage() {
               <span>ui</span>
             </div>
             <span className="hidden sm:inline-flex items-center ml-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#191a1d] text-zinc-200 border border-[#2d3036] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
-              v1.49.0
+              v1.50.0
             </span>
           </Link>
         }
@@ -645,13 +645,13 @@ export default function LandingPage() {
           {/* Hero Foreground Content */}
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-7 pointer-events-none">
             <div className="space-y-4 flex flex-col items-center">
-              {/* Version 1.49.0 Release Pill */}
+              {/* Version 1.50.0 Release Pill */}
               <Link prefetch={false}
                 href="/overview"
                 className="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 backdrop-blur-md shadow-2xs pointer-events-auto transition-all duration-200"
               >
                 <span className="font-mono text-[11px] font-semibold text-[var(--accent-green)]">
-                  v1.49.0
+                  v1.50.0
                 </span>
                 <span className="h-3 w-[1px] bg-white/20" />
                 <span className="text-xs text-zinc-300 font-sans tracking-tight group-hover:text-white transition-colors">

@@ -57,6 +57,122 @@ function V0Logo({ className }: { className?: string }) {
   );
 }
 
+const RELATED_STOP_WORDS = new Set([
+  "the",
+  "and",
+  "for",
+  "with",
+  "card",
+  "component",
+  "ui",
+  "view",
+  "demo",
+  "box",
+]);
+
+const SPECIALIZED_DEPS = new Set([
+  "motion",
+  "three",
+  "gsap",
+  "cannon-es",
+  "@gsap/react",
+]);
+
+function hashPair(a: string, b: string): number {
+  const str = `${a}::${b}`;
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function tokenizeNameAndTitle(name: string, title: string): Set<string> {
+  const tokens = new Set<string>();
+  const parts = `${name} ${title}`.toLowerCase().split(/[^a-z0-9]+/);
+  for (const part of parts) {
+    if (part.length >= 3 && !RELATED_STOP_WORDS.has(part)) {
+      tokens.add(part);
+    }
+  }
+  return tokens;
+}
+
+function getRelatedComponents(
+  current: RegistryItem,
+  allItems: RegistryItem[],
+  limit = 12
+): RegistryItem[] {
+  const currentTags = new Set(
+    (current.tags || []).map((t) => t.toLowerCase())
+  );
+  const currentTokens = tokenizeNameAndTitle(current.name, current.title);
+  const currentDeps = new Set(
+    (current.dependencies || [])
+      .map((d) => d.toLowerCase())
+      .filter((d) => SPECIALIZED_DEPS.has(d))
+  );
+
+  const scored: { item: RegistryItem; score: number; tie: number }[] = [];
+
+  for (const candidate of allItems) {
+    if (candidate.name === current.name || candidate.name === "bento-cluster") {
+      continue;
+    }
+
+    let score = 0;
+
+    if (candidate.category === current.category) {
+      score += 50;
+      if (current.category === "Mobile App") {
+        score += 30;
+      }
+    }
+
+    if (currentTags.size > 0 && candidate.tags) {
+      for (const tag of candidate.tags) {
+        if (currentTags.has(tag.toLowerCase())) {
+          score += 18;
+        }
+      }
+    }
+
+    if (currentTokens.size > 0) {
+      const candidateTokens = tokenizeNameAndTitle(
+        candidate.name,
+        candidate.title
+      );
+      for (const tok of candidateTokens) {
+        if (currentTokens.has(tok)) {
+          score += 14;
+        }
+      }
+    }
+
+    if (currentDeps.size > 0 && candidate.dependencies) {
+      for (const dep of candidate.dependencies) {
+        if (currentDeps.has(dep.toLowerCase())) {
+          score += 8;
+        }
+      }
+    }
+
+    scored.push({
+      item: candidate,
+      score,
+      tie: hashPair(current.name, candidate.name),
+    });
+  }
+
+  scored.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return a.tie - b.tie;
+  });
+
+  return scored.slice(0, limit).map((entry) => entry.item);
+}
+
 interface ComponentDetailClientProps {
   item: RegistryItem;
   initialVariant?: string;
@@ -181,17 +297,10 @@ export function ComponentDetailClient({ item, initialVariant }: ComponentDetailC
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [dropdownOpen, isFullscreen]);
 
-  const mobileItems = Object.values(REGISTRY_META).filter(
-    (i) => i.category === "Mobile App" && i.name !== item.name
+  const relatedItems = React.useMemo(
+    () => getRelatedComponents(item, Object.values(REGISTRY_META), 12),
+    [item]
   );
-  const otherItems = Object.values(REGISTRY_META).filter(
-    (i) => i.name !== item.name && i.name !== "bento-cluster" && i.category !== "Mobile App"
-  );
-  const relatedItems = isMobileApp
-    ? [...mobileItems, ...otherItems]
-    : Object.values(REGISTRY_META).filter(
-        (i) => i.name !== item.name && i.name !== "bento-cluster"
-      );
 
   const depsList = item.dependencies && item.dependencies.length > 0
     ? item.dependencies.join(", ")
@@ -673,6 +782,7 @@ ${usageSnippet}
                   showKnobs={true}
                   viewport={viewport}
                   showGrid={showGrid}
+                  onReset={() => showToast("Reset to default properties")}
                   onConfiguredCodeChange={setConfiguredCode}
                   activeVariant={activeVariant}
                   onVariantChange={handleVariantChange}
@@ -765,7 +875,10 @@ ${usageSnippet}
                 showKnobs={true}
                 viewport={viewport}
                 showGrid={showGrid}
+                onReset={() => showToast("Reset to default properties")}
                 onConfiguredCodeChange={setConfiguredCode}
+                activeVariant={activeVariant}
+                onVariantChange={handleVariantChange}
               />
             </div>
           </div>
