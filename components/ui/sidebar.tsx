@@ -22,6 +22,7 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "camera-choreography-hero",
   "equation-synthesis-hero",
   "morph-action-button",
   "morph-product-card",
@@ -1734,7 +1735,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.50.0
+            v1.51.0
           </span>
         </a>
       </div>

@@ -216,6 +216,7 @@ import {
   EquationSynthesisHero,
   EquationHeroVariant,
 } from "@/registry/ui/equation-synthesis-hero";
+import { CameraChoreographyHero } from "@/registry/ui/camera-choreography-hero";
 import { SpotlightIrisHero, SpotlightHeroPalette, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
 import { CircularGallery } from "@/registry/ui/circular-gallery";
 import { NotFoundScreen } from "@/registry/ui/not-found-screen";
@@ -460,6 +461,7 @@ const SCROLL_INTERACTIVE_COMPONENTS = new Set([
   "scroll-marquee",
   "grow-reveal-hero",
   "circular-reveal-scroll",
+  "camera-choreography-hero",
   "window-grid",
   "kinetic-project-grid",
 ]);
@@ -3134,6 +3136,13 @@ export function ComponentPreviewStage({
   const [eqHeroSpeed, setEqHeroSpeed] = React.useState<number>(1);
   const [eqHeroShowNav, setEqHeroShowNav] = React.useState<boolean>(true);
   const [eqHeroAutoplay, setEqHeroAutoplay] = React.useState<boolean>(true);
+  const [camHeroHeadline, setCamHeroHeadline] = React.useState<string>("Interfaces built for motion.");
+  const [camHeroTagline, setCamHeroTagline] = React.useState<string>("Creative Components");
+  const [camHeroZoomWord, setCamHeroZoomWord] = React.useState<string>("BUILD");
+  const [camHeroMotionBlur, setCamHeroMotionBlur] = React.useState<number>(1);
+  const [camHeroDamping, setCamHeroDamping] = React.useState<number>(9);
+  const [camHeroRunway, setCamHeroRunway] = React.useState<number>(1000);
+  const [camHeroShowProgress, setCamHeroShowProgress] = React.useState<boolean>(true);
   const [ashNavLastEvent, setAshNavLastEvent] = React.useState<string | null>(null);
 
   // Available semantic variants for this component
@@ -4049,6 +4058,8 @@ export function ComponentPreviewStage({
       else if (item.name === "curtain-split-hero") setCshPalette(v as CurtainHeroPalette);
       else if (item.name === "equation-synthesis-hero") {
         setEqHeroVariant(v === "light" ? "light" : "dark");
+      } else if (item.name === "camera-choreography-hero") {
+        // single default monochrome sequence
       }
       else if (item.name === "spotlight-iris-hero") setSihPalette(v as SpotlightHeroPalette);
       else if (item.name === "circular-gallery") {
@@ -4355,6 +4366,8 @@ export function ComponentPreviewStage({
                                                                                                                                                                                                 ? cshPalette
                                                                                                                                                                                                 : item.name === "equation-synthesis-hero"
                                                                                                                                                                                                 ? eqHeroVariant
+                                                                                                                                                                                                : item.name === "camera-choreography-hero"
+                                                                                                                                                                                                ? "default"
                                                                                                                                                                                                 : item.name === "spotlight-iris-hero"
                                                                                                                                                                                                 ? sihPalette
                                                                                                                                                                   : item.name === "circular-gallery"
@@ -4765,6 +4778,15 @@ export function ComponentPreviewStage({
     setEqHeroSpeed(1);
     setEqHeroShowNav(true);
     setEqHeroAutoplay(true);
+
+    // Camera Choreography Hero
+    setCamHeroHeadline("Interfaces built for motion.");
+    setCamHeroTagline("Creative Components");
+    setCamHeroZoomWord("BUILD");
+    setCamHeroMotionBlur(1);
+    setCamHeroDamping(9);
+    setCamHeroRunway(1000);
+    setCamHeroShowProgress(true);
 
     // Reset active variant, scroll lock, and remount live preview component
     if (variants.length > 0) {
@@ -5718,6 +5740,18 @@ export function ComponentPreviewStage({
   typingSpeed={${eqHeroSpeed}}
   autoplay={${eqHeroAutoplay}}
   showNav={${eqHeroShowNav}}
+/>`;
+    } else if (item.name === "camera-choreography-hero") {
+      code = `<CameraChoreographyHero
+  headline="${camHeroHeadline}"
+  tagline="${camHeroTagline}"
+  zoomWord="${camHeroZoomWord}"
+  motionBlur={${camHeroMotionBlur}}
+  damping={${camHeroDamping}}
+  runwayScale={${camHeroRunway}}
+  contained
+  height={600}
+  showProgress={${camHeroShowProgress}}
 />`;
     } else if (item.name === "spotlight-iris-hero") {
       code = `<SpotlightIrisHero
@@ -13687,6 +13721,23 @@ export function ComponentPreviewStage({
             </div>
           )}
 
+          {/* Camera Choreography Hero */}
+          {item.name === "camera-choreography-hero" && (
+            <div className="w-full rounded-lg overflow-hidden border border-[var(--border)]">
+              <CameraChoreographyHero
+                height={580}
+                headline={camHeroHeadline}
+                tagline={camHeroTagline}
+                zoomWord={camHeroZoomWord}
+                motionBlur={camHeroMotionBlur}
+                damping={camHeroDamping}
+                runwayScale={camHeroRunway}
+                showProgress={camHeroShowProgress}
+                contained
+              />
+            </div>
+          )}
+
           {/* Spotlight Iris Hero */}
           {item.name === "spotlight-iris-hero" && (
             <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
@@ -19501,6 +19552,18 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Typing Speed"><CustomizeSlider value={eqHeroSpeed} onChange={setEqHeroSpeed} min={0.5} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
                 <CustomizeTile label="Show Nav"><CustomizeSwitch checked={eqHeroShowNav} onChange={setEqHeroShowNav} label="Display top navigation bar" /></CustomizeTile>
                 <CustomizeTile label="Autoplay"><CustomizeSwitch checked={eqHeroAutoplay} onChange={setEqHeroAutoplay} label="Run parallel equation synthesis" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "camera-choreography-hero" && (
+              <>
+                <CustomizeTile label="Headline"><CustomizeInput value={camHeroHeadline} onChange={setCamHeroHeadline} placeholder="Interfaces built for motion." /></CustomizeTile>
+                <CustomizeTile label="Tagline"><CustomizeInput value={camHeroTagline} onChange={setCamHeroTagline} placeholder="Creative Components" /></CustomizeTile>
+                <CustomizeTile label="Zoom Word"><CustomizeInput value={camHeroZoomWord} onChange={setCamHeroZoomWord} placeholder="BUILD" /></CustomizeTile>
+                <CustomizeTile label="Motion Blur"><CustomizeSlider value={camHeroMotionBlur} onChange={setCamHeroMotionBlur} min={0} max={2} step={0.1} formatValue={(v) => `${v.toFixed(1)}×`} /></CustomizeTile>
+                <CustomizeTile label="Scroll Damping"><CustomizeSlider value={camHeroDamping} onChange={setCamHeroDamping} min={4} max={16} step={1} /></CustomizeTile>
+                <CustomizeTile label="Runway Length"><CustomizeSlider value={camHeroRunway} onChange={setCamHeroRunway} min={600} max={1400} step={100} formatValue={(v) => `${v}vh`} /></CustomizeTile>
+                <CustomizeTile label="Progress Hairline"><CustomizeSwitch checked={camHeroShowProgress} onChange={setCamHeroShowProgress} label="Show 1px top hairline & act counter" /></CustomizeTile>
               </>
             )}
 

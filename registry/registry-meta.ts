@@ -18586,5 +18586,127 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "components:ui"
       }
     ]
+  },
+  "camera-choreography-hero": {
+    "name": "camera-choreography-hero",
+    "category": "Heroes",
+    "title": "Camera Choreography Hero",
+    "description": "Pure scroll-driven 6-act Vercel Geist camera stage with velocity-based directional SVG motion blur: corporate hero panning right to Kilo UI logo + Creative Components, morphing into oversized white text, zooming into its center letter to flood pure white, assembling a monochrome white-theme Finance Bento live on scroll, then dynamically panning into EdgeBlurMarqueeHero (3 rows) and AsteroidBeltPlanet.",
+    "variants": [
+      "default"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "three"
+    ],
+    "registryDependencies": [
+      "edge-blur-marquee-hero",
+      "asteroid-belt-planet"
+    ],
+    "usage": "import { CameraChoreographyHero } from \"@/components/ui/camera-choreography-hero\";\n\nexport function CameraChoreographyHeroDemo() {\n  return (\n    <CameraChoreographyHero\n      motionBlur={1}\n      damping={9}\n      runwayScale={1000}\n      contained\n      height={600}\n      showProgress\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "defaultValue": "\"KILO UI\"",
+        "description": "Top-left brand mark rendered next to the Kilo UI K/ logo."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Interfaces built for motion.\"",
+        "description": "Main corporate display headline for Act 1."
+      },
+      {
+        "name": "subheadline",
+        "type": "string",
+        "description": "Supporting copy under the Act 1 headline."
+      },
+      {
+        "name": "cliCommand",
+        "type": "string",
+        "defaultValue": "\"npx @kilo-ui/cli init\"",
+        "description": "Copyable CLI snippet beside the primary CTA."
+      },
+      {
+        "name": "tagline",
+        "type": "string",
+        "defaultValue": "\"Creative Components\"",
+        "description": "Centered lockup text beside the Kilo UI logo after panning right."
+      },
+      {
+        "name": "zoomWord",
+        "type": "string",
+        "defaultValue": "\"BUILD\"",
+        "description": "Monumental white display word zoomed into via its center letter stem to flood pure white."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Explore Components\"",
+        "description": "Primary inverted monochrome CTA label."
+      },
+      {
+        "name": "onCtaClick",
+        "type": "() => void",
+        "description": "Callback fired when clicking the primary CTA."
+      },
+      {
+        "name": "motionBlur",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Directional SVG motion blur intensity during fast camera pans (0 disables)."
+      },
+      {
+        "name": "damping",
+        "type": "number",
+        "defaultValue": "9",
+        "description": "Scroll inertia damping factor (4 = silky cinematic, 16 = snappy)."
+      },
+      {
+        "name": "runwayScale",
+        "type": "number",
+        "defaultValue": "1000",
+        "description": "Scroll runway length in percent/vh (600 to 1400)."
+      },
+      {
+        "name": "contained",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Use an internal scrollable runway (true) or full-page scroll (false)."
+      },
+      {
+        "name": "height",
+        "type": "number | string",
+        "defaultValue": "600",
+        "description": "Container height when contained is true."
+      },
+      {
+        "name": "showProgress",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show the whisper-thin 1px top scroll hairline and minimal act counter."
+      }
+    ],
+    "tags": [
+      "hero",
+      "vercel",
+      "geist",
+      "scroll",
+      "camera",
+      "pan",
+      "zoom",
+      "motion-blur",
+      "finance-bento",
+      "edge-blur-marquee-hero",
+      "asteroid-belt-planet"
+    ],
+    "files": [
+      {
+        "name": "camera-choreography-hero.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

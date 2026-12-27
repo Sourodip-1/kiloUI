@@ -233,6 +233,7 @@ export function ScaledThumbnailWrapper({
       name === "grow-reveal-hero" ||
       name === "curtain-split-hero" ||
       name === "equation-synthesis-hero" ||
+      name === "camera-choreography-hero" ||
       name === "spotlight-iris-hero" ||
       name === "bloom-reveal-hero" ||
       name === "editorial-column-showcase" ||

@@ -24,6 +24,7 @@ const FULL_BLEED_THUMBNAILS = new Set([
   "grow-reveal-hero",
   "curtain-split-hero",
   "equation-synthesis-hero",
+  "camera-choreography-hero",
   "spotlight-iris-hero",
   "circular-gallery",
   "not-found-screen",

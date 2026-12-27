@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.50.0";
+const VERSION = "1.51.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -159,6 +159,10 @@ const COMPONENT_ALIASES = {
   "math-hero": "equation-synthesis-hero",
   "equation-hero": "equation-synthesis-hero",
   "formula-hero": "equation-synthesis-hero",
+  "camera-choreography-hero": "camera-choreography-hero",
+  "camera-hero": "camera-choreography-hero",
+  "cinema-scroll-hero": "camera-choreography-hero",
+  "motion-reel-hero": "camera-choreography-hero",
   "spotlight-iris-hero": "spotlight-iris-hero",
   "iris-hero": "spotlight-iris-hero",
   "circular-gallery": "circular-gallery",
@@ -437,7 +441,7 @@ const COMPANION_FILES = {
 
 // Peer dependencies by component keywords or names
 const COMPONENT_DEPS = {
-  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck", "ferrofluid-sculpture", "holographic-terrain", "noel-snow-auth"],
+  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck", "ferrofluid-sculpture", "holographic-terrain", "noel-snow-auth", "camera-choreography-hero"],
   "cannon-es": ["conveyor-marquee", "tactile-spec-rail", "tactile-command-deck"],
   gsap: ["window-grid", "scatter-list"],
   "@gsap/react": ["window-grid", "scatter-list"],
@@ -459,7 +463,7 @@ const COMPONENT_DEPS = {
     "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards",
     "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero",
     "lattice-loader", "prompt-bar", "agent-reasoning-trace", "ai-response-stream", "magnetic-veil", "kinetic-deck",
-    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal", "noel-snow-auth", "ash-glow-navbar", "finance-bento", "animated-scroll", "source-stack", "radial-bloom-menu", "morph-product-card", "equation-synthesis-hero"
+    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal", "noel-snow-auth", "ash-glow-navbar", "finance-bento", "animated-scroll", "source-stack", "radial-bloom-menu", "morph-product-card", "equation-synthesis-hero", "camera-choreography-hero"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",
@@ -473,7 +477,7 @@ const COMPONENT_DEPS = {
     "marketplace-tabs", "searchable-picker-modal", "inspector-detail-drawer",
     "orchid-dusk-arch-card", "protocol-runtime-cards", "token-comparison-card",
     "dynamic-bento-grid", "smooth-scroll-provider", "ghost-accordion", "collapsible-cards", "dither-music-player",
-    "citation-stack", "revision-lens", "entity-deck", "token-gauge", "approval-gate", "section-rail", "avatar-group", "source-stack", "radial-bloom-menu", "morph-product-card", "morph-action-button", "equation-synthesis-hero"
+    "citation-stack", "revision-lens", "entity-deck", "token-gauge", "approval-gate", "section-rail", "avatar-group", "source-stack", "radial-bloom-menu", "morph-product-card", "morph-action-button", "equation-synthesis-hero", "camera-choreography-hero"
   ]
 };
 
