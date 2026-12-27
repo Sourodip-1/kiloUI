@@ -212,6 +212,10 @@ import { NotchedCornerCard, NotchedCorner } from "@/registry/ui/notched-corner-c
 import PendulumWipeHero, { PendulumWipePalette } from "@/registry/ui/pendulum-wipe-hero";
 import { GrowRevealHero, GrowPortalShape, GrowHeroPalette, GrowTriggerMode } from "@/registry/ui/grow-reveal-hero";
 import { CurtainSplitHero, CurtainHeroPalette } from "@/registry/ui/curtain-split-hero";
+import {
+  EquationSynthesisHero,
+  EquationHeroVariant,
+} from "@/registry/ui/equation-synthesis-hero";
 import { SpotlightIrisHero, SpotlightHeroPalette, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
 import { CircularGallery } from "@/registry/ui/circular-gallery";
 import { NotFoundScreen } from "@/registry/ui/not-found-screen";
@@ -268,6 +272,11 @@ import { ScrollAdventure } from "@/registry/ui/animated-scroll";
 import { SourceStack } from "@/registry/ui/source-stack";
 import { RadialBloomMenu } from "@/registry/ui/radial-bloom-menu";
 import { MorphProductCard } from "@/registry/ui/morph-product-card";
+import {
+  MorphActionButton,
+  MorphActionSize,
+  MorphActionVariant,
+} from "@/registry/ui/morph-action-button";
 import {
   LatticeLoader,
   LatticeStatus,
@@ -3112,6 +3121,19 @@ export function ComponentPreviewStage({
   const [morphProductVariant, setMorphProductVariant] = React.useState<"default" | "expanded" | "light">("default");
   const [morphProductSurface, setMorphProductSurface] = React.useState<"dark" | "light">("dark");
   const [morphProductGlow, setMorphProductGlow] = React.useState<boolean>(true);
+  const [morphBtnVariant, setMorphBtnVariant] = React.useState<MorphActionVariant>("default");
+  const [morphBtnLabel, setMorphBtnLabel] = React.useState<string>("Continue");
+  const [morphBtnHoverLabel, setMorphBtnHoverLabel] = React.useState<string>("Continue");
+  const [morphBtnAccent, setMorphBtnAccent] = React.useState<string>("#F36A3E");
+  const [morphBtnSize, setMorphBtnSize] = React.useState<MorphActionSize>("md");
+  const [morphBtnAutoReset, setMorphBtnAutoReset] = React.useState<boolean>(true);
+  const [eqHeroVariant, setEqHeroVariant] = React.useState<EquationHeroVariant>("dark");
+  const [eqHeroHeadline, setEqHeroHeadline] = React.useState<string>("Build interfaces that compute.");
+  const [eqHeroBrand, setEqHeroBrand] = React.useState<string>("KILO / STUDIO");
+  const [eqHeroCta, setEqHeroCta] = React.useState<string>("Start Building");
+  const [eqHeroSpeed, setEqHeroSpeed] = React.useState<number>(1);
+  const [eqHeroShowNav, setEqHeroShowNav] = React.useState<boolean>(true);
+  const [eqHeroAutoplay, setEqHeroAutoplay] = React.useState<boolean>(true);
   const [ashNavLastEvent, setAshNavLastEvent] = React.useState<string | null>(null);
 
   // Available semantic variants for this component
@@ -3991,6 +4013,17 @@ export function ComponentPreviewStage({
         } else {
           setMorphProductSurface("dark");
         }
+      } else if (item.name === "morph-action-button") {
+        const nextVariant: MorphActionVariant =
+          v === "obsidian" || v === "emerald" || v === "cobalt" ? v : "default";
+        setMorphBtnVariant(nextVariant);
+        const accentMap: Record<MorphActionVariant, string> = {
+          default: "#F36A3E",
+          obsidian: "#18181B",
+          emerald: "#10B981",
+          cobalt: "#2563EB",
+        };
+        setMorphBtnAccent(accentMap[nextVariant]);
       }
       else if (item.name === "dashboard-shell") setShellVariant(v);
       else if (item.name === "marketplace-tabs") setMktMode(v);
@@ -4014,6 +4047,9 @@ export function ComponentPreviewStage({
       else if (item.name === "pendulum-wipe-hero") setPwhPalette(v as PendulumWipePalette);
       else if (item.name === "grow-reveal-hero") setGrhShape(v as GrowPortalShape);
       else if (item.name === "curtain-split-hero") setCshPalette(v as CurtainHeroPalette);
+      else if (item.name === "equation-synthesis-hero") {
+        setEqHeroVariant(v === "light" ? "light" : "dark");
+      }
       else if (item.name === "spotlight-iris-hero") setSihPalette(v as SpotlightHeroPalette);
       else if (item.name === "circular-gallery") {
         setCgVariant(v);
@@ -4275,6 +4311,8 @@ export function ComponentPreviewStage({
                                                                                                                                                                     ? radialMenuVariant
                                                                                                                                                                   : item.name === "morph-product-card"
                                                                                                                                                                     ? morphProductVariant
+                                                                                                                                                                  : item.name === "morph-action-button"
+                                                                                                                                                                    ? morphBtnVariant
                                                                                                                                                                   : item.name === "dashboard-shell"
                                                                                                                                                                     ? shellVariant
                                                                                                                                                                     : item.name === "marketplace-tabs"
@@ -4315,6 +4353,8 @@ export function ComponentPreviewStage({
                                                                                                                                                                                                 ? grhShape
                                                                                                                                                                                                 : item.name === "curtain-split-hero"
                                                                                                                                                                                                 ? cshPalette
+                                                                                                                                                                                                : item.name === "equation-synthesis-hero"
+                                                                                                                                                                                                ? eqHeroVariant
                                                                                                                                                                                                 : item.name === "spotlight-iris-hero"
                                                                                                                                                                                                 ? sihPalette
                                                                                                                                                                   : item.name === "circular-gallery"
@@ -4709,6 +4749,23 @@ export function ComponentPreviewStage({
     setMorphProductSurface("dark");
     setMorphProductGlow(true);
 
+    // Morph Action Button
+    setMorphBtnVariant("default");
+    setMorphBtnLabel("Continue");
+    setMorphBtnHoverLabel("Continue");
+    setMorphBtnAccent("#F36A3E");
+    setMorphBtnSize("md");
+    setMorphBtnAutoReset(true);
+
+    // Equation Synthesis Hero
+    setEqHeroVariant("dark");
+    setEqHeroHeadline("Build interfaces that compute.");
+    setEqHeroBrand("KILO / STUDIO");
+    setEqHeroCta("Start Building");
+    setEqHeroSpeed(1);
+    setEqHeroShowNav(true);
+    setEqHeroAutoplay(true);
+
     // Reset active variant, scroll lock, and remount live preview component
     if (variants.length > 0) {
       applyVariant(variants[0]);
@@ -5022,6 +5079,23 @@ export function ComponentPreviewStage({
   <MorphProductCard
     surface="${morphProductSurface}"${morphProductVariant === "expanded" ? `\n    defaultOpen` : ""}
     showAmbientGlow={${morphProductGlow}}
+  />
+</div>`;
+    } else if (item.name === "morph-action-button") {
+      const defaultAccent =
+        morphBtnVariant === "obsidian"
+          ? "#18181B"
+          : morphBtnVariant === "emerald"
+            ? "#10B981"
+            : morphBtnVariant === "cobalt"
+              ? "#2563EB"
+              : "#F36A3E";
+      code = `<div className="flex w-full items-center justify-center py-8 px-4">
+  <MorphActionButton
+    label="${morphBtnLabel}"${morphBtnHoverLabel !== morphBtnLabel ? `\n    hoverLabel="${morphBtnHoverLabel}"` : ""}
+    variant="${morphBtnVariant}"${morphBtnAccent && morphBtnAccent !== defaultAccent ? `\n    accentColor="${morphBtnAccent}"` : ""}
+    size="${morphBtnSize}"
+    autoReset={${morphBtnAutoReset}}
   />
 </div>`;
     } else if (item.name === "concave-carousel") {
@@ -5633,6 +5707,17 @@ export function ComponentPreviewStage({
   brand="${cshBrand}"
   ctaLabel="${cshCta}"
   showNav={${cshShowNav}}
+/>`;
+    } else if (item.name === "equation-synthesis-hero") {
+      code = `<EquationSynthesisHero
+  height={540}
+  variant="${eqHeroVariant}"
+  brand="${eqHeroBrand}"
+  headline="${eqHeroHeadline}"
+  ctaLabel="${eqHeroCta}"
+  typingSpeed={${eqHeroSpeed}}
+  autoplay={${eqHeroAutoplay}}
+  showNav={${eqHeroShowNav}}
 />`;
     } else if (item.name === "spotlight-iris-hero") {
       code = `<SpotlightIrisHero
@@ -13243,6 +13328,24 @@ export function ComponentPreviewStage({
             </div>
           )}
 
+          {/* Morph Action Button */}
+          {item.name === "morph-action-button" && (
+            <div className="flex w-full flex-col items-center justify-center gap-4 px-4 py-10">
+              <MorphActionButton
+                key={`${morphBtnVariant}-${morphBtnSize}-${morphBtnAutoReset}`}
+                label={morphBtnLabel}
+                hoverLabel={morphBtnHoverLabel}
+                variant={morphBtnVariant}
+                accentColor={morphBtnAccent || undefined}
+                size={morphBtnSize}
+                autoReset={morphBtnAutoReset}
+              />
+              <p className="font-mono text-[11px] tracking-[0.08em] text-[var(--text-tertiary)]">
+                Hover to morph · Click for loading &amp; check
+              </p>
+            </div>
+          )}
+
           {/* Workspace Dashboard Shell */}
           {item.name === "dashboard-shell" && (
             <div className="w-full max-w-3xl">
@@ -13563,6 +13666,23 @@ export function ComponentPreviewStage({
                 brand={cshBrand}
                 ctaLabel={cshCta}
                 showNav={cshShowNav}
+              />
+            </div>
+          )}
+
+          {/* Equation Synthesis Hero */}
+          {item.name === "equation-synthesis-hero" && (
+            <div className="w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl">
+              <EquationSynthesisHero
+                key={`${eqHeroVariant}-${eqHeroAutoplay}`}
+                height={520}
+                variant={eqHeroVariant}
+                brand={eqHeroBrand}
+                headline={eqHeroHeadline}
+                ctaLabel={eqHeroCta}
+                typingSpeed={eqHeroSpeed}
+                autoplay={eqHeroAutoplay}
+                showNav={eqHeroShowNav}
               />
             </div>
           )}
@@ -19103,6 +19223,55 @@ export function ComponentPreviewStage({
               </>
             )}
 
+            {item.name === "morph-action-button" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={morphBtnVariant}
+                    onChange={(val) => {
+                      applyVariant(val);
+                      onVariantChange?.(val);
+                    }}
+                    options={["default", "obsidian", "emerald", "cobalt"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Label">
+                  <CustomizeInput value={morphBtnLabel} onChange={setMorphBtnLabel} />
+                </CustomizeTile>
+                <CustomizeTile label="Hover Label">
+                  <CustomizeInput value={morphBtnHoverLabel} onChange={setMorphBtnHoverLabel} />
+                </CustomizeTile>
+                <CustomizeTile label="Size">
+                  <CustomizeSelect
+                    value={morphBtnSize}
+                    onChange={(val) => setMorphBtnSize(val as MorphActionSize)}
+                    options={["sm", "md", "lg"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Accent Color">
+                  <CustomizeColorPicker
+                    value={morphBtnAccent}
+                    onChange={setMorphBtnAccent}
+                    presets={[
+                      { label: "Coral", color: "#F36A3E" },
+                      { label: "Obsidian", color: "#18181B" },
+                      { label: "Emerald", color: "#10B981" },
+                      { label: "Cobalt", color: "#2563EB" },
+                      { label: "Violet", color: "#7C3AED" },
+                      { label: "Amber", color: "#D97706" },
+                    ]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Auto Reset">
+                  <CustomizeSwitch
+                    checked={morphBtnAutoReset}
+                    onChange={setMorphBtnAutoReset}
+                    label="Return to idle after success"
+                  />
+                </CustomizeTile>
+              </>
+            )}
+
             {item.name === "dashboard-shell" && (
               <>
                 <CustomizeTile label="Collapsed Sidebar"><CustomizeSwitch checked={shellVariant === "collapsed"} onChange={(checked) => { const val = checked ? "collapsed" : "expanded"; applyVariant(val); onVariantChange?.(val); }} label="Collapse sidebar" /></CustomizeTile>
@@ -19320,6 +19489,18 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="CTA Label"><CustomizeInput value={cshCta} onChange={setCshCta} placeholder="Explore Primitives" /></CustomizeTile>
                 <CustomizeTile label="Idle Autoplay"><CustomizeSwitch checked={cshAutoplay} onChange={setCshAutoplay} label="Autonomous curtain sweep" /></CustomizeTile>
                 <CustomizeTile label="Show Navbar"><CustomizeSwitch checked={cshShowNav} onChange={setCshShowNav} label="Display top header" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "equation-synthesis-hero" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={eqHeroVariant} onChange={(val) => { applyVariant(val); onVariantChange?.(val); }} options={["dark", "light"]} /></CustomizeTile>
+                <CustomizeTile label="Headline"><CustomizeInput value={eqHeroHeadline} onChange={setEqHeroHeadline} placeholder="Build interfaces that compute." /></CustomizeTile>
+                <CustomizeTile label="Brand"><CustomizeInput value={eqHeroBrand} onChange={setEqHeroBrand} placeholder="KILO / STUDIO" /></CustomizeTile>
+                <CustomizeTile label="CTA Label"><CustomizeInput value={eqHeroCta} onChange={setEqHeroCta} placeholder="Start Building" /></CustomizeTile>
+                <CustomizeTile label="Typing Speed"><CustomizeSlider value={eqHeroSpeed} onChange={setEqHeroSpeed} min={0.5} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Show Nav"><CustomizeSwitch checked={eqHeroShowNav} onChange={setEqHeroShowNav} label="Display top navigation bar" /></CustomizeTile>
+                <CustomizeTile label="Autoplay"><CustomizeSwitch checked={eqHeroAutoplay} onChange={setEqHeroAutoplay} label="Run parallel equation synthesis" /></CustomizeTile>
               </>
             )}
 

@@ -22,6 +22,7 @@ import { ComponentShowcaseCard } from "@/components/component-showcase-card";
 import { VectorCategoryIcon } from "@/components/vector-icons";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 import { ComponentsDiscoverySkeleton } from "@/components/skeletons";
+import { ComponentRequestMorph } from "@/components/component-request-morph";
 import { cn } from "@/lib/utils";
 
 export default function AllComponentsPage() {
@@ -97,6 +98,25 @@ function ComponentsDiscoveryContent() {
             <div className="font-mono text-xs text-[var(--text-muted)]">
               Found {totalMatches} {totalMatches === 1 ? "component" : "components"} matching &quot;{filterQuery}&quot;
             </div>
+
+            {totalMatches === 0 && (
+              <div className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 px-6 py-10 text-center">
+                <div className="space-y-1.5">
+                  <h2 className="font-mono text-sm font-semibold text-[var(--text-primary)]">
+                    No components found for &quot;{filterQuery.trim()}&quot;
+                  </h2>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Want us to design and ship this primitive in Kilo UI?
+                  </p>
+                </div>
+                <ComponentRequestMorph
+                  variant="inline"
+                  source="components-empty-search"
+                  defaultComponentName={filterQuery.trim()}
+                  triggerLabel={`Request "${filterQuery.trim()}"`}
+                />
+              </div>
+            )}
 
             {smartResults.primary.length > 0 && (
               <div className="space-y-3">

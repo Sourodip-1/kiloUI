@@ -4,19 +4,39 @@ import * as React from "react";
 import Link from "next/link";
 import { Check, ArrowRight, ArrowLeft, Terminal, Copy, Compass } from "lucide-react";
 import { VectorKiloLogo } from "@/components/vector-icons";
+import { ComponentRequestMorph } from "@/components/component-request-morph";
+
+function inferMissingComponentName(pathname: string): string {
+  const parts = pathname.split("/").filter(Boolean);
+  const last = parts[parts.length - 1];
+  if (!last || last === "components" || last === "404") return "";
+  try {
+    const decoded = decodeURIComponent(last);
+    return decoded
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (char) => char.toUpperCase())
+      .trim();
+  } catch {
+    return "";
+  }
+}
+
+const emptySubscribe = () => () => {};
 
 export default function NotFound() {
-  const [isSuccess, setIsSuccess] = React.useState(false);
   const [copiedCli, setCopiedCli] = React.useState(false);
 
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const search = window.location.search.toLowerCase();
-      if (search.includes("success=true")) {
-        setIsSuccess(true);
-      }
-    }
-  }, []);
+  const isSuccess = React.useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.search.toLowerCase().includes("success=true"),
+    () => false
+  );
+  const missingPathname = React.useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.pathname,
+    () => ""
+  );
+  const missingName = inferMissingComponentName(missingPathname);
 
   const handleCopy = (text: string) => {
     navigator.clipboard?.writeText(text);
@@ -63,7 +83,7 @@ export default function NotFound() {
       </header>
 
       {/* Main Hero Viewport */}
-      <main className="relative z-10 flex-1 flex items-center justify-center p-6 text-center">
+      <main className="relative z-10 flex-1 flex items-center justify-center p-6 py-12 overflow-y-auto text-center">
         {isSuccess ? (
           <div className="max-w-md w-full p-8 rounded-2xl border border-emerald-500/30 bg-zinc-950/80 backdrop-blur-xl space-y-6 shadow-2xl animate-in fade-in duration-300">
             <div className="h-12 w-12 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -167,9 +187,22 @@ export default function NotFound() {
                 href="/components"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-700 transition-all cursor-pointer shadow-xs active:scale-98"
               >
-                <span>Explore 44 Primitives</span>
+                <span>Explore 255 Primitives</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+            </div>
+
+            {/* Morphing Component Request Submission */}
+            <div className="pt-6 border-t border-white/[0.08] space-y-3">
+              <p className="font-mono text-[11px] text-zinc-400">
+                Looking for a component we haven&apos;t built yet?
+              </p>
+              <ComponentRequestMorph
+                variant="not-found"
+                source="not-found-page"
+                defaultComponentName={missingName}
+                triggerLabel="Request this Component"
+              />
             </div>
           </div>
         )}

@@ -18399,5 +18399,192 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "components:ui"
       }
     ]
+  },
+  "morph-action-button": {
+    "name": "morph-action-button",
+    "category": "Actions",
+    "title": "Morph Action Button",
+    "description": "4-state morphing pill button whose inset arrow stub seamlessly expands leftward on hover, then morphs into a solid loading spinner and animated checkmark on click.",
+    "variants": [
+      "default",
+      "obsidian",
+      "emerald",
+      "cobalt"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "usage": "import { MorphActionButton } from \"@/components/ui/morph-action-button\";\n\nexport function MorphActionButtonDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center py-8 px-4\">\n      <MorphActionButton label=\"Continue\" hoverLabel=\"Continue\" />\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "\"Continue\"",
+        "description": "Idle text displayed on the left side of the pill."
+      },
+      {
+        "name": "hoverLabel",
+        "type": "string",
+        "defaultValue": "label",
+        "description": "Centered dark text revealed inside the expanded white capsule on hover or focus."
+      },
+      {
+        "name": "variant",
+        "type": "\"default\" | \"obsidian\" | \"emerald\" | \"cobalt\"",
+        "defaultValue": "\"default\"",
+        "description": "Preset accent palette for the pill surface."
+      },
+      {
+        "name": "accentColor",
+        "type": "string",
+        "defaultValue": "\"#F36A3E\"",
+        "description": "Custom pill accent background color overriding the variant preset."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "\"md\"",
+        "description": "Height, intrinsic minimum width, and icon scale preset."
+      },
+      {
+        "name": "status",
+        "type": "\"idle\" | \"loading\" | \"success\"",
+        "description": "Controlled lifecycle status for externally managed async flows."
+      },
+      {
+        "name": "onStatusChange",
+        "type": "(status: MorphActionStatus) => void",
+        "description": "Callback fired whenever the button status transitions."
+      },
+      {
+        "name": "onAction",
+        "type": "() => Promise<void> | void",
+        "description": "Action handler triggered on click; returning a Promise holds loading until it resolves."
+      },
+      {
+        "name": "loadingDuration",
+        "type": "number",
+        "defaultValue": "1400",
+        "description": "Loading spinner duration in ms when onAction is synchronous."
+      },
+      {
+        "name": "successDuration",
+        "type": "number",
+        "defaultValue": "1800",
+        "description": "Success checkmark hold duration in ms before auto-resetting."
+      },
+      {
+        "name": "autoReset",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically return to idle after the success checkmark completes."
+      }
+    ],
+    "tags": [
+      "button",
+      "morph",
+      "pill",
+      "loading",
+      "success",
+      "action",
+      "micro-interaction",
+      "motion"
+    ],
+    "files": [
+      {
+        "name": "morph-action-button.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "equation-synthesis-hero": {
+    "name": "equation-synthesis-hero",
+    "category": "Heroes",
+    "title": "Equation Synthesis Hero",
+    "description": "Asymmetric monochrome hero where 24 mathematical equations type simultaneously in place—one per text label, readout, graph, button, badge, and switch—and morph into the live hero.",
+    "variants": [
+      "dark",
+      "light"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "usage": "import { EquationSynthesisHero } from \"@/components/ui/equation-synthesis-hero\";\n\nexport function EquationSynthesisHeroDemo() {\n  return <EquationSynthesisHero height={540} variant=\"dark\" />;\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"dark\" | \"light\"",
+        "defaultValue": "\"dark\"",
+        "description": "Pure monochrome surface preset."
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "defaultValue": "\"KILO / STUDIO\"",
+        "description": "Top-left brand mark label."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Build interfaces that compute.\"",
+        "description": "Display headline revealed when its equation resolves."
+      },
+      {
+        "name": "subheadline",
+        "type": "string",
+        "defaultValue": "\"Zero-runtime monochrome primitives...\"",
+        "description": "Editorial copy revealed when its equation resolves."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Start Building\"",
+        "description": "Primary inverted monochrome CTA button label."
+      },
+      {
+        "name": "height",
+        "type": "number | string",
+        "defaultValue": "540",
+        "description": "Minimum height of the hero section."
+      },
+      {
+        "name": "typingSpeed",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Typing speed multiplier from 0.5 to 2.5."
+      },
+      {
+        "name": "autoplay",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically run parallel equation synthesis on mount."
+      },
+      {
+        "name": "showNav",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display top navigation bar with f(x) and replay controls."
+      }
+    ],
+    "tags": [
+      "hero",
+      "monochrome",
+      "minimal",
+      "math",
+      "equations",
+      "morph",
+      "typing",
+      "bento",
+      "motion"
+    ],
+    "files": [
+      {
+        "name": "equation-synthesis-hero.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

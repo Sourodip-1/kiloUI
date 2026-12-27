@@ -160,6 +160,10 @@ export function ScaledThumbnailWrapper({
       targetBaseWidth = 360;
       targetBaseHeight = 420;
       defaultInitialScale = 0.54;
+    } else if (name === "morph-action-button") {
+      targetBaseWidth = 340;
+      targetBaseHeight = 160;
+      defaultInitialScale = 1.0;
     } else if (name === "accordion") {
       targetBaseWidth = 400;
       targetBaseHeight = 160;
@@ -228,6 +232,7 @@ export function ScaledThumbnailWrapper({
       name === "pendulum-wipe-hero" ||
       name === "grow-reveal-hero" ||
       name === "curtain-split-hero" ||
+      name === "equation-synthesis-hero" ||
       name === "spotlight-iris-hero" ||
       name === "bloom-reveal-hero" ||
       name === "editorial-column-showcase" ||

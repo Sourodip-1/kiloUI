@@ -22,6 +22,8 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "equation-synthesis-hero",
+  "morph-action-button",
   "morph-product-card",
   "radial-bloom-menu",
   "source-stack",

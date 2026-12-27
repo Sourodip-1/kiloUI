@@ -155,6 +155,10 @@ const COMPONENT_ALIASES = {
   "grow-hero": "grow-reveal-hero",
   "curtain-split-hero": "curtain-split-hero",
   "split-hero": "curtain-split-hero",
+  "equation-synthesis-hero": "equation-synthesis-hero",
+  "math-hero": "equation-synthesis-hero",
+  "equation-hero": "equation-synthesis-hero",
+  "formula-hero": "equation-synthesis-hero",
   "spotlight-iris-hero": "spotlight-iris-hero",
   "iris-hero": "spotlight-iris-hero",
   "circular-gallery": "circular-gallery",
@@ -373,6 +377,9 @@ const COMPONENT_ALIASES = {
   "morph-product-card": "morph-product-card",
   "product-card": "morph-product-card",
   "expandable-product-card": "morph-product-card",
+  "morph-action-button": "morph-action-button",
+  "morph-button": "morph-action-button",
+  "action-pill-button": "morph-action-button",
   "flip-card": "specular-flip-card",
   "ferrofluid-sculpture": "ferrofluid-sculpture",
   "ferrofluid": "ferrofluid-sculpture",
@@ -452,7 +459,7 @@ const COMPONENT_DEPS = {
     "mandapa-plinth-card", "item-reviews-section", "ghost-accordion", "collapsible-cards",
     "notched-corner-card", "grow-reveal-hero", "curtain-split-hero", "spotlight-iris-hero",
     "lattice-loader", "prompt-bar", "agent-reasoning-trace", "ai-response-stream", "magnetic-veil", "kinetic-deck",
-    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal", "noel-snow-auth", "ash-glow-navbar", "finance-bento", "animated-scroll", "source-stack", "radial-bloom-menu", "morph-product-card"
+    "citation-stack", "revision-lens", "entity-deck", "phantom-input", "token-gauge", "approval-gate", "section-rail", "neon-script-partners", "agentic-swarm", "liquid-drag", "ink-stamp", "zipper-reveal", "noel-snow-auth", "ash-glow-navbar", "finance-bento", "animated-scroll", "source-stack", "radial-bloom-menu", "morph-product-card", "equation-synthesis-hero"
   ],
   motion: [
     "biometric-scanner", "m3-otp-input", "mobile-haptic-stepper", "dynamic-island-banner",
@@ -466,7 +473,7 @@ const COMPONENT_DEPS = {
     "marketplace-tabs", "searchable-picker-modal", "inspector-detail-drawer",
     "orchid-dusk-arch-card", "protocol-runtime-cards", "token-comparison-card",
     "dynamic-bento-grid", "smooth-scroll-provider", "ghost-accordion", "collapsible-cards", "dither-music-player",
-    "citation-stack", "revision-lens", "entity-deck", "token-gauge", "approval-gate", "section-rail", "avatar-group", "source-stack", "radial-bloom-menu", "morph-product-card"
+    "citation-stack", "revision-lens", "entity-deck", "token-gauge", "approval-gate", "section-rail", "avatar-group", "source-stack", "radial-bloom-menu", "morph-product-card", "morph-action-button", "equation-synthesis-hero"
   ]
 };
 

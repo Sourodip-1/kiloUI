@@ -18,6 +18,7 @@ import { ComponentCarousel } from "@/components/component-carousel";
 import { FeaturedBentoGrid } from "@/components/featured-bento-grid";
 import { OverviewDesignSystemsShowcase } from "@/components/overview-design-systems-showcase";
 import { SteppingWatermarkStats } from "@/components/stepping-watermark-stats";
+import { ComponentRequestSection } from "@/components/component-request-section";
 import { useAppShell } from "@/components/app-shell";
 import { OrbitalHorizon } from "@/registry/ui/orbital-horizon";
 
@@ -30,6 +31,8 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_META["equation-synthesis-hero"],
+    REGISTRY_META["morph-action-button"],
     REGISTRY_META["morph-product-card"],
     REGISTRY_META["radial-bloom-menu"],
     REGISTRY_META["source-stack"],
@@ -460,6 +463,11 @@ export default function OverviewPage() {
           })}
         </div>
       </section>
+
+      {/* 6. Minimal Watermark Component Request Section */}
+      <ComponentRequestSection
+        onSubmitted={({ name }) => showToast(`Request sent for "${name}"`)}
+      />
     </div>
   );
 }
