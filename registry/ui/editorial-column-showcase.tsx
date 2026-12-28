@@ -321,10 +321,13 @@ export const EditorialColumnShowcase = React.forwardRef<
   const handlePointerMove = React.useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
       if (!showCustomCursor || e.pointerType !== "mouse" || !stageRef.current) return;
-      const rect = stageRef.current.getBoundingClientRect();
+      const stage = stageRef.current;
+      const rect = stage.getBoundingClientRect();
+      const scaleX = stage.offsetWidth > 0 && rect.width > 0 ? rect.width / stage.offsetWidth : 1;
+      const scaleY = stage.offsetHeight > 0 && rect.height > 0 ? rect.height / stage.offsetHeight : 1;
       setCursorPos({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
+        x: (e.clientX - rect.left) / scaleX,
+        y: (e.clientY - rect.top) / scaleY,
         visible: true,
       });
     },

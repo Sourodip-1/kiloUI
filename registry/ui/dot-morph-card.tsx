@@ -1099,11 +1099,14 @@ export function DotMorphCard({
   }, [variant, title, resolvedDotColor, resolvedAccentColor, interactiveRepel]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
+    const el = containerRef.current;
+    const rect = el?.getBoundingClientRect();
+    if (!el || !rect) return;
+    const scaleX = (el.offsetWidth || 1) / (rect.width || 1);
+    const scaleY = (el.offsetHeight || 1) / (rect.height || 1);
     pointerRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
       inside: true,
     };
   };

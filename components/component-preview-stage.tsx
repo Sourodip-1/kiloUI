@@ -217,6 +217,7 @@ import {
   EquationHeroVariant,
 } from "@/registry/ui/equation-synthesis-hero";
 import { CameraChoreographyHero } from "@/registry/ui/camera-choreography-hero";
+import { ElasticTypingCursor, ELASTIC_CURSOR_VARIANTS, ElasticCursorVariant } from "@/registry/ui/elastic-typing-cursor";
 import { SpotlightIrisHero, SpotlightHeroPalette, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
 import { CircularGallery } from "@/registry/ui/circular-gallery";
 import { NotFoundScreen } from "@/registry/ui/not-found-screen";
@@ -462,6 +463,7 @@ const SCROLL_INTERACTIVE_COMPONENTS = new Set([
   "grow-reveal-hero",
   "circular-reveal-scroll",
   "camera-choreography-hero",
+  "elastic-typing-cursor",
   "window-grid",
   "kinetic-project-grid",
 ]);
@@ -2577,6 +2579,58 @@ export function ComponentPreviewStage({
   const [rlShowStats, setRlShowStats] = React.useState<boolean>(true);
   // Entity Deck state
   const [edVariant, setEdVariant] = React.useState<EntityDeckVariant>("floating");
+  const [etcVariant, setEtcVariant] = React.useState<ElasticCursorVariant>("elastic-pill");
+  const [etcTheme, setEtcTheme] = React.useState<"light" | "dark">("light");
+  const [etcPlaceholder, setEtcPlaceholder] = React.useState("Type fast — try 'elephant'...");
+  const [etcBgColor, setEtcBgColor] = React.useState("#ffffff");
+  const [etcTextColor, setEtcTextColor] = React.useState("#09090b");
+  const [etcCursorColor, setEtcCursorColor] = React.useState("#09090b");
+  const [etcBorderColor, setEtcBorderColor] = React.useState("#e4e4e7");
+  const [etcHighlightColor, setEtcHighlightColor] = React.useState("#000000");
+  const [etcHighlightTextColor, setEtcHighlightTextColor] = React.useState("#ffffff");
+  const [etcParticleColor, setEtcParticleColor] = React.useState("#09090b");
+  const [etcLaserColor, setEtcLaserColor] = React.useState("#f97316");
+  const [etcSparkColor, setEtcSparkColor] = React.useState("#fde047");
+  const [etcEffectColor, setEtcEffectColor] = React.useState("#57534e");
+  const [etcFontSize, setEtcFontSize] = React.useState(28);
+  const [etcBorderRadius, setEtcBorderRadius] = React.useState(16);
+  const [etcPillRadius, setEtcPillRadius] = React.useState(8);
+  const [etcCursorWidth, setEtcCursorWidth] = React.useState(18);
+  const [etcCursorThickness, setEtcCursorThickness] = React.useState(4);
+  const [etcPauseDelay, setEtcPauseDelay] = React.useState(420);
+  const [etcElasticity, setEtcElasticity] = React.useState(1.0);
+  const [etcParticleCount, setEtcParticleCount] = React.useState(34);
+  const [etcParticleSize, setEtcParticleSize] = React.useState(1.0);
+  const [etcPunchIntensity, setEtcPunchIntensity] = React.useState(1.0);
+  const [etcWaveAmplitude, setEtcWaveAmplitude] = React.useState(4.6);
+  const [etcDropHeight, setEtcDropHeight] = React.useState(20);
+  const [etcAutoDemo, setEtcAutoDemo] = React.useState(true);
+
+  const handleEtcThemeChange = React.useCallback(
+    (nextTheme: "light" | "dark") => {
+      setEtcTheme(nextTheme);
+      if (nextTheme === "light") {
+        setEtcBgColor(etcVariant === "paper-engrave" ? "#faf9f5" : "#ffffff");
+        setEtcTextColor("#09090b");
+        setEtcCursorColor("#09090b");
+        setEtcBorderColor("#e4e4e7");
+        setEtcHighlightColor("#000000");
+        setEtcHighlightTextColor("#ffffff");
+        setEtcParticleColor("#09090b");
+        setEtcEffectColor("#57534e");
+      } else {
+        setEtcBgColor(etcVariant === "paper-engrave" ? "#111113" : "#09090b");
+        setEtcTextColor("#fafafa");
+        setEtcCursorColor("#fafafa");
+        setEtcBorderColor("#27272a");
+        setEtcHighlightColor("#ffffff");
+        setEtcHighlightTextColor("#09090b");
+        setEtcParticleColor("#fafafa");
+        setEtcEffectColor("#a1a1aa");
+      }
+    },
+    [etcVariant]
+  );
   const [edShowTokens, setEdShowTokens] = React.useState<boolean>(true);
   // Phantom Input state
   const [piVariant, setPiVariant] = React.useState<PhantomInputVariant>("editor");
@@ -4060,6 +4114,19 @@ export function ComponentPreviewStage({
         setEqHeroVariant(v === "light" ? "light" : "dark");
       } else if (item.name === "camera-choreography-hero") {
         // single default monochrome sequence
+      } else if (item.name === "elastic-typing-cursor") {
+        const nextV = v as ElasticCursorVariant;
+        setEtcVariant(nextV);
+        setEtcBgColor((prev) => {
+          if (nextV === "paper-engrave") {
+            if (prev === "#ffffff") return "#faf9f5";
+            if (prev === "#09090b") return "#111113";
+            return prev;
+          }
+          if (prev === "#faf9f5") return "#ffffff";
+          if (prev === "#111113") return "#09090b";
+          return prev;
+        });
       }
       else if (item.name === "spotlight-iris-hero") setSihPalette(v as SpotlightHeroPalette);
       else if (item.name === "circular-gallery") {
@@ -4368,6 +4435,8 @@ export function ComponentPreviewStage({
                                                                                                                                                                                                 ? eqHeroVariant
                                                                                                                                                                                                 : item.name === "camera-choreography-hero"
                                                                                                                                                                                                 ? "default"
+                                                                                                                                                                                                : item.name === "elastic-typing-cursor"
+                                                                                                                                                                                                ? etcVariant
                                                                                                                                                                                                 : item.name === "spotlight-iris-hero"
                                                                                                                                                                                                 ? sihPalette
                                                                                                                                                                   : item.name === "circular-gallery"
@@ -4787,6 +4856,34 @@ export function ComponentPreviewStage({
     setCamHeroDamping(9);
     setCamHeroRunway(1000);
     setCamHeroShowProgress(true);
+
+    // Elastic Typing Cursor
+    setEtcVariant("elastic-pill");
+    setEtcTheme("light");
+    setEtcPlaceholder("Type fast — try 'elephant'...");
+    setEtcBgColor("#ffffff");
+    setEtcTextColor("#09090b");
+    setEtcCursorColor("#09090b");
+    setEtcBorderColor("#e4e4e7");
+    setEtcHighlightColor("#000000");
+    setEtcHighlightTextColor("#ffffff");
+    setEtcParticleColor("#09090b");
+    setEtcLaserColor("#f97316");
+    setEtcSparkColor("#fde047");
+    setEtcEffectColor("#57534e");
+    setEtcFontSize(28);
+    setEtcBorderRadius(16);
+    setEtcPillRadius(8);
+    setEtcCursorWidth(18);
+    setEtcCursorThickness(4);
+    setEtcPauseDelay(420);
+    setEtcElasticity(1.0);
+    setEtcParticleCount(34);
+    setEtcParticleSize(1.0);
+    setEtcPunchIntensity(1.0);
+    setEtcWaveAmplitude(4.6);
+    setEtcDropHeight(20);
+    setEtcAutoDemo(true);
 
     // Reset active variant, scroll lock, and remount live preview component
     if (variants.length > 0) {
@@ -5740,6 +5837,39 @@ export function ComponentPreviewStage({
   typingSpeed={${eqHeroSpeed}}
   autoplay={${eqHeroAutoplay}}
   showNav={${eqHeroShowNav}}
+/>`;
+    } else if (item.name === "elastic-typing-cursor") {
+      const extraProps =
+        etcVariant === "elastic-pill"
+          ? `\n  highlightColor="${etcHighlightColor}"\n  highlightTextColor="${etcHighlightTextColor}"\n  pillRadius={${etcPillRadius}}`
+          : etcVariant === "particle-forge"
+            ? `\n  particleColor="${etcParticleColor}"\n  particleCount={${etcParticleCount}}\n  particleSize={${etcParticleSize}}`
+            : etcVariant === "laser-etch"
+              ? `\n  laserColor="${etcLaserColor}"\n  sparkColor="${etcSparkColor}"`
+              : etcVariant === "paper-engrave"
+                ? `\n  effectColor="${etcEffectColor}"\n  punchIntensity={${etcPunchIntensity}}`
+                : etcVariant === "kinetic-wave"
+                  ? `\n  effectColor="${etcEffectColor}"\n  waveAmplitude={${etcWaveAmplitude}}`
+                  : etcVariant === "gravity-drop"
+                    ? `\n  dropHeight={${etcDropHeight}}`
+                    : etcVariant === "ink-bleed" || etcVariant === "bracket-caliper"
+                      ? `\n  effectColor="${etcEffectColor}"`
+                      : "";
+      code = `<ElasticTypingCursor
+  variant="${etcVariant}"
+  theme="${etcTheme}"
+  placeholder="${etcPlaceholder}"
+  backgroundColor="${etcBgColor}"
+  textColor="${etcTextColor}"
+  borderColor="${etcBorderColor}"
+  cursorColor="${etcCursorColor}"${extraProps}
+  fontSize={${etcFontSize}}
+  borderRadius={${etcBorderRadius}}
+  cursorWidth={${etcCursorWidth}}
+  cursorThickness={${etcCursorThickness}}
+  pauseDelay={${etcPauseDelay}}
+  elasticity={${etcElasticity}}
+  autoDemo={${etcAutoDemo}}
 />`;
     } else if (item.name === "camera-choreography-hero") {
       code = `<CameraChoreographyHero
@@ -7253,6 +7383,32 @@ export function ComponentPreviewStage({
     sdsSpeed,
     sdsAllowUpload,
     sdsClickCycle,
+    etcVariant,
+    etcTheme,
+    etcPlaceholder,
+    etcBgColor,
+    etcTextColor,
+    etcCursorColor,
+    etcBorderColor,
+    etcHighlightColor,
+    etcHighlightTextColor,
+    etcParticleColor,
+    etcLaserColor,
+    etcSparkColor,
+    etcEffectColor,
+    etcFontSize,
+    etcBorderRadius,
+    etcPillRadius,
+    etcCursorWidth,
+    etcPauseDelay,
+    etcCursorThickness,
+    etcElasticity,
+    etcParticleCount,
+    etcParticleSize,
+    etcPunchIntensity,
+    etcWaveAmplitude,
+    etcDropHeight,
+    etcAutoDemo,
     onConfiguredCodeChange,
   ]);
 
@@ -7289,10 +7445,25 @@ export function ComponentPreviewStage({
         return;
       }
 
-      // Allow genuine inner scrollables (e.g., modal/drawer/code list inside preview) to scroll themselves
+      // Allow genuine inner scrollables (e.g., variant listbox, modal/drawer/code list inside preview) to scroll themselves
       let cur = e.target as HTMLElement | null;
       while (cur && cur !== canvasEl) {
-        if (cur.tagName === "TEXTAREA") return;
+        if (cur.getAttribute("role") === "listbox") {
+          const canScrollDown = e.deltaY > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1;
+          const canScrollUp = e.deltaY < 0 && cur.scrollTop > 1;
+          if (canScrollDown || canScrollUp) return;
+          e.preventDefault();
+          return;
+        }
+        if (cur.tagName === "TEXTAREA") {
+          if (cur.scrollHeight > cur.clientHeight + 2) {
+            const canScrollDown = e.deltaY > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1;
+            const canScrollUp = e.deltaY < 0 && cur.scrollTop > 1;
+            if (canScrollDown || canScrollUp) return;
+          }
+          cur = cur.parentElement;
+          continue;
+        }
         const st = window.getComputedStyle(cur);
         if ((st.overflowY === "auto" || st.overflowY === "scroll") && cur.scrollHeight > cur.clientHeight + 2) {
           const canScrollDown = e.deltaY > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1;
@@ -7439,8 +7610,8 @@ export function ComponentPreviewStage({
                 aria-haspopup="listbox"
                 aria-expanded={variantMenuOpen}
               >
-                <span className="text-xs font-semibold text-[var(--text-primary)] capitalize tracking-tight">
-                  {currentVariant}
+                <span className="text-xs font-semibold text-[var(--text-primary)] capitalize tracking-tight whitespace-nowrap">
+                  {currentVariant.replace(/-/g, " ")}
                 </span>
                 <span className="text-[10px] font-medium text-[var(--text-muted)] pl-0.5">
                   {currentIndex + 1}/{variants.length}
@@ -7457,7 +7628,8 @@ export function ComponentPreviewStage({
               {variantMenuOpen && (
                 <div
                   role="listbox"
-                  className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 z-30 min-w-[140px] max-h-56 overflow-y-auto rounded-xl p-1 bg-[var(--surface-elevated)] border border-[var(--border)] shadow-xl backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-150"
+                  data-lenis-prevent
+                  className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 z-30 min-w-[184px] max-h-56 overflow-y-auto overscroll-contain rounded-xl p-1 bg-[var(--surface-elevated)] border border-[var(--border)] shadow-xl backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-150"
                 >
                   <div className="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                     Variants ({variants.length})
@@ -7476,14 +7648,14 @@ export function ComponentPreviewStage({
                           setVariantMenuOpen(false);
                         }}
                         className={cn(
-                          "flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs transition-colors text-left cursor-pointer",
+                          "flex items-center justify-between gap-3 w-full px-2.5 py-1.5 rounded-lg text-xs transition-colors text-left cursor-pointer",
                           isSelected
                             ? "bg-[var(--surface-secondary)] text-[var(--text-primary)] font-semibold"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] font-medium"
                         )}
                       >
                         <div className="flex items-center gap-1.5">
-                          <span className="capitalize">{v}</span>
+                          <span className="capitalize whitespace-nowrap">{v.replace(/-/g, " ")}</span>
                         </div>
                         <span className="text-[10px] text-[var(--text-muted)]">
                           {i + 1}
@@ -13721,6 +13893,40 @@ export function ComponentPreviewStage({
             </div>
           )}
 
+          {/* Elastic Typing Cursor */}
+          {item.name === "elastic-typing-cursor" && (
+            <div className={cn("w-full px-4 flex items-center justify-center", showKnobs ? "pt-6 pb-16" : "py-4")}>
+              <ElasticTypingCursor
+                variant={etcVariant}
+                theme={etcTheme}
+                placeholder={etcPlaceholder}
+                backgroundColor={etcBgColor}
+                textColor={etcTextColor}
+                borderColor={etcBorderColor}
+                cursorColor={etcCursorColor}
+                highlightColor={etcHighlightColor}
+                highlightTextColor={etcHighlightTextColor}
+                particleColor={etcParticleColor}
+                laserColor={etcLaserColor}
+                sparkColor={etcSparkColor}
+                effectColor={etcEffectColor}
+                fontSize={etcFontSize}
+                borderRadius={etcBorderRadius}
+                pillRadius={etcPillRadius}
+                cursorWidth={etcCursorWidth}
+                cursorThickness={etcCursorThickness}
+                pauseDelay={etcPauseDelay}
+                elasticity={etcElasticity}
+                particleCount={etcParticleCount}
+                particleSize={etcParticleSize}
+                punchIntensity={etcPunchIntensity}
+                waveAmplitude={etcWaveAmplitude}
+                dropHeight={etcDropHeight}
+                autoDemo={interactive ? etcAutoDemo : true}
+              />
+            </div>
+          )}
+
           {/* Camera Choreography Hero */}
           {item.name === "camera-choreography-hero" && (
             <div className="w-full rounded-lg overflow-hidden border border-[var(--border)]">
@@ -19564,6 +19770,144 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Scroll Damping"><CustomizeSlider value={camHeroDamping} onChange={setCamHeroDamping} min={4} max={16} step={1} /></CustomizeTile>
                 <CustomizeTile label="Runway Length"><CustomizeSlider value={camHeroRunway} onChange={setCamHeroRunway} min={600} max={1400} step={100} formatValue={(v) => `${v}vh`} /></CustomizeTile>
                 <CustomizeTile label="Progress Hairline"><CustomizeSwitch checked={camHeroShowProgress} onChange={setCamHeroShowProgress} label="Show 1px top hairline & act counter" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "elastic-typing-cursor" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={etcVariant}
+                    onChange={(val) => {
+                      applyVariant(val);
+                      onVariantChange?.(val);
+                    }}
+                    options={ELASTIC_CURSOR_VARIANTS.map((v) => v.id)}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Theme">
+                  <CustomizeSelect
+                    value={etcTheme}
+                    onChange={(val) => handleEtcThemeChange(val as "light" | "dark")}
+                    options={["light", "dark"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Placeholder">
+                  <CustomizeInput value={etcPlaceholder} onChange={setEtcPlaceholder} placeholder="Type fast — try 'elephant'..." />
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <CustomizeHexColorPicker value={etcBgColor} onChange={setEtcBgColor} />
+                </CustomizeTile>
+                <CustomizeTile label="Text Color">
+                  <CustomizeHexColorPicker value={etcTextColor} onChange={setEtcTextColor} />
+                </CustomizeTile>
+                <CustomizeTile label="Cursor Color">
+                  <CustomizeHexColorPicker value={etcCursorColor} onChange={setEtcCursorColor} />
+                </CustomizeTile>
+                <CustomizeTile label="Border Color">
+                  <CustomizeHexColorPicker value={etcBorderColor} onChange={setEtcBorderColor} />
+                </CustomizeTile>
+
+                {etcVariant === "elastic-pill" && (
+                  <>
+                    <CustomizeTile label="Highlight Bg">
+                      <CustomizeHexColorPicker value={etcHighlightColor} onChange={setEtcHighlightColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Highlight Text">
+                      <CustomizeHexColorPicker value={etcHighlightTextColor} onChange={setEtcHighlightTextColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Pill Radius">
+                      <CustomizeSlider value={etcPillRadius} onChange={setEtcPillRadius} min={0} max={20} step={1} formatValue={(v) => `${v}px`} />
+                    </CustomizeTile>
+                  </>
+                )}
+
+                {etcVariant === "particle-forge" && (
+                  <>
+                    <CustomizeTile label="Particle Color">
+                      <CustomizeHexColorPicker value={etcParticleColor} onChange={setEtcParticleColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Particle Count">
+                      <CustomizeSlider value={etcParticleCount} onChange={setEtcParticleCount} min={14} max={60} step={2} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Particle Size">
+                      <CustomizeSlider value={etcParticleSize} onChange={setEtcParticleSize} min={0.6} max={2.0} step={0.1} formatValue={(v) => `${v.toFixed(1)}×`} />
+                    </CustomizeTile>
+                  </>
+                )}
+
+                {etcVariant === "laser-etch" && (
+                  <>
+                    <CustomizeTile label="Laser Color">
+                      <CustomizeHexColorPicker value={etcLaserColor} onChange={setEtcLaserColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Spark Color">
+                      <CustomizeHexColorPicker value={etcSparkColor} onChange={setEtcSparkColor} />
+                    </CustomizeTile>
+                  </>
+                )}
+
+                {etcVariant === "paper-engrave" && (
+                  <>
+                    <CustomizeTile label="Deboss Tint">
+                      <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Punch Force">
+                      <CustomizeSlider value={etcPunchIntensity} onChange={setEtcPunchIntensity} min={0} max={2.0} step={0.1} formatValue={(v) => `${v.toFixed(1)}×`} />
+                    </CustomizeTile>
+                  </>
+                )}
+
+                {etcVariant === "ink-bleed" && (
+                  <CustomizeTile label="Ink Bloom">
+                    <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
+                  </CustomizeTile>
+                )}
+
+                {etcVariant === "kinetic-wave" && (
+                  <>
+                    <CustomizeTile label="Wave Color">
+                      <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Wave Height">
+                      <CustomizeSlider value={etcWaveAmplitude} onChange={setEtcWaveAmplitude} min={1.5} max={10} step={0.5} formatValue={(v) => `${v.toFixed(1)}px`} />
+                    </CustomizeTile>
+                  </>
+                )}
+
+                {etcVariant === "gravity-drop" && (
+                  <CustomizeTile label="Drop Height">
+                    <CustomizeSlider value={etcDropHeight} onChange={setEtcDropHeight} min={8} max={36} step={2} formatValue={(v) => `${v}px`} />
+                  </CustomizeTile>
+                )}
+
+                {etcVariant === "bracket-caliper" && (
+                  <CustomizeTile label="Caliper Color">
+                    <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
+                  </CustomizeTile>
+                )}
+
+                <CustomizeTile label="Font Size">
+                  <CustomizeSlider value={etcFontSize} onChange={setEtcFontSize} min={18} max={44} step={2} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Card Radius">
+                  <CustomizeSlider value={etcBorderRadius} onChange={setEtcBorderRadius} min={0} max={28} step={2} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Cursor Width">
+                  <CustomizeSlider value={etcCursorWidth} onChange={setEtcCursorWidth} min={10} max={36} step={2} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Cursor Height">
+                  <CustomizeSlider value={etcCursorThickness} onChange={setEtcCursorThickness} min={2} max={10} step={1} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Pause Delay">
+                  <CustomizeSlider value={etcPauseDelay} onChange={setEtcPauseDelay} min={160} max={900} step={20} formatValue={(v) => `${v}ms`} />
+                </CustomizeTile>
+                <CustomizeTile label="Elasticity">
+                  <CustomizeSlider value={etcElasticity} onChange={setEtcElasticity} min={0.5} max={1.6} step={0.1} formatValue={(v) => `${v.toFixed(1)}×`} />
+                </CustomizeTile>
+                <CustomizeTile label="Auto Demo">
+                  <CustomizeSwitch checked={etcAutoDemo} onChange={setEtcAutoDemo} label="Auto-type 'elephant' demo" />
+                </CustomizeTile>
               </>
             )}
 

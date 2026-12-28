@@ -1736,7 +1736,13 @@ export default function AsteroidBeltPlanet({
         if (drag.rock) {
           const r = root.getBoundingClientRect()
           const now = performance.now()
-          built.drag(e.clientX - r.left, e.clientY - r.top, cssW, cssH, (now - drag.t) / 1000)
+          built.drag(
+            (e.clientX - r.left) * (cssW / Math.max(1, r.width)),
+            (e.clientY - r.top) * (cssH / Math.max(1, r.height)),
+            cssW,
+            cssH,
+            (now - drag.t) / 1000
+          )
           drag.t = now
         } else {
           const step = dragStep(e.clientX - drag.x, e.clientY - drag.y, fling, tiltOffset)
@@ -1761,7 +1767,12 @@ export default function AsteroidBeltPlanet({
       // No text selection or native image drag while throwing things.
       e.preventDefault()
       const r = root.getBoundingClientRect()
-      const rock = built.grab(e.clientX - r.left, e.clientY - r.top, cssW, cssH)
+      const rock = built.grab(
+        (e.clientX - r.left) * (cssW / Math.max(1, r.width)),
+        (e.clientY - r.top) * (cssH / Math.max(1, r.height)),
+        cssW,
+        cssH
+      )
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, rock, t: performance.now() }
       root.setPointerCapture(e.pointerId)
       root.style.cursor = "grabbing"

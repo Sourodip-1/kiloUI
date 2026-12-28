@@ -403,9 +403,11 @@ export function MagneticVeil({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
+    const scaleX = (e.currentTarget.offsetWidth || 1) / (rect.width || 1);
+    const scaleY = (e.currentTarget.offsetHeight || 1) / (rect.height || 1);
     const s = stateRef.current;
-    s.targetX = e.clientX - rect.left;
-    s.targetY = e.clientY - rect.top;
+    s.targetX = (e.clientX - rect.left) * scaleX;
+    s.targetY = (e.clientY - rect.top) * scaleY;
     if (!s.visible) {
       s.x = s.targetX;
       s.y = s.targetY;

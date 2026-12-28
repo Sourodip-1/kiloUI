@@ -108,8 +108,8 @@ export function OscilloscopeStateBar({
 
     const syncSize = () => {
       const rect = canvas.getBoundingClientRect();
-      width = Math.max(120, Math.round(rect.width || 220));
-      height = Math.max(36, Math.round(rect.height || 44));
+      width = Math.max(120, Math.round(canvas.clientWidth || rect.width || 220));
+      height = Math.max(36, Math.round(canvas.clientHeight || rect.height || 44));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);

@@ -379,8 +379,8 @@ export function PendulumWipeHero({
     let alive = true;
     const measure = () => {
       const r = el.getBoundingClientRect();
-      const w = r.width;
-      const h = r.height;
+      const w = el.clientWidth || r.width;
+      const h = el.clientHeight || r.height;
       if (!w || !h) return;
       const g = Math.max(16, Math.min(48, w * 0.034));
       const ctx = document.createElement("canvas").getContext("2d");
@@ -565,8 +565,11 @@ export function PendulumWipeHero({
   }, [menu]);
 
   const local = (e: { clientX: number; clientY: number }): Pt => {
-    const r = rootRef.current!.getBoundingClientRect();
-    return [e.clientX - r.left, e.clientY - r.top];
+    const root = rootRef.current!;
+    const r = root.getBoundingClientRect();
+    const scaleX = (root.clientWidth || 1) / (r.width || 1);
+    const scaleY = (root.clientHeight || 1) / (r.height || 1);
+    return [(e.clientX - r.left) * scaleX, (e.clientY - r.top) * scaleY];
   };
 
   const kick = (dir: number, amount: number) => {

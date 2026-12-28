@@ -121,7 +121,8 @@ export function MagneticGlyphField({
     const resizeField = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = stage.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      const logicalW = stage.clientWidth || rect.width;
+      canvas.width = Math.max(1, Math.floor(logicalW * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
@@ -136,8 +137,8 @@ export function MagneticGlyphField({
       lastTime = now;
 
       const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+      const w = canvas.clientWidth || rect.width;
+      const h = canvas.clientHeight || rect.height;
       if (w > 0 && h > 0) {
         ctx.clearRect(0, 0, w, h);
 
@@ -273,8 +274,10 @@ export function MagneticGlyphField({
         const canvas = canvasRef.current;
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
-        pointerRef.current.x = e.clientX - rect.left;
-        pointerRef.current.y = e.clientY - rect.top;
+        const scaleX = (canvas.clientWidth || 1) / (rect.width || 1);
+        const scaleY = (canvas.clientHeight || 1) / (rect.height || 1);
+        pointerRef.current.x = (e.clientX - rect.left) * scaleX;
+        pointerRef.current.y = (e.clientY - rect.top) * scaleY;
         pointerRef.current.active = true;
       }}
       onPointerLeave={() => {
@@ -285,9 +288,11 @@ export function MagneticGlyphField({
         const canvas = canvasRef.current;
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
+        const scaleX = (canvas.clientWidth || 1) / (rect.width || 1);
+        const scaleY = (canvas.clientHeight || 1) / (rect.height || 1);
         ripplesRef.current.push({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY,
           radius: 0,
           alpha: 1,
         });

@@ -18708,5 +18708,209 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "components:ui"
       }
     ]
+  },
+  "elastic-typing-cursor": {
+    "name": "elastic-typing-cursor",
+    "category": "Forms & Inputs",
+    "title": "Elastic Typing Cursor",
+    "description": "Minimal, multiline-aware typing input with 9 distinct tactile and kinetic animation behaviors — Elastic Pill, Particle Forge, Paper Engrave, Ink Bleed, Gravity Drop, Laser Etch, Kinetic Wave, Bracket Caliper, and Kinetic Squash — with full color, typography, and physics customization.",
+    "variants": [
+      "elastic-pill",
+      "particle-forge",
+      "paper-engrave",
+      "ink-bleed",
+      "gravity-drop",
+      "laser-etch",
+      "kinetic-wave",
+      "bracket-caliper",
+      "kinetic-squash"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "usage": "import { ElasticTypingCursor } from \"@/components/ui/elastic-typing-cursor\";\n\nexport function ElasticTypingCursorDemo() {\n  return (\n    <ElasticTypingCursor\n      variant=\"elastic-pill\"\n      theme=\"light\"\n      backgroundColor=\"#ffffff\"\n      textColor=\"#09090b\"\n      highlightColor=\"#000000\"\n      highlightTextColor=\"#ffffff\"\n      cursorColor=\"#09090b\"\n      laserColor=\"#f97316\"\n      sparkColor=\"#fde047\"\n      particleColor=\"#09090b\"\n      fontSize={28}\n      pauseDelay={420}\n      cursorThickness={4}\n      elasticity={1.0}\n      autoDemo={true}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "ElasticCursorVariant",
+        "defaultValue": "\"elastic-pill\"",
+        "description": "Kinetic / tactile typing animation variant (9 distinct behaviors)."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light (white/paper surface, dark ink) or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "highlightColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Active pill background color for elastic-pill."
+      },
+      {
+        "name": "highlightTextColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Active pill text color for elastic-pill."
+      },
+      {
+        "name": "particleColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Particle color for particle-forge."
+      },
+      {
+        "name": "laserColor",
+        "type": "string",
+        "defaultValue": "\"#f97316\"",
+        "description": "Primary laser beam & thermal glyph flash color for laser-etch."
+      },
+      {
+        "name": "sparkColor",
+        "type": "string",
+        "defaultValue": "\"#fde047\"",
+        "description": "Secondary hot spark core color for laser-etch."
+      },
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Accent/FX color for paper-engrave deboss, ink-bleed ring, kinetic-wave stroke, and bracket-caliper jaws."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "pillRadius",
+        "type": "number",
+        "defaultValue": "8",
+        "description": "Active pill corner radius in px for elastic-pill (0 to 24)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "particleCount",
+        "type": "number",
+        "defaultValue": "34",
+        "description": "Particle count per glyph for particle-forge (12 to 64)."
+      },
+      {
+        "name": "particleSize",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Particle radius multiplier for particle-forge (0.6 to 2.2)."
+      },
+      {
+        "name": "punchIntensity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Physical recoil & deboss ring strength for paper-engrave (0 to 2.0)."
+      },
+      {
+        "name": "waveAmplitude",
+        "type": "number",
+        "defaultValue": "4.6",
+        "description": "Peak wave height in px for kinetic-wave (1.5 to 10)."
+      },
+      {
+        "name": "dropHeight",
+        "type": "number",
+        "defaultValue": "20",
+        "description": "Initial fall height in px for gravity-drop (8 to 36)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount and variant switch until custom text is entered."
+      }
+    ],
+    "tags": [
+      "input",
+      "cursor",
+      "typing",
+      "elastic",
+      "particles",
+      "paper-engrave",
+      "laser",
+      "multiline",
+      "kinetic",
+      "customizable"
+    ],
+    "files": [
+      {
+        "name": "elastic-typing-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

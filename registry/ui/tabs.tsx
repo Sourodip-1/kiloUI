@@ -149,14 +149,16 @@ export function TabsList({
 
     const listRect = list.getBoundingClientRect();
     const triggerRect = activeTrigger.getBoundingClientRect();
+    const scaleX = list.offsetWidth > 0 && listRect.width > 0 ? listRect.width / list.offsetWidth : 1;
+    const scaleY = list.offsetHeight > 0 && listRect.height > 0 ? listRect.height / list.offsetHeight : 1;
     const borderLeft = list.clientLeft || 0;
     const borderTop = list.clientTop || 0;
 
     setIndicatorStyle({
-      left: triggerRect.left - (listRect.left + borderLeft) + list.scrollLeft,
-      top: triggerRect.top - (listRect.top + borderTop) + list.scrollTop,
-      width: triggerRect.width,
-      height: triggerRect.height,
+      left: (triggerRect.left - listRect.left) / scaleX - borderLeft + list.scrollLeft,
+      top: (triggerRect.top - listRect.top) / scaleY - borderTop + list.scrollTop,
+      width: triggerRect.width / scaleX,
+      height: triggerRect.height / scaleY,
     });
   }, []);
 

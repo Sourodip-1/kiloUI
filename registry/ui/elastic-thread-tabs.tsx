@@ -269,9 +269,11 @@ export function ElasticThreadTabs({
     const zone = svgZoneRef.current;
     if (!zone) return;
     const rect = zone.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const midY = rect.height / 2;
+    const scaleX = zone.offsetWidth > 0 && rect.width > 0 ? rect.width / zone.offsetWidth : 1;
+    const scaleY = zone.offsetHeight > 0 && rect.height > 0 ? rect.height / zone.offsetHeight : 1;
+    const x = (e.clientX - rect.left) / scaleX;
+    const y = (e.clientY - rect.top) / scaleY;
+    const midY = (zone.offsetHeight || rect.height) / 2;
 
     if (lastPointerYRef.current !== null) {
       if (

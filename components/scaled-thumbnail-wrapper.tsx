@@ -279,7 +279,8 @@ export function ScaledThumbnailWrapper({
       name === "tear-ticket" ||
       name === "morphing-dock" ||
       name === "sand-file-upload" ||
-      name === "sand-publish-action"
+      name === "sand-publish-action" ||
+      name === "elastic-typing-cursor"
     ) {
       targetBaseWidth = 680;
       targetBaseHeight = 360;

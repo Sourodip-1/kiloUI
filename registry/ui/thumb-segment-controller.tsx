@@ -60,9 +60,10 @@ export function ThumbSegmentController({
     if (activeEl && containerEl) {
       const containerRect = containerEl.getBoundingClientRect();
       const activeRect = activeEl.getBoundingClientRect();
+      const scaleX = containerEl.offsetWidth > 0 && containerRect.width > 0 ? containerRect.width / containerEl.offsetWidth : 1;
       setPillStyle({
-        left: activeRect.left - containerRect.left,
-        width: activeRect.width,
+        left: (activeRect.left - containerRect.left) / scaleX,
+        width: activeRect.width / scaleX,
         ready: true,
       });
     }

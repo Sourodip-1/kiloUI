@@ -164,8 +164,8 @@ export function GrainyGridShader({
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      width = rect.width;
-      height = rect.height;
+      width = canvas.clientWidth || rect.width;
+      height = canvas.clientHeight || rect.height;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -427,9 +427,11 @@ export function GrainyGridShader({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
+    const scaleX = (canvas.clientWidth || 1) / (rect.width || 1);
+    const scaleY = (canvas.clientHeight || 1) / (rect.height || 1);
     mouseRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
       isOver: true,
     };
   };
@@ -447,14 +449,18 @@ export function GrainyGridShader({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const lw = canvas.clientWidth || rect.width;
+    const lh = canvas.clientHeight || rect.height;
+    const scaleX = (lw || 1) / (rect.width || 1);
+    const scaleY = (lh || 1) / (rect.height || 1);
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
 
     ripplesRef.current.push({
       x,
       y,
       radius: 0,
-      maxRadius: Math.max(rect.width, rect.height) * 0.85,
+      maxRadius: Math.max(lw, lh) * 0.85,
       strength: 1.0,
     });
   };

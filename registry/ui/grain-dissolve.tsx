@@ -176,8 +176,8 @@ export function GrainDissolve({
     const build = () => {
       if (!img || !img.naturalWidth) return;
       const rect = el.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
+      w = el.clientWidth || rect.width;
+      h = el.clientHeight || rect.height;
       if (!w || !h) return;
 
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -303,8 +303,8 @@ export function GrainDissolve({
       last = now;
       time = (now - t0) / 1000;
       const rect = el.getBoundingClientRect();
-      const mx = pointer.x - rect.left;
-      const my = pointer.y - rect.top;
+      const mx = (pointer.x - rect.left) * (w / Math.max(1, rect.width));
+      const my = (pointer.y - rect.top) * (h / Math.max(1, rect.height));
       pointer.speed *= Math.exp(-dt * 5);
       const R = Math.min(w, h) * 0.14 * (1 + Math.min(1, pointer.speed / 2500));
       const R2 = R * R;
@@ -381,8 +381,8 @@ export function GrainDissolve({
     const onDown = (e: PointerEvent) => {
       if (reduced) return;
       const r = el.getBoundingClientRect();
-      const mx = e.clientX - r.left;
-      const my = e.clientY - r.top;
+      const mx = (e.clientX - r.left) * (w / Math.max(1, r.width));
+      const my = (e.clientY - r.top) * (h / Math.max(1, r.height));
       if (mx < 0 || my < 0 || mx > w || my > h) return;
       const reach = Math.min(w, h) * 0.45;
       for (let i = 0; i < n; i++) {

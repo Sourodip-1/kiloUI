@@ -300,14 +300,16 @@ export const NotchedNavbar = React.forwardRef<HTMLDivElement, NotchedNavbarProps
 
       const containerRect = container.getBoundingClientRect();
       const activeRect = activeEl.getBoundingClientRect();
+      const scaleX = container.offsetWidth > 0 && containerRect.width > 0 ? containerRect.width / container.offsetWidth : 1;
+      const scaleY = container.offsetHeight > 0 && containerRect.height > 0 ? containerRect.height / container.offsetHeight : 1;
       const borderLeft = container.clientLeft || 0;
       const borderTop = container.clientTop || 0;
 
       setPillRect({
-        left: activeRect.left - (containerRect.left + borderLeft) + container.scrollLeft,
-        top: activeRect.top - (containerRect.top + borderTop) + container.scrollTop,
-        width: activeRect.width,
-        height: activeRect.height,
+        left: (activeRect.left - containerRect.left) / scaleX - borderLeft + container.scrollLeft,
+        top: (activeRect.top - containerRect.top) / scaleY - borderTop + container.scrollTop,
+        width: activeRect.width / scaleX,
+        height: activeRect.height / scaleY,
       });
     }, [targetTab]);
 

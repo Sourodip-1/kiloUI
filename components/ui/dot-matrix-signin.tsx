@@ -161,8 +161,8 @@ export function DotMatrixSignIn({
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
+      width = container.clientWidth || rect.width;
+      height = container.clientHeight || rect.height;
       if (!width || !height) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
@@ -265,10 +265,13 @@ export function DotMatrixSignIn({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!interactive || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
+    const container = containerRef.current;
+    const rect = container.getBoundingClientRect();
+    const scaleX = (container.clientWidth || 1) / (rect.width || 1);
+    const scaleY = (container.clientHeight || 1) / (rect.height || 1);
     pointerRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
       active: true,
     };
   };

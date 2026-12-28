@@ -103,8 +103,8 @@ export function MagneticMeshButton({
 
     const syncSize = () => {
       const rect = btn.getBoundingClientRect();
-      width = Math.max(80, Math.round(rect.width || 220));
-      height = Math.max(36, Math.round(rect.height || 52));
+      width = Math.max(80, Math.round(btn.clientWidth || rect.width || 220));
+      height = Math.max(36, Math.round(btn.clientHeight || rect.height || 52));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -230,8 +230,10 @@ export function MagneticMeshButton({
 
     const onMove = (e: PointerEvent) => {
       const rect = btn.getBoundingClientRect();
-      stateRef.current.px = e.clientX - rect.left;
-      stateRef.current.py = e.clientY - rect.top;
+      const scaleX = (btn.clientWidth || 1) / (rect.width || 1);
+      const scaleY = (btn.clientHeight || 1) / (rect.height || 1);
+      stateRef.current.px = (e.clientX - rect.left) * scaleX;
+      stateRef.current.py = (e.clientY - rect.top) * scaleY;
       stateRef.current.hovered = true;
       wake();
     };
@@ -242,8 +244,10 @@ export function MagneticMeshButton({
     const onDown = (e: PointerEvent) => {
       if (!rippleOnClick) return;
       const rect = btn.getBoundingClientRect();
-      stateRef.current.rx = e.clientX - rect.left;
-      stateRef.current.ry = e.clientY - rect.top;
+      const scaleX = (btn.clientWidth || 1) / (rect.width || 1);
+      const scaleY = (btn.clientHeight || 1) / (rect.height || 1);
+      stateRef.current.rx = (e.clientX - rect.left) * scaleX;
+      stateRef.current.ry = (e.clientY - rect.top) * scaleY;
       stateRef.current.rippleAge = 0;
       wake();
     };
