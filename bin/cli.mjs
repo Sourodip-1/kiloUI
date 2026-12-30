@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.52.0";
+const VERSION = "1.53.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -348,6 +348,13 @@ const COMPONENT_ALIASES = {
   "cord": "pull-cord",
   "zipper-reveal": "zipper-reveal",
   "zipper": "zipper-reveal",
+  "wave-reveal": "wave-reveal",
+  "beui-wave-reveal": "wave-reveal",
+  "noise-reveal": "noise-reveal",
+  "fancy-noise-reveal": "noise-reveal",
+  "audio-geometry": "audio-geometry",
+  "optical-budget": "optical-budget",
+  "intent-map": "intent-map",
   "neon-script-partners": "neon-script-partners",
   "script-partners": "neon-script-partners",
   "subject-depth-stage": "subject-depth-stage",
@@ -441,7 +448,7 @@ const COMPANION_FILES = {
 
 // Peer dependencies by component keywords or names
 const COMPONENT_DEPS = {
-  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck", "ferrofluid-sculpture", "holographic-terrain", "noel-snow-auth", "camera-choreography-hero"],
+  three: ["contour-tide", "liquid-metal-background", "liquid-metal", "ethereal-smoke-shader", "grainy-grid-shader", "grainy-horizon-shader", "morph-node-ring", "glass-reveal", "prismatic-slats-bg", "asteroid-belt-planet", "lanyard", "liquid-orbit", "3d-ai-mascot", "cosmic-phenomenon", "conveyor-marquee", "tactile-spec-rail", "tactile-command-deck", "ferrofluid-sculpture", "holographic-terrain", "noel-snow-auth", "camera-choreography-hero", "noise-reveal"],
   "cannon-es": ["conveyor-marquee", "tactile-spec-rail", "tactile-command-deck"],
   gsap: ["window-grid", "scatter-list"],
   "@gsap/react": ["window-grid", "scatter-list"],
@@ -477,7 +484,7 @@ const COMPONENT_DEPS = {
     "marketplace-tabs", "searchable-picker-modal", "inspector-detail-drawer",
     "orchid-dusk-arch-card", "protocol-runtime-cards", "token-comparison-card",
     "dynamic-bento-grid", "smooth-scroll-provider", "ghost-accordion", "collapsible-cards", "dither-music-player",
-    "citation-stack", "revision-lens", "entity-deck", "token-gauge", "approval-gate", "section-rail", "avatar-group", "source-stack", "radial-bloom-menu", "morph-product-card", "morph-action-button", "equation-synthesis-hero", "camera-choreography-hero"
+    "citation-stack", "revision-lens", "entity-deck", "token-gauge", "approval-gate", "section-rail", "avatar-group", "source-stack", "radial-bloom-menu", "morph-product-card", "morph-action-button", "equation-synthesis-hero", "camera-choreography-hero", "wave-reveal"
   ]
 };
 

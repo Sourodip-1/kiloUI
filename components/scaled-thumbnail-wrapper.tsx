@@ -280,6 +280,8 @@ export function ScaledThumbnailWrapper({
       name === "morphing-dock" ||
       name === "sand-file-upload" ||
       name === "sand-publish-action" ||
+      category === "Typing Cursor" ||
+      category === "Labs" ||
       name === "elastic-typing-cursor"
     ) {
       targetBaseWidth = 680;
@@ -300,6 +302,8 @@ export function ScaledThumbnailWrapper({
       name === "magnetic-app-dock" ||
       name === "elastic-rubber-slider" ||
       name === "specular-flip-card" ||
+      name === "wave-reveal" ||
+      name === "noise-reveal" ||
       name === "liquid-drag" ||
       name === "peel-sticker" ||
       name === "ink-stamp" ||

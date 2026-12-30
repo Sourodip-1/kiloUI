@@ -12,6 +12,7 @@ const ALLOWED_CATEGORIES = new Set([
   "Overlays",
   "Mobile App",
   "Backgrounds & Shaders",
+  "Typing Cursor",
   "Other",
 ]);
 

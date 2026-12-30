@@ -12,7 +12,12 @@ export type ElasticCursorVariant =
   | "laser-etch"
   | "kinetic-wave"
   | "bracket-caliper"
-  | "kinetic-squash";
+  | "kinetic-squash"
+  | "lineart-sketch"
+  | "split-flap"
+  | "cipher-decode"
+  | "tape-label"
+  | "echo-ripple";
 
 export const ELASTIC_CURSOR_VARIANTS: {
   id: ElasticCursorVariant;
@@ -27,6 +32,11 @@ export const ELASTIC_CURSOR_VARIANTS: {
   { id: "kinetic-wave", label: "Kinetic Wave" },
   { id: "bracket-caliper", label: "Bracket Caliper" },
   { id: "kinetic-squash", label: "Kinetic Squash" },
+  { id: "lineart-sketch", label: "Lineart Sketch" },
+  { id: "split-flap", label: "Split-Flap" },
+  { id: "cipher-decode", label: "Cipher Decode" },
+  { id: "tape-label", label: "Tape Label" },
+  { id: "echo-ripple", label: "Echo Ripple" },
 ];
 
 export interface ElasticTypingCursorProps {
@@ -82,6 +92,8 @@ export interface ElasticTypingCursorProps {
   waveAmplitude?: number;
   /** Initial fall height in px for `gravity-drop` (8 to 36). */
   dropHeight?: number;
+  /** Outline stroke weight in px for `lineart-sketch` (0.5 to 2.5). */
+  strokeWidth?: number;
   /** Automatically type a short demo ("elephant") on mount & variant switch until custom text is entered. */
   autoDemo?: boolean;
   /** Optional controlled value. */
@@ -122,11 +134,31 @@ interface Particle {
 }
 
 interface RingFx {
-  kind: "deboss" | "ink";
+  kind: "deboss" | "ink" | "echo";
   x: number;
   y: number;
   r: number;
   maxR: number;
+  life: number;
+  maxLife: number;
+  delay?: number;
+}
+
+interface LineartFx {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  edges: { dx: number; dy: number }[];
+  life: number;
+  maxLife: number;
+}
+
+interface SeamFx {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
   life: number;
   maxLife: number;
 }
@@ -162,7 +194,57 @@ const PER_CHAR_VARIANTS = new Set<ElasticCursorVariant>([
   "laser-etch",
   "kinetic-wave",
   "kinetic-squash",
+  "lineart-sketch",
+  "split-flap",
+  "cipher-decode",
+  "echo-ripple",
 ]);
+
+const CIPHER_FRAMES = ["⠋", "⠸", "⠦"] as const;
+
+function CipherGlyph({
+  char,
+  color,
+  accentColor,
+}: {
+  char: string;
+  color: string;
+  accentColor: string;
+}) {
+  const [frame, setFrame] = React.useState(0);
+  React.useEffect(() => {
+    const t1 = setTimeout(() => setFrame(1), 50);
+    const t2 = setTimeout(() => setFrame(2), 100);
+    const t3 = setTimeout(() => setFrame(3), 150);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
+
+  if (frame < 3) {
+    return (
+      <span
+        className="inline-block font-mono"
+        style={{ color: accentColor, opacity: 0.72 }}
+      >
+        {CIPHER_FRAMES[frame]}
+      </span>
+    );
+  }
+  return (
+    <motion.span
+      className="inline-block"
+      initial={{ opacity: 0.55 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.12 }}
+      style={{ color }}
+    >
+      {char}
+    </motion.span>
+  );
+}
 
 /** Convert #rgb, #rrggbb, #rrggbbaa, or rgb()/rgba() string to rgba() with custom alpha. */
 function hexToRgba(color: string, alpha: number): string {
@@ -272,6 +354,96 @@ function fallbackGrid(w: number, h: number, count: number): { dx: number; dy: nu
   return pts;
 }
 
+/** Extract contour edge pixels from a glyph for pen-plotter lineart tracing. */
+function sampleGlyphEdges(
+  char: string,
+  font: string,
+  width: number,
+  height: number,
+  maxPts = 52
+): { dx: number; dy: number }[] {
+  const safeW = Math.max(8, Math.ceil(width));
+  const safeH = Math.max(12, Math.ceil(height));
+  if (typeof document === "undefined" || !char.trim()) return [];
+
+  try {
+    if (!sharedSampleCanvas) {
+      sharedSampleCanvas = document.createElement("canvas");
+    }
+    const pad = 4;
+    const cw = safeW + pad * 2;
+    const ch = safeH + pad * 2;
+    sharedSampleCanvas.width = cw;
+    sharedSampleCanvas.height = ch;
+
+    const ctx = sharedSampleCanvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return [];
+
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.font = font;
+    ctx.fillStyle = "#000";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+    ctx.fillText(char, cw / 2, ch / 2 + 1);
+
+    const img = ctx.getImageData(0, 0, cw, ch).data;
+    const alphaAt = (x: number, y: number) =>
+      x < 0 || y < 0 || x >= cw || y >= ch ? 0 : img[(y * cw + x) * 4 + 3];
+
+    const edges: { dx: number; dy: number }[] = [];
+    for (let y = 0; y < ch; y += 2) {
+      for (let x = 0; x < cw; x += 2) {
+        if (alphaAt(x, y) > 90) {
+          const isEdge =
+            alphaAt(x - 2, y) <= 90 ||
+            alphaAt(x + 2, y) <= 90 ||
+            alphaAt(x, y - 2) <= 90 ||
+            alphaAt(x, y + 2) <= 90;
+          if (isEdge) {
+            edges.push({ dx: x - pad, dy: y - pad });
+          }
+        }
+      }
+    }
+
+    if (edges.length < 4) return [];
+
+    // Order contour points via greedy nearest-neighbor for smooth pen-plotter drawing
+    const ordered: { dx: number; dy: number }[] = [edges[0]];
+    const used = new Uint8Array(edges.length);
+    used[0] = 1;
+    let cur = edges[0];
+    while (ordered.length < edges.length) {
+      let bestIdx = -1;
+      let bestD = Infinity;
+      for (let i = 0; i < edges.length; i++) {
+        if (used[i]) continue;
+        const dx = edges[i].dx - cur.dx;
+        const dy = edges[i].dy - cur.dy;
+        const d = dx * dx + dy * dy;
+        if (d < bestD) {
+          bestD = d;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx === -1) break;
+      used[bestIdx] = 1;
+      cur = edges[bestIdx];
+      ordered.push(cur);
+    }
+
+    if (ordered.length <= maxPts) return ordered;
+    const step = ordered.length / maxPts;
+    const sampled: { dx: number; dy: number }[] = [];
+    for (let i = 0; i < maxPts; i++) {
+      sampled.push(ordered[Math.min(ordered.length - 1, Math.floor(i * step))]);
+    }
+    return sampled;
+  } catch {
+    return [];
+  }
+}
+
 export function ElasticTypingCursor({
   variant = "elastic-pill",
   placeholder = "Type fast — try 'elephant'...",
@@ -299,6 +471,7 @@ export function ElasticTypingCursor({
   punchIntensity = 1.0,
   waveAmplitude = 4.6,
   dropHeight = 20,
+  strokeWidth = 1.1,
   autoDemo = true,
   value: controlledValue,
   onChange,
@@ -386,11 +559,25 @@ export function ElasticTypingCursor({
   const particleCountRef = React.useRef<number>(particleCount);
   const particleSizeRef = React.useRef<number>(particleSize);
   const punchIntensityRef = React.useRef<number>(punchIntensity);
+  const strokeWidthRef = React.useRef<number>(strokeWidth);
 
   // Canvas FX queues + on-demand RAF handle
   const particlesRef = React.useRef<Particle[]>([]);
   const ringsRef = React.useRef<RingFx[]>([]);
   const beamsRef = React.useRef<BeamFx[]>([]);
+  const lineartsRef = React.useRef<LineartFx[]>([]);
+  const seamsRef = React.useRef<SeamFx[]>([]);
+  const guideRef = React.useRef<{ active: boolean; y: number; h: number }>({
+    active: false,
+    y: 0,
+    h: 36,
+  });
+  const wasTypingRef = React.useRef<boolean>(false);
+  const lastCaretRef = React.useRef<{ x: number; y: number; h: number }>({
+    x: 0,
+    y: 0,
+    h: 36,
+  });
   const waveRef = React.useRef<WaveState>({
     active: false,
     startX: 0,
@@ -430,7 +617,8 @@ export function ElasticTypingCursor({
     particleCountRef.current = particleCount;
     particleSizeRef.current = particleSize;
     punchIntensityRef.current = punchIntensity;
-  }, [cursorThickness, cursorWidth, particleCount, particleSize, punchIntensity]);
+    strokeWidthRef.current = strokeWidth;
+  }, [cursorThickness, cursorWidth, particleCount, particleSize, punchIntensity, strokeWidth]);
 
   const springConfig = React.useMemo(
     () => ({
@@ -662,15 +850,20 @@ export function ElasticTypingCursor({
     }
     beamsRef.current = nextBeams;
 
-    // 2. Rings (paper-engrave deboss & ink-bleed absorption)
+    // 2. Rings (paper-engrave deboss, ink-bleed absorption & echo-ripple hairlines)
     const nextRings: RingFx[] = [];
     const light = isLightRef.current;
     const fxColor = effectColorRef.current;
     const pStrength = punchIntensityRef.current;
     for (const rg of ringsRef.current) {
       rg.life += dt;
-      if (rg.life < rg.maxLife) {
-        const p = rg.life / rg.maxLife;
+      if (rg.delay && rg.life < rg.delay) {
+        nextRings.push(rg);
+        continue;
+      }
+      const activeLife = rg.life - (rg.delay ?? 0);
+      if (activeLife < rg.maxLife) {
+        const p = activeLife / rg.maxLife;
         const ease = 1 - Math.pow(1 - p, 3);
         const rad = rg.r + (rg.maxR - rg.r) * ease;
         const alpha = (1 - p) * (1 - p);
@@ -691,6 +884,12 @@ export function ElasticTypingCursor({
             : `rgba(255,255,255,${(0.14 * alpha).toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
+        } else if (rg.kind === "echo") {
+          ctx.beginPath();
+          ctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = hexToRgba(fxColor, 0.42 * alpha);
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
         } else {
           ctx.beginPath();
           ctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2);
@@ -702,6 +901,122 @@ export function ElasticTypingCursor({
       }
     }
     ringsRef.current = nextRings;
+
+    // 2b. Lineart sketch drafting guides, boxes & pen-plotter contour strokes
+    const guide = guideRef.current;
+    if (variantRef.current === "lineart-sketch" && guide.active) {
+      ctx.save();
+      ctx.strokeStyle = hexToRgba(fxColor, 0.16);
+      ctx.lineWidth = 0.75;
+      ctx.setLineDash([3, 4]);
+      const capY = guide.y + 4;
+      const baseY = guide.y + guide.h - 4;
+      ctx.beginPath();
+      ctx.moveTo(0, capY);
+      ctx.lineTo(w, capY);
+      ctx.moveTo(0, baseY);
+      ctx.lineTo(w, baseY);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const nextLinearts: LineartFx[] = [];
+    const lw = Math.max(0.5, Math.min(2.5, strokeWidthRef.current));
+    for (const la of lineartsRef.current) {
+      la.life += dt;
+      if (la.life < la.maxLife) {
+        const drawP = Math.min(1, la.life / 0.22);
+        const fade = la.life < 0.22 ? 1 : Math.max(0, 1 - (la.life - 0.22) / (la.maxLife - 0.22));
+        ctx.save();
+
+        // Drafting bounding box + 5px overshooting corner crosshairs
+        const bx = la.x - 1;
+        const by = la.y + 1;
+        const bw = la.w + 2;
+        const bh = la.h - 2;
+        ctx.strokeStyle = hexToRgba(fxColor, 0.28 * fade);
+        ctx.lineWidth = 0.75;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        const ch = 4.5;
+        ctx.strokeStyle = hexToRgba(fxColor, 0.52 * fade);
+        ctx.beginPath();
+        // top-left
+        ctx.moveTo(bx - ch, by);
+        ctx.lineTo(bx + ch, by);
+        ctx.moveTo(bx, by - ch);
+        ctx.lineTo(bx, by + ch);
+        // top-right
+        ctx.moveTo(bx + bw - ch, by);
+        ctx.lineTo(bx + bw + ch, by);
+        ctx.moveTo(bx + bw, by - ch);
+        ctx.lineTo(bx + bw, by + ch);
+        // bottom-left
+        ctx.moveTo(bx - ch, by + bh);
+        ctx.lineTo(bx + ch, by + bh);
+        ctx.moveTo(bx, by + bh - ch);
+        ctx.lineTo(bx, by + bh + ch);
+        // bottom-right
+        ctx.moveTo(bx + bw - ch, by + bh);
+        ctx.lineTo(bx + bw + ch, by + bh);
+        ctx.moveTo(bx + bw, by + bh - ch);
+        ctx.lineTo(bx + bw, by + bh + ch);
+        ctx.stroke();
+
+        // Progressive pen-plotter contour stroke
+        if (la.edges.length > 1) {
+          const limit = Math.max(2, Math.floor(la.edges.length * drawP));
+          ctx.strokeStyle = hexToRgba(fxColor, 0.85 * fade);
+          ctx.lineWidth = Math.max(0.7, lw * 0.9);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          let prev = la.edges[0];
+          ctx.moveTo(la.x + prev.dx, la.y + prev.dy);
+          for (let i = 1; i < limit; i++) {
+            const pt = la.edges[i];
+            const dist = Math.hypot(pt.dx - prev.dx, pt.dy - prev.dy);
+            if (dist <= 6.5) {
+              ctx.lineTo(la.x + pt.dx, la.y + pt.dy);
+            } else {
+              ctx.moveTo(la.x + pt.dx, la.y + pt.dy);
+            }
+            prev = pt;
+          }
+          ctx.stroke();
+
+          // Pen-tip dot while drawing
+          if (drawP < 1) {
+            ctx.fillStyle = fxColor;
+            ctx.beginPath();
+            ctx.arc(la.x + prev.dx, la.y + prev.dy, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+        nextLinearts.push(la);
+      }
+    }
+    lineartsRef.current = nextLinearts;
+
+    // 2c. Seam / guillotine cut flash lines (split-flap hinge & tape-label snip)
+    const nextSeams: SeamFx[] = [];
+    for (const sm of seamsRef.current) {
+      sm.life += dt;
+      if (sm.life < sm.maxLife) {
+        const t = 1 - sm.life / sm.maxLife;
+        ctx.save();
+        ctx.strokeStyle = hexToRgba(fxColor, 0.72 * t);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sm.x0, sm.y0);
+        ctx.lineTo(sm.x1, sm.y1);
+        ctx.stroke();
+        ctx.restore();
+        nextSeams.push(sm);
+      }
+    }
+    seamsRef.current = nextSeams;
 
     // 3. Particles (particle-forge homing/shatter, paper-engrave specks, laser-etch sparks)
     const nextParticles: Particle[] = [];
@@ -783,6 +1098,9 @@ export function ElasticTypingCursor({
       beamsRef.current.length > 0 ||
       ringsRef.current.length > 0 ||
       particlesRef.current.length > 0 ||
+      lineartsRef.current.length > 0 ||
+      seamsRef.current.length > 0 ||
+      (variantRef.current === "lineart-sketch" && guideRef.current.active) ||
       waveStillAnimating;
 
     if (keepRunning) {
@@ -951,6 +1269,55 @@ export function ElasticTypingCursor({
           });
         }
         ensureRaf();
+      } else if (activeVariant === "lineart-sketch" && eventType === "insert" && char.trim()) {
+        const computedFont = measureRef.current
+          ? getComputedStyle(measureRef.current).font
+          : `500 ${fontSize}px sans-serif`;
+        const edges = sampleGlyphEdges(char, computedFont, rect.w, rect.h, 54);
+        lineartsRef.current.push({
+          x: rect.x,
+          y: rect.y,
+          w: rect.w,
+          h: rect.h,
+          edges,
+          life: 0,
+          maxLife: 0.42,
+        });
+        ensureRaf();
+      } else if (activeVariant === "split-flap" && eventType === "insert" && char.trim()) {
+        const midY = rect.y + rect.h * 0.52;
+        seamsRef.current.push({
+          x0: rect.x - 2,
+          y0: midY,
+          x1: rect.x + rect.w + 2,
+          y1: midY,
+          life: 0,
+          maxLife: 0.18,
+        });
+        ensureRaf();
+      } else if (activeVariant === "echo-ripple" && eventType === "insert" && char.trim()) {
+        ringsRef.current.push(
+          {
+            kind: "echo",
+            x: cx,
+            y: cy,
+            r: 4,
+            maxR: 26,
+            life: 0,
+            maxLife: 0.36,
+          },
+          {
+            kind: "echo",
+            x: cx,
+            y: cy,
+            r: 3,
+            maxR: 18,
+            life: 0,
+            maxLife: 0.32,
+            delay: 0.06,
+          }
+        );
+        ensureRaf();
       }
     },
     [ensureRaf, fontSize]
@@ -994,6 +1361,10 @@ export function ElasticTypingCursor({
     particlesRef.current = [];
     ringsRef.current = [];
     beamsRef.current = [];
+    lineartsRef.current = [];
+    seamsRef.current = [];
+    guideRef.current.active = false;
+    wasTypingRef.current = false;
     setRecentChars([]);
     for (const t of pruneTimersRef.current.values()) clearTimeout(t);
     pruneTimersRef.current.clear();
@@ -1181,15 +1552,39 @@ export function ElasticTypingCursor({
       wave.targetAmp = 0;
     }
 
+    // Track guillotine cut-flash for tape-label on typing -> idle transition
+    if (variant === "tape-label" && wasTypingRef.current && !isTyping) {
+      const lc = lastCaretRef.current;
+      seamsRef.current.push({
+        x0: lc.x + 5,
+        y0: Math.max(0, lc.y - 4),
+        x1: lc.x + 5,
+        y1: lc.y + lc.h + 4,
+        life: 0,
+        maxLife: 0.16,
+      });
+      ensureRaf();
+    }
+    wasTypingRef.current = isTyping;
+    lastCaretRef.current = { x: caretX, y: caretY, h: lineHeight };
+
+    // Update lineart-sketch ruler guide state
+    if (variant === "lineart-sketch" && isTyping) {
+      guideRef.current = { active: true, y: caretY, h: lineHeight };
+      ensureRaf();
+    } else {
+      guideRef.current.active = false;
+    }
+
     if (isTyping && lines.length > 0) {
       const activeLine = lines[lines.length - 1];
-      if (variant === "elastic-pill") {
+      if (variant === "elastic-pill" || variant === "tape-label") {
         setStaticRects(lines.slice(0, -1));
         pillLeft.set(Math.max(0, activeLine.left - padX));
         pillTop.set(activeLine.top - 2);
         pillWidth.set(activeLine.width + padX * 2);
         pillHeight.set(activeLine.height + 4);
-        pillRadiusMv.set(pillRadius);
+        pillRadiusMv.set(variant === "tape-label" ? 2 : pillRadius);
       } else if (variant === "bracket-caliper") {
         setStaticRects([]);
         pillLeft.set(Math.max(0, activeLine.left - 7));
@@ -1501,6 +1896,64 @@ export function ElasticTypingCursor({
           </motion.span>
         );
       }
+      case "lineart-sketch": {
+        const sw = Math.max(0.5, Math.min(2.5, strokeWidth));
+        return (
+          <motion.span
+            key={entry.key}
+            className="inline-block"
+            style={{
+              WebkitTextStroke: `${sw}px ${resolvedEffect}`,
+              paintOrder: "stroke fill",
+            }}
+            initial={{ color: hexToRgba(resolvedText, 0), opacity: 0.92 }}
+            animate={{
+              color: [hexToRgba(resolvedText, 0), hexToRgba(resolvedText, 0.15), resolvedText],
+              opacity: 1,
+            }}
+            transition={{ duration: 0.34, times: [0, 0.55, 1], ease: "easeOut" }}
+          >
+            {char}
+          </motion.span>
+        );
+      }
+      case "split-flap":
+        return (
+          <motion.span
+            key={entry.key}
+            className="inline-block"
+            style={{
+              transformPerspective: 420,
+              transformOrigin: "center 52%",
+            }}
+            initial={{ rotateX: -82, opacity: 0.25 }}
+            animate={{ rotateX: [-82, 10, 0], opacity: 1 }}
+            transition={{ duration: 0.24, times: [0, 0.7, 1], ease: "easeOut" }}
+          >
+            {char}
+          </motion.span>
+        );
+      case "cipher-decode":
+        return (
+          <CipherGlyph
+            key={entry.key}
+            char={char}
+            color={resolvedText}
+            accentColor={resolvedEffect}
+          />
+        );
+      case "echo-ripple":
+        return (
+          <motion.span
+            key={entry.key}
+            className="inline-block"
+            initial={{ scale: 0.92, opacity: 0.35 }}
+            animate={{ scale: [0.92, 1.03, 1], opacity: 1 }}
+            transition={{ duration: 0.24, times: [0, 0.65, 1], ease: "easeOut" }}
+          >
+            {char}
+          </motion.span>
+        );
       default:
         return char;
     }
@@ -1568,13 +2021,14 @@ export function ElasticTypingCursor({
             </div>
           )}
 
-          {/* Clipped exact-color highlight overlays for previous wrapped lines in elastic-pill */}
-          {variant === "elastic-pill" &&
+          {/* Clipped exact-color highlight overlays for previous wrapped lines in elastic-pill & tape-label */}
+          {(variant === "elastic-pill" || variant === "tape-label") &&
             staticRects.map((r, i) => {
               const top = Math.max(0, r.top - 2);
               const right = Math.max(0, stageSize.w - (r.left + r.width + 5));
               const bottom = Math.max(0, stageSize.h - (r.top + r.height + 2));
               const left = Math.max(0, r.left - 5);
+              const rRad = variant === "tape-label" ? 2 : pillRadius;
               return (
                 <div
                   key={i}
@@ -1584,7 +2038,7 @@ export function ElasticTypingCursor({
                     fontSize,
                     backgroundColor: resolvedHighlightBg,
                     color: resolvedHighlightText,
-                    clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round ${pillRadius}px)`,
+                    clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round ${rRad}px)`,
                   }}
                 >
                   {text}
@@ -1592,7 +2046,7 @@ export function ElasticTypingCursor({
               );
             })}
 
-          {/* High-DPI Canvas FX Layer (particles, deboss rings, ink bleed, laser beam, live wave) */}
+          {/* High-DPI Canvas FX Layer (particles, deboss rings, ink bleed, laser beam, lineart, seams, echo, wave) */}
           <canvas
             ref={canvasRef}
             aria-hidden="true"
@@ -1600,7 +2054,7 @@ export function ElasticTypingCursor({
           />
 
           {/* Variant-specific DOM cursor / highlight */}
-          {variant === "elastic-pill" && (
+          {(variant === "elastic-pill" || variant === "tape-label") && (
             <motion.div
               aria-hidden="true"
               className={`absolute inset-0 z-10 pointer-events-none ${sharedTextClass}`}
@@ -1756,10 +2210,110 @@ export function ElasticTypingCursor({
             </motion.div>
           )}
 
+          {variant === "lineart-sketch" && (
+            <motion.div
+              aria-hidden="true"
+              className="absolute pointer-events-none z-10"
+              style={{
+                left: pillLeft,
+                top: pillTop,
+                width: pillWidth,
+                height: Math.max(1.5, cursorThickness * 0.6),
+                backgroundColor: resolvedCursor,
+              }}
+              animate={{
+                opacity: showIdleBlink ? [0.35, 1, 0.35] : 1,
+              }}
+              transition={{
+                opacity: {
+                  duration: 1.4,
+                  repeat: showIdleBlink ? Infinity : 0,
+                  ease: "easeInOut",
+                },
+              }}
+            >
+              <span
+                className="absolute left-0 bottom-0 w-[1px] h-[10px]"
+                style={{ backgroundColor: resolvedEffect }}
+              />
+            </motion.div>
+          )}
+
+          {variant === "split-flap" && (
+            <motion.div
+              key={`flap-${keyPulse}`}
+              aria-hidden="true"
+              className="absolute pointer-events-none z-10 flex flex-col justify-between gap-[1px]"
+              style={{
+                left: pillLeft,
+                top: pillTop,
+                width: pillWidth,
+                height: Math.max(5, cursorThickness + 2),
+              }}
+              initial={keyPulse > 0 ? { scaleY: 0.45 } : false}
+              animate={{
+                scaleY: 1,
+                opacity: showIdleBlink ? [0.35, 1, 0.35] : 1,
+              }}
+              transition={{
+                scaleY: { duration: 0.14, ease: "easeOut" },
+                opacity: {
+                  duration: 1.4,
+                  repeat: showIdleBlink ? Infinity : 0,
+                  ease: "easeInOut",
+                },
+              }}
+            >
+              <span
+                className="w-full flex-1 rounded-[1px]"
+                style={{ backgroundColor: resolvedCursor }}
+              />
+              <span
+                className="w-full flex-1 rounded-[1px]"
+                style={{ backgroundColor: resolvedCursor }}
+              />
+            </motion.div>
+          )}
+
+          {variant === "cipher-decode" && (
+            <motion.div
+              aria-hidden="true"
+              className="absolute pointer-events-none z-10 flex items-center gap-[3px]"
+              style={{
+                left: pillLeft,
+                top: pillTop,
+                height: Math.max(4, cursorThickness),
+              }}
+              animate={{
+                opacity: showIdleBlink ? [0.35, 1, 0.35] : 1,
+              }}
+              transition={{
+                opacity: {
+                  duration: 1.4,
+                  repeat: showIdleBlink ? Infinity : 0,
+                  ease: "easeInOut",
+                },
+              }}
+            >
+              {[0, 1, 2].map((dot) => (
+                <span
+                  key={dot}
+                  className="rounded-full"
+                  style={{
+                    width: Math.max(3, cursorThickness * 0.9),
+                    height: Math.max(3, cursorThickness * 0.9),
+                    backgroundColor: dot === 1 && isTyping ? resolvedEffect : resolvedCursor,
+                  }}
+                />
+              ))}
+            </motion.div>
+          )}
+
           {(variant === "particle-forge" ||
             variant === "ink-bleed" ||
             variant === "gravity-drop" ||
-            variant === "kinetic-squash") && (
+            variant === "kinetic-squash" ||
+            variant === "echo-ripple") && (
             <motion.div
               aria-hidden="true"
               className="absolute pointer-events-none z-10"

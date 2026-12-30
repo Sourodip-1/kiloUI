@@ -25,6 +25,8 @@ export interface RegistryItemMeta {
     | "Media & Layout"
     | "Backgrounds & Shaders"
     | "Cursors"
+    | "Typing Cursor"
+    | "Labs"
     | "Mobile App";
   title: string;
   description: string;
@@ -18711,31 +18713,36 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
   },
   "elastic-typing-cursor": {
     "name": "elastic-typing-cursor",
-    "category": "Forms & Inputs",
-    "title": "Elastic Typing Cursor",
-    "description": "Minimal, multiline-aware typing input with 9 distinct tactile and kinetic animation behaviors — Elastic Pill, Particle Forge, Paper Engrave, Ink Bleed, Gravity Drop, Laser Etch, Kinetic Wave, Bracket Caliper, and Kinetic Squash — with full color, typography, and physics customization.",
+    "category": "Typing Cursor",
+    "title": "Elastic Pill Cursor",
+    "description": "Thick horizontal typing cursor that stretches into an exact-color clip-path highlight pill across the active typing burst and elastically shrinks back on pause.",
     "variants": [
-      "elastic-pill",
-      "particle-forge",
-      "paper-engrave",
-      "ink-bleed",
-      "gravity-drop",
-      "laser-etch",
-      "kinetic-wave",
-      "bracket-caliper",
-      "kinetic-squash"
+      "light",
+      "dark"
     ],
     "dependencies": [
       "motion"
     ],
     "registryDependencies": [],
-    "usage": "import { ElasticTypingCursor } from \"@/components/ui/elastic-typing-cursor\";\n\nexport function ElasticTypingCursorDemo() {\n  return (\n    <ElasticTypingCursor\n      variant=\"elastic-pill\"\n      theme=\"light\"\n      backgroundColor=\"#ffffff\"\n      textColor=\"#09090b\"\n      highlightColor=\"#000000\"\n      highlightTextColor=\"#ffffff\"\n      cursorColor=\"#09090b\"\n      laserColor=\"#f97316\"\n      sparkColor=\"#fde047\"\n      particleColor=\"#09090b\"\n      fontSize={28}\n      pauseDelay={420}\n      cursorThickness={4}\n      elasticity={1.0}\n      autoDemo={true}\n    />\n  );\n}",
+    "usage": "import { ElasticTypingCursor } from \"@/components/ui/elastic-typing-cursor\";\n\nexport function ElasticPillCursorDemo() {\n  return (\n    <ElasticTypingCursor\n      theme=\"light\"\n      backgroundColor=\"#ffffff\"\n      textColor=\"#09090b\"\n      highlightColor=\"#000000\"\n      highlightTextColor=\"#ffffff\"\n    />\n  );\n}",
     "props": [
       {
-        "name": "variant",
-        "type": "ElasticCursorVariant",
-        "defaultValue": "\"elastic-pill\"",
-        "description": "Kinetic / tactile typing animation variant (9 distinct behaviors)."
+        "name": "highlightColor",
+        "type": "string",
+        "defaultValue": "\"#000000\"",
+        "description": "Active highlight pill background color."
+      },
+      {
+        "name": "highlightTextColor",
+        "type": "string",
+        "defaultValue": "\"#ffffff\"",
+        "description": "Active highlight pill text color."
+      },
+      {
+        "name": "pillRadius",
+        "type": "number",
+        "defaultValue": "8",
+        "description": "Active pill corner radius in px (0 to 24)."
       },
       {
         "name": "placeholder",
@@ -18747,7 +18754,7 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "name": "theme",
         "type": "\"light\" | \"dark\"",
         "defaultValue": "\"light\"",
-        "description": "Color theme preset: light (white/paper surface, dark ink) or dark."
+        "description": "Color theme preset: light or dark."
       },
       {
         "name": "backgroundColor",
@@ -18780,42 +18787,6 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "description": "Idle horizontal bar / cursor color."
       },
       {
-        "name": "highlightColor",
-        "type": "string",
-        "defaultValue": "undefined",
-        "description": "Active pill background color for elastic-pill."
-      },
-      {
-        "name": "highlightTextColor",
-        "type": "string",
-        "defaultValue": "undefined",
-        "description": "Active pill text color for elastic-pill."
-      },
-      {
-        "name": "particleColor",
-        "type": "string",
-        "defaultValue": "undefined",
-        "description": "Particle color for particle-forge."
-      },
-      {
-        "name": "laserColor",
-        "type": "string",
-        "defaultValue": "\"#f97316\"",
-        "description": "Primary laser beam & thermal glyph flash color for laser-etch."
-      },
-      {
-        "name": "sparkColor",
-        "type": "string",
-        "defaultValue": "\"#fde047\"",
-        "description": "Secondary hot spark core color for laser-etch."
-      },
-      {
-        "name": "effectColor",
-        "type": "string",
-        "defaultValue": "undefined",
-        "description": "Accent/FX color for paper-engrave deboss, ink-bleed ring, kinetic-wave stroke, and bracket-caliper jaws."
-      },
-      {
         "name": "fontSize",
         "type": "number",
         "defaultValue": "28",
@@ -18826,12 +18797,6 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "number",
         "defaultValue": "16",
         "description": "Card outer border radius in px (0 to 32)."
-      },
-      {
-        "name": "pillRadius",
-        "type": "number",
-        "defaultValue": "8",
-        "description": "Active pill corner radius in px for elastic-pill (0 to 24)."
       },
       {
         "name": "cursorWidth",
@@ -18858,57 +18823,2015 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
       },
       {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "elastic",
+      "pill",
+      "input",
+      "multiline"
+    ],
+    "files": [
+      {
+        "name": "elastic-typing-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "particle-forge-cursor": {
+    "name": "particle-forge-cursor",
+    "category": "Typing Cursor",
+    "title": "Particle Forge Cursor",
+    "description": "Samples each typed glyph via an offscreen canvas so micro-particles converge to assemble every letter, and shatters deleted characters outward on backspace.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { ParticleForgeCursor } from \"@/components/ui/particle-forge-cursor\";\n\nexport function ParticleForgeCursorDemo() {\n  return (\n    <ParticleForgeCursor\n      theme=\"light\"\n      particleCount={34}\n      particleSize={1.0}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "particleColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Color of assembling and shattering glyph particles."
+      },
+      {
         "name": "particleCount",
         "type": "number",
         "defaultValue": "34",
-        "description": "Particle count per glyph for particle-forge (12 to 64)."
+        "description": "Particle count sampled per glyph (12 to 64)."
       },
       {
         "name": "particleSize",
         "type": "number",
         "defaultValue": "1.0",
-        "description": "Particle radius multiplier for particle-forge (0.6 to 2.2)."
+        "description": "Particle radius multiplier (0.6 to 2.2)."
       },
       {
-        "name": "punchIntensity",
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
         "type": "number",
         "defaultValue": "1.0",
-        "description": "Physical recoil & deboss ring strength for paper-engrave (0 to 2.0)."
-      },
-      {
-        "name": "waveAmplitude",
-        "type": "number",
-        "defaultValue": "4.6",
-        "description": "Peak wave height in px for kinetic-wave (1.5 to 10)."
-      },
-      {
-        "name": "dropHeight",
-        "type": "number",
-        "defaultValue": "20",
-        "description": "Initial fall height in px for gravity-drop (8 to 36)."
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
       },
       {
         "name": "autoDemo",
         "type": "boolean",
         "defaultValue": "true",
-        "description": "Automatically types \"elephant\" on mount and variant switch until custom text is entered."
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
       }
     ],
     "tags": [
-      "input",
+      "typing-cursor",
       "cursor",
-      "typing",
-      "elastic",
       "particles",
-      "paper-engrave",
-      "laser",
-      "multiline",
-      "kinetic",
-      "customizable"
+      "canvas",
+      "input",
+      "multiline"
     ],
     "files": [
       {
-        "name": "elastic-typing-cursor.tsx",
+        "name": "particle-forge-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "paper-engrave-cursor": {
+    "name": "paper-engrave-cursor",
+    "category": "Typing Cursor",
+    "title": "Paper Engrave Cursor",
+    "description": "Tactile letterpress typing surface with debossed text-shadow, card punch recoil, recessed canvas compression rings, dry fiber specks, and a slamming die-stamp cursor bar.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { PaperEngraveCursor } from \"@/components/ui/paper-engrave-cursor\";\n\nexport function PaperEngraveCursorDemo() {\n  return (\n    <PaperEngraveCursor\n      theme=\"light\"\n      punchIntensity={1.0}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "\"#786c5c\"",
+        "description": "Deboss shockwave ring and dry fiber speck tint."
+      },
+      {
+        "name": "punchIntensity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Physical recoil and deboss ring strength (0 to 2.0)."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "paper",
+      "letterpress",
+      "engrave",
+      "stamp"
+    ],
+    "files": [
+      {
+        "name": "paper-engrave-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "ink-bleed-cursor": {
+    "name": "ink-bleed-cursor",
+    "category": "Typing Cursor",
+    "title": "Ink Bleed Cursor",
+    "description": "Fountain-pen style typing cursor where fresh glyphs settle from soft blur and scale while a capillary absorption ring blooms beneath each stroke.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { InkBleedCursor } from \"@/components/ui/ink-bleed-cursor\";\n\nexport function InkBleedCursorDemo() {\n  return <InkBleedCursor theme=\"light\" />;\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Capillary ink absorption bloom color."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "ink",
+      "blur",
+      "input",
+      "multiline"
+    ],
+    "files": [
+      {
+        "name": "ink-bleed-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "gravity-drop-cursor": {
+    "name": "gravity-drop-cursor",
+    "category": "Typing Cursor",
+    "title": "Gravity Drop Cursor",
+    "description": "Physics-weighted typing cursor where each letter drops into place with squash-and-stretch impact while the horizontal cursor bar dips and rebounds.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { GravityDropCursor } from \"@/components/ui/gravity-drop-cursor\";\n\nexport function GravityDropCursorDemo() {\n  return <GravityDropCursor theme=\"light\" dropHeight={20} />;\n}",
+    "props": [
+      {
+        "name": "dropHeight",
+        "type": "number",
+        "defaultValue": "20",
+        "description": "Initial vertical fall height in px (8 to 36)."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "gravity",
+      "physics",
+      "input",
+      "multiline"
+    ],
+    "files": [
+      {
+        "name": "gravity-drop-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "laser-etch-cursor": {
+    "name": "laser-etch-cursor",
+    "category": "Typing Cursor",
+    "title": "Laser Etch Cursor",
+    "description": "High-precision thermal typing cursor where a vertical laser beam strikes each typed glyph, spraying sparks with customizable beam and spark core colors.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { LaserEtchCursor } from \"@/components/ui/laser-etch-cursor\";\n\nexport function LaserEtchCursorDemo() {\n  return (\n    <LaserEtchCursor\n      theme=\"dark\"\n      laserColor=\"#f97316\"\n      sparkColor=\"#fde047\"\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "laserColor",
+        "type": "string",
+        "defaultValue": "\"#f97316\"",
+        "description": "Primary laser beam, diode dot, and thermal flash color."
+      },
+      {
+        "name": "sparkColor",
+        "type": "string",
+        "defaultValue": "\"#fde047\"",
+        "description": "Secondary hot spark core color."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "laser",
+      "sparks",
+      "input",
+      "multiline"
+    ],
+    "files": [
+      {
+        "name": "laser-etch-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "kinetic-wave-cursor": {
+    "name": "kinetic-wave-cursor",
+    "category": "Typing Cursor",
+    "title": "Kinetic Wave Cursor",
+    "description": "Live sinusoidal canvas wave underline driven by typing speed that crests beneath newly typed characters and flattens back into a crisp horizontal bar on pause.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { KineticWaveCursor } from \"@/components/ui/kinetic-wave-cursor\";\n\nexport function KineticWaveCursorDemo() {\n  return <KineticWaveCursor theme=\"light\" waveAmplitude={4.6} />;\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Wave stroke color."
+      },
+      {
+        "name": "waveAmplitude",
+        "type": "number",
+        "defaultValue": "4.6",
+        "description": "Peak wave height in px (1.5 to 10)."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "wave",
+      "underline",
+      "input",
+      "multiline"
+    ],
+    "files": [
+      {
+        "name": "kinetic-wave-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "bracket-caliper-cursor": {
+    "name": "bracket-caliper-cursor",
+    "category": "Typing Cursor",
+    "title": "Bracket Caliper Cursor",
+    "description": "Drafting-style caliper jaws with serif ticks and a faint measuring hairline that expand around the active typing burst and zip shut into a horizontal cursor bar on pause.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { BracketCaliperCursor } from \"@/components/ui/bracket-caliper-cursor\";\n\nexport function BracketCaliperCursorDemo() {\n  return <BracketCaliperCursor theme=\"light\" />;\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Drafting caliper jaws and hairline color."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "caliper",
+      "bracket",
+      "input",
+      "multiline"
+    ],
+    "files": [
+      {
+        "name": "bracket-caliper-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "kinetic-squash-cursor": {
+    "name": "kinetic-squash-cursor",
+    "category": "Typing Cursor",
+    "title": "Kinetic Squash Cursor",
+    "description": "Velocity-reactive rubber squash-and-stretch typing cursor where fast keystrokes deform glyphs proportionally while the horizontal bar stretches and snaps back.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { KineticSquashCursor } from \"@/components/ui/kinetic-squash-cursor\";\n\nexport function KineticSquashCursorDemo() {\n  return <KineticSquashCursor theme=\"light\" elasticity={1.2} />;\n}",
+    "props": [
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "squash",
+      "spring",
+      "input",
+      "multiline"
+    ],
+    "files": [
+      {
+        "name": "kinetic-squash-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "lineart-typing-cursor": {
+    "name": "lineart-typing-cursor",
+    "category": "Typing Cursor",
+    "title": "Lineart Sketch Cursor",
+    "description": "Minimal architectural pen-plotter typing cursor that traces each glyph contour with progressive vector lineart, drafting corner crosshairs, hollow-to-solid fill transitions, and subtle baseline ruler guides.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { LineartTypingCursor } from \"@/components/ui/lineart-typing-cursor\";\n\nexport function LineartTypingCursorDemo() {\n  return (\n    <LineartTypingCursor\n      theme=\"light\"\n      strokeWidth={1.1}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Lineart stroke, crosshair, and ruler guide color."
+      },
+      {
+        "name": "strokeWidth",
+        "type": "number",
+        "defaultValue": "1.1",
+        "description": "Outline stroke weight in px (0.5 to 2.5)."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "lineart",
+      "sketch",
+      "plotter",
+      "outline",
+      "minimal"
+    ],
+    "files": [
+      {
+        "name": "lineart-typing-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "split-flap-cursor": {
+    "name": "split-flap-cursor",
+    "category": "Typing Cursor",
+    "title": "Split-Flap Cursor",
+    "description": "Minimal departure-board typing cursor where every letter flips forward along a 3D midline hinge with a razor-thin horizontal seam flash and dual-plate cursor bar.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { SplitFlapCursor } from \"@/components/ui/split-flap-cursor\";\n\nexport function SplitFlapCursorDemo() {\n  return <SplitFlapCursor theme=\"light\" />;\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Hinge seam flash tint."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "split-flap",
+      "flip",
+      "3d",
+      "minimal"
+    ],
+    "files": [
+      {
+        "name": "split-flap-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "cipher-decode-cursor": {
+    "name": "cipher-decode-cursor",
+    "category": "Typing Cursor",
+    "title": "Cipher Decode Cursor",
+    "description": "Clean cryptographic typing cursor where each typed glyph flickers briefly through minimal braille cipher frames before locking cleanly into the target character.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { CipherDecodeCursor } from \"@/components/ui/cipher-decode-cursor\";\n\nexport function CipherDecodeCursorDemo() {\n  return <CipherDecodeCursor theme=\"dark\" />;\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Cipher braille flicker and active dot accent color."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "cipher",
+      "decode",
+      "braille",
+      "minimal"
+    ],
+    "files": [
+      {
+        "name": "cipher-decode-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "tape-label-cursor": {
+    "name": "tape-label-cursor",
+    "category": "Typing Cursor",
+    "title": "Tape Label Cursor",
+    "description": "Precision label-maker typing cursor that extrudes a crisp sharp-edged tape strip behind each active word burst and fires a vertical guillotine cut-flash line on pause.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { TapeLabelCursor } from \"@/components/ui/tape-label-cursor\";\n\nexport function TapeLabelCursorDemo() {\n  return (\n    <TapeLabelCursor\n      theme=\"light\"\n      highlightColor=\"#000000\"\n      highlightTextColor=\"#ffffff\"\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "highlightColor",
+        "type": "string",
+        "defaultValue": "\"#000000\"",
+        "description": "Active tape strip background color."
+      },
+      {
+        "name": "highlightTextColor",
+        "type": "string",
+        "defaultValue": "\"#ffffff\"",
+        "description": "Active tape strip text color."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "tape",
+      "label",
+      "clip-path",
+      "minimal"
+    ],
+    "files": [
+      {
+        "name": "tape-label-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "echo-ripple-cursor": {
+    "name": "echo-ripple-cursor",
+    "category": "Typing Cursor",
+    "title": "Echo Ripple Cursor",
+    "description": "Calm minimal typing cursor that emits staggered concentric hairline rings from every keystroke while each letter blooms softly into focus.",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "elastic-typing-cursor"
+    ],
+    "usage": "import { EchoRippleCursor } from \"@/components/ui/echo-ripple-cursor\";\n\nexport function EchoRippleCursorDemo() {\n  return <EchoRippleCursor theme=\"light\" />;\n}",
+    "props": [
+      {
+        "name": "effectColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Concentric hairline ripple stroke color."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"Type fast — try 'elephant'...\"",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "theme",
+        "type": "\"light\" | \"dark\"",
+        "defaultValue": "\"light\"",
+        "description": "Color theme preset: light or dark."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card surface background color (hex/CSS)."
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Main settled text color."
+      },
+      {
+        "name": "placeholderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Placeholder text color."
+      },
+      {
+        "name": "borderColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Card resting border color."
+      },
+      {
+        "name": "cursorColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Idle horizontal bar / cursor color."
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "defaultValue": "28",
+        "description": "Font size in px (18 to 48)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "number",
+        "defaultValue": "16",
+        "description": "Card outer border radius in px (0 to 32)."
+      },
+      {
+        "name": "cursorWidth",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Idle horizontal cursor bar width in px (8 to 36)."
+      },
+      {
+        "name": "cursorThickness",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Idle horizontal cursor bar thickness in px (2 to 10)."
+      },
+      {
+        "name": "pauseDelay",
+        "type": "number",
+        "defaultValue": "420",
+        "description": "Milliseconds of inactivity before the cursor settles back to idle."
+      },
+      {
+        "name": "elasticity",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Elastic spring bounce multiplier (0.4 to 1.8)."
+      },
+      {
+        "name": "autoDemo",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Automatically types \"elephant\" on mount until custom text is entered."
+      }
+    ],
+    "tags": [
+      "typing-cursor",
+      "cursor",
+      "echo",
+      "ripple",
+      "hairline",
+      "minimal"
+    ],
+    "files": [
+      {
+        "name": "echo-ripple-cursor.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "wave-reveal": {
+    "name": "wave-reveal",
+    "category": "Data Display",
+    "title": "Wave Reveal",
+    "description": "Liquid chromatic wave transition with SVG lens displacement, rippling color crest, particle sparks, and drifting edge rim glow.",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "center"
+    ],
+    "dependencies": [
+      "motion",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { useState } from \"react\";\nimport { WaveReveal } from \"@/components/ui/wave-reveal\";\n\nexport function WaveRevealDemo() {\n  const [sent, setSent] = useState(false);\n\n  return (\n    <WaveReveal\n      revealed={sent}\n      className=\"w-72 rounded-2xl border border-border\"\n      revealedContent={\n        <div className=\"flex flex-col gap-3 p-5\">\n          <p className=\"text-sm font-medium\">Invite sent</p>\n          <button\n            type=\"button\"\n            onClick={() => setSent(false)}\n            className=\"h-10 rounded-full border border-border text-sm\"\n          >\n            Done\n          </button>\n        </div>\n      }\n    >\n      <div className=\"flex flex-col gap-3 p-5\">\n        <p className=\"text-sm font-medium\">Invite your team</p>\n        <button\n          type=\"button\"\n          onClick={() => setSent(true)}\n          className=\"h-10 rounded-full bg-primary text-sm text-primary-foreground\"\n        >\n          Send invite\n        </button>\n      </div>\n    </WaveReveal>\n  );\n}",
+    "props": [
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "The first screen, shown while revealed is false."
+      },
+      {
+        "name": "revealedContent",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "The screen the wave carries in when revealed turns true."
+      },
+      {
+        "name": "revealed",
+        "type": "boolean",
+        "required": true,
+        "description": "Which screen shows. Flip it to play the wave forward or back."
+      },
+      {
+        "name": "type",
+        "type": "\"vertical\" | \"horizontal\" | \"center\"",
+        "defaultValue": "\"vertical\"",
+        "description": "Shape of the wave front: vertical arc, horizontal arc, or expanding center ring."
+      },
+      {
+        "name": "sourceRef",
+        "type": "RefObject<HTMLElement | null>",
+        "defaultValue": "undefined",
+        "description": "Element the wave leaves from. Without it, leaves from the last pointer press inside."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "defaultValue": "1.6",
+        "description": "Time the wave takes to cross the screen in seconds (gather and linger add ~1.3s)."
+      },
+      {
+        "name": "colors",
+        "type": "string[]",
+        "defaultValue": "[\"#ffc915\", \"#7ec4ff\", \"#eb64a0\", \"#ffb07a\", \"#7fd9ee\"]",
+        "description": "Colors of the wave band and drifting edge rim glow."
+      },
+      {
+        "name": "distortion",
+        "type": "number",
+        "defaultValue": "26",
+        "description": "How far the wave swells the screen under it in px. 0 disables SVG lens distortion."
+      },
+      {
+        "name": "onRevealComplete",
+        "type": "(revealed: boolean) => void",
+        "defaultValue": "undefined",
+        "description": "Called when a wave finishes, with the revealed value it carried in."
+      }
+    ],
+    "tags": [
+      "wave",
+      "reveal",
+      "transition",
+      "distortion",
+      "chromatic",
+      "lens",
+      "motion",
+      "card",
+      "ripple"
+    ],
+    "files": [
+      {
+        "name": "wave-reveal.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "noise-reveal": {
+    "name": "noise-reveal",
+    "category": "Media & Layout",
+    "title": "Noise Reveal",
+    "description": "WebGL image reveal driven by a 3D Perlin-noise dissolve mask and radial vertex wave displacement with viewport and manual triggers.",
+    "variants": [
+      "manual",
+      "view"
+    ],
+    "dependencies": [
+      "three",
+      "@types/three",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { useState } from \"react\";\nimport { NoiseReveal } from \"@/components/ui/noise-reveal\";\n\nexport function NoiseRevealDemo() {\n  const [revealed, setRevealed] = useState(true);\n\n  return (\n    <div className=\"flex w-full flex-col items-center gap-4\">\n      <NoiseReveal\n        src=\"/images/sunflowers.jpg\"\n        alt=\"Sunflowers in sunlight\"\n        trigger=\"manual\"\n        revealed={revealed}\n        className=\"h-[300px] max-w-md rounded-xl overflow-hidden\"\n      />\n      <button\n        type=\"button\"\n        onClick={() => setRevealed(!revealed)}\n        className=\"rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-80\"\n      >\n        {revealed ? \"Hide\" : \"Reveal\"} image\n      </button>\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "required": true,
+        "description": "Image URL rendered inside the WebGL shader plane."
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Accessible label applied when provided (sets role=\"img\")."
+      },
+      {
+        "name": "trigger",
+        "type": "\"view\" | \"manual\"",
+        "defaultValue": "\"view\"",
+        "description": "Reveal trigger mode: once on viewport entry or controlled manually via revealed."
+      },
+      {
+        "name": "revealed",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Manual reveal state used when trigger=\"manual\" (supports re-hiding)."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "defaultValue": "1.5",
+        "description": "Reveal animation duration in seconds."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Delay before revealing in seconds when trigger=\"view\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes for the container element."
+      }
+    ],
+    "tags": [
+      "noise",
+      "reveal",
+      "webgl",
+      "threejs",
+      "shader",
+      "perlin",
+      "dissolve",
+      "image",
+      "transition"
+    ],
+    "files": [
+      {
+        "name": "noise-reveal.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "audio-geometry": {
+    "name": "audio-geometry",
+    "category": "Labs",
+    "title": "Audio Geometry",
+    "description": "Interactive acoustic visualizer and real Web Audio synthesizer player with radial frequency sculpture, waveform scrubbing, reverse playback, and three built-in musical tracks.",
+    "variants": [
+      "porsche-ds",
+      "vercel-geist",
+      "ft-origami"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { AudioGeometry } from \"@/components/ui/audio-geometry\";\n\nexport function Demo() {\n  return <AudioGeometry variant=\"porsche-ds\" preset=\"percussive-pulse\" />;\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"porsche-ds\" | \"vercel-geist\" | \"ft-origami\"",
+        "defaultValue": "\"porsche-ds\"",
+        "description": "Kilo UI design-system instrument preset."
+      },
+      {
+        "name": "preset",
+        "type": "\"percussive-pulse\" | \"ambient-swell\" | \"polyrhythm\"",
+        "defaultValue": "\"percussive-pulse\"",
+        "description": "Built-in musical synthesizer loop."
+      },
+      {
+        "name": "lookaheadMs",
+        "type": "number",
+        "defaultValue": "120",
+        "description": "Anticipation window in milliseconds ahead of upcoming beats."
+      },
+      {
+        "name": "reverse",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Play audio and geometry backwards."
+      },
+      {
+        "name": "reducedMotion",
+        "type": "boolean",
+        "defaultValue": "undefined",
+        "description": "Optional override for reduced-motion behavior."
+      }
+    ],
+    "tags": [
+      "labs",
+      "audio",
+      "music",
+      "visualizer",
+      "waveform",
+      "web-audio",
+      "player"
+    ],
+    "files": [
+      {
+        "name": "audio-geometry.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "optical-budget": {
+    "name": "optical-budget",
+    "category": "Labs",
+    "title": "Optical Budget",
+    "description": "Adaptive smooth-scroll editorial feed that gently simplifies heavy cards during fast scrolls and restores crisp detail before the feed comes to rest.",
+    "variants": [
+      "artsy-palette",
+      "vercel-geist",
+      "google-m3"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { OpticalBudget } from \"@/components/ui/optical-budget\";\n\nexport function Demo() {\n  return <OpticalBudget variant=\"artsy-palette\" maxFrameWeight={95} />;\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"artsy-palette\" | \"vercel-geist\" | \"google-m3\"",
+        "defaultValue": "\"artsy-palette\"",
+        "description": "Kilo UI design-system feed preset."
+      },
+      {
+        "name": "maxFrameWeight",
+        "type": "number",
+        "defaultValue": "95",
+        "description": "Visual complexity threshold before simplifying cards."
+      },
+      {
+        "name": "reducedMotion",
+        "type": "boolean",
+        "defaultValue": "undefined",
+        "description": "Optional override for reduced-motion behavior."
+      }
+    ],
+    "tags": [
+      "labs",
+      "scroll",
+      "feed",
+      "performance",
+      "editorial",
+      "adaptive"
+    ],
+    "files": [
+      {
+        "name": "optical-budget.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "intent-map": {
+    "name": "intent-map",
+    "category": "Labs",
+    "title": "Intent Map",
+    "description": "Smart diagonal mega-menu navigation that anticipates cursor movement toward open submenus so flyouts never flicker or close prematurely.",
+    "variants": [
+      "github-primer",
+      "vercel-geist",
+      "palantir-blueprint"
+    ],
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { IntentMap } from \"@/components/ui/intent-map\";\n\nexport function Demo() {\n  return <IntentMap variant=\"github-primer\" showGuide={true} />;\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"github-primer\" | \"vercel-geist\" | \"palantir-blueprint\"",
+        "defaultValue": "\"github-primer\"",
+        "description": "Kilo UI design-system menu preset."
+      },
+      {
+        "name": "lookaheadMs",
+        "type": "number",
+        "defaultValue": "140",
+        "description": "Cursor anticipation window in milliseconds."
+      },
+      {
+        "name": "showGuide",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show subtle diagonal safe-triangle guide overlay."
+      },
+      {
+        "name": "reducedMotion",
+        "type": "boolean",
+        "defaultValue": "undefined",
+        "description": "Optional override for reduced-motion behavior."
+      }
+    ],
+    "tags": [
+      "labs",
+      "menu",
+      "navigation",
+      "mega-menu",
+      "intent",
+      "hover",
+      "diagonal"
+    ],
+    "files": [
+      {
+        "name": "intent-map.tsx",
         "type": "components:ui"
       }
     ]

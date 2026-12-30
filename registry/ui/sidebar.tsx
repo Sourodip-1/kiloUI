@@ -22,7 +22,25 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "audio-geometry",
+  "optical-budget",
+  "intent-map",
+  "noise-reveal",
+  "wave-reveal",
   "elastic-typing-cursor",
+  "particle-forge-cursor",
+  "paper-engrave-cursor",
+  "ink-bleed-cursor",
+  "gravity-drop-cursor",
+  "laser-etch-cursor",
+  "kinetic-wave-cursor",
+  "bracket-caliper-cursor",
+  "kinetic-squash-cursor",
+  "lineart-typing-cursor",
+  "split-flap-cursor",
+  "cipher-decode-cursor",
+  "tape-label-cursor",
+  "echo-ripple-cursor",
   "camera-choreography-hero",
   "equation-synthesis-hero",
   "morph-action-button",
@@ -469,6 +487,8 @@ function SidebarBase({
     "Media & Layout": true,
     "Backgrounds & Shaders": true,
     Cursors: true,
+    "Typing Cursor": true,
+    Labs: true,
   });
 
   const [expandedMobileCategories, setExpandedMobileCategories] = React.useState<Record<string, boolean>>({
@@ -679,14 +699,24 @@ function SidebarBase({
       setStuckCategory(nextStuck);
     }
 
+    const NAV_MORPH_DELTA = 154; // 196px expanded - 42px compact
+    const MIN_POST_MORPH_OVERFLOW = 48;
+    const canCompact = (el: HTMLDivElement | null) =>
+      el !== null &&
+      el.scrollHeight - el.clientHeight > NAV_MORPH_DELTA + MIN_POST_MORPH_OVERFLOW;
+
     const now = Date.now();
     if (now < morphLockUntilRef.current) {
       if (morphSettleTimerRef.current) clearTimeout(morphSettleTimerRef.current);
       morphSettleTimerRef.current = setTimeout(() => {
-        const latest = scrollContainerRef.current?.scrollTop ?? 0;
+        const el = scrollContainerRef.current;
+        const latest = el?.scrollTop ?? 0;
         setIsNavCompact((prev) => {
-          if (!prev && latest > 32) return true;
-          if (prev && latest <= 8) return false;
+          if (!prev && latest > 32 && canCompact(el)) return true;
+          if (prev && latest <= 8) {
+            setHoveredCompactTab(null);
+            return false;
+          }
           return prev;
         });
       }, morphLockUntilRef.current - now + 16);
@@ -694,7 +724,7 @@ function SidebarBase({
     }
 
     setIsNavCompact((prev) => {
-      if (!prev && scrollTop > 32) {
+      if (!prev && scrollTop > 32 && canCompact(container)) {
         morphLockUntilRef.current = now + 320;
         return true;
       }
@@ -1736,7 +1766,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.52.0
+            v1.53.0
           </span>
         </a>
       </div>

@@ -22,6 +22,8 @@ export const QUICK_SEARCH_TOPICS: { label: string; query: string }[] = [
   { label: "AI", query: "AI" },
   { label: "Editorial", query: "Editorial" },
   { label: "Cursors", query: "Cursors" },
+  { label: "Typing Cursor", query: "Typing Cursor" },
+  { label: "Labs", query: "Labs" },
   { label: "Scroll", query: "Scroll" },
 ];
 
@@ -74,6 +76,11 @@ const CONCEPT_CLUSTERS: ConceptCluster[] = [
       "peel-sticker",
       "ink-stamp",
       "zipper-reveal",
+      "wave-reveal",
+      "noise-reveal",
+      "audio-geometry",
+      "optical-budget",
+      "intent-map",
       "peel-corner-note",
       "edge-blur-marquee-hero",
       "scatter-list",

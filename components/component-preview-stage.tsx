@@ -217,7 +217,7 @@ import {
   EquationHeroVariant,
 } from "@/registry/ui/equation-synthesis-hero";
 import { CameraChoreographyHero } from "@/registry/ui/camera-choreography-hero";
-import { ElasticTypingCursor, ELASTIC_CURSOR_VARIANTS, ElasticCursorVariant } from "@/registry/ui/elastic-typing-cursor";
+import { ElasticTypingCursor, ElasticCursorVariant } from "@/registry/ui/elastic-typing-cursor";
 import { SpotlightIrisHero, SpotlightHeroPalette, SpotlightLensShape } from "@/registry/ui/spotlight-iris-hero";
 import { CircularGallery } from "@/registry/ui/circular-gallery";
 import { NotFoundScreen } from "@/registry/ui/not-found-screen";
@@ -441,6 +441,24 @@ import { InkStamp, type InkStampType } from "@/registry/ui/ink-stamp";
 import { PullCord, type PullCordFinish } from "@/registry/ui/pull-cord";
 import { ZipperReveal, type ZipperFinish } from "@/registry/ui/zipper-reveal";
 import { SpecularFlipCard, type SpecularCardVariant } from "@/registry/ui/specular-flip-card";
+import { WaveReveal, type WaveRevealType } from "@/registry/ui/wave-reveal";
+import { NoiseReveal } from "@/registry/ui/noise-reveal";
+import { AudioGeometry, type AudioGeometryVariant } from "@/registry/ui/audio-geometry";
+import { OpticalBudget, type OpticalBudgetVariant } from "@/registry/ui/optical-budget";
+import { IntentMap, type IntentMapVariant } from "@/registry/ui/intent-map";
+
+const NOISE_REVEAL_IMAGES: Record<string, string> = {
+  Sunflowers: "/images/sunflowers.jpg",
+  "Alpine Peak": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=85",
+  "Ocean Mist": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
+};
+
+const WAVE_REVEAL_PALETTES = {
+  aurora: ["#ffc915", "#7ec4ff", "#eb64a0", "#ffb07a", "#7fd9ee"],
+  prism: ["#a855f7", "#38bdf8", "#34d399", "#fbbf24", "#f43f5e"],
+  ember: ["#f97316", "#ef4444", "#fbbf24", "#ec4899", "#fb7185"],
+  arctic: ["#38bdf8", "#818cf8", "#2dd4bf", "#e0f2fe", "#6366f1"],
+} as const;
 import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ScaledThumbnailWrapper } from "@/components/scaled-thumbnail-wrapper";
 import {
@@ -464,9 +482,42 @@ const SCROLL_INTERACTIVE_COMPONENTS = new Set([
   "circular-reveal-scroll",
   "camera-choreography-hero",
   "elastic-typing-cursor",
+  "particle-forge-cursor",
+  "paper-engrave-cursor",
+  "ink-bleed-cursor",
+  "gravity-drop-cursor",
+  "laser-etch-cursor",
+  "kinetic-wave-cursor",
+  "bracket-caliper-cursor",
+  "kinetic-squash-cursor",
+  "lineart-typing-cursor",
+  "split-flap-cursor",
+  "cipher-decode-cursor",
+  "tape-label-cursor",
+  "echo-ripple-cursor",
   "window-grid",
   "kinetic-project-grid",
 ]);
+
+const TYPING_CURSOR_META: Record<
+  string,
+  { variant: ElasticCursorVariant; componentName: string }
+> = {
+  "elastic-typing-cursor": { variant: "elastic-pill", componentName: "ElasticTypingCursor" },
+  "particle-forge-cursor": { variant: "particle-forge", componentName: "ParticleForgeCursor" },
+  "paper-engrave-cursor": { variant: "paper-engrave", componentName: "PaperEngraveCursor" },
+  "ink-bleed-cursor": { variant: "ink-bleed", componentName: "InkBleedCursor" },
+  "gravity-drop-cursor": { variant: "gravity-drop", componentName: "GravityDropCursor" },
+  "laser-etch-cursor": { variant: "laser-etch", componentName: "LaserEtchCursor" },
+  "kinetic-wave-cursor": { variant: "kinetic-wave", componentName: "KineticWaveCursor" },
+  "bracket-caliper-cursor": { variant: "bracket-caliper", componentName: "BracketCaliperCursor" },
+  "kinetic-squash-cursor": { variant: "kinetic-squash", componentName: "KineticSquashCursor" },
+  "lineart-typing-cursor": { variant: "lineart-sketch", componentName: "LineartTypingCursor" },
+  "split-flap-cursor": { variant: "split-flap", componentName: "SplitFlapCursor" },
+  "cipher-decode-cursor": { variant: "cipher-decode", componentName: "CipherDecodeCursor" },
+  "tape-label-cursor": { variant: "tape-label", componentName: "TapeLabelCursor" },
+  "echo-ripple-cursor": { variant: "echo-ripple", componentName: "EchoRippleCursor" },
+};
 
 export interface ComponentPreviewStageProps {
   item: RegistryItem;
@@ -2579,7 +2630,6 @@ export function ComponentPreviewStage({
   const [rlShowStats, setRlShowStats] = React.useState<boolean>(true);
   // Entity Deck state
   const [edVariant, setEdVariant] = React.useState<EntityDeckVariant>("floating");
-  const [etcVariant, setEtcVariant] = React.useState<ElasticCursorVariant>("elastic-pill");
   const [etcTheme, setEtcTheme] = React.useState<"light" | "dark">("light");
   const [etcPlaceholder, setEtcPlaceholder] = React.useState("Type fast — try 'elephant'...");
   const [etcBgColor, setEtcBgColor] = React.useState("#ffffff");
@@ -2604,13 +2654,31 @@ export function ComponentPreviewStage({
   const [etcPunchIntensity, setEtcPunchIntensity] = React.useState(1.0);
   const [etcWaveAmplitude, setEtcWaveAmplitude] = React.useState(4.6);
   const [etcDropHeight, setEtcDropHeight] = React.useState(20);
+  const [etcStrokeWidth, setEtcStrokeWidth] = React.useState(1.1);
   const [etcAutoDemo, setEtcAutoDemo] = React.useState(true);
+
+  const activeTypingCursor = TYPING_CURSOR_META[item.name];
+
+  React.useEffect(() => {
+    if (!TYPING_CURSOR_META[item.name]) return;
+    setEtcBgColor((prev) => {
+      if (item.name === "paper-engrave-cursor") {
+        if (prev === "#ffffff") return "#faf9f5";
+        if (prev === "#09090b") return "#111113";
+        return prev;
+      }
+      if (prev === "#faf9f5") return "#ffffff";
+      if (prev === "#111113") return "#09090b";
+      return prev;
+    });
+  }, [item.name]);
 
   const handleEtcThemeChange = React.useCallback(
     (nextTheme: "light" | "dark") => {
       setEtcTheme(nextTheme);
+      const isPaperItem = item.name === "paper-engrave-cursor";
       if (nextTheme === "light") {
-        setEtcBgColor(etcVariant === "paper-engrave" ? "#faf9f5" : "#ffffff");
+        setEtcBgColor(isPaperItem ? "#faf9f5" : "#ffffff");
         setEtcTextColor("#09090b");
         setEtcCursorColor("#09090b");
         setEtcBorderColor("#e4e4e7");
@@ -2619,7 +2687,7 @@ export function ComponentPreviewStage({
         setEtcParticleColor("#09090b");
         setEtcEffectColor("#57534e");
       } else {
-        setEtcBgColor(etcVariant === "paper-engrave" ? "#111113" : "#09090b");
+        setEtcBgColor(isPaperItem ? "#111113" : "#09090b");
         setEtcTextColor("#fafafa");
         setEtcCursorColor("#fafafa");
         setEtcBorderColor("#27272a");
@@ -2629,7 +2697,7 @@ export function ComponentPreviewStage({
         setEtcEffectColor("#a1a1aa");
       }
     },
-    [etcVariant]
+    [item.name]
   );
   const [edShowTokens, setEdShowTokens] = React.useState<boolean>(true);
   // Phantom Input state
@@ -2799,6 +2867,26 @@ export function ComponentPreviewStage({
   const [zrFinish, setZrFinish] = React.useState<ZipperFinish>("brass");
   const [zrTheme, setZrTheme] = React.useState<"dark" | "light">("dark");
   const [zrSound, setZrSound] = React.useState<boolean>(true);
+  const [wrRevealed, setWrRevealed] = React.useState<boolean>(false);
+  const [wrType, setWrType] = React.useState<WaveRevealType>("vertical");
+  const [wrDuration, setWrDuration] = React.useState<number>(1.6);
+  const [wrDistortion, setWrDistortion] = React.useState<number>(26);
+  const [wrPalette, setWrPalette] = React.useState<"aurora" | "prism" | "ember" | "arctic">("aurora");
+  const [nrSrc, setNrSrc] = React.useState<string>("/images/sunflowers.jpg");
+  const [nrTrigger, setNrTrigger] = React.useState<"manual" | "view">("manual");
+  const [nrRevealed, setNrRevealed] = React.useState<boolean>(true);
+  const [nrDuration, setNrDuration] = React.useState<number>(1.5);
+  const [nrDelay, setNrDelay] = React.useState<number>(0);
+  const [nrReplayKey, setNrReplayKey] = React.useState<number>(0);
+  const [audioGeoVariant, setAudioGeoVariant] = React.useState<AudioGeometryVariant>("porsche-ds");
+  const [agPreset, setAgPreset] = React.useState<"percussive-pulse" | "ambient-swell" | "polyrhythm">("percussive-pulse");
+  const [agLookahead, setAgLookahead] = React.useState<number>(120);
+  const [agReverse, setAgReverse] = React.useState<boolean>(false);
+  const [obVariant, setObVariant] = React.useState<OpticalBudgetVariant>("artsy-palette");
+  const [obMaxWeight, setObMaxWeight] = React.useState<number>(95);
+  const [imVariant, setImVariant] = React.useState<IntentMapVariant>("github-primer");
+  const [imLookahead, setImLookahead] = React.useState<number>(140);
+  const [imShowGuide, setImShowGuide] = React.useState<boolean>(true);
   const [sdsPreset, setSdsPreset] = React.useState<SubjectDepthPreset>("radial-rush");
   const [sdsConvex, setSdsConvex] = React.useState<number>(0.48);
   const [sdsBlur, setSdsBlur] = React.useState<number>(1.1);
@@ -3350,6 +3438,11 @@ export function ComponentPreviewStage({
     if (item.name === "ink-stamp") return ["approved", "verified", "shipped", "draft"];
     if (item.name === "pull-cord") return ["brass", "graphite"];
     if (item.name === "zipper-reveal") return ["brass", "steel"];
+    if (item.name === "wave-reveal") return ["vertical", "horizontal", "center"];
+    if (item.name === "noise-reveal") return ["manual", "view"];
+    if (item.name === "audio-geometry") return ["porsche-ds", "vercel-geist", "ft-origami"];
+    if (item.name === "optical-budget") return ["artsy-palette", "vercel-geist", "google-m3"];
+    if (item.name === "intent-map") return ["github-primer", "vercel-geist", "palantir-blueprint"];
     if (item.name === "subject-depth-stage") return ["radial-rush", "cine-convex", "dream-float", "analog-grain", "noir-halftone", "prism-split", "ripple-shock", "pixel-mosaic", "duotone-flash"];
     if (item.name === "neon-script-partners") return ["paper", "obsidian"];
     if (item.name === "liquid-drag") return ["glass", "prism-shutter", "mercury-ripple", "silk-fold"];
@@ -3736,6 +3829,22 @@ export function ComponentPreviewStage({
         setPcFinish(v as PullCordFinish);
       } else if (item.name === "zipper-reveal") {
         setZrFinish(v as ZipperFinish);
+      } else if (item.name === "wave-reveal") {
+        setWrType(v as WaveRevealType);
+      } else if (item.name === "noise-reveal") {
+        const nextTrigger = v === "view" ? "view" : "manual";
+        setNrTrigger(nextTrigger);
+        if (nextTrigger === "view") {
+          setNrReplayKey((k) => k + 1);
+        } else {
+          setNrRevealed(true);
+        }
+      } else if (item.name === "audio-geometry") {
+        setAudioGeoVariant(v as AudioGeometryVariant);
+      } else if (item.name === "optical-budget") {
+        setObVariant(v as OpticalBudgetVariant);
+      } else if (item.name === "intent-map") {
+        setImVariant(v as IntentMapVariant);
       } else if (item.name === "subject-depth-stage") {
         setSdsPreset(v as SubjectDepthPreset);
       } else if (item.name === "neon-script-partners") {
@@ -4114,19 +4223,8 @@ export function ComponentPreviewStage({
         setEqHeroVariant(v === "light" ? "light" : "dark");
       } else if (item.name === "camera-choreography-hero") {
         // single default monochrome sequence
-      } else if (item.name === "elastic-typing-cursor") {
-        const nextV = v as ElasticCursorVariant;
-        setEtcVariant(nextV);
-        setEtcBgColor((prev) => {
-          if (nextV === "paper-engrave") {
-            if (prev === "#ffffff") return "#faf9f5";
-            if (prev === "#09090b") return "#111113";
-            return prev;
-          }
-          if (prev === "#faf9f5") return "#ffffff";
-          if (prev === "#111113") return "#09090b";
-          return prev;
-        });
+      } else if (TYPING_CURSOR_META[item.name]) {
+        handleEtcThemeChange(v === "dark" ? "dark" : "light");
       }
       else if (item.name === "spotlight-iris-hero") setSihPalette(v as SpotlightHeroPalette);
       else if (item.name === "circular-gallery") {
@@ -4435,8 +4533,8 @@ export function ComponentPreviewStage({
                                                                                                                                                                                                 ? eqHeroVariant
                                                                                                                                                                                                 : item.name === "camera-choreography-hero"
                                                                                                                                                                                                 ? "default"
-                                                                                                                                                                                                : item.name === "elastic-typing-cursor"
-                                                                                                                                                                                                ? etcVariant
+                                                                                                                                                                                                : TYPING_CURSOR_META[item.name]
+                                                                                                                                                                                                ? etcTheme
                                                                                                                                                                                                 : item.name === "spotlight-iris-hero"
                                                                                                                                                                                                 ? sihPalette
                                                                                                                                                                   : item.name === "circular-gallery"
@@ -4857,11 +4955,10 @@ export function ComponentPreviewStage({
     setCamHeroRunway(1000);
     setCamHeroShowProgress(true);
 
-    // Elastic Typing Cursor
-    setEtcVariant("elastic-pill");
+    // Typing Cursors
     setEtcTheme("light");
     setEtcPlaceholder("Type fast — try 'elephant'...");
-    setEtcBgColor("#ffffff");
+    setEtcBgColor(item.name === "paper-engrave-cursor" ? "#faf9f5" : "#ffffff");
     setEtcTextColor("#09090b");
     setEtcCursorColor("#09090b");
     setEtcBorderColor("#e4e4e7");
@@ -4883,6 +4980,7 @@ export function ComponentPreviewStage({
     setEtcPunchIntensity(1.0);
     setEtcWaveAmplitude(4.6);
     setEtcDropHeight(20);
+    setEtcStrokeWidth(1.1);
     setEtcAutoDemo(true);
 
     // Reset active variant, scroll lock, and remount live preview component
@@ -5838,25 +5936,30 @@ export function ComponentPreviewStage({
   autoplay={${eqHeroAutoplay}}
   showNav={${eqHeroShowNav}}
 />`;
-    } else if (item.name === "elastic-typing-cursor") {
+    } else if (TYPING_CURSOR_META[item.name]) {
+      const tcMeta = TYPING_CURSOR_META[item.name];
+      const tcVar = tcMeta.variant;
       const extraProps =
-        etcVariant === "elastic-pill"
+        tcVar === "elastic-pill"
           ? `\n  highlightColor="${etcHighlightColor}"\n  highlightTextColor="${etcHighlightTextColor}"\n  pillRadius={${etcPillRadius}}`
-          : etcVariant === "particle-forge"
+          : tcVar === "particle-forge"
             ? `\n  particleColor="${etcParticleColor}"\n  particleCount={${etcParticleCount}}\n  particleSize={${etcParticleSize}}`
-            : etcVariant === "laser-etch"
+            : tcVar === "laser-etch"
               ? `\n  laserColor="${etcLaserColor}"\n  sparkColor="${etcSparkColor}"`
-              : etcVariant === "paper-engrave"
+              : tcVar === "paper-engrave"
                 ? `\n  effectColor="${etcEffectColor}"\n  punchIntensity={${etcPunchIntensity}}`
-                : etcVariant === "kinetic-wave"
+                : tcVar === "kinetic-wave"
                   ? `\n  effectColor="${etcEffectColor}"\n  waveAmplitude={${etcWaveAmplitude}}`
-                  : etcVariant === "gravity-drop"
+                  : tcVar === "gravity-drop"
                     ? `\n  dropHeight={${etcDropHeight}}`
-                    : etcVariant === "ink-bleed" || etcVariant === "bracket-caliper"
+                    : tcVar === "ink-bleed" || tcVar === "bracket-caliper" || tcVar === "cipher-decode" || tcVar === "echo-ripple" || tcVar === "split-flap"
                       ? `\n  effectColor="${etcEffectColor}"`
-                      : "";
-      code = `<ElasticTypingCursor
-  variant="${etcVariant}"
+                      : tcVar === "lineart-sketch"
+                        ? `\n  effectColor="${etcEffectColor}"\n  strokeWidth={${etcStrokeWidth}}`
+                        : tcVar === "tape-label"
+                          ? `\n  highlightColor="${etcHighlightColor}"\n  highlightTextColor="${etcHighlightTextColor}"`
+                          : "";
+      code = `<${tcMeta.componentName}
   theme="${etcTheme}"
   placeholder="${etcPlaceholder}"
   backgroundColor="${etcBgColor}"
@@ -6653,6 +6756,45 @@ export function ComponentPreviewStage({
   theme="${zrTheme}"
   soundEnabled={${zrSound}}
 />`;
+    } else if (item.name === "wave-reveal") {
+      code = `<WaveReveal
+  revealed={revealed}
+  type="${wrType}"
+  duration={${wrDuration.toFixed(1)}}
+  distortion={${wrDistortion}}
+  colors={${JSON.stringify(WAVE_REVEAL_PALETTES[wrPalette])}}
+  revealedContent={<div className="p-5">Invite sent</div>}
+>
+  <div className="p-5">Invite your team</div>
+</WaveReveal>`;
+    } else if (item.name === "noise-reveal") {
+      code = `<NoiseReveal
+  src="${nrSrc}"
+  alt="Noise reveal preview"
+  trigger="${nrTrigger}"${nrTrigger === "manual" ? `
+  revealed={${nrRevealed}}` : `
+  delay={${nrDelay.toFixed(1)}}`}
+  duration={${nrDuration.toFixed(1)}}
+  className="h-[320px] max-w-lg rounded-2xl overflow-hidden"
+/>`;
+    } else if (item.name === "audio-geometry") {
+      code = `<AudioGeometry
+  variant="${audioGeoVariant}"
+  preset="${agPreset}"
+  lookaheadMs={${agLookahead}}
+  reverse={${agReverse}}
+/>`;
+    } else if (item.name === "optical-budget") {
+      code = `<OpticalBudget
+  variant="${obVariant}"
+  maxFrameWeight={${obMaxWeight}}
+/>`;
+    } else if (item.name === "intent-map") {
+      code = `<IntentMap
+  variant="${imVariant}"
+  lookaheadMs={${imLookahead}}
+  showGuide={${imShowGuide}}
+/>`;
     } else if (item.name === "subject-depth-stage") {
       code = `<SubjectDepthStage
   preset="${sdsPreset}"
@@ -7372,6 +7514,24 @@ export function ComponentPreviewStage({
     zrFinish,
     zrTheme,
     zrSound,
+    wrType,
+    wrDuration,
+    wrDistortion,
+    wrPalette,
+    nrSrc,
+    nrTrigger,
+    nrRevealed,
+    nrDuration,
+    nrDelay,
+    audioGeoVariant,
+    agPreset,
+    agLookahead,
+    agReverse,
+    obVariant,
+    obMaxWeight,
+    imVariant,
+    imLookahead,
+    imShowGuide,
     nspTheme,
     nspAccent,
     nspGrain,
@@ -7383,7 +7543,6 @@ export function ComponentPreviewStage({
     sdsSpeed,
     sdsAllowUpload,
     sdsClickCycle,
-    etcVariant,
     etcTheme,
     etcPlaceholder,
     etcBgColor,
@@ -7408,6 +7567,7 @@ export function ComponentPreviewStage({
     etcPunchIntensity,
     etcWaveAmplitude,
     etcDropHeight,
+    etcStrokeWidth,
     etcAutoDemo,
     onConfiguredCodeChange,
   ]);
@@ -10102,6 +10262,126 @@ export function ComponentPreviewStage({
           {item.name === "zipper-reveal" && (
             <div className="w-full max-w-2xl mx-auto flex items-center justify-center p-3">
               <ZipperReveal finish={zrFinish} theme={zrTheme} soundEnabled={zrSound} />
+            </div>
+          )}
+
+          {item.name === "wave-reveal" && (
+            <div className="w-full flex items-center justify-center p-4">
+              <WaveReveal
+                revealed={wrRevealed}
+                type={wrType}
+                duration={wrDuration}
+                distortion={wrDistortion}
+                colors={[...WAVE_REVEAL_PALETTES[wrPalette]]}
+                className="w-80 max-w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-sm"
+                revealedContent={
+                  <div className="flex flex-col gap-4 p-5">
+                    <div className="flex items-start gap-3">
+                      <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--accent-green)]">
+                        <Check className="size-4" />
+                      </div>
+                      <div className="space-y-0.5">
+                        <p className="text-sm font-medium text-[var(--text-primary)]">Invite sent</p>
+                        <p className="text-xs text-[var(--text-secondary)]">
+                          Your team has been notified with access to the workspace.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setWrRevealed(false)}
+                      className="h-9 w-full rounded-full border border-[var(--border)] bg-[var(--surface-secondary)] text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-hover)] cursor-pointer"
+                    >
+                      Done
+                    </button>
+                  </div>
+                }
+              >
+                <div className="flex flex-col gap-4 p-5">
+                  <div className="flex items-start gap-3">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-primary)]">
+                      <Send className="size-4" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="text-sm font-medium text-[var(--text-primary)]">Invite your team</p>
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        Press to trigger a chromatic wave transition from your cursor.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setWrRevealed(true)}
+                    className="h-9 w-full rounded-full bg-[var(--text-primary)] text-xs font-medium text-[var(--bg-main)] transition-opacity hover:opacity-90 cursor-pointer"
+                  >
+                    Send invite
+                  </button>
+                </div>
+              </WaveReveal>
+            </div>
+          )}
+
+          {item.name === "noise-reveal" && (
+            showKnobs ? (
+              <div className="w-full max-w-lg mx-auto flex flex-col items-center gap-4 p-4">
+                <NoiseReveal
+                  key={`${nrTrigger}-${nrReplayKey}`}
+                  src={nrSrc}
+                  alt="Noise reveal preview"
+                  trigger={nrTrigger}
+                  revealed={nrRevealed}
+                  duration={nrDuration}
+                  delay={nrDelay}
+                  className="h-[320px] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface-elevated)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (nrTrigger === "manual") setNrRevealed((prev) => !prev);
+                    else setNrReplayKey((k) => k + 1);
+                  }}
+                  className="h-9 px-4 rounded-md bg-[var(--text-primary)] text-[var(--bg-main)] text-xs font-medium transition-opacity hover:opacity-90 cursor-pointer"
+                >
+                  {nrTrigger === "manual" ? (nrRevealed ? "Hide image" : "Reveal image") : "Replay reveal"}
+                </button>
+              </div>
+            ) : (
+              <div className="w-full h-full rounded-xl overflow-hidden bg-[#070707]">
+                <NoiseReveal
+                  src="/images/sunflowers.jpg"
+                  alt="Noise reveal preview"
+                  trigger="manual"
+                  revealed={true}
+                  className="h-full w-full"
+                />
+              </div>
+            )
+          )}
+
+          {item.name === "audio-geometry" && (
+            <div className="w-full flex items-center justify-center p-3 sm:p-5">
+              <AudioGeometry
+                variant={audioGeoVariant}
+                preset={agPreset}
+                lookaheadMs={agLookahead}
+                reverse={agReverse}
+              />
+            </div>
+          )}
+
+          {item.name === "optical-budget" && (
+            <div className="w-full flex items-center justify-center p-3 sm:p-5">
+              <OpticalBudget variant={obVariant} maxFrameWeight={obMaxWeight} />
+            </div>
+          )}
+
+          {item.name === "intent-map" && (
+            <div className="w-full flex items-center justify-center p-3 sm:p-5">
+              <IntentMap
+                variant={imVariant}
+                lookaheadMs={imLookahead}
+                showGuide={imShowGuide}
+              />
             </div>
           )}
 
@@ -13893,11 +14173,11 @@ export function ComponentPreviewStage({
             </div>
           )}
 
-          {/* Elastic Typing Cursor */}
-          {item.name === "elastic-typing-cursor" && (
+          {/* Typing Cursors (9 standalone components) */}
+          {activeTypingCursor && (
             <div className={cn("w-full px-4 flex items-center justify-center", showKnobs ? "pt-6 pb-16" : "py-4")}>
               <ElasticTypingCursor
-                variant={etcVariant}
+                variant={activeTypingCursor.variant}
                 theme={etcTheme}
                 placeholder={etcPlaceholder}
                 backgroundColor={etcBgColor}
@@ -13922,6 +14202,7 @@ export function ComponentPreviewStage({
                 punchIntensity={etcPunchIntensity}
                 waveAmplitude={etcWaveAmplitude}
                 dropHeight={etcDropHeight}
+                strokeWidth={etcStrokeWidth}
                 autoDemo={interactive ? etcAutoDemo : true}
               />
             </div>
@@ -19773,22 +20054,15 @@ export function ComponentPreviewStage({
               </>
             )}
 
-            {item.name === "elastic-typing-cursor" && (
+            {activeTypingCursor && (
               <>
-                <CustomizeTile label="Variant">
+                <CustomizeTile label="Theme">
                   <CustomizeSelect
-                    value={etcVariant}
+                    value={etcTheme}
                     onChange={(val) => {
                       applyVariant(val);
                       onVariantChange?.(val);
                     }}
-                    options={ELASTIC_CURSOR_VARIANTS.map((v) => v.id)}
-                  />
-                </CustomizeTile>
-                <CustomizeTile label="Theme">
-                  <CustomizeSelect
-                    value={etcTheme}
-                    onChange={(val) => handleEtcThemeChange(val as "light" | "dark")}
                     options={["light", "dark"]}
                   />
                 </CustomizeTile>
@@ -19808,7 +20082,7 @@ export function ComponentPreviewStage({
                   <CustomizeHexColorPicker value={etcBorderColor} onChange={setEtcBorderColor} />
                 </CustomizeTile>
 
-                {etcVariant === "elastic-pill" && (
+                {activeTypingCursor.variant === "elastic-pill" && (
                   <>
                     <CustomizeTile label="Highlight Bg">
                       <CustomizeHexColorPicker value={etcHighlightColor} onChange={setEtcHighlightColor} />
@@ -19822,7 +20096,7 @@ export function ComponentPreviewStage({
                   </>
                 )}
 
-                {etcVariant === "particle-forge" && (
+                {activeTypingCursor.variant === "particle-forge" && (
                   <>
                     <CustomizeTile label="Particle Color">
                       <CustomizeHexColorPicker value={etcParticleColor} onChange={setEtcParticleColor} />
@@ -19836,7 +20110,7 @@ export function ComponentPreviewStage({
                   </>
                 )}
 
-                {etcVariant === "laser-etch" && (
+                {activeTypingCursor.variant === "laser-etch" && (
                   <>
                     <CustomizeTile label="Laser Color">
                       <CustomizeHexColorPicker value={etcLaserColor} onChange={setEtcLaserColor} />
@@ -19847,7 +20121,7 @@ export function ComponentPreviewStage({
                   </>
                 )}
 
-                {etcVariant === "paper-engrave" && (
+                {activeTypingCursor.variant === "paper-engrave" && (
                   <>
                     <CustomizeTile label="Deboss Tint">
                       <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
@@ -19858,13 +20132,13 @@ export function ComponentPreviewStage({
                   </>
                 )}
 
-                {etcVariant === "ink-bleed" && (
+                {activeTypingCursor.variant === "ink-bleed" && (
                   <CustomizeTile label="Ink Bloom">
                     <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
                   </CustomizeTile>
                 )}
 
-                {etcVariant === "kinetic-wave" && (
+                {activeTypingCursor.variant === "kinetic-wave" && (
                   <>
                     <CustomizeTile label="Wave Color">
                       <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
@@ -19875,14 +20149,44 @@ export function ComponentPreviewStage({
                   </>
                 )}
 
-                {etcVariant === "gravity-drop" && (
+                {activeTypingCursor.variant === "gravity-drop" && (
                   <CustomizeTile label="Drop Height">
                     <CustomizeSlider value={etcDropHeight} onChange={setEtcDropHeight} min={8} max={36} step={2} formatValue={(v) => `${v}px`} />
                   </CustomizeTile>
                 )}
 
-                {etcVariant === "bracket-caliper" && (
+                {activeTypingCursor.variant === "bracket-caliper" && (
                   <CustomizeTile label="Caliper Color">
+                    <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
+                  </CustomizeTile>
+                )}
+
+                {activeTypingCursor.variant === "lineart-sketch" && (
+                  <>
+                    <CustomizeTile label="Lineart Color">
+                      <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Stroke Weight">
+                      <CustomizeSlider value={etcStrokeWidth} onChange={setEtcStrokeWidth} min={0.5} max={2.5} step={0.1} formatValue={(v) => `${v.toFixed(1)}px`} />
+                    </CustomizeTile>
+                  </>
+                )}
+
+                {activeTypingCursor.variant === "tape-label" && (
+                  <>
+                    <CustomizeTile label="Tape Bg">
+                      <CustomizeHexColorPicker value={etcHighlightColor} onChange={setEtcHighlightColor} />
+                    </CustomizeTile>
+                    <CustomizeTile label="Tape Text">
+                      <CustomizeHexColorPicker value={etcHighlightTextColor} onChange={setEtcHighlightTextColor} />
+                    </CustomizeTile>
+                  </>
+                )}
+
+                {(activeTypingCursor.variant === "split-flap" ||
+                  activeTypingCursor.variant === "cipher-decode" ||
+                  activeTypingCursor.variant === "echo-ripple") && (
+                  <CustomizeTile label="Effect Color">
                     <CustomizeHexColorPicker value={etcEffectColor} onChange={setEtcEffectColor} />
                   </CustomizeTile>
                 )}
@@ -20999,6 +21303,93 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Finish"><CustomizeSelect value={zrFinish} onChange={(v) => setZrFinish(v as ZipperFinish)} options={["brass", "steel"]} /></CustomizeTile>
                 <CustomizeTile label="Surface"><CustomizeSelect value={zrTheme} onChange={(v) => setZrTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
                 <CustomizeTile label="Sound"><CustomizeSwitch checked={zrSound} onChange={setZrSound} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "wave-reveal" && (
+              <>
+                <CustomizeTile label="Wave Type"><CustomizeSelect value={wrType} onChange={(v) => setWrType(v as WaveRevealType)} options={["vertical", "horizontal", "center"]} /></CustomizeTile>
+                <CustomizeTile label="Palette"><CustomizeSelect value={wrPalette} onChange={(v) => setWrPalette(v as "aurora" | "prism" | "ember" | "arctic")} options={["aurora", "prism", "ember", "arctic"]} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={wrDuration} onChange={setWrDuration} min={0.6} max={3.0} step={0.1} unit="s" /></CustomizeTile>
+                <CustomizeTile label="Distortion"><CustomizeSlider value={wrDistortion} onChange={setWrDistortion} min={0} max={48} step={2} unit="px" /></CustomizeTile>
+                <CustomizeTile label="State">
+                  <button
+                    type="button"
+                    onClick={() => setWrRevealed((prev) => !prev)}
+                    className="h-7 px-3 rounded border border-[var(--border)] bg-[var(--surface-secondary)] text-[11px] font-mono text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors cursor-pointer"
+                  >
+                    {wrRevealed ? "Reset" : "Reveal"}
+                  </button>
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "noise-reveal" && (
+              <>
+                <CustomizeTile label="Trigger">
+                  <CustomizeSelect
+                    value={nrTrigger}
+                    onChange={(v) => {
+                      const nextTrigger = v === "view" ? "view" : "manual";
+                      setNrTrigger(nextTrigger);
+                      if (nextTrigger === "view") setNrReplayKey((k) => k + 1);
+                    }}
+                    options={["manual", "view"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={
+                      Object.entries(NOISE_REVEAL_IMAGES).find(([, url]) => url === nrSrc)?.[0] ?? "Sunflowers"
+                    }
+                    onChange={(label) => {
+                      const nextUrl = NOISE_REVEAL_IMAGES[label];
+                      if (nextUrl) setNrSrc(nextUrl);
+                    }}
+                    options={Object.keys(NOISE_REVEAL_IMAGES)}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Image URL">
+                  <CustomizeInput value={nrSrc} onChange={setNrSrc} placeholder="https://images.unsplash.com/..." />
+                </CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={nrDuration} onChange={setNrDuration} min={0.4} max={4.0} step={0.1} unit="s" /></CustomizeTile>
+                <CustomizeTile label="Delay"><CustomizeSlider value={nrDelay} onChange={setNrDelay} min={0} max={2.0} step={0.1} unit="s" /></CustomizeTile>
+                <CustomizeTile label="Action">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (nrTrigger === "manual") setNrRevealed((prev) => !prev);
+                      else setNrReplayKey((k) => k + 1);
+                    }}
+                    className="h-7 px-3 rounded border border-[var(--border)] bg-[var(--surface-secondary)] text-[11px] font-mono text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors cursor-pointer"
+                  >
+                    {nrTrigger === "manual" ? (nrRevealed ? "Hide" : "Reveal") : "Replay"}
+                  </button>
+                </CustomizeTile>
+              </>
+            )}
+
+            {item.name === "audio-geometry" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={audioGeoVariant} onChange={(v) => setAudioGeoVariant(v as AudioGeometryVariant)} options={["porsche-ds", "vercel-geist", "ft-origami"]} /></CustomizeTile>
+                <CustomizeTile label="Track"><CustomizeSelect value={agPreset} onChange={(v) => setAgPreset(v as "percussive-pulse" | "ambient-swell" | "polyrhythm")} options={["percussive-pulse", "ambient-swell", "polyrhythm"]} /></CustomizeTile>
+                <CustomizeTile label="Lookahead"><CustomizeSlider value={agLookahead} onChange={setAgLookahead} min={0} max={250} step={10} unit="ms" /></CustomizeTile>
+                <CustomizeTile label="Reverse"><CustomizeSwitch checked={agReverse} onChange={setAgReverse} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "optical-budget" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={obVariant} onChange={(v) => setObVariant(v as OpticalBudgetVariant)} options={["artsy-palette", "vercel-geist", "google-m3"]} /></CustomizeTile>
+                <CustomizeTile label="Budget Limit"><CustomizeSlider value={obMaxWeight} onChange={setObMaxWeight} min={40} max={160} step={5} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "intent-map" && (
+              <>
+                <CustomizeTile label="Variant"><CustomizeSelect value={imVariant} onChange={(v) => setImVariant(v as IntentMapVariant)} options={["github-primer", "vercel-geist", "palantir-blueprint"]} /></CustomizeTile>
+                <CustomizeTile label="Lookahead"><CustomizeSlider value={imLookahead} onChange={setImLookahead} min={40} max={240} step={10} unit="ms" /></CustomizeTile>
+                <CustomizeTile label="Show Guide"><CustomizeSwitch checked={imShowGuide} onChange={setImShowGuide} /></CustomizeTile>
               </>
             )}
 

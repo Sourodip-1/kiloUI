@@ -949,6 +949,52 @@ export function VectorCategoryIcon({
     );
   }
 
+  // 7b. Typing Cursor -> Text glyph with thick horizontal caret bar
+  if (norm.includes("typing")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`${className} transition-colors ${
+          isActive ? "stroke-[var(--accent-green)]" : "group-hover:stroke-[var(--accent-green)]"
+        }`}
+      >
+        <path d="M5 6h14" />
+        <path d="M12 6v10" />
+        <path
+          d="M6 19h12"
+          strokeWidth="2.5"
+          className={isActive ? "stroke-[var(--accent-green)]" : "stroke-[var(--accent-green)]/85"}
+        />
+      </svg>
+    );
+  }
+
+  // 7c. Labs -> Precision conical flask
+  if (norm.includes("lab")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`${className} transition-colors ${
+          isActive ? "stroke-[var(--accent-green)]" : "group-hover:stroke-[var(--accent-green)]"
+        }`}
+      >
+        <path d="M9 3h6" />
+        <path d="M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3" />
+        <path d="M7.5 14.5h9" strokeOpacity="0.65" />
+      </svg>
+    );
+  }
+
   // 8. Cursors -> Fluid Liquid Pointer
   if (norm.includes("cursor") || norm.includes("pointer") || norm.includes("firefly")) {
     return (
