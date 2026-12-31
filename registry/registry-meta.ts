@@ -20907,5 +20907,1100 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "components:ui"
       }
     ]
+  },
+  "knitted-wool": {
+    "name": "knitted-wool",
+    "category": "Backgrounds & Shaders",
+    "title": "Knitted Wool",
+    "description": "Physical WebGL2 spun-wool shader with zero pointer tracking and two distinct variants: diagonal braided cable wool with Oren-Nayar matte shading and domain-warped simplex micro-fibers, and a flat macro cream stockinette hero background.",
+    "variants": [
+      "braided",
+      "hero-knit"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { KnittedWool, HeroKnittedWool } from \"@/registry/ui/knitted-wool\";\n\nexport function KnittedWoolDemo() {\n  return (\n    <div className=\"w-full h-screen\">\n      {/* Variant 1: Diagonal Braided Wool */}\n      <KnittedWool variant=\"braided\" preset=\"Cobalt\" />\n\n      {/* Variant 2: Flat Cream Stockinette Hero Background */}\n      {/* <HeroKnittedWool tint=\"#d9e2ec\" /> */}\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "'braided' | 'hero-knit'",
+        "defaultValue": "'braided'",
+        "description": "High-level look variant: diagonal braided wool or flat macro cream hero-knit."
+      },
+      {
+        "name": "preset",
+        "type": "'Cobalt' | 'Cream' | 'Midnight' | 'Ivory' | 'Amber' | 'Emerald' | 'Berry' | 'Sunset' | 'Prism'",
+        "defaultValue": "'Cobalt' / 'Cream'",
+        "description": "Calibrated dyed-yarn or natural undyed merino preset."
+      },
+      {
+        "name": "pattern",
+        "type": "'cable' | 'stockinette' | 'ribbed' | 'basketweave'",
+        "defaultValue": "'cable' / 'stockinette'",
+        "description": "Knit fabric stitch architecture."
+      },
+      {
+        "name": "colorMode",
+        "type": "'solid' | 'heathered' | 'variegated' | 'rainbow'",
+        "defaultValue": "'heathered'",
+        "description": "Multi-tone yarn dye mixing strategy."
+      },
+      {
+        "name": "tint",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Optional quick tint color applied gently across the wool palette."
+      },
+      {
+        "name": "primaryColor",
+        "type": "string",
+        "defaultValue": "'#36558F' / '#EFE8DC'",
+        "description": "Primary yarn dye hex color."
+      },
+      {
+        "name": "secondaryColor",
+        "type": "string",
+        "defaultValue": "'#28416E' / '#E0D6C5'",
+        "description": "Secondary ply or blend hex color."
+      },
+      {
+        "name": "accentColor",
+        "type": "string",
+        "defaultValue": "'#9DB5DA' / '#FCF9F4'",
+        "description": "Highlight / stray-fiber accent hex color."
+      },
+      {
+        "name": "shadowColor",
+        "type": "string",
+        "defaultValue": "'#141A29' / '#9C8D79'",
+        "description": "Warm soft crevice ambient-occlusion tint hex color."
+      },
+      {
+        "name": "vibrance",
+        "type": "number",
+        "defaultValue": "0.94 / 0.88",
+        "description": "Natural yarn saturation multiplier (0 to 2)."
+      },
+      {
+        "name": "heatherAmount",
+        "type": "number",
+        "defaultValue": "0.56 / 0.48",
+        "description": "Per-fiber marled melange variation (0 to 1)."
+      },
+      {
+        "name": "scale",
+        "type": "number",
+        "defaultValue": "1.0 / 0.92",
+        "description": "Macro pattern zoom / stitch density (0.5 to 3)."
+      },
+      {
+        "name": "angle",
+        "type": "number",
+        "defaultValue": "32 / 0",
+        "description": "Diagonal orientation in degrees (-90 to 90)."
+      },
+      {
+        "name": "strandCount",
+        "type": "2 | 3",
+        "defaultValue": "3",
+        "description": "Number of braided strands per cable (Variant 1)."
+      },
+      {
+        "name": "stitchDensity",
+        "type": "number",
+        "defaultValue": "1.05 / 1.0",
+        "description": "Stitch rows packed along each cable/column (0.6 to 2.2)."
+      },
+      {
+        "name": "cableTwist",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Braid over/under crossing tightness (0.4 to 2.2)."
+      },
+      {
+        "name": "reliefDepth",
+        "type": "number",
+        "defaultValue": "1.08 / 0.95",
+        "description": "3D surface relief plumpness for normals (0.3 to 2)."
+      },
+      {
+        "name": "organicWarp",
+        "type": "number",
+        "defaultValue": "0.65 / 0.82",
+        "description": "Hand-knit irregular sway, spacing and tension wobble (0 to 1.5)."
+      },
+      {
+        "name": "plyTwist",
+        "type": "number",
+        "defaultValue": "1.15",
+        "description": "Helical ply twist frequency inside stitch legs (0.3 to 2.5)."
+      },
+      {
+        "name": "fiberDensity",
+        "type": "number",
+        "defaultValue": "1.18",
+        "description": "Individual spun-wool micro-filament density (0.3 to 2)."
+      },
+      {
+        "name": "fuzz",
+        "type": "number",
+        "defaultValue": "1.25",
+        "description": "Stray wool halo fuzz and edge scatter (0 to 2)."
+      },
+      {
+        "name": "aoStrength",
+        "type": "number",
+        "defaultValue": "0.88 / 0.68",
+        "description": "Soft warm crevice ambient occlusion depth (0 to 1.5)."
+      },
+      {
+        "name": "lightAngle",
+        "type": "number",
+        "defaultValue": "128 / 116",
+        "description": "Key light azimuth angle in degrees (0 to 360)."
+      },
+      {
+        "name": "lightElevation",
+        "type": "number",
+        "defaultValue": "0.72 / 0.96",
+        "description": "Key light elevation (0.15 grazing to 1.35 overhead)."
+      },
+      {
+        "name": "sheen",
+        "type": "number",
+        "defaultValue": "0.85 / 0.72",
+        "description": "Grazing-angle wool fuzz sheen intensity (0 to 2)."
+      },
+      {
+        "name": "anisotropy",
+        "type": "number",
+        "defaultValue": "0.85",
+        "description": "Broad fiber roughness highlight intensity (0 to 2)."
+      },
+      {
+        "name": "warmth",
+        "type": "number",
+        "defaultValue": "-0.06 / 0.24",
+        "description": "Lighting color temperature (-1 cool to +1 warm)."
+      },
+      {
+        "name": "exposure",
+        "type": "number",
+        "defaultValue": "1.06 / 1.04",
+        "description": "Overall linear exposure brightness (0.5 to 2)."
+      },
+      {
+        "name": "vignette",
+        "type": "number",
+        "defaultValue": "0.52 / 0.34",
+        "description": "Soft macro edge depth falloff / vignette (0 to 1)."
+      },
+      {
+        "name": "grain",
+        "type": "number",
+        "defaultValue": "0.1",
+        "description": "Subtle photographic sensor grain (0 to 0.5)."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "defaultValue": "0.35",
+        "description": "Slow deterministic u_time breathing & light-drift speed (0 to 2.5)."
+      },
+      {
+        "name": "paused",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Freeze ambient motion for a static render."
+      },
+      {
+        "name": "resolutionScale",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "Canvas DPR multiplier (0.5 to 2)."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "defaultValue": "undefined",
+        "description": "Optional foreground content rendered above the wool surface."
+      }
+    ],
+    "tags": [
+      "shader",
+      "webgl2",
+      "glsl",
+      "wool",
+      "knitted",
+      "cable-knit",
+      "stockinette",
+      "hero-background",
+      "oren-nayar",
+      "fabric",
+      "textile",
+      "procedural"
+    ],
+    "files": [
+      {
+        "name": "knitted-wool.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "silk-ribbons": {
+    "name": "silk-ribbons",
+    "category": "Backgrounds & Shaders",
+    "title": "Silk Ribbons",
+    "description": "Layered physical silk ribbons WebGL2 shader with 3 to 16 flowing bands, crisp stratum bevel highlights, soft cast overlap shadows, moving satin sheen, 5 sweep layouts, 6 vibrant palettes, and pointer deflection ripples.",
+    "variants": [
+      "Sunset",
+      "Aurora",
+      "Prism",
+      "Ocean",
+      "Orchid",
+      "Mono"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { SilkRibbons } from \"@/registry/ui/silk-ribbons\";\n\nexport function SilkRibbonsDemo() {\n  return (\n    <div className=\"w-full h-screen\">\n      <SilkRibbons\n        preset=\"Sunset\"\n        layout=\"right\"\n        ribbonCount={9}\n        ribbonWidth={0.068}\n        waveAmp={0.16}\n        shadowDepth={0.95}\n        bevelGlow={0.95}\n        silkSheen={0.95}\n        interactive={true}\n      />\n    </div>\n  );\n}",
+    "props": [
+      {
+        "name": "preset",
+        "type": "'Sunset' | 'Aurora' | 'Prism' | 'Ocean' | 'Orchid' | 'Mono'",
+        "defaultValue": "'Sunset'",
+        "description": "Named multi-stop ribbon color preset."
+      },
+      {
+        "name": "layout",
+        "type": "'right' | 'left' | 'center' | 'diagonal' | 'split'",
+        "defaultValue": "'right'",
+        "description": "Viewport placement and sweep orientation."
+      },
+      {
+        "name": "stackOrder",
+        "type": "'right-over-left' | 'left-over-right'",
+        "defaultValue": "'right-over-left'",
+        "description": "Which edge overlaps on top of its neighbor."
+      },
+      {
+        "name": "ribbonCount",
+        "type": "number",
+        "defaultValue": "9",
+        "description": "Total layered silk ribbons in the stack (3 to 16)."
+      },
+      {
+        "name": "ribbonWidth",
+        "type": "number",
+        "defaultValue": "0.068",
+        "description": "Width of each ribbon band (0.025 to 0.16)."
+      },
+      {
+        "name": "ribbonGap",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Optional dark gap between ribbons (0 for overlap)."
+      },
+      {
+        "name": "offsetX",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Horizontal anchor shift (-0.6 to 0.6)."
+      },
+      {
+        "name": "colorStart",
+        "type": "string",
+        "defaultValue": "'#7C2AE8'",
+        "description": "Leading edge ribbon color (hex)."
+      },
+      {
+        "name": "colorMid",
+        "type": "string",
+        "defaultValue": "'#FF2E7A'",
+        "description": "Mid-stack gradient color (hex)."
+      },
+      {
+        "name": "colorEnd",
+        "type": "string",
+        "defaultValue": "'#FFE135'",
+        "description": "Trailing edge ribbon color (hex)."
+      },
+      {
+        "name": "backgroundColor",
+        "type": "string",
+        "defaultValue": "'#0C0E11'",
+        "description": "Backdrop color behind the ribbons (hex)."
+      },
+      {
+        "name": "vibrance",
+        "type": "number",
+        "defaultValue": "1.18",
+        "description": "Saturation multiplier (0.2 to 2.0)."
+      },
+      {
+        "name": "hueShift",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Global hue rotation in degrees (-180 to 180)."
+      },
+      {
+        "name": "waveAmp",
+        "type": "number",
+        "defaultValue": "0.16",
+        "description": "S-curve horizontal wave amplitude (0 to 0.45)."
+      },
+      {
+        "name": "waveFreq",
+        "type": "number",
+        "defaultValue": "1.0",
+        "description": "S-curve wave frequency along Y (0.4 to 2.5)."
+      },
+      {
+        "name": "curveTilt",
+        "type": "number",
+        "defaultValue": "-0.34",
+        "description": "Diagonal sweep slant (-1.2 to 1.2)."
+      },
+      {
+        "name": "curveFan",
+        "type": "number",
+        "defaultValue": "0.08",
+        "description": "Top-to-bottom ribbon fanning spread (-0.5 to 0.8)."
+      },
+      {
+        "name": "shadowDepth",
+        "type": "number",
+        "defaultValue": "0.95",
+        "description": "Cast shadow depth between ribbons (0 to 1.5)."
+      },
+      {
+        "name": "shadowSpread",
+        "type": "number",
+        "defaultValue": "0.72",
+        "description": "Cast shadow softness spread (0.2 to 2.0)."
+      },
+      {
+        "name": "bevelGlow",
+        "type": "number",
+        "defaultValue": "0.95",
+        "description": "Specular bevel rim glow along raised edges (0 to 2)."
+      },
+      {
+        "name": "silkSheen",
+        "type": "number",
+        "defaultValue": "0.95",
+        "description": "Travelling satin sheen intensity (0 to 2)."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "defaultValue": "0.65",
+        "description": "Animated wave breathing speed (0 to 2.5)."
+      },
+      {
+        "name": "grain",
+        "type": "number",
+        "defaultValue": "0.08",
+        "description": "Anti-banding film grain amount (0 to 0.3)."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Enable cursor deflection and click ripples."
+      },
+      {
+        "name": "paused",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Freeze ambient wave motion."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "defaultValue": "undefined",
+        "description": "Optional foreground overlay content."
+      }
+    ],
+    "tags": [
+      "shader",
+      "webgl2",
+      "ribbons",
+      "silk",
+      "strata",
+      "layered",
+      "gradient",
+      "background",
+      "interactive"
+    ],
+    "files": [
+      {
+        "name": "silk-ribbons.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "kinetic-flip-text": {
+    "name": "kinetic-flip-text",
+    "category": "Data Display",
+    "title": "Kinetic Flip Text",
+    "description": "3D perspective dual-face flip typography component supporting character or word splitting, X/Y/diagonal axes, staggered wave propagation, interactive per-character hover ripple, auto/manual/inView triggers, and reduced-motion accessibility.",
+    "variants": [
+      "x",
+      "y",
+      "diagonal"
+    ],
+    "dependencies": [
+      "motion",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { KineticFlipText } from \"@/registry/ui/kinetic-flip-text\";\n\nexport function KineticFlipTextDemo() {\n  return (\n    <KineticFlipText\n      text=\"MOTION DESIGN\"\n      backText=\"KINETIC CRAFT\"\n      splitBy=\"characters\"\n      axis=\"x\"\n      trigger=\"hover\"\n      backColor=\"#22d3ee\"\n      className=\"text-4xl font-bold tracking-tight\"\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true,
+        "description": "Primary front-face text."
+      },
+      {
+        "name": "backText",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Optional back-face text shown on flip."
+      },
+      {
+        "name": "splitBy",
+        "type": "'characters' | 'words'",
+        "defaultValue": "'characters'",
+        "description": "Granularity for staggered 3D flips."
+      },
+      {
+        "name": "axis",
+        "type": "'x' | 'y' | 'diagonal'",
+        "defaultValue": "'x'",
+        "description": "3D rotation axis for each flipping unit."
+      },
+      {
+        "name": "trigger",
+        "type": "'hover' | 'auto' | 'inView' | 'manual'",
+        "defaultValue": "'hover'",
+        "description": "Trigger initiating the flip animation."
+      },
+      {
+        "name": "flipped",
+        "type": "boolean",
+        "defaultValue": "undefined",
+        "description": "Controlled flip state for trigger='manual'."
+      },
+      {
+        "name": "direction",
+        "type": "'ltr' | 'rtl' | 'center'",
+        "defaultValue": "'ltr'",
+        "description": "Stagger wave direction across units."
+      },
+      {
+        "name": "stagger",
+        "type": "number",
+        "defaultValue": "0.032",
+        "description": "Delay between units in seconds."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "defaultValue": "0.56",
+        "description": "Single unit flip duration in seconds."
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "defaultValue": "2600",
+        "description": "Hold interval in ms for auto mode."
+      },
+      {
+        "name": "perspective",
+        "type": "number",
+        "defaultValue": "900",
+        "description": "CSS 3D perspective distance in pixels."
+      },
+      {
+        "name": "hoverRipple",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Flip individual characters as cursor sweeps across."
+      },
+      {
+        "name": "frontColor",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Front-face text color."
+      },
+      {
+        "name": "backColor",
+        "type": "string",
+        "defaultValue": "'#22d3ee'",
+        "description": "Back-face accent text color."
+      }
+    ],
+    "tags": [
+      "typography",
+      "text",
+      "3d",
+      "flip",
+      "motion",
+      "kinetic",
+      "stagger",
+      "hover",
+      "reveal"
+    ],
+    "files": [
+      {
+        "name": "kinetic-flip-text.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "cycle-word-text": {
+    "name": "cycle-word-text",
+    "category": "Data Display",
+    "title": "Cycle Word Text",
+    "description": "Animated inline word-swap headline primitive with smooth layout-width morphing, 5 transition effects (slide, flip, blur, mask, spring), 4 highlight styles (plain, gradient, underline, pill), pause-on-hover, and click-to-advance.",
+    "variants": [
+      "slide",
+      "flip",
+      "blur",
+      "mask",
+      "spring"
+    ],
+    "dependencies": [
+      "motion",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { CycleWordText } from \"@/registry/ui/cycle-word-text\";\n\nexport function CycleWordTextDemo() {\n  return (\n    <CycleWordText\n      prefix=\"Craft interfaces that feel\"\n      words={[\"tactile\", \"effortless\", \"cinematic\", \"magnetic\"]}\n      suffix=\".\"\n      effect=\"slide\"\n      highlightStyle=\"gradient\"\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "prefix",
+        "type": "string",
+        "defaultValue": "'Craft interfaces that feel'",
+        "description": "Static lead-in copy."
+      },
+      {
+        "name": "words",
+        "type": "string[]",
+        "defaultValue": "['tactile', ...]",
+        "description": "Array of words/phrases to cycle through."
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "defaultValue": "'.'",
+        "description": "Static trailing copy."
+      },
+      {
+        "name": "effect",
+        "type": "'slide' | 'flip' | 'blur' | 'mask' | 'spring'",
+        "defaultValue": "'slide'",
+        "description": "Transition style between words."
+      },
+      {
+        "name": "direction",
+        "type": "'up' | 'down'",
+        "defaultValue": "'up'",
+        "description": "Vertical swap direction."
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "defaultValue": "2200",
+        "description": "Hold duration per word in milliseconds."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "defaultValue": "0.48",
+        "description": "Transition duration in seconds."
+      },
+      {
+        "name": "highlightStyle",
+        "type": "'plain' | 'gradient' | 'underline' | 'pill'",
+        "defaultValue": "'gradient'",
+        "description": "Visual emphasis on the active word."
+      },
+      {
+        "name": "accentColor",
+        "type": "string",
+        "defaultValue": "'#22D3EE'",
+        "description": "Primary accent hex color."
+      },
+      {
+        "name": "secondaryAccentColor",
+        "type": "string",
+        "defaultValue": "'#A855F7'",
+        "description": "Secondary gradient accent hex color."
+      },
+      {
+        "name": "pauseOnHover",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Pause cycling while hovered."
+      },
+      {
+        "name": "clickToAdvance",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Advance immediately on click."
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Loop back to first word after the last."
+      }
+    ],
+    "tags": [
+      "typography",
+      "text",
+      "word-swap",
+      "rotating",
+      "headline",
+      "motion",
+      "animated",
+      "hero"
+    ],
+    "files": [
+      {
+        "name": "cycle-word-text.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "liquid-glass-card": {
+    "name": "liquid-glass-card",
+    "category": "Media & Layout",
+    "title": "Liquid Glass Card",
+    "description": "Spatial liquid glass container with unique per-instance SVG refraction (Chromium), cross-browser frosted blur fallback, directional specular sheen, bevel rim highlights, elastic drag-to-pull spring physics, and expandable sizing.",
+    "variants": [
+      "smoked",
+      "crystal",
+      "clear"
+    ],
+    "dependencies": [
+      "motion",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { LiquidGlassCard } from \"@/components/ui/liquid-glass-card\";\n\nexport function LiquidGlassCardDemo() {\n  return (\n    <LiquidGlassCard tone=\"smoked\" blurIntensity=\"lg\" borderRadius=\"24px\" draggable className=\"p-6\">\n      <div className=\"text-5xl font-semibold tabular-nums\">+6°C</div>\n      <div className=\"mt-1 text-sm opacity-80\">Sea of clouds · Zuluk, Sikkim</div>\n    </LiquidGlassCard>\n  );\n}",
+    "props": [
+      {
+        "name": "tone",
+        "type": "'smoked' | 'crystal' | 'clear'",
+        "defaultValue": "'smoked'",
+        "description": "Surface tint calibrated for bright skies, frost, or clear glass."
+      },
+      {
+        "name": "blurIntensity",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl'",
+        "defaultValue": "'lg'",
+        "description": "Backdrop blur radius."
+      },
+      {
+        "name": "shadowIntensity",
+        "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+        "defaultValue": "'md'",
+        "description": "Inner glass bevel rim highlight strength."
+      },
+      {
+        "name": "glowIntensity",
+        "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+        "defaultValue": "'sm'",
+        "description": "Outer drop shadow and halo glow depth."
+      },
+      {
+        "name": "refract",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Enable Chromium SVG turbulence displacement via backdrop-filter."
+      },
+      {
+        "name": "refractScale",
+        "type": "number",
+        "defaultValue": "26",
+        "description": "Displacement map strength (0–90)."
+      },
+      {
+        "name": "borderRadius",
+        "type": "string",
+        "defaultValue": "'24px'",
+        "description": "Card corner radius."
+      },
+      {
+        "name": "specular",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Render top-left directional specular sheen."
+      },
+      {
+        "name": "draggable",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Elastic drag-to-pull spring tether."
+      },
+      {
+        "name": "expandable",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Click card body to toggle expanded dimensions."
+      },
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "defaultValue": "undefined",
+        "description": "Optional controlled expanded state."
+      },
+      {
+        "name": "onExpandedChange",
+        "type": "(expanded: boolean) => void",
+        "defaultValue": "undefined",
+        "description": "Callback fired when expanded state toggles."
+      }
+    ],
+    "tags": [
+      "liquid-glass",
+      "glassmorphism",
+      "spatial",
+      "visionos",
+      "card",
+      "refraction",
+      "motion",
+      "draggable"
+    ],
+    "files": [
+      {
+        "name": "liquid-glass-card.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "spatial-scroll-hero": {
+    "name": "spatial-scroll-hero",
+    "category": "Heroes",
+    "title": "Spatial Scroll Hero",
+    "description": "Scroll-scrubbed spatial camera hero powered by a lightweight progressive WebP frame sequence (2.9 MB total across 100 frames) gliding from a mountain road through a cabin desk out to a cloud sea, featuring a persistent glass travel navbar, inline trip booking bar, cabin storytelling beat, and interactive Liquid Glass UI finale.",
+    "variants": [
+      "editorial",
+      "split",
+      "glass-panel"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils",
+      "liquid-glass-card"
+    ],
+    "usage": "import { SpatialScrollHero } from \"@/components/ui/spatial-scroll-hero\";\n\nexport function SpatialScrollHeroDemo() {\n  return (\n    <SpatialScrollHero\n      variant=\"editorial\"\n      glassTone=\"smoked\"\n      contained\n      height={600}\n      runwayVh={360}\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "defaultValue": "'ALTITUDE'",
+        "description": "Travel brand wordmark in the persistent glass nav bar."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "'Book a Stay'",
+        "description": "Primary navigation CTA button label."
+      },
+      {
+        "name": "showNav",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display the persistent top travel glass navigation bar."
+      },
+      {
+        "name": "variant",
+        "type": "'editorial' | 'split' | 'glass-panel'",
+        "defaultValue": "'editorial'",
+        "description": "End-state left-aligned travel hero layout (editorial text, split stay card, or glass panel)."
+      },
+      {
+        "name": "glassTone",
+        "type": "'smoked' | 'crystal' | 'clear'",
+        "defaultValue": "'smoked'",
+        "description": "Liquid glass surface tint."
+      },
+      {
+        "name": "frameCount",
+        "type": "number",
+        "defaultValue": "100",
+        "description": "Total frames in the WebP image sequence."
+      },
+      {
+        "name": "frameUrl",
+        "type": "(index: number) => string",
+        "defaultValue": "default resolver",
+        "description": "Maps 0-based frame index to URL."
+      },
+      {
+        "name": "videoSrc",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Optional MP4/WebM fallback instead of frame sequence."
+      },
+      {
+        "name": "runwayVh",
+        "type": "number",
+        "defaultValue": "360",
+        "description": "Scroll runway length in vh/% (240–650)."
+      },
+      {
+        "name": "damping",
+        "type": "number",
+        "defaultValue": "14",
+        "description": "Scroll smoothing inertia factor."
+      },
+      {
+        "name": "blurIntensity",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl'",
+        "defaultValue": "'lg'",
+        "description": "Liquid glass backdrop blur strength."
+      },
+      {
+        "name": "refract",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Enable Chromium SVG backdrop refraction (off by default for silky scrolling)."
+      },
+      {
+        "name": "refractScale",
+        "type": "number",
+        "defaultValue": "22",
+        "description": "SVG displacement strength (0–90)."
+      },
+      {
+        "name": "draggableCards",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Allow elastic dragging of glass cards."
+      },
+      {
+        "name": "contained",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Use internal scroll runway instead of window scroll."
+      },
+      {
+        "name": "height",
+        "type": "number | string",
+        "defaultValue": "600",
+        "description": "Explicit container height when contained is true."
+      },
+      {
+        "name": "showProgress",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display top hairline progress bar and chapter pills."
+      },
+      {
+        "name": "showCaptions",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display road and cabin chapter captions."
+      },
+      {
+        "name": "previewMode",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Render only the 18 KB end vista frame for fast overview cards."
+      },
+      {
+        "name": "endContent",
+        "type": "React.ReactNode",
+        "defaultValue": "undefined",
+        "description": "Custom end-state UI replacing the default glass cluster."
+      }
+    ],
+    "tags": [
+      "hero",
+      "scroll",
+      "spatial",
+      "video",
+      "frames",
+      "canvas",
+      "liquid-glass",
+      "motion",
+      "cinematic"
+    ],
+    "files": [
+      {
+        "name": "spatial-scroll-hero.tsx",
+        "type": "components:ui"
+      }
+    ]
+  },
+  "contour-navbar": {
+    "name": "contour-navbar",
+    "category": "Navigation",
+    "title": "Contour Navbar",
+    "description": "Architectural ink-on-paper navigation bar with 5 hand-inked line-art plates (canyon, peaks, waves, dune, arch), plate emblem, archival paper grain, gliding SVG cliff-hatch active indicator, morphing dot-to-diamond separators, ink-curtain CTA button, expandable plate-switching drawer, and 3 palettes (paper, blueprint, obsidian).",
+    "variants": [
+      "drafting",
+      "floating",
+      "minimal"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { ContourNavbar } from \"@/components/ui/contour-navbar\";\n\nexport function ContourNavbarDemo() {\n  return (\n    <ContourNavbar\n      variant=\"drafting\"\n      theme=\"paper\"\n      prefix=\"NAV\"\n      brand=\"THE CHASM\"\n      ctaLabel=\"Launch\"\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "'drafting' | 'floating' | 'minimal'",
+        "defaultValue": "'drafting'",
+        "description": "Navigation bar layout preset."
+      },
+      {
+        "name": "theme",
+        "type": "'paper' | 'blueprint' | 'obsidian'",
+        "defaultValue": "'paper'",
+        "description": "Archival paper, slate blueprint, or nocturnal ink surface palette."
+      },
+      {
+        "name": "artVariant",
+        "type": "'canyon' | 'peaks' | 'waves' | 'dune' | 'arch'",
+        "defaultValue": "'canyon'",
+        "description": "Hand-inked line-art plate for the emblem, drawer preview, and ContourLineArt companion."
+      },
+      {
+        "name": "showEmblem",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show minimalist geometric line-art emblem beside the brand lockup."
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "defaultValue": "'NAV'",
+        "description": "Short monospace prefix before the slash divider."
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "defaultValue": "'THE CHASM'",
+        "description": "Primary brand wordmark."
+      },
+      {
+        "name": "items",
+        "type": "ContourNavItem[]",
+        "defaultValue": "DEFAULT_CONTOUR_NAV_ITEMS",
+        "description": "Nav links with optional index, coords, elevation, and summary."
+      },
+      {
+        "name": "activeId",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Controlled active navigation item ID."
+      },
+      {
+        "name": "onActiveChange",
+        "type": "(id: string) => void",
+        "defaultValue": "undefined",
+        "description": "Callback fired on link selection."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "'Launch'",
+        "description": "Primary outlined action button label."
+      },
+      {
+        "name": "onCtaClick",
+        "type": "() => void",
+        "defaultValue": "undefined",
+        "description": "Callback fired when clicking the CTA button."
+      },
+      {
+        "name": "scrollProgress",
+        "type": "number",
+        "defaultValue": "undefined",
+        "description": "Optional manual scroll progress (0–1) for the bottom elevation ruler."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Stick navbar to top and auto-bind ruler to window scroll."
+      },
+      {
+        "name": "showCoords",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Display live elevation chip."
+      },
+      {
+        "name": "showIndexDrawer",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Enable the expandable topographic field-index drawer."
+      },
+      {
+        "name": "showHatchIndicator",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show gliding SVG cliff-hatch indicator beneath active link."
+      },
+      {
+        "name": "showIndices",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show monospace 01..04 link indices."
+      }
+    ],
+    "tags": [
+      "navbar",
+      "navigation",
+      "editorial",
+      "topographic",
+      "ink",
+      "minimal",
+      "architectural",
+      "drawer",
+      "motion"
+    ],
+    "files": [
+      {
+        "name": "contour-navbar.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

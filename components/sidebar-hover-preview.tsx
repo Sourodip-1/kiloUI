@@ -3,7 +3,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { VectorComponentIcon } from "@/components/vector-icons";
@@ -21,47 +21,52 @@ interface SidebarHoverPreviewProps {
   onMouseEnterPreview?: () => void;
   onMouseLeavePreview?: () => void;
   isCollapsed?: boolean;
+  panelRef?: React.RefObject<HTMLDivElement | null>;
+}
+
+const emptySubscribe = () => () => {};
+
+function subscribeHoverMedia(callback: () => void) {
+  const media = window.matchMedia("(hover: hover) and (pointer: fine)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getCanHoverSnapshot() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
 
 export function SidebarHoverPreview({
   hoverState,
   onMouseEnterPreview,
   onMouseLeavePreview,
-  isCollapsed = false,
+  panelRef,
 }: SidebarHoverPreviewProps) {
-  const [mounted, setMounted] = React.useState(false);
-  const [canHover, setCanHover] = React.useState(false);
-  const [current, setCurrent] = React.useState<HoverState | null>(null);
-  const [isVisible, setIsVisible] = React.useState(false);
-  const cardRef = React.useRef<HTMLDivElement>(null);
-
-  React.useEffect(() => {
-    setMounted(true);
-    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setCanHover(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  // Smooth item tracking
-  React.useEffect(() => {
-    if (hoverState) {
-      setCurrent(hoverState);
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-      const timer = setTimeout(() => {
-        setCurrent(null);
-      }, 220);
-      return () => clearTimeout(timer);
-    }
-  }, [hoverState]);
-
+  const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const canHover = React.useSyncExternalStore(
+    subscribeHoverMedia,
+    getCanHoverSnapshot,
+    () => false
+  );
+  const [cached, setCached] = React.useState<HoverState | null>(hoverState);
   const [measuredHeight, setMeasuredHeight] = React.useState<number>(310);
   const [viewportHeight, setViewportHeight] = React.useState<number>(() =>
     typeof window !== "undefined" ? window.innerHeight : 900
   );
+  const cardRef = React.useRef<HTMLDivElement | null>(null);
+
+  // Keep previous item mounted briefly for exit transition without synchronous setState in effect
+  if (hoverState && hoverState !== cached) {
+    setCached(hoverState);
+  }
+
+  React.useEffect(() => {
+    if (hoverState) return;
+    const timer = setTimeout(() => {
+      setCached(null);
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [hoverState]);
 
   React.useEffect(() => {
     const handleResize = () => setViewportHeight(window.innerHeight);
@@ -76,15 +81,27 @@ export function SidebarHoverPreview({
         setMeasuredHeight(height);
       }
     }
-  }, [current]);
+  }, [cached]);
+
+  const setCardRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      cardRef.current = node;
+      if (panelRef) {
+        panelRef.current = node;
+      }
+    },
+    [panelRef]
+  );
 
   const handleMouseLeave = () => {
     onMouseLeavePreview?.();
   };
 
+  const current = hoverState ?? cached;
+  const isVisible = Boolean(hoverState);
+
   if (!mounted || !canHover || !current) return null;
 
-  // Viewport vertical clamping ensures the card NEVER overflows the screen bottom or top
   const rawTop = current.top - measuredHeight / 2;
   const clampedTop = Math.max(16, Math.min(viewportHeight - measuredHeight - 16, rawTop));
 
@@ -93,7 +110,7 @@ export function SidebarHoverPreview({
 
   const content = (
     <div
-      ref={cardRef}
+      ref={setCardRef}
       onMouseEnter={onMouseEnterPreview}
       onMouseLeave={handleMouseLeave}
       style={{

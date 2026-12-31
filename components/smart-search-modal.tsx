@@ -20,6 +20,8 @@ import {
   type SmartSearchMatch,
 } from "@/lib/smart-search";
 import { notifyComponentCopied } from "@/lib/mcp-onboarding";
+import { pushPointerSample, shouldHoldPanelIntent } from "@/lib/intent-guard";
+import type { PointerSample } from "@/packages/primitives/intent-map";
 
 export interface SmartSearchModalProps {
   open: boolean;
@@ -40,6 +42,9 @@ const HEAVY_PREVIEW_SLUGS = new Set([
   "cosmic-phenomenon",
   "dither-music-player",
   "orbital-horizon",
+  "knitted-wool",
+  "silk-ribbons",
+  "spatial-scroll-hero",
   "conveyor-marquee",
   "tactile-spec-rail",
   "tactile-command-deck",
@@ -74,6 +79,9 @@ export function SmartSearchModal({
   const inputRef = React.useRef<HTMLInputElement>(null);
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
   const resultsContentRef = React.useRef<HTMLDivElement>(null);
+  const previewPaneRef = React.useRef<HTMLDivElement>(null);
+  const intentHistoryRef = React.useRef<PointerSample[]>([]);
+  const intentSettleRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const [measuredHeight, setMeasuredHeight] = React.useState(0);
 
   const allItems = React.useMemo(() => Object.values(REGISTRY_META), []);
@@ -132,6 +140,11 @@ export function SmartSearchModal({
 
   // Reset active index when query changes
   React.useEffect(() => {
+    if (intentSettleRef.current) {
+      clearTimeout(intentSettleRef.current);
+      intentSettleRef.current = null;
+    }
+    intentHistoryRef.current = [];
     setActiveIndex(0);
   }, [normalizedQuery]);
 
@@ -175,6 +188,70 @@ export function SmartSearchModal({
     }
   }, [activeIndex, open, hasQuery]);
 
+  // Clean up intent-map settle timer on close / unmount
+  React.useEffect(() => {
+    return () => {
+      if (intentSettleRef.current) {
+        clearTimeout(intentSettleRef.current);
+        intentSettleRef.current = null;
+      }
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) {
+      if (intentSettleRef.current) {
+        clearTimeout(intentSettleRef.current);
+        intentSettleRef.current = null;
+      }
+      intentHistoryRef.current = [];
+    }
+  }, [open]);
+
+  const handleSplitPointerMove = React.useCallback((e: React.PointerEvent<HTMLElement>) => {
+    pushPointerSample(intentHistoryRef.current, e.clientX, e.clientY);
+  }, []);
+
+  const handleRowPointerEnter = React.useCallback(
+    (flatIdx: number, e: React.MouseEvent<HTMLButtonElement>) => {
+      if (intentSettleRef.current) {
+        clearTimeout(intentSettleRef.current);
+        intentSettleRef.current = null;
+      }
+      pushPointerSample(intentHistoryRef.current, e.clientX, e.clientY);
+
+      const currentItem = flatResults[activeIndex]?.item;
+      if (
+        flatIdx !== activeIndex &&
+        currentItem &&
+        shouldHoldPanelIntent(
+          intentHistoryRef.current,
+          currentItem.name,
+          previewPaneRef.current?.getBoundingClientRect(),
+          scrollContainerRef.current?.getBoundingClientRect(),
+          { lookaheadMs: 140, reducedMotion: Boolean(reducedMotion) }
+        )
+      ) {
+        // Hold active search preview while cursor sweeps diagonally to the preview pane
+        intentSettleRef.current = setTimeout(() => {
+          intentSettleRef.current = null;
+          setActiveIndex(flatIdx);
+        }, 220);
+        return;
+      }
+
+      setActiveIndex(flatIdx);
+    },
+    [activeIndex, flatResults, reducedMotion]
+  );
+
+  const handlePreviewPaneEnter = React.useCallback(() => {
+    if (intentSettleRef.current) {
+      clearTimeout(intentSettleRef.current);
+      intentSettleRef.current = null;
+    }
+  }, []);
+
   const handleSelectItem = React.useCallback(
     (item: RegistryItem) => {
       onSelect(item);
@@ -199,6 +276,18 @@ export function SmartSearchModal({
   );
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (
+      e.key === "ArrowDown" ||
+      e.key === "ArrowUp" ||
+      e.key === "PageDown" ||
+      e.key === "PageUp" ||
+      (e.ctrlKey && (e.key.toLowerCase() === "n" || e.key.toLowerCase() === "p"))
+    ) {
+      if (intentSettleRef.current) {
+        clearTimeout(intentSettleRef.current);
+        intentSettleRef.current = null;
+      }
+    }
     if (e.key === "ArrowDown" || (e.ctrlKey && e.key.toLowerCase() === "n")) {
       e.preventDefault();
       if (flatResults.length > 0) {
@@ -275,8 +364,14 @@ export function SmartSearchModal({
           delay: Math.min(flatIdx, 10) * 0.035,
           ease: [0.22, 1, 0.36, 1],
         }}
-        onMouseEnter={() => setActiveIndex(flatIdx)}
-        onFocus={() => setActiveIndex(flatIdx)}
+        onMouseEnter={(e) => handleRowPointerEnter(flatIdx, e)}
+        onFocus={() => {
+          if (intentSettleRef.current) {
+            clearTimeout(intentSettleRef.current);
+            intentSettleRef.current = null;
+          }
+          setActiveIndex(flatIdx);
+        }}
         onClick={() => handleSelectItem(item)}
         className={cn(
           "w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer group",
@@ -418,6 +513,7 @@ export function SmartSearchModal({
             initial={false}
             animate={{ height: targetHeight }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            onPointerMove={handleSplitPointerMove}
             className="overflow-hidden flex"
           >
             {/* Left Column: Tiered Search Results */}
@@ -517,7 +613,11 @@ export function SmartSearchModal({
 
             {/* Right Column: Live Hover Preview Stage */}
             {hasResults && activeMatch && (
-              <div className="hidden md:flex w-[350px] shrink-0 border-l border-[var(--border)] bg-[var(--bg-main)]/40 p-3.5 flex-col justify-between gap-3">
+              <div
+                ref={previewPaneRef}
+                onMouseEnter={handlePreviewPaneEnter}
+                className="hidden md:flex w-[350px] shrink-0 border-l border-[var(--border)] bg-[var(--bg-main)]/40 p-3.5 flex-col justify-between gap-3"
+              >
                 {/* Preview Viewport */}
                 <div className="space-y-2.5">
                   <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--canvas-bg)] flex items-center justify-center">

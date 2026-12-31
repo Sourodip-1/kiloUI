@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.54.0";
+const VERSION = "1.55.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -429,6 +429,27 @@ const COMPONENT_ALIASES = {
   "ripple-ascii": "ascii-ripple",
   "orbital-horizon": "orbital-horizon",
   "planetary-dawn": "orbital-horizon",
+  "knitted-wool": "knitted-wool",
+  "wool-shader": "knitted-wool",
+  "knit-shader": "knitted-wool",
+  "cable-knit": "knitted-wool",
+  "silk-ribbons": "silk-ribbons",
+  "layered-ribbons": "silk-ribbons",
+  "flowing-strata": "silk-ribbons",
+  "kinetic-flip-text": "kinetic-flip-text",
+  "flip-text": "kinetic-flip-text",
+  "cycle-word-text": "cycle-word-text",
+  "rotating-word-text": "cycle-word-text",
+  "spatial-scroll-hero": "spatial-scroll-hero",
+  "spatial-hero": "spatial-scroll-hero",
+  "scroll-video-hero": "spatial-scroll-hero",
+  "liquid-glass-card": "liquid-glass-card",
+  "liquid-glass": "liquid-glass-card",
+  "spatial-glass-card": "liquid-glass-card",
+  "contour-navbar": "contour-navbar",
+  "drafting-navbar": "contour-navbar",
+  "canyon-navbar": "contour-navbar",
+  "editorial-navbar": "contour-navbar",
   "prism-carousel": "prism-carousel",
   "prism-coverflow": "prism-carousel",
   "particle-morph": "particle-morph",

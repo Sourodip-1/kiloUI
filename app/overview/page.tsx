@@ -32,8 +32,15 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
-    REGISTRY_META["watermark-text"],
+    REGISTRY_META["silk-ribbons"],
     REGISTRY_META["noise-reveal"],
+    REGISTRY_META["watermark-text"],
+    REGISTRY_META["contour-navbar"],
+    REGISTRY_META["spatial-scroll-hero"],
+    REGISTRY_META["liquid-glass-card"],
+    REGISTRY_META["kinetic-flip-text"],
+    REGISTRY_META["cycle-word-text"],
+    REGISTRY_META["knitted-wool"],
     REGISTRY_META["wave-reveal"],
     REGISTRY_META["lineart-typing-cursor"],
     REGISTRY_META["elastic-typing-cursor"],
@@ -227,7 +234,7 @@ export default function OverviewPage() {
                     className="font-mono text-[11px]"
                     style={{ color: "rgba(255, 255, 255, 0.75)" }}
                   >
-                    v1.54.0 • Component Library &amp; Interactive Playground
+                    v1.55.0 • Component Library &amp; Interactive Playground
                   </p>
                 </div>
               </Link>

@@ -342,6 +342,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [splashState, setSplashState] = React.useState<{
     active: boolean;
     isLoading: boolean;
+    revealing?: boolean;
     targetLabel?: string;
   } | null>(null);
 
@@ -385,6 +386,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     },
     [getRouteLabel]
   );
+
+  const handleSplashRevealStart = React.useCallback(() => {
+    setSplashState((prev) => (prev ? { ...prev, revealing: true } : null));
+  }, []);
 
   const handleSplashComplete = React.useCallback(() => {
     setSplashState(null);
@@ -532,6 +537,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <KiloSplash
           isLoading={splashState.isLoading}
           targetLabel={splashState.targetLabel}
+          onRevealStart={handleSplashRevealStart}
           onComplete={handleSplashComplete}
         />
       )}
@@ -620,7 +626,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     });
                     breadcrumbItems.push({ label: currentItem.title });
                   }
-                  return <AiryBreadcrumbs items={breadcrumbItems} variant="ash-pill" />;
+                  return (
+                    <div data-kilo-breadcrumb="true" className="min-w-0">
+                      <AiryBreadcrumbs items={breadcrumbItems} variant="ash-pill" />
+                    </div>
+                  );
                 })()}
               </div>
 
@@ -811,8 +821,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </header>
 
-          {/* Page Body */}
-          <main className="flex-1 w-full max-w-7xl mx-auto p-3 sm:p-6 lg:p-8">
+          {/* Page Body — settles smoothly upward into place as the splash morphs into the chrome */}
+          <main
+            className={cn(
+              "flex-1 w-full max-w-7xl mx-auto p-3 sm:p-6 lg:p-8 transition-[transform,opacity] duration-[720ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+              splashState && !splashState.revealing
+                ? "translate-y-3 opacity-80"
+                : splashState?.revealing
+                  ? "translate-y-0 opacity-100"
+                  : ""
+            )}
+          >
             {children}
           </main>
 

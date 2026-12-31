@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcw, Check, Copy, ChevronDown, ChevronLeft, ChevronRight, Sparkles, Mic, SlidersHorizontal, Search, Pin, Trash2, Home, Compass, Bell, Plus, ShoppingBag, Heart, Smartphone, RefreshCw, Layers, ArrowUpDown, Archive, CheckCircle2, User, Settings, Share2, Bookmark, Volume2, Edit3, Filter, Calendar, ArrowLeft, MoreVertical, Download, AlertCircle, CheckCheck, Star, Folder, X, Shield, Lock, Unlock, Send, Info } from "lucide-react";
+import { RotateCcw, Check, Copy, ChevronDown, ChevronLeft, ChevronRight, Sparkles, Mic, SlidersHorizontal, Search, Pin, Trash2, Home, Compass, Bell, Plus, ShoppingBag, Heart, Smartphone, RefreshCw, Layers, ArrowUpDown, Archive, CheckCircle2, User, Settings, Share2, Bookmark, Volume2, Edit3, Filter, Calendar, ArrowLeft, MoreVertical, Download, AlertCircle, CheckCheck, Star, Folder, X, Shield, Lock, Unlock, Send, Info, Cloud, CloudFog, CloudSun, MapPin, Mountain, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MobileBottomSheet } from "@/registry/ui/mobile-bottom-sheet";
 import { SwipeActionCard } from "@/registry/ui/swipe-action-card";
@@ -452,6 +452,52 @@ import {
   type WatermarkIntensity,
   type WatermarkFadeEdge,
 } from "@/registry/ui/watermark-text";
+import {
+  KnittedWool,
+  KNITTED_WOOL_PRESETS,
+  type KnittedWoolVariant,
+  type KnittedWoolPreset,
+  type KnittedWoolPattern,
+  type KnittedWoolColorMode,
+} from "@/registry/ui/knitted-wool";
+import {
+  SilkRibbons,
+  SILK_RIBBONS_PRESETS,
+  type SilkRibbonsPreset,
+  type SilkRibbonsLayout,
+  type SilkRibbonsStackOrder,
+} from "@/registry/ui/silk-ribbons";
+import {
+  KineticFlipText,
+  type KineticFlipAxis,
+  type KineticFlipSplit,
+  type KineticFlipTrigger,
+  type KineticFlipDirection,
+} from "@/registry/ui/kinetic-flip-text";
+import {
+  CycleWordText,
+  type CycleWordEffect,
+  type CycleWordHighlight,
+  type CycleWordDirection,
+} from "@/registry/ui/cycle-word-text";
+import {
+  LiquidGlassCard,
+  type LiquidGlassBlurIntensity,
+  type LiquidGlassDepth,
+  type LiquidGlassTone,
+} from "@/registry/ui/liquid-glass-card";
+import {
+  SpatialScrollHero,
+  type SpatialScrollHeroVariant,
+} from "@/registry/ui/spatial-scroll-hero";
+import {
+  ContourNavbar,
+  ContourLineArt,
+  CONTOUR_ART_PRESETS,
+  type ContourNavbarVariant,
+  type ContourNavbarTheme,
+  type ContourArtVariant,
+} from "@/registry/ui/contour-navbar";
 
 const NOISE_REVEAL_IMAGES: Record<string, string> = {
   Sunflowers: "/images/sunflowers.jpg",
@@ -487,6 +533,7 @@ const SCROLL_INTERACTIVE_COMPONENTS = new Set([
   "grow-reveal-hero",
   "circular-reveal-scroll",
   "camera-choreography-hero",
+  "spatial-scroll-hero",
   "elastic-typing-cursor",
   "particle-forge-cursor",
   "paper-engrave-cursor",
@@ -3185,6 +3232,131 @@ export function ComponentPreviewStage({
   const [ohInteractive, setOhInteractive] = React.useState<boolean>(true);
   const [ohIntro, setOhIntro] = React.useState<boolean>(true);
   const [ohPaused, setOhPaused] = React.useState<boolean>(false);
+  // Knitted Wool state
+  const [kwVariant, setKwVariant] = React.useState<KnittedWoolVariant>("braided");
+  const [kwPreset, setKwPreset] = React.useState<KnittedWoolPreset>("Cobalt");
+  const [kwPattern, setKwPattern] = React.useState<KnittedWoolPattern>("cable");
+  const [kwColorMode, setKwColorMode] = React.useState<KnittedWoolColorMode>("heathered");
+  const [kwTint, setKwTint] = React.useState<string>("");
+  const [kwPrimary, setKwPrimary] = React.useState<string>("#36558F");
+  const [kwSecondary, setKwSecondary] = React.useState<string>("#28416E");
+  const [kwAccent, setKwAccent] = React.useState<string>("#9DB5DA");
+  const [kwShadow, setKwShadow] = React.useState<string>("#141A29");
+  const [kwVibrance, setKwVibrance] = React.useState<number>(0.94);
+  const [kwHeather, setKwHeather] = React.useState<number>(0.56);
+  const [kwScale, setKwScale] = React.useState<number>(1.0);
+  const [kwAngle, setKwAngle] = React.useState<number>(32);
+  const [kwStrandCount, setKwStrandCount] = React.useState<2 | 3>(3);
+  const [kwStitchDensity, setKwStitchDensity] = React.useState<number>(1.05);
+  const [kwCableTwist, setKwCableTwist] = React.useState<number>(1.0);
+  const [kwReliefDepth, setKwReliefDepth] = React.useState<number>(1.08);
+  const [kwOrganicWarp, setKwOrganicWarp] = React.useState<number>(0.65);
+  const [kwPlyTwist, setKwPlyTwist] = React.useState<number>(1.15);
+  const [kwFiberDensity, setKwFiberDensity] = React.useState<number>(1.18);
+  const [kwFuzz, setKwFuzz] = React.useState<number>(1.25);
+  const [kwAoStrength, setKwAoStrength] = React.useState<number>(0.88);
+  const [kwLightAngle, setKwLightAngle] = React.useState<number>(128);
+  const [kwLightElevation, setKwLightElevation] = React.useState<number>(0.72);
+  const [kwSheen, setKwSheen] = React.useState<number>(0.85);
+  const [kwAnisotropy, setKwAnisotropy] = React.useState<number>(0.85);
+  const [kwWarmth, setKwWarmth] = React.useState<number>(-0.06);
+  const [kwExposure, setKwExposure] = React.useState<number>(1.06);
+  const [kwVignette, setKwVignette] = React.useState<number>(0.52);
+  const [kwGrain, setKwGrain] = React.useState<number>(0.1);
+  const [kwSpeed, setKwSpeed] = React.useState<number>(0.35);
+  const [kwPaused, setKwPaused] = React.useState<boolean>(false);
+  const [kwResScale, setKwResScale] = React.useState<number>(1.0);
+  // Silk Ribbons state
+  const [srPreset, setSrPreset] = React.useState<SilkRibbonsPreset>("Sunset");
+  const [srLayout, setSrLayout] = React.useState<SilkRibbonsLayout>("right");
+  const [srStackOrder, setSrStackOrder] = React.useState<SilkRibbonsStackOrder>("right-over-left");
+  const [srCount, setSrCount] = React.useState<number>(9);
+  const [srWidth, setSrWidth] = React.useState<number>(0.068);
+  const [srGap, setSrGap] = React.useState<number>(0);
+  const [srOffsetX, setSrOffsetX] = React.useState<number>(0);
+  const [srStart, setSrStart] = React.useState<string>("#7C2AE8");
+  const [srMid, setSrMid] = React.useState<string>("#FF2E7A");
+  const [srEnd, setSrEnd] = React.useState<string>("#FFE135");
+  const [srBg, setSrBg] = React.useState<string>("#0C0E11");
+  const [srVibrance, setSrVibrance] = React.useState<number>(1.18);
+  const [srHueShift, setSrHueShift] = React.useState<number>(0);
+  const [srWaveAmp, setSrWaveAmp] = React.useState<number>(0.16);
+  const [srWaveFreq, setSrWaveFreq] = React.useState<number>(1.0);
+  const [srCurveTilt, setSrCurveTilt] = React.useState<number>(-0.34);
+  const [srCurveFan, setSrCurveFan] = React.useState<number>(0.08);
+  const [srShadowDepth, setSrShadowDepth] = React.useState<number>(0.95);
+  const [srShadowSpread, setSrShadowSpread] = React.useState<number>(0.72);
+  const [srBevelGlow, setSrBevelGlow] = React.useState<number>(0.95);
+  const [srSilkSheen, setSrSilkSheen] = React.useState<number>(0.95);
+  const [srSpeed, setSrSpeed] = React.useState<number>(0.65);
+  const [srGrain, setSrGrain] = React.useState<number>(0.08);
+  const [srInteractive, setSrInteractive] = React.useState<boolean>(true);
+  const [srPaused, setSrPaused] = React.useState<boolean>(false);
+  // Kinetic Flip Text state
+  const [kftText, setKftText] = React.useState<string>("MOTION DESIGN");
+  const [kftBackText, setKftBackText] = React.useState<string>("KINETIC CRAFT");
+  const [kftSplitBy, setKftSplitBy] = React.useState<KineticFlipSplit>("characters");
+  const [kftAxis, setKftAxis] = React.useState<KineticFlipAxis>("x");
+  const [kftTrigger, setKftTrigger] = React.useState<KineticFlipTrigger>("auto");
+  const [kftDirection, setKftDirection] = React.useState<KineticFlipDirection>("ltr");
+  const [kftStagger, setKftStagger] = React.useState<number>(0.032);
+  const [kftDuration, setKftDuration] = React.useState<number>(0.56);
+  const [kftInterval, setKftInterval] = React.useState<number>(2400);
+  const [kftPerspective, setKftPerspective] = React.useState<number>(900);
+  const [kftHoverRipple, setKftHoverRipple] = React.useState<boolean>(false);
+  const [kftBackColor, setKftBackColor] = React.useState<string>("#22D3EE");
+  const [kftFlipped, setKftFlipped] = React.useState<boolean>(false);
+  // Cycle Word Text state
+  const [cwtPrefix, setCwtPrefix] = React.useState<string>("Craft interfaces that feel");
+  const [cwtWordsRaw, setCwtWordsRaw] = React.useState<string>("tactile, effortless, cinematic, magnetic, timeless");
+  const [cwtSuffix, setCwtSuffix] = React.useState<string>(".");
+  const [cwtEffect, setCwtEffect] = React.useState<CycleWordEffect>("slide");
+  const [cwtDirection, setCwtDirection] = React.useState<CycleWordDirection>("up");
+  const [cwtHighlight, setCwtHighlight] = React.useState<CycleWordHighlight>("gradient");
+  const [cwtInterval, setCwtInterval] = React.useState<number>(2100);
+  const [cwtDuration, setCwtDuration] = React.useState<number>(0.48);
+  const [cwtAccent, setCwtAccent] = React.useState<string>("#22D3EE");
+  const [cwtSecondary, setCwtSecondary] = React.useState<string>("#A855F7");
+  const [cwtPauseOnHover, setCwtPauseOnHover] = React.useState<boolean>(true);
+  const [cwtClickToAdvance, setCwtClickToAdvance] = React.useState<boolean>(true);
+  // Spatial Scroll Hero state
+  const [sshVariant, setSshVariant] = React.useState<SpatialScrollHeroVariant>("editorial");
+  const [sshGlassTone, setSshGlassTone] = React.useState<LiquidGlassTone>("smoked");
+  const [sshBlur, setSshBlur] = React.useState<LiquidGlassBlurIntensity>("lg");
+  const [sshRunwayVh, setSshRunwayVh] = React.useState<number>(360);
+  const [sshDamping, setSshDamping] = React.useState<number>(14);
+  const [sshRefract, setSshRefract] = React.useState<boolean>(false);
+  const [sshRefractScale, setSshRefractScale] = React.useState<number>(22);
+  const [sshDraggable, setSshDraggable] = React.useState<boolean>(true);
+  const [sshShowNav, setSshShowNav] = React.useState<boolean>(true);
+  const [sshShowProgress, setSshShowProgress] = React.useState<boolean>(true);
+  const [sshShowCaptions, setSshShowCaptions] = React.useState<boolean>(true);
+  const [sshBrand, setSshBrand] = React.useState<string>("ALTITUDE");
+  const [sshHeadline, setSshHeadline] = React.useState<string>("Sleep above the clouds.");
+  const [sshLocation, setSshLocation] = React.useState<string>("Zuluk, Sikkim");
+  // Liquid Glass Card state
+  const [lgcTone, setLgcTone] = React.useState<LiquidGlassTone>("smoked");
+  const [lgcBlur, setLgcBlur] = React.useState<LiquidGlassBlurIntensity>("lg");
+  const [lgcShadow, setLgcShadow] = React.useState<LiquidGlassDepth>("md");
+  const [lgcGlow, setLgcGlow] = React.useState<LiquidGlassDepth>("sm");
+  const [lgcRadius, setLgcRadius] = React.useState<number>(24);
+  const [lgcRefract, setLgcRefract] = React.useState<boolean>(true);
+  const [lgcRefractScale, setLgcRefractScale] = React.useState<number>(26);
+  const [lgcDraggable, setLgcDraggable] = React.useState<boolean>(true);
+  const [lgcExpandable, setLgcExpandable] = React.useState<boolean>(true);
+  const [lgcSpecular, setLgcSpecular] = React.useState<boolean>(true);
+  // Contour Navbar state
+  const [cnVariant, setCnVariant] = React.useState<ContourNavbarVariant>("drafting");
+  const [cnTheme, setCnTheme] = React.useState<ContourNavbarTheme>("paper");
+  const [cnArt, setCnArt] = React.useState<ContourArtVariant>("canyon");
+  const [cnPrefix, setCnPrefix] = React.useState<string>("NAV");
+  const [cnBrand, setCnBrand] = React.useState<string>("");
+  const [cnCta, setCnCta] = React.useState<string>("Launch");
+  const [cnShowCoords, setCnShowCoords] = React.useState<boolean>(true);
+  const [cnShowDrawer, setCnShowDrawer] = React.useState<boolean>(true);
+  const [cnShowHatch, setCnShowHatch] = React.useState<boolean>(true);
+  const [cnShowIndices, setCnShowIndices] = React.useState<boolean>(true);
+  const [cnShowEmblem, setCnShowEmblem] = React.useState<boolean>(true);
   // Prism Carousel state
   const [pcPreset, setPcPreset] = React.useState<PrismPreset>("Prism");
   const [pcBg, setPcBg] = React.useState<string>("#0A0A0A");
@@ -3450,6 +3622,13 @@ export function ComponentPreviewStage({
     if (item.name === "zipper-reveal") return ["brass", "steel"];
     if (item.name === "wave-reveal") return ["vertical", "horizontal", "center"];
     if (item.name === "watermark-text") return ["strong", "default", "subtle"];
+    if (item.name === "knitted-wool") return ["braided", "hero-knit"];
+    if (item.name === "silk-ribbons") return ["Sunset", "Aurora", "Prism", "Ocean", "Orchid", "Mono"];
+    if (item.name === "kinetic-flip-text") return ["x", "y", "diagonal"];
+    if (item.name === "cycle-word-text") return ["slide", "flip", "blur", "mask", "spring"];
+    if (item.name === "spatial-scroll-hero") return ["editorial", "split", "glass-panel"];
+    if (item.name === "liquid-glass-card") return ["smoked", "crystal", "clear"];
+    if (item.name === "contour-navbar") return ["drafting", "floating", "minimal"];
     if (item.name === "noise-reveal") return ["manual", "view"];
     if (item.name === "audio-geometry") return ["porsche-ds", "vercel-geist", "ft-origami"];
     if (item.name === "optical-budget") return ["artsy-palette", "vercel-geist", "google-m3"];
@@ -3844,6 +4023,56 @@ export function ComponentPreviewStage({
         setWrType(v as WaveRevealType);
       } else if (item.name === "watermark-text") {
         setWmIntensity(v as WatermarkIntensity);
+      } else if (item.name === "knitted-wool") {
+        const nextVar: KnittedWoolVariant = v === "hero-knit" ? "hero-knit" : "braided";
+        setKwVariant(nextVar);
+        const nextPreset: KnittedWoolPreset = nextVar === "hero-knit" ? "Cream" : "Cobalt";
+        setKwPreset(nextPreset);
+        setKwPattern(nextVar === "hero-knit" ? "stockinette" : "cable");
+        setKwAngle(nextVar === "hero-knit" ? 0 : 32);
+        setKwScale(nextVar === "hero-knit" ? 0.92 : 1.0);
+        setKwStitchDensity(nextVar === "hero-knit" ? 1.0 : 1.05);
+        setKwReliefDepth(nextVar === "hero-knit" ? 0.95 : 1.08);
+        setKwOrganicWarp(nextVar === "hero-knit" ? 0.82 : 0.65);
+        setKwAoStrength(nextVar === "hero-knit" ? 0.68 : 0.88);
+        setKwLightAngle(nextVar === "hero-knit" ? 116 : 128);
+        setKwLightElevation(nextVar === "hero-knit" ? 0.96 : 0.72);
+        setKwTint("");
+        const cfg = KNITTED_WOOL_PRESETS[nextPreset];
+        if (cfg) {
+          setKwColorMode(cfg.colorMode);
+          setKwPrimary(cfg.primaryColor);
+          setKwSecondary(cfg.secondaryColor);
+          setKwAccent(cfg.accentColor);
+          setKwShadow(cfg.shadowColor);
+          setKwVibrance(cfg.vibrance);
+          setKwHeather(cfg.heatherAmount);
+          setKwSheen(cfg.sheen);
+          setKwWarmth(cfg.warmth);
+          setKwExposure(cfg.exposure);
+          setKwVignette(cfg.vignette);
+        }
+      } else if (item.name === "silk-ribbons") {
+        const p = v as SilkRibbonsPreset;
+        setSrPreset(p);
+        const cfg = SILK_RIBBONS_PRESETS[p];
+        if (cfg) {
+          setSrStart(cfg.colorStart);
+          setSrMid(cfg.colorMid);
+          setSrEnd(cfg.colorEnd);
+          setSrBg(cfg.backgroundColor);
+          setSrVibrance(cfg.vibrance);
+        }
+      } else if (item.name === "kinetic-flip-text") {
+        setKftAxis(v as KineticFlipAxis);
+      } else if (item.name === "cycle-word-text") {
+        setCwtEffect(v as CycleWordEffect);
+      } else if (item.name === "spatial-scroll-hero") {
+        setSshVariant(v as SpatialScrollHeroVariant);
+      } else if (item.name === "liquid-glass-card") {
+        setLgcTone(v as LiquidGlassTone);
+      } else if (item.name === "contour-navbar") {
+        setCnVariant(v as ContourNavbarVariant);
       } else if (item.name === "noise-reveal") {
         const nextTrigger = v === "view" ? "view" : "manual";
         setNrTrigger(nextTrigger);
@@ -6787,6 +7016,152 @@ export function ComponentPreviewStage({
 >
   ${wmText}
 </WatermarkText>`;
+    } else if (item.name === "knitted-wool") {
+      code = `<KnittedWool
+  variant="${kwVariant}"
+  preset="${kwPreset}"
+  pattern="${kwPattern}"
+  colorMode="${kwColorMode}"${kwTint ? `\n  tint="${kwTint}"` : ""}
+  primaryColor="${kwPrimary}"
+  secondaryColor="${kwSecondary}"
+  accentColor="${kwAccent}"
+  shadowColor="${kwShadow}"
+  vibrance={${kwVibrance}}
+  heatherAmount={${kwHeather}}
+  scale={${kwScale}}
+  angle={${kwAngle}}
+  strandCount={${kwStrandCount}}
+  stitchDensity={${kwStitchDensity}}
+  cableTwist={${kwCableTwist}}
+  reliefDepth={${kwReliefDepth}}
+  organicWarp={${kwOrganicWarp}}
+  plyTwist={${kwPlyTwist}}
+  fiberDensity={${kwFiberDensity}}
+  fuzz={${kwFuzz}}
+  aoStrength={${kwAoStrength}}
+  lightAngle={${kwLightAngle}}
+  lightElevation={${kwLightElevation}}
+  sheen={${kwSheen}}
+  anisotropy={${kwAnisotropy}}
+  warmth={${kwWarmth}}
+  exposure={${kwExposure}}
+  vignette={${kwVignette}}
+  grain={${kwGrain}}
+  speed={${kwSpeed}}
+  paused={${kwPaused}}
+  resolutionScale={${kwResScale}}
+  className="h-screen w-full"
+/>`;
+    } else if (item.name === "silk-ribbons") {
+      code = `<SilkRibbons
+  preset="${srPreset}"
+  layout="${srLayout}"
+  stackOrder="${srStackOrder}"
+  ribbonCount={${srCount}}
+  ribbonWidth={${srWidth}}
+  ribbonGap={${srGap}}
+  offsetX={${srOffsetX}}
+  colorStart="${srStart}"
+  colorMid="${srMid}"
+  colorEnd="${srEnd}"
+  backgroundColor="${srBg}"
+  vibrance={${srVibrance}}
+  hueShift={${srHueShift}}
+  waveAmp={${srWaveAmp}}
+  waveFreq={${srWaveFreq}}
+  curveTilt={${srCurveTilt}}
+  curveFan={${srCurveFan}}
+  shadowDepth={${srShadowDepth}}
+  shadowSpread={${srShadowSpread}}
+  bevelGlow={${srBevelGlow}}
+  silkSheen={${srSilkSheen}}
+  speed={${srSpeed}}
+  grain={${srGrain}}
+  interactive={${srInteractive}}
+  paused={${srPaused}}
+  className="h-screen w-full"
+/>`;
+    } else if (item.name === "kinetic-flip-text") {
+      code = `<KineticFlipText
+  text="${kftText}"
+  backText="${kftBackText}"
+  splitBy="${kftSplitBy}"
+  axis="${kftAxis}"
+  trigger="${kftTrigger}"
+  direction="${kftDirection}"
+  stagger={${kftStagger}}
+  duration={${kftDuration}}
+  interval={${kftInterval}}
+  perspective={${kftPerspective}}
+  hoverRipple={${kftHoverRipple}}
+  backColor="${kftBackColor}"
+  className="text-4xl font-bold tracking-tight"
+/>`;
+    } else if (item.name === "cycle-word-text") {
+      const parsedWords = cwtWordsRaw.split(",").map((w) => w.trim()).filter(Boolean);
+      code = `<CycleWordText
+  prefix="${cwtPrefix}"
+  words={${JSON.stringify(parsedWords)}}
+  suffix="${cwtSuffix}"
+  effect="${cwtEffect}"
+  direction="${cwtDirection}"
+  highlightStyle="${cwtHighlight}"
+  interval={${cwtInterval}}
+  duration={${cwtDuration}}
+  accentColor="${cwtAccent}"
+  secondaryAccentColor="${cwtSecondary}"
+  pauseOnHover={${cwtPauseOnHover}}
+  clickToAdvance={${cwtClickToAdvance}}
+/>`;
+    } else if (item.name === "spatial-scroll-hero") {
+      code = `<SpatialScrollHero
+  brand="${sshBrand}"
+  variant="${sshVariant}"
+  glassTone="${sshGlassTone}"
+  blurIntensity="${sshBlur}"
+  runwayVh={${sshRunwayVh}}
+  damping={${sshDamping}}
+  refract={${sshRefract}}
+  refractScale={${sshRefractScale}}
+  draggableCards={${sshDraggable}}
+  showNav={${sshShowNav}}
+  showProgress={${sshShowProgress}}
+  showCaptions={${sshShowCaptions}}
+  headline="${sshHeadline}"
+  locationLabel="${sshLocation}"
+  contained
+  height={600}
+/>`;
+    } else if (item.name === "liquid-glass-card") {
+      code = `<LiquidGlassCard
+  tone="${lgcTone}"
+  blurIntensity="${lgcBlur}"
+  shadowIntensity="${lgcShadow}"
+  glowIntensity="${lgcGlow}"
+  borderRadius="${lgcRadius}px"
+  refract={${lgcRefract}}
+  refractScale={${lgcRefractScale}}
+  draggable={${lgcDraggable}}
+  expandable={${lgcExpandable}}
+  specular={${lgcSpecular}}
+  className="p-6"
+>
+  <div className="text-5xl font-semibold tabular-nums">+6°C</div>
+  <div className="mt-1 text-sm opacity-80">Sea of clouds · Zuluk, Sikkim</div>
+</LiquidGlassCard>`;
+    } else if (item.name === "contour-navbar") {
+      code = `<ContourNavbar
+  variant="${cnVariant}"
+  theme="${cnTheme}"
+  artVariant="${cnArt}"
+  prefix="${cnPrefix}"${cnBrand ? `\n  brand="${cnBrand}"` : ""}
+  ctaLabel="${cnCta}"
+  showCoords={${cnShowCoords}}
+  showIndexDrawer={${cnShowDrawer}}
+  showHatchIndicator={${cnShowHatch}}
+  showIndices={${cnShowIndices}}
+  showEmblem={${cnShowEmblem}}
+/>`;
     } else if (item.name === "noise-reveal") {
       code = `<NoiseReveal
   src="${nrSrc}"
@@ -11175,6 +11550,397 @@ export function ComponentPreviewStage({
                 paused={ohPaused}
                 className="w-full h-full"
               />
+            </div>
+          )}
+
+          {/* Knitted Wool Live Interactive Preview */}
+          {item.name === "knitted-wool" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] relative select-none"}
+              style={{ height: showKnobs ? 500 : "100%", minHeight: showKnobs ? 500 : 340, backgroundColor: kwShadow }}
+            >
+              <KnittedWool
+                variant={kwVariant}
+                preset={kwPreset}
+                pattern={kwPattern}
+                colorMode={kwColorMode}
+                tint={kwTint || undefined}
+                primaryColor={kwPrimary}
+                secondaryColor={kwSecondary}
+                accentColor={kwAccent}
+                shadowColor={kwShadow}
+                vibrance={kwVibrance}
+                heatherAmount={kwHeather}
+                scale={kwScale}
+                angle={kwAngle}
+                strandCount={kwStrandCount}
+                stitchDensity={kwStitchDensity}
+                cableTwist={kwCableTwist}
+                reliefDepth={kwReliefDepth}
+                organicWarp={kwOrganicWarp}
+                plyTwist={kwPlyTwist}
+                fiberDensity={kwFiberDensity}
+                fuzz={kwFuzz}
+                aoStrength={kwAoStrength}
+                lightAngle={kwLightAngle}
+                lightElevation={kwLightElevation}
+                sheen={kwSheen}
+                anisotropy={kwAnisotropy}
+                warmth={kwWarmth}
+                exposure={kwExposure}
+                vignette={kwVignette}
+                grain={kwGrain}
+                speed={kwSpeed}
+                paused={showKnobs ? kwPaused : true}
+                resolutionScale={showKnobs ? kwResScale : 0.65}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Silk Ribbons Live Interactive Preview */}
+          {item.name === "silk-ribbons" && (
+            <div
+              className={showKnobs ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl relative select-none" : "w-full h-full min-h-[340px] sm:min-h-[380px] relative select-none"}
+              style={{ height: showKnobs ? 480 : "100%", minHeight: showKnobs ? 480 : 340, backgroundColor: srBg }}
+            >
+              <SilkRibbons
+                preset={srPreset}
+                layout={srLayout}
+                stackOrder={srStackOrder}
+                ribbonCount={srCount}
+                ribbonWidth={srWidth}
+                ribbonGap={srGap}
+                offsetX={srOffsetX}
+                colorStart={srStart}
+                colorMid={srMid}
+                colorEnd={srEnd}
+                backgroundColor={srBg}
+                vibrance={srVibrance}
+                hueShift={srHueShift}
+                waveAmp={srWaveAmp}
+                waveFreq={srWaveFreq}
+                curveTilt={srCurveTilt}
+                curveFan={srCurveFan}
+                shadowDepth={srShadowDepth}
+                shadowSpread={srShadowSpread}
+                bevelGlow={srBevelGlow}
+                silkSheen={srSilkSheen}
+                speed={srSpeed}
+                grain={srGrain}
+                interactive={srInteractive}
+                paused={srPaused}
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {/* Kinetic Flip Text Live Preview */}
+          {item.name === "kinetic-flip-text" && (
+            <div className="w-full flex flex-col items-center justify-center gap-4 px-6 py-12">
+              <KineticFlipText
+                text={kftText}
+                backText={kftBackText}
+                splitBy={kftSplitBy}
+                axis={kftAxis}
+                trigger={kftTrigger}
+                flipped={kftFlipped}
+                direction={kftDirection}
+                stagger={kftStagger}
+                duration={kftDuration}
+                interval={kftInterval}
+                perspective={kftPerspective}
+                hoverRipple={kftHoverRipple}
+                backColor={kftBackColor}
+                onClick={kftTrigger === "manual" ? () => setKftFlipped((f) => !f) : undefined}
+                className={showKnobs ? "text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)]" : "text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]"}
+              />
+              {showKnobs && (
+                <p className="text-xs text-[var(--text-secondary)]">
+                  {kftHoverRipple
+                    ? "Sweep pointer across individual glyphs"
+                    : kftTrigger === "hover"
+                    ? "Hover text to trigger 3D flip"
+                    : kftTrigger === "manual"
+                    ? "Click text or toggle Flipped below"
+                    : kftTrigger === "auto"
+                    ? "Auto-cycling between front & back faces"
+                    : "Reveals cleanly when scrolled into view"}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Contour Navbar Live Preview */}
+          {item.name === "contour-navbar" && (() => {
+            const bg = cnTheme === "blueprint" ? "#0F1924" : cnTheme === "obsidian" ? "#0E0E0D" : "#F9F7F1";
+            const ink = cnTheme === "blueprint" ? "#EBF3FA" : cnTheme === "obsidian" ? "#F3F0E7" : "#141413";
+            const muted = cnTheme === "blueprint" ? "#8BA5BE" : cnTheme === "obsidian" ? "#969288" : "#5E5C54";
+            const line = cnTheme === "blueprint" ? "rgba(203,224,245,0.22)" : cnTheme === "obsidian" ? "rgba(243,240,231,0.22)" : "rgba(20,20,19,0.22)";
+            const preset = CONTOUR_ART_PRESETS[cnArt];
+            const grain =
+              cnTheme === "blueprint"
+                ? "linear-gradient(rgba(158,200,240,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(158,200,240,0.05) 1px, transparent 1px)"
+                : cnTheme === "obsidian"
+                  ? "radial-gradient(rgba(243,240,231,0.055) 0.55px, transparent 0.55px)"
+                  : "radial-gradient(rgba(20,20,19,0.06) 0.55px, transparent 0.55px)";
+            return (
+              <div
+                className={
+                  showKnobs
+                    ? "relative w-full min-h-[490px] rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl flex flex-col justify-between"
+                    : "relative w-full h-full min-h-[280px] overflow-hidden flex flex-col justify-between"
+                }
+                style={{
+                  backgroundColor: bg,
+                  backgroundImage: grain,
+                  backgroundSize: cnTheme === "blueprint" ? "20px 20px" : "8px 8px",
+                  color: ink,
+                }}
+              >
+                <ContourNavbar
+                  variant={cnVariant}
+                  theme={cnTheme}
+                  artVariant={cnArt}
+                  onArtVariantChange={setCnArt}
+                  prefix={cnPrefix}
+                  brand={cnBrand || undefined}
+                  ctaLabel={cnCta}
+                  showCoords={cnShowCoords}
+                  showIndexDrawer={showKnobs ? cnShowDrawer : false}
+                  showHatchIndicator={cnShowHatch}
+                  showIndices={cnShowIndices}
+                  showEmblem={cnShowEmblem}
+                />
+
+                {/* Original architectural line-art hero canvas matching active plate */}
+                <div className="relative z-0 flex flex-1 items-center px-6 sm:px-10 py-8 overflow-hidden">
+                  <div className={cn("relative z-10 max-w-sm", !showKnobs && "scale-[0.84] origin-left")}>
+                    <h3
+                      className="text-4xl sm:text-5xl font-extrabold tracking-tight uppercase leading-[0.94]"
+                      style={{ color: ink }}
+                    >
+                      {preset.titleLines[0]}
+                      <br />
+                      {preset.titleLines[1]}
+                    </h3>
+                    <p
+                      className="mt-2.5 text-sm sm:text-base font-medium tracking-tight opacity-85"
+                      style={{ color: ink }}
+                    >
+                      {preset.subtitle}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed max-w-[260px]" style={{ color: muted }}>
+                      {preset.description}
+                    </p>
+                    <button
+                      type="button"
+                      className="mt-4 inline-flex items-center gap-2 rounded-lg border-[1.4px] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em]"
+                      style={{ borderColor: ink, color: ink }}
+                    >
+                      {preset.cta} →
+                    </button>
+
+                    {/* Quick inline 5-plate line-art switcher */}
+                    {showKnobs && (
+                      <div className="mt-6 flex flex-wrap items-center gap-1.5">
+                        {(["canyon", "peaks", "waves", "dune", "arch"] as const).map((plate) => {
+                          const active = cnArt === plate;
+                          return (
+                            <button
+                              key={plate}
+                              type="button"
+                              onClick={() => setCnArt(plate)}
+                              className="rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                              style={{
+                                borderColor: active ? ink : line,
+                                backgroundColor: active ? ink : "transparent",
+                                color: active ? bg : muted,
+                              }}
+                            >
+                              {CONTOUR_ART_PRESETS[plate].label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pointer-events-none absolute right-0 bottom-0 h-[108%] w-[64%] opacity-90">
+                    <ContourLineArt variant={cnArt} color={ink} className="h-full w-full" />
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Spatial Scroll Hero Live Preview */}
+          {item.name === "spatial-scroll-hero" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl"
+                  : "w-full h-full min-h-[280px] relative overflow-hidden"
+              }
+              style={{ height: showKnobs ? 600 : "100%" }}
+            >
+              <SpatialScrollHero
+                brand={sshBrand}
+                variant={sshVariant}
+                glassTone={sshGlassTone}
+                blurIntensity={sshBlur}
+                runwayVh={sshRunwayVh}
+                damping={sshDamping}
+                refract={sshRefract}
+                refractScale={sshRefractScale}
+                draggableCards={sshDraggable}
+                showNav={sshShowNav}
+                showProgress={sshShowProgress}
+                showCaptions={sshShowCaptions}
+                headline={sshHeadline}
+                locationLabel={sshLocation}
+                contained={showKnobs}
+                height={600}
+                previewMode={!showKnobs}
+              />
+            </div>
+          )}
+
+          {/* Liquid Glass Card Live Preview */}
+          {item.name === "liquid-glass-card" && (
+            <div
+              className={
+                showKnobs
+                  ? "relative w-full min-h-[460px] rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl flex items-center justify-center p-6 sm:p-10"
+                  : "relative w-full h-full min-h-[280px] overflow-hidden flex items-center justify-center p-4"
+              }
+              style={{
+                background:
+                  'url("/frames/spatial-scroll-hero/f_100.webp") center / cover no-repeat',
+              }}
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-slate-950/10"
+              />
+              <div
+                className={
+                  showKnobs
+                    ? "relative z-10 grid w-full max-w-[480px] grid-cols-2 gap-3"
+                    : "relative z-10 grid w-full max-w-[380px] grid-cols-2 gap-2.5 scale-[0.82]"
+                }
+              >
+                <LiquidGlassCard
+                  tone={lgcTone}
+                  blurIntensity={lgcBlur}
+                  shadowIntensity={lgcShadow}
+                  glowIntensity={lgcGlow}
+                  borderRadius={`${lgcRadius}px`}
+                  refract={lgcRefract}
+                  refractScale={lgcRefractScale}
+                  draggable={showKnobs ? lgcDraggable : false}
+                  expandable={false}
+                  specular={lgcSpecular}
+                  className="col-span-2 p-5"
+                >
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    {[
+                      { t: "07:00", v: "+4°", Icon: CloudFog },
+                      { t: "08:00", v: "+6°", Icon: CloudSun },
+                      { t: "09:00", v: "+8°", Icon: Sun },
+                      { t: "10:00", v: "+10°", Icon: Sun },
+                      { t: "11:00", v: "+11°", Icon: Cloud },
+                    ].map(({ t, v, Icon }) => (
+                      <div key={t} className="flex flex-col items-center gap-1.5">
+                        <span className="opacity-75 tabular-nums">{t}</span>
+                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.8} />
+                        <span className="font-semibold tabular-nums">{v}</span>
+                      </div>
+                    ))}
+                  </div>
+                </LiquidGlassCard>
+
+                <LiquidGlassCard
+                  tone={lgcTone}
+                  blurIntensity={lgcBlur}
+                  shadowIntensity={lgcShadow}
+                  glowIntensity={lgcGlow}
+                  borderRadius={`${lgcRadius}px`}
+                  refract={lgcRefract}
+                  refractScale={lgcRefractScale}
+                  draggable={showKnobs ? lgcDraggable : false}
+                  expandable={showKnobs ? lgcExpandable : false}
+                  expandedHeight={showKnobs ? "168px" : undefined}
+                  height={showKnobs ? "132px" : undefined}
+                  specular={lgcSpecular}
+                  className="p-5 flex flex-col justify-center"
+                >
+                  <div className="text-4xl sm:text-5xl font-semibold tracking-tight tabular-nums leading-none">
+                    +6°C
+                  </div>
+                  <div className="mt-1.5 text-xs opacity-80">
+                    Cloud sea · +11°/-2°
+                  </div>
+                  <div className="mt-2 inline-flex w-fit items-center gap-1 rounded-full border border-current/20 bg-current/10 px-2.5 py-0.5 text-[11px] font-medium">
+                    <Mountain className="h-3 w-3" />
+                    2,840 m
+                  </div>
+                </LiquidGlassCard>
+
+                <LiquidGlassCard
+                  tone={lgcTone}
+                  blurIntensity={lgcBlur}
+                  shadowIntensity={lgcShadow}
+                  glowIntensity={lgcGlow}
+                  borderRadius={`${lgcRadius}px`}
+                  refract={lgcRefract}
+                  refractScale={lgcRefractScale}
+                  draggable={showKnobs ? lgcDraggable : false}
+                  expandable={showKnobs ? lgcExpandable : false}
+                  expandedHeight={showKnobs ? "168px" : undefined}
+                  height={showKnobs ? "132px" : undefined}
+                  specular={lgcSpecular}
+                  className="p-5 flex flex-col justify-center"
+                >
+                  <div className="text-4xl sm:text-5xl font-semibold tracking-tight tabular-nums leading-none">
+                    07:14
+                  </div>
+                  <div className="mt-1.5 text-xs opacity-80">
+                    Thu, December 31
+                  </div>
+                  <div className="mt-2 inline-flex w-fit items-center gap-1 rounded-full border border-current/20 bg-current/10 px-2.5 py-0.5 text-[11px] font-medium">
+                    <MapPin className="h-3 w-3" />
+                    Zuluk, Sikkim
+                  </div>
+                </LiquidGlassCard>
+              </div>
+            </div>
+          )}
+
+          {/* Cycle Word Text Live Preview */}
+          {item.name === "cycle-word-text" && (
+            <div className="w-full flex flex-col items-center justify-center gap-4 px-6 py-12 text-center">
+              <CycleWordText
+                prefix={cwtPrefix}
+                words={cwtWordsRaw.split(",").map((w) => w.trim()).filter(Boolean)}
+                suffix={cwtSuffix}
+                effect={cwtEffect}
+                direction={cwtDirection}
+                highlightStyle={cwtHighlight}
+                interval={cwtInterval}
+                duration={cwtDuration}
+                accentColor={cwtAccent}
+                secondaryAccentColor={cwtSecondary}
+                pauseOnHover={cwtPauseOnHover}
+                clickToAdvance={cwtClickToAdvance}
+                className={showKnobs ? "text-2xl sm:text-4xl text-[var(--text-primary)]" : "text-xl sm:text-2xl text-[var(--text-primary)]"}
+              />
+              {showKnobs && (
+                <p className="text-xs text-[var(--text-secondary)]">
+                  {cwtClickToAdvance ? "Click headline to advance word" : "Cycles automatically"}
+                  {cwtPauseOnHover ? " · Pauses on hover" : ""}
+                </p>
+              )}
             </div>
           )}
 
@@ -21924,6 +22690,386 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Interactive"><CustomizeSwitch checked={ohInteractive} onChange={setOhInteractive} /></CustomizeTile>
                 <CustomizeTile label="Intro"><CustomizeSwitch checked={ohIntro} onChange={setOhIntro} /></CustomizeTile>
                 <CustomizeTile label="Paused"><CustomizeSwitch checked={ohPaused} onChange={setOhPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "knitted-wool" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={kwVariant}
+                    onChange={(v) => {
+                      const nextVar: KnittedWoolVariant = v === "hero-knit" ? "hero-knit" : "braided";
+                      setKwVariant(nextVar);
+                      const nextPreset: KnittedWoolPreset = nextVar === "hero-knit" ? "Cream" : "Cobalt";
+                      setKwPreset(nextPreset);
+                      setKwPattern(nextVar === "hero-knit" ? "stockinette" : "cable");
+                      setKwAngle(nextVar === "hero-knit" ? 0 : 32);
+                      setKwScale(nextVar === "hero-knit" ? 0.92 : 1.0);
+                      setKwStitchDensity(nextVar === "hero-knit" ? 1.0 : 1.05);
+                      setKwReliefDepth(nextVar === "hero-knit" ? 0.95 : 1.08);
+                      setKwOrganicWarp(nextVar === "hero-knit" ? 0.82 : 0.65);
+                      setKwAoStrength(nextVar === "hero-knit" ? 0.68 : 0.88);
+                      setKwLightAngle(nextVar === "hero-knit" ? 116 : 128);
+                      setKwLightElevation(nextVar === "hero-knit" ? 0.96 : 0.72);
+                      setKwTint("");
+                      const cfg = KNITTED_WOOL_PRESETS[nextPreset];
+                      if (cfg) {
+                        setKwColorMode(cfg.colorMode);
+                        setKwPrimary(cfg.primaryColor);
+                        setKwSecondary(cfg.secondaryColor);
+                        setKwAccent(cfg.accentColor);
+                        setKwShadow(cfg.shadowColor);
+                        setKwVibrance(cfg.vibrance);
+                        setKwHeather(cfg.heatherAmount);
+                        setKwSheen(cfg.sheen);
+                        setKwWarmth(cfg.warmth);
+                        setKwExposure(cfg.exposure);
+                        setKwVignette(cfg.vignette);
+                      }
+                    }}
+                    options={["braided", "hero-knit"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={kwPreset}
+                    onChange={(v) => {
+                      const p = v as KnittedWoolPreset;
+                      setKwPreset(p);
+                      const cfg = KNITTED_WOOL_PRESETS[p];
+                      if (cfg) {
+                        setKwColorMode(cfg.colorMode);
+                        setKwPrimary(cfg.primaryColor);
+                        setKwSecondary(cfg.secondaryColor);
+                        setKwAccent(cfg.accentColor);
+                        setKwShadow(cfg.shadowColor);
+                        setKwVibrance(cfg.vibrance);
+                        setKwHeather(cfg.heatherAmount);
+                        setKwSheen(cfg.sheen);
+                        setKwWarmth(cfg.warmth);
+                        setKwExposure(cfg.exposure);
+                        setKwVignette(cfg.vignette);
+                      }
+                    }}
+                    options={["Cobalt", "Cream", "Midnight", "Ivory", "Amber", "Emerald", "Berry", "Sunset", "Prism"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Pattern">
+                  <CustomizeSelect
+                    value={kwPattern}
+                    onChange={(v) => setKwPattern(v as KnittedWoolPattern)}
+                    options={["cable", "stockinette", "ribbed", "basketweave"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Color Mode">
+                  <CustomizeSelect
+                    value={kwColorMode}
+                    onChange={(v) => setKwColorMode(v as KnittedWoolColorMode)}
+                    options={["solid", "heathered", "variegated", "rainbow"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Tint (optional)">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={kwTint} onChange={setKwTint} placeholder="none" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(kwTint) ? kwTint : "#EFE8DC"} onChange={(e) => setKwTint(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Primary Yarn">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={kwPrimary} onChange={setKwPrimary} placeholder="#36558F" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(kwPrimary) ? kwPrimary : "#36558F"} onChange={(e) => setKwPrimary(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Secondary Ply">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={kwSecondary} onChange={setKwSecondary} placeholder="#28416E" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(kwSecondary) ? kwSecondary : "#28416E"} onChange={(e) => setKwSecondary(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Accent Dye">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={kwAccent} onChange={setKwAccent} placeholder="#9DB5DA" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(kwAccent) ? kwAccent : "#9DB5DA"} onChange={(e) => setKwAccent(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Shadow Tint">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={kwShadow} onChange={setKwShadow} placeholder="#141A29" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(kwShadow) ? kwShadow : "#141A29"} onChange={(e) => setKwShadow(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Vibrance"><CustomizeSlider value={kwVibrance} onChange={setKwVibrance} min={0} max={2} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Heathering"><CustomizeSlider value={kwHeather} onChange={setKwHeather} min={0} max={1} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Scale"><CustomizeSlider value={kwScale} onChange={setKwScale} min={0.5} max={3.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Angle"><CustomizeSlider value={kwAngle} onChange={setKwAngle} min={-90} max={90} step={1} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Strands">
+                  <CustomizeSelect
+                    value={String(kwStrandCount)}
+                    onChange={(v) => setKwStrandCount(v === "2" ? 2 : 3)}
+                    options={["3", "2"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Stitch Density"><CustomizeSlider value={kwStitchDensity} onChange={setKwStitchDensity} min={0.6} max={2.2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Cable Twist"><CustomizeSlider value={kwCableTwist} onChange={setKwCableTwist} min={0.4} max={2.2} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Relief Depth"><CustomizeSlider value={kwReliefDepth} onChange={setKwReliefDepth} min={0.3} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Organic Warp"><CustomizeSlider value={kwOrganicWarp} onChange={setKwOrganicWarp} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Ply Twist"><CustomizeSlider value={kwPlyTwist} onChange={setKwPlyTwist} min={0.3} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Fiber Density"><CustomizeSlider value={kwFiberDensity} onChange={setKwFiberDensity} min={0.3} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Wool Fuzz"><CustomizeSlider value={kwFuzz} onChange={setKwFuzz} min={0} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Crevice AO"><CustomizeSlider value={kwAoStrength} onChange={setKwAoStrength} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Light Angle"><CustomizeSlider value={kwLightAngle} onChange={setKwLightAngle} min={0} max={360} step={2} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Light Elevation"><CustomizeSlider value={kwLightElevation} onChange={setKwLightElevation} min={0.15} max={1.35} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Velvet Sheen"><CustomizeSlider value={kwSheen} onChange={setKwSheen} min={0} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Fiber Anisotropy"><CustomizeSlider value={kwAnisotropy} onChange={setKwAnisotropy} min={0} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Warmth"><CustomizeSlider value={kwWarmth} onChange={setKwWarmth} min={-1} max={1} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Exposure"><CustomizeSlider value={kwExposure} onChange={setKwExposure} min={0.5} max={2.0} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Vignette"><CustomizeSlider value={kwVignette} onChange={setKwVignette} min={0} max={1.0} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={kwGrain} onChange={setKwGrain} min={0} max={0.5} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Drift Speed"><CustomizeSlider value={kwSpeed} onChange={setKwSpeed} min={0} max={2.5} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+                <CustomizeTile label="Resolution"><CustomizeSlider value={kwResScale} onChange={setKwResScale} min={0.5} max={2.0} step={0.1} formatValue={(v) => `${v.toFixed(1)}x`} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={kwPaused} onChange={setKwPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "silk-ribbons" && (
+              <>
+                <CustomizeTile label="Preset">
+                  <CustomizeSelect
+                    value={srPreset}
+                    onChange={(v) => {
+                      const p = v as SilkRibbonsPreset;
+                      setSrPreset(p);
+                      const cfg = SILK_RIBBONS_PRESETS[p];
+                      if (cfg) {
+                        setSrStart(cfg.colorStart);
+                        setSrMid(cfg.colorMid);
+                        setSrEnd(cfg.colorEnd);
+                        setSrBg(cfg.backgroundColor);
+                        setSrVibrance(cfg.vibrance);
+                      }
+                    }}
+                    options={["Sunset", "Aurora", "Prism", "Ocean", "Orchid", "Mono"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Layout">
+                  <CustomizeSelect
+                    value={srLayout}
+                    onChange={(v) => setSrLayout(v as SilkRibbonsLayout)}
+                    options={["right", "left", "center", "diagonal", "split"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Stack Order">
+                  <CustomizeSelect
+                    value={srStackOrder}
+                    onChange={(v) => setSrStackOrder(v as SilkRibbonsStackOrder)}
+                    options={["right-over-left", "left-over-right"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Ribbons"><CustomizeSlider value={srCount} onChange={setSrCount} min={3} max={16} step={1} formatValue={(v) => `${v}`} /></CustomizeTile>
+                <CustomizeTile label="Width"><CustomizeSlider value={srWidth} onChange={setSrWidth} min={0.025} max={0.16} step={0.002} formatValue={(v) => v.toFixed(3)} /></CustomizeTile>
+                <CustomizeTile label="Gap"><CustomizeSlider value={srGap} onChange={setSrGap} min={0} max={0.05} step={0.002} formatValue={(v) => v.toFixed(3)} /></CustomizeTile>
+                <CustomizeTile label="Offset X"><CustomizeSlider value={srOffsetX} onChange={setSrOffsetX} min={-0.6} max={0.6} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Start Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={srStart} onChange={setSrStart} placeholder="#7C2AE8" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(srStart) ? srStart : "#7C2AE8"} onChange={(e) => setSrStart(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Mid Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={srMid} onChange={setSrMid} placeholder="#FF2E7A" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(srMid) ? srMid : "#FF2E7A"} onChange={(e) => setSrMid(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="End Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={srEnd} onChange={setSrEnd} placeholder="#FFE135" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(srEnd) ? srEnd : "#FFE135"} onChange={(e) => setSrEnd(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Background">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={srBg} onChange={setSrBg} placeholder="#0C0E11" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(srBg) ? srBg : "#0C0E11"} onChange={(e) => setSrBg(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Vibrance"><CustomizeSlider value={srVibrance} onChange={setSrVibrance} min={0.2} max={2.0} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Hue Shift"><CustomizeSlider value={srHueShift} onChange={setSrHueShift} min={-180} max={180} step={2} formatValue={(v) => `${v}°`} /></CustomizeTile>
+                <CustomizeTile label="Wave Amp"><CustomizeSlider value={srWaveAmp} onChange={setSrWaveAmp} min={0} max={0.45} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Wave Freq"><CustomizeSlider value={srWaveFreq} onChange={setSrWaveFreq} min={0.4} max={2.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Curve Tilt"><CustomizeSlider value={srCurveTilt} onChange={setSrCurveTilt} min={-1.2} max={1.2} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Curve Fan"><CustomizeSlider value={srCurveFan} onChange={setSrCurveFan} min={-0.5} max={0.8} step={0.02} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Shadow Depth"><CustomizeSlider value={srShadowDepth} onChange={setSrShadowDepth} min={0} max={1.5} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Shadow Spread"><CustomizeSlider value={srShadowSpread} onChange={setSrShadowSpread} min={0.2} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Bevel Glow"><CustomizeSlider value={srBevelGlow} onChange={setSrBevelGlow} min={0} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Silk Sheen"><CustomizeSlider value={srSilkSheen} onChange={setSrSilkSheen} min={0} max={2.0} step={0.05} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Speed"><CustomizeSlider value={srSpeed} onChange={setSrSpeed} min={0} max={2.5} step={0.05} formatValue={(v) => `${v.toFixed(2)}x`} /></CustomizeTile>
+                <CustomizeTile label="Grain"><CustomizeSlider value={srGrain} onChange={setSrGrain} min={0} max={0.3} step={0.01} formatValue={(v) => v.toFixed(2)} /></CustomizeTile>
+                <CustomizeTile label="Interactive"><CustomizeSwitch checked={srInteractive} onChange={setSrInteractive} /></CustomizeTile>
+                <CustomizeTile label="Paused"><CustomizeSwitch checked={srPaused} onChange={setSrPaused} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "kinetic-flip-text" && (
+              <>
+                <CustomizeTile label="Front Text"><CustomizeInput value={kftText} onChange={setKftText} placeholder="MOTION DESIGN" /></CustomizeTile>
+                <CustomizeTile label="Back Text"><CustomizeInput value={kftBackText} onChange={setKftBackText} placeholder="KINETIC CRAFT" /></CustomizeTile>
+                <CustomizeTile label="Split By"><CustomizeSelect value={kftSplitBy} onChange={(v) => setKftSplitBy(v as KineticFlipSplit)} options={["characters", "words"]} /></CustomizeTile>
+                <CustomizeTile label="Axis"><CustomizeSelect value={kftAxis} onChange={(v) => setKftAxis(v as KineticFlipAxis)} options={["x", "y", "diagonal"]} /></CustomizeTile>
+                <CustomizeTile label="Trigger"><CustomizeSelect value={kftTrigger} onChange={(v) => setKftTrigger(v as KineticFlipTrigger)} options={["auto", "hover", "inView", "manual"]} /></CustomizeTile>
+                <CustomizeTile label="Direction"><CustomizeSelect value={kftDirection} onChange={(v) => setKftDirection(v as KineticFlipDirection)} options={["ltr", "rtl", "center"]} /></CustomizeTile>
+                <CustomizeTile label="Back Color">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={kftBackColor} onChange={setKftBackColor} placeholder="#22D3EE" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(kftBackColor) ? kftBackColor : "#22D3EE"} onChange={(e) => setKftBackColor(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Stagger"><CustomizeSlider value={kftStagger} onChange={setKftStagger} min={0} max={0.12} step={0.004} formatValue={(v) => `${(v * 1000).toFixed(0)}ms`} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={kftDuration} onChange={setKftDuration} min={0.2} max={1.4} step={0.02} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={kftInterval} onChange={setKftInterval} min={1000} max={5000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Perspective"><CustomizeSlider value={kftPerspective} onChange={setKftPerspective} min={300} max={1600} step={50} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Hover Ripple"><CustomizeSwitch checked={kftHoverRipple} onChange={setKftHoverRipple} /></CustomizeTile>
+                {kftTrigger === "manual" && (
+                  <CustomizeTile label="Flipped"><CustomizeSwitch checked={kftFlipped} onChange={setKftFlipped} /></CustomizeTile>
+                )}
+              </>
+            )}
+
+            {item.name === "cycle-word-text" && (
+              <>
+                <CustomizeTile label="Prefix"><CustomizeInput value={cwtPrefix} onChange={setCwtPrefix} placeholder="Craft interfaces that feel" /></CustomizeTile>
+                <CustomizeTile label="Words (comma)"><CustomizeInput value={cwtWordsRaw} onChange={setCwtWordsRaw} placeholder="tactile, effortless, cinematic" /></CustomizeTile>
+                <CustomizeTile label="Suffix"><CustomizeInput value={cwtSuffix} onChange={setCwtSuffix} placeholder="." /></CustomizeTile>
+                <CustomizeTile label="Effect"><CustomizeSelect value={cwtEffect} onChange={(v) => setCwtEffect(v as CycleWordEffect)} options={["slide", "flip", "blur", "mask", "spring"]} /></CustomizeTile>
+                <CustomizeTile label="Direction"><CustomizeSelect value={cwtDirection} onChange={(v) => setCwtDirection(v as CycleWordDirection)} options={["up", "down"]} /></CustomizeTile>
+                <CustomizeTile label="Highlight"><CustomizeSelect value={cwtHighlight} onChange={(v) => setCwtHighlight(v as CycleWordHighlight)} options={["gradient", "plain", "underline", "pill"]} /></CustomizeTile>
+                <CustomizeTile label="Accent">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={cwtAccent} onChange={setCwtAccent} placeholder="#22D3EE" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(cwtAccent) ? cwtAccent : "#22D3EE"} onChange={(e) => setCwtAccent(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Secondary">
+                  <div className="flex items-center gap-2">
+                    <CustomizeInput value={cwtSecondary} onChange={setCwtSecondary} placeholder="#A855F7" />
+                    <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(cwtSecondary) ? cwtSecondary : "#A855F7"} onChange={(e) => setCwtSecondary(e.target.value)} className="h-8 w-8 rounded-lg border border-[var(--border)] cursor-pointer bg-transparent p-0 shrink-0" />
+                  </div>
+                </CustomizeTile>
+                <CustomizeTile label="Interval"><CustomizeSlider value={cwtInterval} onChange={setCwtInterval} min={800} max={5000} step={100} formatValue={(v) => `${v}ms`} /></CustomizeTile>
+                <CustomizeTile label="Duration"><CustomizeSlider value={cwtDuration} onChange={setCwtDuration} min={0.18} max={1.2} step={0.02} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
+                <CustomizeTile label="Pause Hover"><CustomizeSwitch checked={cwtPauseOnHover} onChange={setCwtPauseOnHover} /></CustomizeTile>
+                <CustomizeTile label="Click Advance"><CustomizeSwitch checked={cwtClickToAdvance} onChange={setCwtClickToAdvance} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "contour-navbar" && (
+              <>
+                <CustomizeTile label="Variant">
+                  <CustomizeSelect
+                    value={cnVariant}
+                    onChange={(v) => setCnVariant(v as ContourNavbarVariant)}
+                    options={["drafting", "floating", "minimal"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Theme">
+                  <CustomizeSelect
+                    value={cnTheme}
+                    onChange={(v) => setCnTheme(v as ContourNavbarTheme)}
+                    options={["paper", "blueprint", "obsidian"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Line Art Plate">
+                  <CustomizeSelect
+                    value={cnArt}
+                    onChange={(v) => setCnArt(v as ContourArtVariant)}
+                    options={["canyon", "peaks", "waves", "dune", "arch"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Prefix"><CustomizeInput value={cnPrefix} onChange={setCnPrefix} placeholder="NAV" /></CustomizeTile>
+                <CustomizeTile label="Brand Override"><CustomizeInput value={cnBrand} onChange={setCnBrand} placeholder="Auto from plate" /></CustomizeTile>
+                <CustomizeTile label="CTA Label"><CustomizeInput value={cnCta} onChange={setCnCta} placeholder="Launch" /></CustomizeTile>
+                <CustomizeTile label="Plate Emblem"><CustomizeSwitch checked={cnShowEmblem} onChange={setCnShowEmblem} label="Mini contour icon" /></CustomizeTile>
+                <CustomizeTile label="Hatch Active Rule"><CustomizeSwitch checked={cnShowHatch} onChange={setCnShowHatch} label="Gliding cliff-hatch ledge" /></CustomizeTile>
+                <CustomizeTile label="Index Numbers"><CustomizeSwitch checked={cnShowIndices} onChange={setCnShowIndices} label="01..04 mono indices" /></CustomizeTile>
+                <CustomizeTile label="Elevation Chip"><CustomizeSwitch checked={cnShowCoords} onChange={setCnShowCoords} label="Live altitude badge" /></CustomizeTile>
+                <CustomizeTile label="Field Index Drawer"><CustomizeSwitch checked={cnShowDrawer} onChange={setCnShowDrawer} label="Topographic ridge dropdown" /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "spatial-scroll-hero" && (
+              <>
+                <CustomizeTile label="End Variant">
+                  <CustomizeSelect
+                    value={sshVariant}
+                    onChange={(v) => setSshVariant(v as SpatialScrollHeroVariant)}
+                    options={["editorial", "split", "glass-panel"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Glass Tone">
+                  <CustomizeSelect
+                    value={sshGlassTone}
+                    onChange={(v) => setSshGlassTone(v as LiquidGlassTone)}
+                    options={["smoked", "crystal", "clear"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Backdrop Blur">
+                  <CustomizeSelect
+                    value={sshBlur}
+                    onChange={(v) => setSshBlur(v as LiquidGlassBlurIntensity)}
+                    options={["none", "sm", "md", "lg", "xl"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Brand"><CustomizeInput value={sshBrand} onChange={setSshBrand} placeholder="ALTITUDE" /></CustomizeTile>
+                <CustomizeTile label="Headline"><CustomizeInput value={sshHeadline} onChange={setSshHeadline} placeholder="Sleep above the clouds." /></CustomizeTile>
+                <CustomizeTile label="Location"><CustomizeInput value={sshLocation} onChange={setSshLocation} placeholder="Zuluk, Sikkim" /></CustomizeTile>
+                <CustomizeTile label="Runway Length"><CustomizeSlider value={sshRunwayVh} onChange={setSshRunwayVh} min={240} max={650} step={20} formatValue={(v) => `${v}vh`} /></CustomizeTile>
+                <CustomizeTile label="Scroll Damping"><CustomizeSlider value={sshDamping} onChange={setSshDamping} min={6} max={22} step={1} /></CustomizeTile>
+                <CustomizeTile label="Refraction"><CustomizeSwitch checked={sshRefract} onChange={setSshRefract} label="SVG lens bend (heavier)" /></CustomizeTile>
+                <CustomizeTile label="Refract Scale"><CustomizeSlider value={sshRefractScale} onChange={setSshRefractScale} min={0} max={60} step={2} /></CustomizeTile>
+                <CustomizeTile label="Draggable"><CustomizeSwitch checked={sshDraggable} onChange={setSshDraggable} label="Elastic tether drag" /></CustomizeTile>
+                <CustomizeTile label="Top Nav"><CustomizeSwitch checked={sshShowNav} onChange={setSshShowNav} /></CustomizeTile>
+                <CustomizeTile label="Progress Pills"><CustomizeSwitch checked={sshShowProgress} onChange={setSshShowProgress} /></CustomizeTile>
+                <CustomizeTile label="Story Captions"><CustomizeSwitch checked={sshShowCaptions} onChange={setSshShowCaptions} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "liquid-glass-card" && (
+              <>
+                <CustomizeTile label="Glass Tone">
+                  <CustomizeSelect
+                    value={lgcTone}
+                    onChange={(v) => setLgcTone(v as LiquidGlassTone)}
+                    options={["smoked", "crystal", "clear"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Backdrop Blur">
+                  <CustomizeSelect
+                    value={lgcBlur}
+                    onChange={(v) => setLgcBlur(v as LiquidGlassBlurIntensity)}
+                    options={["none", "sm", "md", "lg", "xl"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Rim Bevel">
+                  <CustomizeSelect
+                    value={lgcShadow}
+                    onChange={(v) => setLgcShadow(v as LiquidGlassDepth)}
+                    options={["none", "xs", "sm", "md", "lg", "xl", "2xl"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Outer Glow">
+                  <CustomizeSelect
+                    value={lgcGlow}
+                    onChange={(v) => setLgcGlow(v as LiquidGlassDepth)}
+                    options={["none", "xs", "sm", "md", "lg", "xl", "2xl"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Corner Radius"><CustomizeSlider value={lgcRadius} onChange={setLgcRadius} min={8} max={40} step={2} formatValue={(v) => `${v}px`} /></CustomizeTile>
+                <CustomizeTile label="Refraction"><CustomizeSwitch checked={lgcRefract} onChange={setLgcRefract} label="Chromium SVG edge bending" /></CustomizeTile>
+                <CustomizeTile label="Refract Scale"><CustomizeSlider value={lgcRefractScale} onChange={setLgcRefractScale} min={0} max={60} step={2} /></CustomizeTile>
+                <CustomizeTile label="Specular Sheen"><CustomizeSwitch checked={lgcSpecular} onChange={setLgcSpecular} /></CustomizeTile>
+                <CustomizeTile label="Draggable"><CustomizeSwitch checked={lgcDraggable} onChange={setLgcDraggable} /></CustomizeTile>
+                <CustomizeTile label="Expandable"><CustomizeSwitch checked={lgcExpandable} onChange={setLgcExpandable} /></CustomizeTile>
               </>
             )}
 

@@ -21,8 +21,17 @@ import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/regi
 import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-preview";
 import { McpSidebarPreview } from "@/components/mcp-sidebar-preview";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
+import { pushPointerSample, shouldHoldPanelIntent } from "@/lib/intent-guard";
+import type { PointerSample } from "@/packages/primitives/intent-map";
 
 const NEW_COMPONENTS = new Set<string>([
+  "silk-ribbons",
+  "kinetic-flip-text",
+  "cycle-word-text",
+  "spatial-scroll-hero",
+  "liquid-glass-card",
+  "contour-navbar",
+  "knitted-wool",
   "watermark-text",
   "audio-geometry",
   "optical-budget",
@@ -599,11 +608,26 @@ function SidebarBase({
     }
   };
 
-  // Hover preview state & smooth glide tracking
+  // Hover preview state & intent-map diagonal crossing guard (no guide lines)
   const [hoverState, setHoverState] = React.useState<HoverState | null>(null);
   const hoverTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
   const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+  const intentSettleRef = React.useRef<NodeJS.Timeout | null>(null);
+  const intentHistoryRef = React.useRef<PointerSample[]>([]);
+  const previewPanelRef = React.useRef<HTMLDivElement | null>(null);
   const asideRef = React.useRef<HTMLElement | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+      if (intentSettleRef.current) clearTimeout(intentSettleRef.current);
+    };
+  }, []);
+
+  const handleSidebarPointerMove = React.useCallback((e: React.PointerEvent<HTMLElement>) => {
+    pushPointerSample(intentHistoryRef.current, e.clientX, e.clientY);
+  }, []);
 
   const handleComponentMouseEnter = (
     compItem: RegistryItem,
@@ -614,30 +638,53 @@ function SidebarBase({
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
     }
+    if (intentSettleRef.current) {
+      clearTimeout(intentSettleRef.current);
+      intentSettleRef.current = null;
+    }
 
     const rect = e.currentTarget.getBoundingClientRect();
     const asideRect = asideRef.current?.getBoundingClientRect();
     const sidebarRight = asideRect ? asideRect.right : (isCollapsed ? 56 : 256);
     const centerY = rect.top + rect.height / 2;
+    pushPointerSample(intentHistoryRef.current, e.clientX, e.clientY);
+
+    const nextHover: HoverState = {
+      item: compItem,
+      top: centerY,
+      sidebarRight,
+      variant,
+    };
 
     if (hoverState) {
-      setHoverState({
-        item: compItem,
-        top: centerY,
-        sidebarRight,
-        variant,
-      });
+      const isSwitchingItem =
+        hoverState.item.name !== compItem.name || hoverState.variant !== variant;
+      const previewRect = previewPanelRef.current?.getBoundingClientRect();
+      if (
+        isSwitchingItem &&
+        shouldHoldPanelIntent(
+          intentHistoryRef.current,
+          hoverState.item.name,
+          previewRect,
+          asideRect,
+          { lookaheadMs: 140, reducedMotion: Boolean(prefersReducedMotion) }
+        )
+      ) {
+        // Hold current preview while cursor moves diagonally toward it
+        intentSettleRef.current = setTimeout(() => {
+          intentSettleRef.current = null;
+          setHoverState(nextHover);
+        }, 220);
+        return;
+      }
+
+      setHoverState(nextHover);
       return;
     }
 
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     hoverTimeoutRef.current = setTimeout(() => {
-      setHoverState({
-        item: compItem,
-        top: centerY,
-        sidebarRight,
-        variant,
-      });
+      setHoverState(nextHover);
     }, 110);
   };
 
@@ -645,6 +692,10 @@ function SidebarBase({
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
+    }
+    if (intentSettleRef.current) {
+      clearTimeout(intentSettleRef.current);
+      intentSettleRef.current = null;
     }
     closeTimeoutRef.current = setTimeout(() => {
       setHoverState(null);
@@ -655,6 +706,10 @@ function SidebarBase({
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
+    }
+    if (intentSettleRef.current) {
+      clearTimeout(intentSettleRef.current);
+      intentSettleRef.current = null;
     }
   };
 
@@ -1670,6 +1725,7 @@ function SidebarBase({
                   : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
               }
               className="flex h-6 w-6 items-center justify-center"
+              data-kilo-brand-logo="true"
             >
               <VectorKiloLogo theme={theme} className="h-6 w-6" />
             </motion.span>
@@ -1698,7 +1754,10 @@ function SidebarBase({
               onClick={() => onMobileOpenChange?.(false)}
               title="kilo/ui"
             >
-              <div className="h-6 w-6 shrink-0 flex items-center justify-center overflow-visible">
+              <div
+                data-kilo-brand-logo="true"
+                className="h-6 w-6 shrink-0 flex items-center justify-center overflow-visible"
+              >
                 <VectorKiloLogo theme={theme} className="h-6 w-6" />
               </div>
               <span className="font-sans text-sm font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap select-none">
@@ -1772,7 +1831,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.54.0
+            v1.55.0
           </span>
         </a>
       </div>
@@ -1784,6 +1843,7 @@ function SidebarBase({
       {/* Desktop Persistent Sidebar */}
       <aside
         ref={asideRef}
+        onPointerMove={handleSidebarPointerMove}
         className={cn(
           "hidden lg:flex flex-col shrink-0 border-r border-[var(--border)] bg-[var(--bg-sidebar)] overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[width] h-screen sticky top-0 z-30",
           isCollapsed ? "w-14" : "w-64",
@@ -1800,6 +1860,7 @@ function SidebarBase({
         onMouseEnterPreview={handleMouseEnterPreview}
         onMouseLeavePreview={handleMouseLeavePreview}
         isCollapsed={isCollapsed}
+        panelRef={previewPanelRef}
       />
 
       {/* Daily animated MCP setup preview beside the sidebar MCP Connect button */}

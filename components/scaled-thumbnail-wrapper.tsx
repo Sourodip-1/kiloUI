@@ -13,6 +13,9 @@ const HEAVY_WEBGL_SLUGS = new Set([
   "cosmic-phenomenon",
   "dither-music-player",
   "orbital-horizon",
+  "knitted-wool",
+  "silk-ribbons",
+  "spatial-scroll-hero",
   "conveyor-marquee",
   "tactile-spec-rail",
   "tactile-command-deck",
@@ -234,6 +237,8 @@ export function ScaledThumbnailWrapper({
       name === "curtain-split-hero" ||
       name === "equation-synthesis-hero" ||
       name === "camera-choreography-hero" ||
+      name === "spatial-scroll-hero" ||
+      name === "contour-navbar" ||
       name === "spotlight-iris-hero" ||
       name === "bloom-reveal-hero" ||
       name === "editorial-column-showcase" ||
@@ -364,6 +369,11 @@ export function ScaledThumbnailWrapper({
       name === "approval-gate" ||
       name === "section-rail" ||
       name === "orbital-horizon" ||
+      name === "knitted-wool" ||
+      name === "silk-ribbons" ||
+      name === "liquid-glass-card" ||
+      name === "kinetic-flip-text" ||
+      name === "cycle-word-text" ||
       name === "prism-carousel" ||
       name === "particle-morph" ||
       name === "segmented-tabs" ||
