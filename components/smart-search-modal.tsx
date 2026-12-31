@@ -19,6 +19,7 @@ import {
   smartSearchRegistry,
   type SmartSearchMatch,
 } from "@/lib/smart-search";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 
 export interface SmartSearchModalProps {
   open: boolean;
@@ -189,6 +190,7 @@ export function SmartSearchModal({
       }
       setCopiedCli(item.name);
       onCopyCli?.(cmd);
+      notifyComponentCopied(item.title);
       window.setTimeout(() => {
         setCopiedCli((prev) => (prev === item.name ? null : prev));
       }, 1500);

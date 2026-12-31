@@ -14,6 +14,7 @@ import {
 import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ComponentShowcaseCard } from "@/components/component-showcase-card";
 import { useAppShell } from "@/components/app-shell";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 
 export default function LikedComponentsPage() {
   const { favorites, toggleFavorite, clearFavorites, showToast } = useAppShell();
@@ -138,6 +139,7 @@ export default function LikedComponentsPage() {
                     onClick={() => {
                       navigator.clipboard.writeText(`npx @kilo-ui/cli add ${item.name}`);
                       showToast(`Copied "npx @kilo-ui/cli add ${item.name}"`);
+                      notifyComponentCopied(item.title);
                     }}
                     className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer truncate"
                     title="Copy install command"

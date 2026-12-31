@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = "1.53.0";
+const VERSION = "1.54.0";
 const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Sourodip-1/kiloUI/main";
 const DEFAULT_REGISTRY_URL = process.env.KILO_REGISTRY_URL || "https://www.kiloui.dev/api/registry";
 
@@ -355,6 +355,8 @@ const COMPONENT_ALIASES = {
   "audio-geometry": "audio-geometry",
   "optical-budget": "optical-budget",
   "intent-map": "intent-map",
+  "watermark-text": "watermark-text",
+  "watermark": "watermark-text",
   "neon-script-partners": "neon-script-partners",
   "script-partners": "neon-script-partners",
   "subject-depth-stage": "subject-depth-stage",
@@ -887,12 +889,13 @@ ${ANSI.bold}COMMANDS${ANSI.reset}
   ${ANSI.cyan}init${ANSI.reset}                    Initialize kilo/ui design tokens and utils
   ${ANSI.cyan}add <component...>${ANSI.reset}     Add one or more components to your project
   ${ANSI.cyan}list${ANSI.reset}                    List all components available in the registry
-  ${ANSI.cyan}mcp${ANSI.reset}                     Start the Model Context Protocol (MCP) stdio server
-  ${ANSI.cyan}mcp setup [target]${ANSI.reset}      Auto-configure MCP for Antigravity, Cursor, or Claude
+  ${ANSI.cyan}mcp${ANSI.reset}                     Interactive MCP setup in terminal, or stdio bridge for clients
+  ${ANSI.cyan}mcp setup [target]${ANSI.reset}      Auto-configure MCP (cursor, claude, vscode, devin, antigravity, all)
   ${ANSI.cyan}help${ANSI.reset}                    Display this help message
 
 ${ANSI.bold}OPTIONS${ANSI.reset}
   ${ANSI.cyan}--url${ANSI.reset}                   Use remote hosted Streamable HTTP endpoint instead of stdio
+  ${ANSI.cyan}--stdio${ANSI.reset}                 Force stdio JSON-RPC bridge mode even inside a terminal
   ${ANSI.cyan}--overwrite${ANSI.reset}             Overwrite existing component files without asking
   ${ANSI.cyan}-v, --version${ANSI.reset}           Output version number
   ${ANSI.cyan}-h, --help${ANSI.reset}              Display help
@@ -995,10 +998,149 @@ async function runMcpBridge() {
   });
 }
 
+const MCP_SETUP_CHOICES = [
+  { id: "cursor", label: "Cursor", detail: ".cursor/mcp.json (Cloud HTTP)" },
+  { id: "claude", label: "Claude Desktop", detail: "claude_desktop_config.json (NPX stdio)" },
+  { id: "vscode", label: "VS Code", detail: ".vscode/mcp.json (Cloud HTTP)" },
+  { id: "devin", label: "Devin", detail: "devin.json (Cloud HTTP)" },
+  { id: "antigravity", label: "Antigravity", detail: "~/.gemini/config/mcp_config.json (NPX stdio)" },
+  { id: "all", label: "All editors", detail: "Cursor + Claude + VS Code + Antigravity" },
+];
+
+async function promptMcpTarget() {
+  const readline = await import("node:readline");
+  const canUseRaw = Boolean(
+    process.stdin.isTTY &&
+      process.stdout.isTTY &&
+      typeof process.stdin.setRawMode === "function"
+  );
+
+  if (!canUseRaw) {
+    log();
+    log(`${ANSI.bold}Kilo UI MCP Setup${ANSI.reset}`);
+    MCP_SETUP_CHOICES.forEach((choice, idx) => {
+      log(`  ${ANSI.cyan}${idx + 1}${ANSI.reset}) ${choice.label}  ${ANSI.dim}${choice.detail}${ANSI.reset}`);
+    });
+    log();
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    const answer = await new Promise((resolve) => {
+      rl.question("Select an editor [1-6]: ", (val) => {
+        rl.close();
+        resolve(val.trim());
+      });
+    });
+    const num = Number.parseInt(answer, 10);
+    if (!Number.isNaN(num) && num >= 1 && num <= MCP_SETUP_CHOICES.length) {
+      return MCP_SETUP_CHOICES[num - 1].id;
+    }
+    const matched = MCP_SETUP_CHOICES.find((c) => c.id === answer.toLowerCase());
+    return matched ? matched.id : null;
+  }
+
+  return new Promise((resolve) => {
+    let index = 0;
+    let renderedLines = 0;
+
+    const render = () => {
+      const lines = [
+        `${ANSI.bold}Kilo UI MCP Setup${ANSI.reset}`,
+        `${ANSI.dim}Use ↑/↓ (or 1-${MCP_SETUP_CHOICES.length}) to choose, Enter to configure, q to cancel:${ANSI.reset}`,
+        "",
+        ...MCP_SETUP_CHOICES.map((choice, i) => {
+          const active = i === index;
+          const pointer = active ? `${ANSI.green}›${ANSI.reset}` : " ";
+          const padded = choice.label.padEnd(16);
+          const label = active ? `${ANSI.bold}${padded}${ANSI.reset}` : padded;
+          return ` ${pointer} ${label} ${ANSI.dim}${choice.detail}${ANSI.reset}`;
+        }),
+        "",
+      ];
+      if (renderedLines > 0) {
+        process.stdout.write(`\x1b[${renderedLines}A\x1b[0J`);
+      }
+      process.stdout.write(lines.join("\n") + "\n");
+      renderedLines = lines.length;
+    };
+
+    const cleanup = () => {
+      process.stdin.off("keypress", onKeypress);
+      try {
+        process.stdin.setRawMode(false);
+      } catch { }
+      process.stdin.pause();
+      process.stdout.write("\x1b[?25h");
+    };
+
+    const onKeypress = (str, key) => {
+      if (key?.ctrl && key.name === "c") {
+        cleanup();
+        resolve(null);
+        return;
+      }
+      if (key?.name === "escape" || key?.name === "q") {
+        cleanup();
+        resolve(null);
+        return;
+      }
+      if (key?.name === "up" || key?.name === "k") {
+        index = (index - 1 + MCP_SETUP_CHOICES.length) % MCP_SETUP_CHOICES.length;
+        render();
+        return;
+      }
+      if (key?.name === "down" || key?.name === "j") {
+        index = (index + 1) % MCP_SETUP_CHOICES.length;
+        render();
+        return;
+      }
+      if (str && /^[1-9]$/.test(str)) {
+        const picked = Number.parseInt(str, 10) - 1;
+        if (picked >= 0 && picked < MCP_SETUP_CHOICES.length) {
+          index = picked;
+          render();
+        }
+        return;
+      }
+      if (key?.name === "return" || key?.name === "enter") {
+        const selected = MCP_SETUP_CHOICES[index].id;
+        cleanup();
+        resolve(selected);
+      }
+    };
+
+    readline.emitKeypressEvents(process.stdin);
+    process.stdout.write("\x1b[?25l");
+    process.stdin.setRawMode(true);
+    process.stdin.resume();
+    log();
+    render();
+    process.stdin.on("keypress", onKeypress);
+  });
+}
+
+async function runInteractiveMcpSetup(options = {}) {
+  const choice = await promptMcpTarget();
+  if (!choice) {
+    log();
+    info("Cancelled — no MCP config was changed.");
+    log();
+    return;
+  }
+  await runMcpSetup(choice, options);
+}
+
 async function runMcpSetup(target = "antigravity", options = {}) {
   const normTarget = (target || "antigravity").toLowerCase();
   const os = await import("node:os");
   const isWin = process.platform === "win32";
+  const remoteUrl =
+    typeof options.url === "string" ? options.url : "https://www.kiloui.dev/api/mcp";
+
+  if (normTarget === "all") {
+    for (const editor of ["cursor", "claude", "vscode", "antigravity"]) {
+      await runMcpSetup(editor, options);
+    }
+    return;
+  }
 
   if (normTarget === "antigravity" || normTarget === "gemini" || normTarget === "agy") {
     const homeDir = process.env.USERPROFILE || os.homedir() || process.env.HOME;
@@ -1052,8 +1194,8 @@ async function runMcpSetup(target = "antigravity", options = {}) {
     success(`${ANSI.bold}Successfully registered Kilo UI MCP for Google Antigravity!${ANSI.reset}`);
     log(`  ${ANSI.dim}Config file:${ANSI.reset} ${configFile}`);
     log(`  ${ANSI.dim}Transport:${ANSI.reset}   ${isUrl ? "Streamable HTTP (Remote)" : `Stdio (${isWin ? "npx.cmd" : "npx"} @kilo-ui/cli mcp)`}`);
-    log(`  ${ANSI.dim}Tools:${ANSI.reset}       list_kilo_primitives, get_primitive_schema, calculate_m3_palette, validate_design_ast`);
-    log(`  ${ANSI.dim}Resources:${ANSI.reset}   kilo://registry/catalog, m3://guidelines/surface-hierarchy`);
+    log(`  ${ANSI.dim}Tools:${ANSI.reset}       list_kilo_primitives, get_primitive_schema, calculate_m3_palette, validate_design_ast, list_design_systems, get_design_system_init_prompt`);
+    log(`  ${ANSI.dim}Resources:${ANSI.reset}   kilo://registry/catalog, kilo://design-systems/catalog, m3://guidelines/surface-hierarchy`);
     log();
     info(`Next step: Open or reload Google Antigravity to start using Kilo UI with your agent.`);
     log();
@@ -1112,7 +1254,52 @@ async function runMcpSetup(target = "antigravity", options = {}) {
     return;
   }
 
-  error(`Unknown MCP setup target: "${target}". Supported targets: antigravity, cursor, claude`);
+  if (normTarget === "vscode" || normTarget === "vs-code" || normTarget === "code") {
+    const vscodeDir = path.join(process.cwd(), ".vscode");
+    const configFile = path.join(vscodeDir, "mcp.json");
+    fs.mkdirSync(vscodeDir, { recursive: true });
+    let config = { servers: {} };
+    if (fs.existsSync(configFile)) {
+      try {
+        config = JSON.parse(fs.readFileSync(configFile, "utf-8"));
+      } catch { }
+    }
+    config.servers = config.servers && typeof config.servers === "object" ? config.servers : {};
+    config.servers["kilo-ui"] = {
+      type: "http",
+      url: remoteUrl,
+    };
+    fs.writeFileSync(configFile, JSON.stringify(config, null, 2) + "\n", "utf-8");
+    log();
+    success(`${ANSI.bold}Successfully registered Kilo UI MCP for VS Code!${ANSI.reset}`);
+    log(`  ${ANSI.dim}Config file:${ANSI.reset} ${configFile}`);
+    log(`  ${ANSI.dim}Endpoint:${ANSI.reset}    ${remoteUrl}`);
+    log();
+    return;
+  }
+
+  if (normTarget === "devin") {
+    const configFile = path.join(process.cwd(), "devin.json");
+    let config = { mcpServers: {} };
+    if (fs.existsSync(configFile)) {
+      try {
+        config = JSON.parse(fs.readFileSync(configFile, "utf-8"));
+      } catch { }
+    }
+    config.mcpServers = config.mcpServers && typeof config.mcpServers === "object" ? config.mcpServers : {};
+    config.mcpServers["kilo-ui"] = {
+      url: remoteUrl,
+    };
+    fs.writeFileSync(configFile, JSON.stringify(config, null, 2) + "\n", "utf-8");
+    log();
+    success(`${ANSI.bold}Successfully registered Kilo UI MCP for Devin!${ANSI.reset}`);
+    log(`  ${ANSI.dim}Config file:${ANSI.reset} ${configFile}`);
+    log(`  ${ANSI.dim}Endpoint:${ANSI.reset}    ${remoteUrl}`);
+    log();
+    return;
+  }
+
+  error(`Unknown MCP setup target: "${target}". Supported targets: cursor, claude, vscode, devin, antigravity, all`);
   process.exit(1);
 }
 
@@ -1132,10 +1319,19 @@ async function main() {
 
   if (command === "mcp") {
     const sub = args[1];
+    const useUrl = args.includes("--url");
+    const forceStdio = args.includes("--stdio");
     if (sub === "setup" || sub === "install" || sub === "add" || sub === "config") {
-      const target = args[2] || "antigravity";
-      const useUrl = args.includes("--url");
-      await runMcpSetup(target, { url: useUrl });
+      const targetArg = args[2] && !args[2].startsWith("-") ? args[2] : undefined;
+      if (targetArg) {
+        await runMcpSetup(targetArg, { url: useUrl });
+      } else {
+        await runInteractiveMcpSetup({ url: useUrl });
+      }
+      return;
+    }
+    if (!forceStdio && process.stdin.isTTY && process.stdout.isTTY) {
+      await runInteractiveMcpSetup({ url: useUrl });
       return;
     }
     await runMcpBridge();
@@ -1143,9 +1339,13 @@ async function main() {
   }
 
   if (command === "mcp:setup" || command === "mcp-setup") {
-    const target = args[1] || "antigravity";
+    const targetArg = args[1] && !args[1].startsWith("-") ? args[1] : undefined;
     const useUrl = args.includes("--url");
-    await runMcpSetup(target, { url: useUrl });
+    if (targetArg) {
+      await runMcpSetup(targetArg, { url: useUrl });
+    } else {
+      await runInteractiveMcpSetup({ url: useUrl });
+    }
     return;
   }
 

@@ -19,9 +19,11 @@ import {
 } from "@/components/vector-icons";
 import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-preview";
+import { McpSidebarPreview } from "@/components/mcp-sidebar-preview";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "watermark-text",
   "audio-geometry",
   "optical-budget",
   "intent-map",
@@ -669,6 +671,7 @@ function SidebarBase({
   const isMobilePrimitives = pathname === "/mobile-primitives" || pathname?.startsWith("/mobile-primitives");
   const isMcp = pathname === "/mcp" || pathname?.startsWith("/mcp");
 
+  // Remove unused mcpButtonRef — query inside desktop asideRef directly so mobile drawer never clobbers it
   const prefersReducedMotion = useReducedMotion();
   const navMorphId = React.useId();
   const scrollContainerRef = React.useRef<HTMLDivElement | null>(null);
@@ -848,6 +851,7 @@ function SidebarBase({
                     {primaryNavItems.map((item) => (
                       <Link
                         key={item.id}
+                        data-mcp-anchor={item.id === "mcp" && !showCompactDock ? "true" : undefined}
                         prefetch={false}
                         href={item.href}
                         tabIndex={showCompactDock ? -1 : undefined}
@@ -914,6 +918,7 @@ function SidebarBase({
                   {primaryNavItems.map((item) => (
                     <Link
                       key={item.id}
+                      data-mcp-anchor={item.id === "mcp" && showCompactDock ? "true" : undefined}
                       prefetch={false}
                       href={item.href}
                       tabIndex={showCompactDock ? undefined : -1}
@@ -981,6 +986,7 @@ function SidebarBase({
             {primaryNavItems.map((item) => (
               <Link
                 key={item.id}
+                data-mcp-anchor={item.id === "mcp" && isCollapsed ? "true" : undefined}
                 prefetch={false}
                 href={item.href}
                 onClick={() => onMobileOpenChange?.(false)}
@@ -1766,7 +1772,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.53.0
+            v1.54.0
           </span>
         </a>
       </div>
@@ -1794,6 +1800,14 @@ function SidebarBase({
         onMouseEnterPreview={handleMouseEnterPreview}
         onMouseLeavePreview={handleMouseLeavePreview}
         isCollapsed={isCollapsed}
+      />
+
+      {/* Daily animated MCP setup preview beside the sidebar MCP Connect button */}
+      <McpSidebarPreview
+        asideRef={asideRef}
+        anchorKey={`${isCollapsed}-${showCompactDock}-${pathname}`}
+        suppressed={Boolean(hoverState) || mobileOpen}
+        hiddenOnRoute={Boolean(isMcp)}
       />
 
       {/* Floating Airy Portal Tooltip Pill for Collapse / Expand */}

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Copy, Check, Terminal, FileCode } from "lucide-react";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 
 interface CodeBlockProps {
   code: string;
@@ -22,6 +23,7 @@ export function CodeBlock({
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
+      notifyComponentCopied(filename);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy code to clipboard", err);

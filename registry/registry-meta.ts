@@ -20835,5 +20835,77 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "components:ui"
       }
     ]
+  },
+  "watermark-text": {
+    "name": "watermark-text",
+    "category": "Data Display",
+    "title": "Watermark Text",
+    "description": "Corporate bold gradient watermark typography that adapts cleanly to dark and light themes with configurable scale, opacity intensity, semantic element, and optional horizontal edge fade.",
+    "variants": [
+      "strong",
+      "default",
+      "subtle"
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { WatermarkText } from \"@/components/ui/watermark-text\";\n\nexport function Demo() {\n  return (\n    <WatermarkText as=\"h1\" size=\"display\" intensity=\"strong\">\n      Kilo UI\n    </WatermarkText>\n  );\n}",
+    "props": [
+      {
+        "name": "as",
+        "type": "\"h1\" | \"h2\" | \"h3\" | \"p\" | \"span\" | \"div\"",
+        "defaultValue": "\"span\"",
+        "description": "Semantic HTML element to render."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"display\"",
+        "defaultValue": "\"lg\"",
+        "description": "Responsive corporate display scale preset."
+      },
+      {
+        "name": "intensity",
+        "type": "\"subtle\" | \"default\" | \"strong\"",
+        "defaultValue": "\"default\"",
+        "description": "Vertical gradient fade opacity (adapts to light and dark themes)."
+      },
+      {
+        "name": "fadeEdge",
+        "type": "\"none\" | \"right\" | \"left\"",
+        "defaultValue": "\"none\"",
+        "description": "Optional horizontal edge mask fade."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "defaultValue": "—",
+        "description": "Text or inline content to render in watermark style."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes."
+      }
+    ],
+    "tags": [
+      "watermark",
+      "typography",
+      "text",
+      "display",
+      "gradient",
+      "heading",
+      "minimal"
+    ],
+    "files": [
+      {
+        "name": "watermark-text.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

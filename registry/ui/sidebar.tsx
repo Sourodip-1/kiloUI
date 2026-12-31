@@ -22,6 +22,7 @@ import { SidebarHoverPreview, HoverState } from "@/components/sidebar-hover-prev
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 
 const NEW_COMPONENTS = new Set<string>([
+  "watermark-text",
   "audio-geometry",
   "optical-budget",
   "intent-map",
@@ -1766,7 +1767,7 @@ function SidebarBase({
               isCollapsed && "opacity-0 pointer-events-none"
             )}
           >
-            v1.53.0
+            v1.54.0
           </span>
         </a>
       </div>

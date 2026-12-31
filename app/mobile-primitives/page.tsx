@@ -58,6 +58,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 import { MobileBottomSheet } from "@/components/ui/mobile-bottom-sheet";
 import { SwipeActionCard } from "@/components/ui/swipe-action-card";
 import { ThumbSegmentController } from "@/components/ui/thumb-segment-controller";
@@ -468,6 +469,7 @@ function MobilePrimitivesContent() {
     try {
       await navigator.clipboard.writeText("npx @kilo-ui/cli add mobile");
       setCopiedCli(true);
+      notifyComponentCopied("Mobile Primitives");
       setTimeout(() => setCopiedCli(false), 2000);
     } catch {
       /* noop */

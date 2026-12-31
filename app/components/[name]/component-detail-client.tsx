@@ -28,6 +28,7 @@ import { PropsTable } from "@/components/props-table";
 import { CodeBlock } from "@/components/code-block";
 import { ComponentCarousel } from "@/components/component-carousel";
 import { useAppShell } from "@/components/app-shell";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/registry/ui/tabs";
 import { SlidingHighlightContainer } from "@/components/sliding-highlight";
 import { AiryBreadcrumbs } from "@/components/airy-breadcrumbs";
@@ -378,6 +379,7 @@ ${usageSnippet}
       }
       await navigator.clipboard.writeText(content);
       showToast(label);
+      notifyComponentCopied(item.title);
     } catch {
       showToast("Failed to copy to clipboard");
     }

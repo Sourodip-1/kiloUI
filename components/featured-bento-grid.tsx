@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
 import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ComponentPreviewStage } from "@/components/component-preview-stage";
 import { useAppShell } from "@/components/app-shell";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 import { cn } from "@/lib/utils";
 
 interface BentoSpec {
@@ -66,6 +67,7 @@ export function FeaturedBentoGrid() {
       await navigator.clipboard.writeText(cmd);
       setCopiedSlug(slug);
       showToast(`Copied "${cmd}"`);
+      notifyComponentCopied(REGISTRY_META[slug]?.title || slug);
       setTimeout(() => {
         setCopiedSlug((prev) => (prev === slug ? null : prev));
       }, 1600);

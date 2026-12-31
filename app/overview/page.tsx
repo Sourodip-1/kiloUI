@@ -21,6 +21,7 @@ import { SteppingWatermarkStats } from "@/components/stepping-watermark-stats";
 import { ComponentRequestSection } from "@/components/component-request-section";
 import { useAppShell } from "@/components/app-shell";
 import { OrbitalHorizon } from "@/registry/ui/orbital-horizon";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 
 export default function OverviewPage() {
   const { showToast } = useAppShell();
@@ -31,6 +32,7 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_META["watermark-text"],
     REGISTRY_META["noise-reveal"],
     REGISTRY_META["wave-reveal"],
     REGISTRY_META["lineart-typing-cursor"],
@@ -161,6 +163,7 @@ export default function OverviewPage() {
       await navigator.clipboard.writeText(cmd);
       setCopiedCli(true);
       showToast("Copied CLI command to clipboard");
+      notifyComponentCopied();
       setTimeout(() => setCopiedCli(false), 2000);
     } catch {
       showToast("Failed to copy command");
@@ -224,7 +227,7 @@ export default function OverviewPage() {
                     className="font-mono text-[11px]"
                     style={{ color: "rgba(255, 255, 255, 0.75)" }}
                   >
-                    v1.53.0 • Component Library &amp; Interactive Playground
+                    v1.54.0 • Component Library &amp; Interactive Playground
                   </p>
                 </div>
               </Link>

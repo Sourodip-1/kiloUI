@@ -446,6 +446,12 @@ import { NoiseReveal } from "@/registry/ui/noise-reveal";
 import { AudioGeometry, type AudioGeometryVariant } from "@/registry/ui/audio-geometry";
 import { OpticalBudget, type OpticalBudgetVariant } from "@/registry/ui/optical-budget";
 import { IntentMap, type IntentMapVariant } from "@/registry/ui/intent-map";
+import {
+  WatermarkText,
+  type WatermarkSize,
+  type WatermarkIntensity,
+  type WatermarkFadeEdge,
+} from "@/registry/ui/watermark-text";
 
 const NOISE_REVEAL_IMAGES: Record<string, string> = {
   Sunflowers: "/images/sunflowers.jpg",
@@ -2872,6 +2878,10 @@ export function ComponentPreviewStage({
   const [wrDuration, setWrDuration] = React.useState<number>(1.6);
   const [wrDistortion, setWrDistortion] = React.useState<number>(26);
   const [wrPalette, setWrPalette] = React.useState<"aurora" | "prism" | "ember" | "arctic">("aurora");
+  const [wmText, setWmText] = React.useState<string>("Kilo UI");
+  const [wmSize, setWmSize] = React.useState<WatermarkSize>("display");
+  const [wmIntensity, setWmIntensity] = React.useState<WatermarkIntensity>("default");
+  const [wmFadeEdge, setWmFadeEdge] = React.useState<WatermarkFadeEdge>("none");
   const [nrSrc, setNrSrc] = React.useState<string>("/images/sunflowers.jpg");
   const [nrTrigger, setNrTrigger] = React.useState<"manual" | "view">("manual");
   const [nrRevealed, setNrRevealed] = React.useState<boolean>(true);
@@ -3439,6 +3449,7 @@ export function ComponentPreviewStage({
     if (item.name === "pull-cord") return ["brass", "graphite"];
     if (item.name === "zipper-reveal") return ["brass", "steel"];
     if (item.name === "wave-reveal") return ["vertical", "horizontal", "center"];
+    if (item.name === "watermark-text") return ["strong", "default", "subtle"];
     if (item.name === "noise-reveal") return ["manual", "view"];
     if (item.name === "audio-geometry") return ["porsche-ds", "vercel-geist", "ft-origami"];
     if (item.name === "optical-budget") return ["artsy-palette", "vercel-geist", "google-m3"];
@@ -3831,6 +3842,8 @@ export function ComponentPreviewStage({
         setZrFinish(v as ZipperFinish);
       } else if (item.name === "wave-reveal") {
         setWrType(v as WaveRevealType);
+      } else if (item.name === "watermark-text") {
+        setWmIntensity(v as WatermarkIntensity);
       } else if (item.name === "noise-reveal") {
         const nextTrigger = v === "view" ? "view" : "manual";
         setNrTrigger(nextTrigger);
@@ -6767,6 +6780,13 @@ export function ComponentPreviewStage({
 >
   <div className="p-5">Invite your team</div>
 </WaveReveal>`;
+    } else if (item.name === "watermark-text") {
+      code = `<WatermarkText
+  size="${wmSize}"
+  intensity="${wmIntensity}"${wmFadeEdge !== "none" ? `\n  fadeEdge="${wmFadeEdge}"` : ""}
+>
+  ${wmText}
+</WatermarkText>`;
     } else if (item.name === "noise-reveal") {
       code = `<NoiseReveal
   src="${nrSrc}"
@@ -7518,6 +7538,10 @@ export function ComponentPreviewStage({
     wrDuration,
     wrDistortion,
     wrPalette,
+    wmText,
+    wmSize,
+    wmIntensity,
+    wmFadeEdge,
     nrSrc,
     nrTrigger,
     nrRevealed,
@@ -10262,6 +10286,18 @@ export function ComponentPreviewStage({
           {item.name === "zipper-reveal" && (
             <div className="w-full max-w-2xl mx-auto flex items-center justify-center p-3">
               <ZipperReveal finish={zrFinish} theme={zrTheme} soundEnabled={zrSound} />
+            </div>
+          )}
+
+          {item.name === "watermark-text" && (
+            <div className="flex w-full items-center justify-center overflow-hidden px-4 py-8">
+              <WatermarkText
+                size={wmSize}
+                intensity={wmIntensity}
+                fadeEdge={wmFadeEdge}
+              >
+                {wmText || "Kilo UI"}
+              </WatermarkText>
             </div>
           )}
 
@@ -21303,6 +21339,15 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Finish"><CustomizeSelect value={zrFinish} onChange={(v) => setZrFinish(v as ZipperFinish)} options={["brass", "steel"]} /></CustomizeTile>
                 <CustomizeTile label="Surface"><CustomizeSelect value={zrTheme} onChange={(v) => setZrTheme(v as "dark" | "light")} options={["dark", "light"]} /></CustomizeTile>
                 <CustomizeTile label="Sound"><CustomizeSwitch checked={zrSound} onChange={setZrSound} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "watermark-text" && (
+              <>
+                <CustomizeTile label="Text"><CustomizeInput value={wmText} onChange={setWmText} placeholder="Kilo UI" /></CustomizeTile>
+                <CustomizeTile label="Size"><CustomizeSelect value={wmSize} onChange={(v) => setWmSize(v as WatermarkSize)} options={["sm", "md", "lg", "xl", "display"]} /></CustomizeTile>
+                <CustomizeTile label="Intensity"><CustomizeSelect value={wmIntensity} onChange={(v) => setWmIntensity(v as WatermarkIntensity)} options={["strong", "default", "subtle"]} /></CustomizeTile>
+                <CustomizeTile label="Fade Edge"><CustomizeSelect value={wmFadeEdge} onChange={(v) => setWmFadeEdge(v as WatermarkFadeEdge)} options={["none", "right", "left"]} /></CustomizeTile>
               </>
             )}
 

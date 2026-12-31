@@ -40,7 +40,9 @@ import {
 import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { KiloSplash } from "@/components/kilo-splash";
 import { SmartSearchModal } from "@/components/smart-search-modal";
+import { PostCopyPrompt } from "@/components/post-copy-prompt";
 import { AshTopGlow } from "@/registry/ui/ash-glow-navbar";
+import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 
 type ThemeMode = "dark" | "light" | "system";
 export type AccentColor = "green" | "violet" | "blue" | "amber" | "rose" | "cyan";
@@ -978,6 +980,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                             e.stopPropagation();
                             navigator.clipboard.writeText(`npx @kilo-ui/cli add ${item.name}`);
                             showToast(`Copied "npx @kilo-ui/cli add ${item.name}"`);
+                            notifyComponentCopied(item.title);
                           }}
                           className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors font-mono text-[10px] cursor-pointer"
                           title="Copy install command"
@@ -1023,13 +1026,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        {/* Global Floating Toast */}
-        {toastMessage && (
-          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl border border-[var(--accent-green)]/40 bg-[var(--surface-elevated)]/95 px-4 py-2.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2 duration-200">
-            <Check className="h-4 w-4 text-[var(--accent-green)] animate-pop" />
-            <span>{toastMessage}</span>
-          </div>
-        )}
+        {/* Global Floating Toast + Post-Copy GitHub Star & MCP Prompt */}
+        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2.5 pointer-events-none">
+          <PostCopyPrompt />
+          {toastMessage && (
+            <div className="pointer-events-auto flex items-center gap-2 rounded-xl border border-[var(--accent-green)]/40 bg-[var(--surface-elevated)]/95 px-4 py-2.5 text-xs font-mono text-[var(--text-primary)] shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2 duration-200">
+              <Check className="h-4 w-4 text-[var(--accent-green)] animate-pop" />
+              <span>{toastMessage}</span>
+            </div>
+          )}
+        </div>
       </div>
       )}
     </AppShellContext.Provider>
