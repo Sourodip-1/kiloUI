@@ -32,6 +32,7 @@ export default function OverviewPage() {
 
   // Latest components for the horizontal carousel (capped to keep initial render fast)
   const latestComponents = [
+    REGISTRY_META["drift-canvas"],
     REGISTRY_META["silk-ribbons"],
     REGISTRY_META["noise-reveal"],
     REGISTRY_META["watermark-text"],

@@ -53,6 +53,7 @@ const FULL_BLEED_THUMBNAILS = new Set([
   "spatial-scroll-hero",
   "liquid-glass-card",
   "contour-navbar",
+  "drift-canvas",
   "polaroid-arc",
   "folio-spread",
   "shutter-blinds",

@@ -31,6 +31,7 @@ const NEW_COMPONENTS = new Set<string>([
   "spatial-scroll-hero",
   "liquid-glass-card",
   "contour-navbar",
+  "drift-canvas",
   "knitted-wool",
   "watermark-text",
   "audio-geometry",

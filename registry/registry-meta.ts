@@ -22002,5 +22002,160 @@ export const REGISTRY_META: Record<string, RegistryItemMeta> = {
         "type": "components:ui"
       }
     ]
+  },
+  "drift-canvas": {
+    "name": "drift-canvas",
+    "category": "Backgrounds & Shaders",
+    "title": "Drift Canvas",
+    "description": "Interactive WebGL2 granular floor shader covered in realistic snow, dust, or sand with only 2027 sculpted through the blanket. Click and drag to carve physical finger trenches with displaced berm rims, gravity slumping, raymarched low-angle trench shadows, sparkling glints, drag puff bursts, Clean sweep, and animated Storm Reset.",
+    "variants": [
+      "snow",
+      "dust",
+      "sand"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ],
+    "usage": "import { DriftCanvas } from \"@/components/ui/drift-canvas\";\n\nexport function DriftCanvasDemo() {\n  return (\n    <DriftCanvas\n      variant=\"snow\"\n      text=\"2027\"\n      brushSize={18}\n      depth={0.88}\n      className=\"h-[520px] w-full rounded-2xl\"\n    />\n  );\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "'snow' | 'dust' | 'sand'",
+        "defaultValue": "'snow'",
+        "description": "Granular floor material preset."
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "defaultValue": "'2027'",
+        "description": "Centerpiece carved through the floor (pass empty string for blank)."
+      },
+      {
+        "name": "brushSize",
+        "type": "number",
+        "defaultValue": "18",
+        "description": "Finger brush radius in simulation pixels (8–32)."
+      },
+      {
+        "name": "depth",
+        "type": "number",
+        "defaultValue": "0.88",
+        "description": "Carving pressure depth (0.35–1.0)."
+      },
+      {
+        "name": "coverThickness",
+        "type": "number",
+        "defaultValue": "0.78",
+        "description": "Thickness of the granular blanket (0.4–1.0)."
+      },
+      {
+        "name": "lightAngle",
+        "type": "number",
+        "defaultValue": "318",
+        "description": "Grazing sunlight azimuth angle in degrees."
+      },
+      {
+        "name": "lightIntensity",
+        "type": "number",
+        "defaultValue": "1.05",
+        "description": "Sunlight contrast and trench shadow intensity."
+      },
+      {
+        "name": "ambientParticles",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Render subtle drifting snow, dust motes, or wind grains."
+      },
+      {
+        "name": "preserveTextOnReset",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Re-etch carved text after a storm reset."
+      },
+      {
+        "name": "showControls",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show floating Clean and Storm Reset pill controls."
+      },
+      {
+        "name": "paused",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Pause ambient loop for static cards."
+      },
+      {
+        "name": "previewMode",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Lightweight static single-frame preview mode."
+      },
+      {
+        "name": "textXRatio",
+        "type": "number",
+        "defaultValue": "0.5",
+        "description": "Horizontal center ratio for carved text (0.2–0.8)."
+      },
+      {
+        "name": "textYRatio",
+        "type": "number",
+        "defaultValue": "0.48",
+        "description": "Vertical center ratio for carved text (0.2–0.8)."
+      },
+      {
+        "name": "digitScale",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Scale multiplier for finger-carved digits (0.3–1.25)."
+      },
+      {
+        "name": "showClearButton",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Show the Clean button inside the floating controls pill."
+      },
+      {
+        "name": "maxDpr",
+        "type": "number",
+        "defaultValue": "1.75",
+        "description": "Maximum device pixel ratio cap for the WebGL canvas."
+      },
+      {
+        "name": "controlsClassName",
+        "type": "string",
+        "defaultValue": "-",
+        "description": "Optional class override for the floating controls pill."
+      },
+      {
+        "name": "onStormChange",
+        "type": "function",
+        "defaultValue": "-",
+        "description": "Callback fired when a storm sweep starts or finishes."
+      }
+    ],
+    "tags": [
+      "shader",
+      "webgl2",
+      "snow",
+      "sand",
+      "dust",
+      "2027",
+      "interactive",
+      "physics",
+      "drawing",
+      "background"
+    ],
+    "files": [
+      {
+        "name": "drift-canvas.tsx",
+        "type": "components:ui"
+      }
+    ]
   }
 };

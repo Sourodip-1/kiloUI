@@ -15,6 +15,7 @@ const HEAVY_WEBGL_SLUGS = new Set([
   "orbital-horizon",
   "knitted-wool",
   "silk-ribbons",
+  "drift-canvas",
   "spatial-scroll-hero",
   "conveyor-marquee",
   "tactile-spec-rail",
@@ -371,6 +372,7 @@ export function ScaledThumbnailWrapper({
       name === "orbital-horizon" ||
       name === "knitted-wool" ||
       name === "silk-ribbons" ||
+      name === "drift-canvas" ||
       name === "liquid-glass-card" ||
       name === "kinetic-flip-text" ||
       name === "cycle-word-text" ||

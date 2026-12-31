@@ -44,6 +44,7 @@ const HEAVY_PREVIEW_SLUGS = new Set([
   "orbital-horizon",
   "knitted-wool",
   "silk-ribbons",
+  "drift-canvas",
   "spatial-scroll-hero",
   "conveyor-marquee",
   "tactile-spec-rail",

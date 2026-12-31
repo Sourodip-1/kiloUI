@@ -498,6 +498,10 @@ import {
   type ContourNavbarTheme,
   type ContourArtVariant,
 } from "@/registry/ui/contour-navbar";
+import {
+  DriftCanvas,
+  type DriftVariant,
+} from "@/registry/ui/drift-canvas";
 
 const NOISE_REVEAL_IMAGES: Record<string, string> = {
   Sunflowers: "/images/sunflowers.jpg",
@@ -3357,6 +3361,17 @@ export function ComponentPreviewStage({
   const [cnShowHatch, setCnShowHatch] = React.useState<boolean>(true);
   const [cnShowIndices, setCnShowIndices] = React.useState<boolean>(true);
   const [cnShowEmblem, setCnShowEmblem] = React.useState<boolean>(true);
+  // Drift Canvas state
+  const [dcVariant, setDcVariant] = React.useState<DriftVariant>("snow");
+  const [dcText, setDcText] = React.useState<string>("2027");
+  const [dcBrush, setDcBrush] = React.useState<number>(18);
+  const [dcDepth, setDcDepth] = React.useState<number>(0.88);
+  const [dcThickness, setDcThickness] = React.useState<number>(0.78);
+  const [dcLightAngle, setDcLightAngle] = React.useState<number>(318);
+  const [dcLightIntensity, setDcLightIntensity] = React.useState<number>(1.05);
+  const [dcParticles, setDcParticles] = React.useState<boolean>(true);
+  const [dcPreserveText, setDcPreserveText] = React.useState<boolean>(true);
+  const [dcShowControls, setDcShowControls] = React.useState<boolean>(true);
   // Prism Carousel state
   const [pcPreset, setPcPreset] = React.useState<PrismPreset>("Prism");
   const [pcBg, setPcBg] = React.useState<string>("#0A0A0A");
@@ -3629,6 +3644,7 @@ export function ComponentPreviewStage({
     if (item.name === "spatial-scroll-hero") return ["editorial", "split", "glass-panel"];
     if (item.name === "liquid-glass-card") return ["smoked", "crystal", "clear"];
     if (item.name === "contour-navbar") return ["drafting", "floating", "minimal"];
+    if (item.name === "drift-canvas") return ["snow", "dust", "sand"];
     if (item.name === "noise-reveal") return ["manual", "view"];
     if (item.name === "audio-geometry") return ["porsche-ds", "vercel-geist", "ft-origami"];
     if (item.name === "optical-budget") return ["artsy-palette", "vercel-geist", "google-m3"];
@@ -4073,6 +4089,8 @@ export function ComponentPreviewStage({
         setLgcTone(v as LiquidGlassTone);
       } else if (item.name === "contour-navbar") {
         setCnVariant(v as ContourNavbarVariant);
+      } else if (item.name === "drift-canvas") {
+        setDcVariant(v as DriftVariant);
       } else if (item.name === "noise-reveal") {
         const nextTrigger = v === "view" ? "view" : "manual";
         setNrTrigger(nextTrigger);
@@ -7161,6 +7179,20 @@ export function ComponentPreviewStage({
   showHatchIndicator={${cnShowHatch}}
   showIndices={${cnShowIndices}}
   showEmblem={${cnShowEmblem}}
+/>`;
+    } else if (item.name === "drift-canvas") {
+      code = `<DriftCanvas
+  variant="${dcVariant}"
+  text="${dcText}"
+  brushSize={${dcBrush}}
+  depth={${dcDepth}}
+  coverThickness={${dcThickness}}
+  lightAngle={${dcLightAngle}}
+  lightIntensity={${dcLightIntensity}}
+  ambientParticles={${dcParticles}}
+  preserveTextOnReset={${dcPreserveText}}
+  showControls={${dcShowControls}}
+  className="h-[520px] w-full rounded-2xl"
 />`;
     } else if (item.name === "noise-reveal") {
       code = `<NoiseReveal
@@ -11668,6 +11700,34 @@ export function ComponentPreviewStage({
                     : "Reveals cleanly when scrolled into view"}
                 </p>
               )}
+            </div>
+          )}
+
+          {/* Drift Canvas Live Preview */}
+          {item.name === "drift-canvas" && (
+            <div
+              className={
+                showKnobs
+                  ? "w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl relative"
+                  : "w-full h-full min-h-[280px] relative overflow-hidden"
+              }
+              style={{ height: showKnobs ? 500 : "100%" }}
+            >
+              <DriftCanvas
+                variant={dcVariant}
+                text={dcText}
+                brushSize={dcBrush}
+                depth={dcDepth}
+                coverThickness={dcThickness}
+                lightAngle={dcLightAngle}
+                lightIntensity={dcLightIntensity}
+                ambientParticles={dcParticles}
+                preserveTextOnReset={dcPreserveText}
+                showControls={showKnobs ? dcShowControls : false}
+                paused={!showKnobs}
+                previewMode={!showKnobs}
+                className="h-full w-full"
+              />
             </div>
           )}
 
@@ -22960,6 +23020,45 @@ export function ComponentPreviewStage({
                 <CustomizeTile label="Duration"><CustomizeSlider value={cwtDuration} onChange={setCwtDuration} min={0.18} max={1.2} step={0.02} formatValue={(v) => `${v.toFixed(2)}s`} /></CustomizeTile>
                 <CustomizeTile label="Pause Hover"><CustomizeSwitch checked={cwtPauseOnHover} onChange={setCwtPauseOnHover} /></CustomizeTile>
                 <CustomizeTile label="Click Advance"><CustomizeSwitch checked={cwtClickToAdvance} onChange={setCwtClickToAdvance} /></CustomizeTile>
+              </>
+            )}
+
+            {item.name === "drift-canvas" && (
+              <>
+                <CustomizeTile label="Surface">
+                  <CustomizeSelect
+                    value={dcVariant}
+                    onChange={(v) => setDcVariant(v as DriftVariant)}
+                    options={["snow", "dust", "sand"]}
+                  />
+                </CustomizeTile>
+                <CustomizeTile label="Carved Text">
+                  <CustomizeInput value={dcText} onChange={setDcText} placeholder="2027" />
+                </CustomizeTile>
+                <CustomizeTile label="Finger Size">
+                  <CustomizeSlider value={dcBrush} onChange={setDcBrush} min={8} max={32} step={1} formatValue={(v) => `${v}px`} />
+                </CustomizeTile>
+                <CustomizeTile label="Carve Depth">
+                  <CustomizeSlider value={dcDepth} onChange={setDcDepth} min={0.4} max={1} step={0.02} formatValue={(v) => `${Math.round(v * 100)}%`} />
+                </CustomizeTile>
+                <CustomizeTile label="Layer Depth">
+                  <CustomizeSlider value={dcThickness} onChange={setDcThickness} min={0.48} max={0.96} step={0.02} formatValue={(v) => `${Math.round(v * 100)}%`} />
+                </CustomizeTile>
+                <CustomizeTile label="Sun Angle">
+                  <CustomizeSlider value={dcLightAngle} onChange={setDcLightAngle} min={0} max={360} step={5} formatValue={(v) => `${v}°`} />
+                </CustomizeTile>
+                <CustomizeTile label="Sunlight">
+                  <CustomizeSlider value={dcLightIntensity} onChange={setDcLightIntensity} min={0.5} max={1.5} step={0.05} formatValue={(v) => `${v.toFixed(2)}×`} />
+                </CustomizeTile>
+                <CustomizeTile label="Ambient Drift">
+                  <CustomizeSwitch checked={dcParticles} onChange={setDcParticles} label="Drifting flakes & motes" />
+                </CustomizeTile>
+                <CustomizeTile label="Keep 2027">
+                  <CustomizeSwitch checked={dcPreserveText} onChange={setDcPreserveText} label="Re-etch on storm reset" />
+                </CustomizeTile>
+                <CustomizeTile label="Show Controls">
+                  <CustomizeSwitch checked={dcShowControls} onChange={setDcShowControls} />
+                </CustomizeTile>
               </>
             )}
 

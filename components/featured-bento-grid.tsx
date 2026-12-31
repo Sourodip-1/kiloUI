@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
 import { REGISTRY_META, RegistryItemMeta as RegistryItem } from "@/registry/registry-meta";
 import { ComponentPreviewStage } from "@/components/component-preview-stage";
+import { DriftCanvas } from "@/registry/ui/drift-canvas";
 import { useAppShell } from "@/components/app-shell";
 import { notifyComponentCopied } from "@/lib/mcp-onboarding";
 import { cn } from "@/lib/utils";
@@ -19,9 +20,9 @@ interface BentoSpec {
 
 const BENTO_ITEMS: BentoSpec[] = [
   {
-    slug: "agentic-swarm",
+    slug: "drift-canvas",
     span: "md:col-span-7 md:row-span-2",
-    tag: "Spotlight",
+    tag: "Interactive Shader",
     fullBleed: true,
     minHeight: "min-h-[360px] md:min-h-0",
   },
@@ -129,12 +130,21 @@ export function FeaturedBentoGrid() {
                 </span>
 
                 <div className="relative z-10 w-full h-full flex items-center justify-center">
-                  <ComponentPreviewStage
-                    item={item}
-                    interactive={true}
-                    showKnobs={false}
-                    className="border-none bg-transparent p-0 shadow-none space-y-0 w-full h-full"
-                  />
+                  {spec.slug === "drift-canvas" ? (
+                    <DriftCanvas
+                      variant="snow"
+                      text="2027"
+                      showControls={true}
+                      className="h-full w-full"
+                    />
+                  ) : (
+                    <ComponentPreviewStage
+                      item={item}
+                      interactive={true}
+                      showKnobs={false}
+                      className="border-none bg-transparent p-0 shadow-none space-y-0 w-full h-full"
+                    />
+                  )}
                 </div>
               </div>
 
